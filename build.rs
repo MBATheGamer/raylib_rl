@@ -41,6 +41,8 @@ fn main() {
     "x86_64-pc-windows-msvc" => windows_msvc_target("raylib_w64"),
     "x86_64-unknown-linux-gnu" => println!("cargo:rustc-link-lib=static=raylib_x64"),
 
+    "wasm32-unknown-unknown" => println!("cargo:rustc-link-lib=static=raylib_wasm"),
+
     _ => panic!("cargo:error=Unsupported target architecture"),
   }
 
