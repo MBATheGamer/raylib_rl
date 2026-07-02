@@ -22,4 +22,9 @@ impl Text {
       color: BLACK,
     };
   }
+
+  pub fn set_position(&mut self, x: i32, y: i32) {
+    self.position_x = x;
+    self.position_y = y;
+  }
 }
