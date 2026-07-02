@@ -24,4 +24,8 @@ impl Window {
   pub fn prepare(&self) {
     unsafe { crate::ffi::core::BeginDrawing() };
   }
+
+  pub fn clear_background(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::core::ClearBackground(color) };
+  }
 }
