@@ -1,1 +1,15 @@
+use std::ffi::CString;
+
 pub struct Window;
+
+impl Window {
+  pub fn new(width: i32, height: i32, title: &str) -> Window {
+    let title = CString::new(title).expect("You must add title to your application");
+
+    unsafe {
+      crate::ffi::core::InitWindow(width, height, title.as_ptr());
+    };
+
+    return Window;
+  }
+}
