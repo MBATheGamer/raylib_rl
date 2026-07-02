@@ -8,6 +8,7 @@ unsafe extern "C" {
   // Drawing-related functions
   pub fn ClearBackground(color: Color);
   pub fn BeginDrawing();
+  pub fn EndDrawing();
 
   // Timing-related functions
   pub fn SetTargetFPS(fps: i32);

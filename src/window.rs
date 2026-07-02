@@ -28,4 +28,8 @@ impl Window {
   pub fn clear_background(&self, color: crate::color::Color) {
     unsafe { crate::ffi::core::ClearBackground(color) };
   }
+
+  pub fn display(&self) {
+    unsafe { crate::ffi::core::EndDrawing() };
+  }
 }
