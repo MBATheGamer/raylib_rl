@@ -27,4 +27,8 @@ impl Text {
     self.position_x = x;
     self.position_y = y;
   }
+
+  pub fn set_font_size(&mut self, font_size: i32) {
+    self.font_size = font_size;
+  }
 }
