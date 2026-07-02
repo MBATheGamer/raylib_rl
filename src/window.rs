@@ -16,4 +16,8 @@ impl Window {
   pub fn set_target_fps(&self, fps: i32) {
     unsafe { crate::ffi::core::SetTargetFPS(fps) };
   }
+
+  pub fn should_close(&self) -> bool {
+    return unsafe { crate::ffi::core::WindowShouldClose() };
+  }
 }
