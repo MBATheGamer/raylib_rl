@@ -35,4 +35,16 @@ impl Text {
   pub fn set_color(&mut self, color: Color) {
     self.color = color;
   }
+
+  pub fn draw(&self) {
+    unsafe {
+      crate::ffi::text::DrawText(
+        self.content.as_ptr(),
+        self.position_x,
+        self.position_y,
+        self.font_size,
+        self.color,
+      )
+    }
+  }
 }
