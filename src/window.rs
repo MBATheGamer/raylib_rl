@@ -12,4 +12,8 @@ impl Window {
 
     return Window;
   }
+
+  pub fn set_target_fps(&self, fps: i32) {
+    unsafe { crate::ffi::core::SetTargetFPS(fps) };
+  }
 }
