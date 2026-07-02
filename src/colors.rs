@@ -1,3 +1,5 @@
 use crate::color::Color;
 
 pub const LIGHTGRAY: Color = Color::new(200, 200, 200, 255);
+
+pub const BLACK: Color = Color::new(0, 0, 0, 255);
