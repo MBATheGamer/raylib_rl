@@ -33,3 +33,9 @@ impl Window {
     unsafe { crate::ffi::core::EndDrawing() };
   }
 }
+
+impl Drop for Window {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::core::CloseWindow() };
+  }
+}
