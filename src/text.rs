@@ -31,4 +31,8 @@ impl Text {
   pub fn set_font_size(&mut self, font_size: i32) {
     self.font_size = font_size;
   }
+
+  pub fn set_color(&mut self, color: Color) {
+    self.color = color;
+  }
 }
