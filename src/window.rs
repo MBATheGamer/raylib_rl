@@ -20,4 +20,8 @@ impl Window {
   pub fn should_close(&self) -> bool {
     return unsafe { crate::ffi::core::WindowShouldClose() };
   }
+
+  pub fn prepare(&self) {
+    unsafe { crate::ffi::core::BeginDrawing() };
+  }
 }
