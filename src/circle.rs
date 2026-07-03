@@ -15,6 +15,14 @@ impl Circle {
     }
   }
 
+  pub fn with_all(center: Vector2<f32>, radius: f32, color: Color) -> Self {
+    return Self {
+      center,
+      radius,
+      color,
+    };
+  }
+
   pub fn center(&self) -> Vector2<f32> {
     return self.center;
   }
