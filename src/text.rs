@@ -4,8 +4,8 @@ use crate::{color::Color, colors::BLACK};
 
 pub struct Text {
   content: CString,
-  position_x: i32,
-  position_y: i32,
+  pos_x: i32,
+  pos_y: i32,
   font_size: i32,
   color: Color,
 }
@@ -16,16 +16,28 @@ impl Text {
 
     return Self {
       content: content,
-      position_x: 0,
-      position_y: 0,
+      pos_x: 0,
+      pos_y: 0,
       font_size: 10,
       color: BLACK,
     };
   }
 
+  pub fn all_args(content: &str, pos_x: i32, pos_y: i32, font_size: i32, color: Color) -> Self {
+    let content = CString::new(content).expect("[ERROR]: Expecting a valid string");
+
+    return Self {
+      content,
+      pos_x,
+      pos_y,
+      font_size,
+      color,
+    };
+  }
+
   pub fn set_position(&mut self, x: i32, y: i32) {
-    self.position_x = x;
-    self.position_y = y;
+    self.pos_x = x;
+    self.pos_y = y;
   }
 
   pub fn set_font_size(&mut self, font_size: i32) {
@@ -40,8 +52,8 @@ impl Text {
     unsafe {
       crate::ffi::text::DrawText(
         self.content.as_ptr(),
-        self.position_x,
-        self.position_y,
+        self.pos_x,
+        self.pos_y,
         self.font_size,
         self.color,
       )
