@@ -1,61 +1,38 @@
 use crate::{color::Color, colors::BLACK, prelude::Vector2};
 
-pub struct Circle<T> {
-  pos: Vector2<T>,
+pub struct Circle {
+  center: Vector2<f32>,
   radius: f32,
   color: Color,
 }
 
-impl Circle<f32> {
+impl Circle {
   pub fn new(radius: f32) -> Self {
     Self {
-      pos: Vector2::default(),
+      center: Vector2::default(),
       radius,
       color: BLACK,
     }
+  }
+
+  pub fn center(&self) -> Vector2<f32> {
+    return self.center;
+  }
+
+  pub fn mut_center(&mut self) -> &mut Vector2<f32> {
+    return &mut self.center;
+  }
+
+  pub fn set_center(&mut self, x: f32, y: f32) {
+    self.center.x = x;
+    self.center.y = y;
   }
 
   pub fn set_color(&mut self, color: Color) {
     self.color = color;
   }
 
-  pub fn pos(&self) -> Vector2<f32> {
-    return self.pos;
-  }
-
-  pub fn mut_pos(&mut self) -> &mut Vector2<f32> {
-    return &mut self.pos;
-  }
-
-  pub fn set_position(&mut self, x: f32, y: f32) {
-    self.pos.x = x;
-    self.pos.y = y;
-  }
-}
-
-impl Circle<i32> {
-  pub fn new(radius: f32) -> Self {
-    Self {
-      pos: Vector2::default(),
-      radius,
-      color: BLACK,
-    }
-  }
-
-  pub fn set_color(&mut self, color: Color) {
-    self.color = color;
-  }
-
-  pub fn pos(&self) -> Vector2<i32> {
-    return self.pos;
-  }
-
-  pub fn mut_pos(&mut self) -> &mut Vector2<i32> {
-    return &mut self.pos;
-  }
-
-  pub fn set_position(&mut self, x: i32, y: i32) {
-    self.pos.x = x;
-    self.pos.y = y;
+  pub fn draw(&self) {
+    unsafe { crate::ffi::shapes::DrawCircleV(self.center, self.radius, self.color) };
   }
 }
