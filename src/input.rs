@@ -11,7 +11,7 @@ impl Input {
     return unsafe { crate::ffi::input::IsKeyPressed(key) };
   }
 
-  pub fn get_mouse_wheel_move(self) -> f32 {
+  pub fn get_mouse_wheel_move(&self) -> f32 {
     return unsafe { crate::ffi::input::GetMouseWheelMove() };
   }
 }
