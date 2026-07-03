@@ -16,4 +16,8 @@ impl Circle {
       color: BLACK,
     }
   }
+
+  pub fn set_color(&mut self, color: Color) {
+    self.color = color;
+  }
 }
