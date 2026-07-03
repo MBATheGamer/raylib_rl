@@ -4,4 +4,6 @@ pub use crate::input::Input;
 pub use crate::text::Text;
 pub use crate::window::Window;
 
+pub use crate::vector2::Vector2;
+
 pub use crate::colors::*;

@@ -23,7 +23,7 @@ impl Text {
     };
   }
 
-  pub fn all_args(content: &str, pos_x: i32, pos_y: i32, font_size: i32, color: Color) -> Self {
+  pub fn with_all(content: &str, pos_x: i32, pos_y: i32, font_size: i32, color: Color) -> Self {
     let content = CString::new(content).expect("[ERROR]: Expecting a valid string");
 
     return Self {

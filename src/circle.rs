@@ -1,8 +1,7 @@
-use crate::{color::Color, colors::BLACK};
+use crate::{color::Color, colors::BLACK, prelude::Vector2};
 
 pub struct Circle<T> {
-  x: T,
-  y: T,
+  pos: Vector2<T>,
   radius: f32,
   color: Color,
 }
@@ -10,8 +9,7 @@ pub struct Circle<T> {
 impl Circle<f32> {
   pub fn new(radius: f32) -> Self {
     Self {
-      x: 0.0,
-      y: 0.0,
+      pos: Vector2::default(),
       radius,
       color: BLACK,
     }
@@ -21,17 +19,24 @@ impl Circle<f32> {
     self.color = color;
   }
 
+  pub fn pos(&self) -> Vector2<f32> {
+    return self.pos;
+  }
+
+  pub fn mut_pos(&mut self) -> &mut Vector2<f32> {
+    return &mut self.pos;
+  }
+
   pub fn set_position(&mut self, x: f32, y: f32) {
-    self.x = x;
-    self.y = y;
+    self.pos.x = x;
+    self.pos.y = y;
   }
 }
 
 impl Circle<i32> {
   pub fn new(radius: f32) -> Self {
     Self {
-      x: 0,
-      y: 0,
+      pos: Vector2::default(),
       radius,
       color: BLACK,
     }
@@ -41,8 +46,16 @@ impl Circle<i32> {
     self.color = color;
   }
 
+  pub fn pos(&self) -> Vector2<i32> {
+    return self.pos;
+  }
+
+  pub fn mut_pos(&mut self) -> &mut Vector2<i32> {
+    return &mut self.pos;
+  }
+
   pub fn set_position(&mut self, x: i32, y: i32) {
-    self.x = x;
-    self.y = y;
+    self.pos.x = x;
+    self.pos.y = y;
   }
 }

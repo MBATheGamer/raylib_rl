@@ -8,4 +8,6 @@ mod input;
 mod text;
 mod window;
 
+mod vector2;
+
 mod colors;
