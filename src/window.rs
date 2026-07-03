@@ -17,6 +17,10 @@ impl Window {
     return unsafe { crate::ffi::core::GetFrameTime() };
   }
 
+  pub fn get_fps(&self) -> i32 {
+    return unsafe { crate::ffi::core::GetFPS() };
+  }
+
   pub fn set_target_fps(&self, fps: i32) {
     unsafe { crate::ffi::core::SetTargetFPS(fps) };
   }
