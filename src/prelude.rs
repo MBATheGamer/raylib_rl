@@ -6,4 +6,6 @@ pub use crate::window::Window;
 
 pub use crate::vector2::Vector2;
 
+pub use crate::keyboard_key::KeyboardKey;
+
 pub use crate::colors::*;
