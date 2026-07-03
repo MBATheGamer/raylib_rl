@@ -35,6 +35,10 @@ impl Text {
     };
   }
 
+  pub fn set_content(&mut self, content: &str) {
+    self.content = CString::new(content).expect("[ERROR]: Expecting a valid string");
+  }
+
   pub fn set_position(&mut self, x: i32, y: i32) {
     self.pos_x = x;
     self.pos_y = y;
