@@ -8,10 +8,10 @@ impl Input {
   }
 
   pub fn is_key_pressed(&self, key: KeyboardKey) -> bool {
-    return unsafe { crate::ffi::input::IsKeyPressed(key) };
+    return unsafe { crate::ffi::IsKeyPressed(key) };
   }
 
   pub fn get_mouse_wheel_move(&self) -> f32 {
-    return unsafe { crate::ffi::input::GetMouseWheelMove() };
+    return unsafe { crate::ffi::GetMouseWheelMove() };
   }
 }

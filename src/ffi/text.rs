@@ -1,6 +1,44 @@
 use crate::color::Color;
 
 unsafe extern "C" {
+  // Font loading/unloading functions
+  // pub fn GetFontDefault() -> Font;
+  // pub fn LoadFont(file_name: *const i8) -> Font;
+  // pub fn LoadFontEx(file_name: *const i8, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
+  // pub fn LoadFontFromImage(image: Image, key: Color, first_char: i32) -> Font;
+  // pub fn LoadFontFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
+  // pub fn IsFontValid(font: Font) -> bool;
+  // pub fn LoadFontData(file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32, font_type: i32, glyph_count: *mut i32) -> *mut GlyphInfo;
+  // pub fn GenImageFontAtlas(glyphs: *const GlyphInfo, glyph_recs: *mut *mut Rectangle, glyph_count: i32, font_size: i32, padding: i32, pack_method: i32) -> Image;
+  // pub fn UnloadFontData(glyphs: *mut GlyphInfo, glyph_count: i32);
+  // pub fn UnloadFont(font: Font);
+  // pub fn ExportFontAsCode(font: Font, file_name: *const i8) -> bool;
+
   // Text drawing functions
+  // pub fn DrawFPS(pos_x: i32, pos_y: i32);
   pub fn DrawText(text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
+  // pub fn DrawTextEx(font: Font, text: *const i8, position: Vector2, font_size: f32, spacing: f32, tint: Color);
+  // pub fn DrawTextPro(font: Font, text: *const i8, position: Vector2, origin: Vector2, rotation: f32, font_size: f32, spacing: f32, tint: Color);
+  // pub fn DrawTextCodepoint(font: Font, codepoint: i32, position: Vector2, font_size: f32, tint: Color);
+  // pub fn DrawTextCodepoints(font: Font, codepoints: *const i32, codepoint_count: i32, position: Vector2, font_size: f32, spacing: f32, tint: Color);
+
+  // Text font info functions
+  // pub fn SetTextLineSpacing(spacing: i32);
+  // pub fn MeasureText(text: *const i8, font_size: i32);
+  // pub fn MeasureTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32) -> Vector2;
+  // pub fn MesureTextCodepoints(font: Font, codepoints: *const i32, length: i32, font_size: f32, spacing: f32);
+  // pub fn GetGlyphIndex(font: Font, codepoint: i32) -> i32;
+  // pub fn GetGlyphInfo(font: Font, codepoint: i32) -> GlyphInfo;
+  // pub fn GetGlyphAtlasRec(font: Font, codepoint: i32) -> Rectangle;
+
+  // Text codepoints management functions (unicode characters)
+  // pub fn LoadUTF8(codepoints: *const i32, length: i32) -> *mut i8;
+  // pub fn UnloadUTF8(text: *mut i8);
+  // pub fn LoadCodepoints(text: *const i8, count: *mut i32) -> *mut i32;
+  // pub fn UnloadCodepoints(codepoints: *mut i32);
+  // pub fn GetCodepointCount(text: *const i8) -> i32;
+  // pub fn GetCodepoint(text: *const i8, codepoint_size: *mut i32) -> i32;
+  // pub fn GetCodepointNext(text: *const i8, codepoint_size: *mut i32) -> i32;
+  // pub fn GetCodepointPrevious(text: *const i8, codepoint_size: *mut i32) -> i32;
+  // pub fn CodepointToUTF8(codepoint: i32, utf8_size: *mut i32) -> *const i8;
 }

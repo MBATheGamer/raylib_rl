@@ -54,7 +54,7 @@ impl Text {
 
   pub fn draw(&self) {
     unsafe {
-      crate::ffi::text::DrawText(
+      crate::ffi::DrawText(
         self.content.as_ptr(),
         self.pos_x,
         self.pos_y,

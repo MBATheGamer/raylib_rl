@@ -1,0 +1,79 @@
+unsafe extern "C" {
+  // Audio device management functions
+  // pub fn InitAudioDevice();
+  // pub fn CloseAudioDevice();
+  // pub fn IsAudioDeviceReady() -> bool;
+  // pub fn SetMasterVolume(volume: f32);
+  // pub fn GetMasterVolume() -> f32;
+
+  // Wave/Sound loading/unloading functions
+  // pub fn LoadWave(file_name: *const i8) -> Wave;
+  // pub fn LoadWaveFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Wave;
+  // pub fn IsWaveValid(wave: Wave) -> bool;
+  // pub fn LoadSound(file_name: *const i8) -> Sound;
+  // pub fn LoadSoundFromWave(wave: Wave) -> Sound;
+  // pub fn LoadSoundAlias(source: Sound) -> Sound;
+  // pub fn IsSoundValid(sound: Sound) -> bool;
+  // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);
+  // pub fn UnloadWave(wave: Wave);
+  // pub fn UnloadSound(sound: Sound);
+  // pub fn UnloadSoundAlias(alias: Sound);
+  // pub fn ExportWave(wave: Wave, file_name: *const i8) -> bool;
+  // pub fn ExportWaveAsCode(wave: Wave, file_name: *const i8) -> bool;
+
+  // Wave/Sound management functions
+  // pub fn PlaySound(sound: Sound);
+  // pub fn StopSound(sound: Sound);
+  // pub fn PauseSound(sound: Sound);
+  // pub fn ResumeSound(sound: Sound);
+  // pub fn IsSoundPlaying(sound: Sound) -> bool;
+  // pub fn SetSoundVolume(sound: Sound, volume: f32);
+  // pub fn SetSoundPitch(sound: Sound, pitch: f32);
+  // pub fn SetSoundPan(sound: Sound, pan: f32);
+  // pub fn WaveCopy(wave: Wave) -> Wave;
+  // pub fn WaveCrop(wave: *mut Wave, init_frame: i32, final_frame: i32);
+  // pub fn WaveFormat(wave: *mut Wave, sample_rate: i32, sample_size: i32, channels: i32);
+  // pub fn LoadWaveSamples(wave: Wave) -> *mut f32;
+  // pub fn UnloadWaveSamples(samples: *mut f32);
+
+  // Music management functions
+  // pub fn LoadMusicStream(file_name: *const i8) -> Music;
+  // pub fn LoadMusicStreamFromMemory(file_type: *const i8, data: *const u8, data_size: i32) -> Music;
+  // pub fn IsMusicValid(music: Music) -> bool;
+  // pub fn UnloadMusicStream(music: Music);
+  // pub fn PlayMusicStream(music: Music);
+  // pub fn IsMusicStreamPlaying(music: Music) -> bool;
+  // pub fn UpdateMusicStream(music: Music);
+  // pub fn StopMusicStream(music: Music);
+  // pub fn PauseMusicStream(music: Music);
+  // pub fn ResumeMusicStream(music: Music);
+  // pub fn SeekMusicStream(music: Music, position: f32);
+  // pub fn SetMusicVolume(music: Music, volume: f32);
+  // pub fn SetMusicPitch(music: Music, pitch: f32);
+  // pub fn SetMusicPan(music: Music, pan: f32);
+  // pub fn GetMusicTimeLength(music: Music) -> f32;
+  // pub fn GetMusicTimePlayed(music: Music) -> f32;
+
+  // AudioStream management functions
+  // pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream;
+  // pub fn IsAudioStreamValid(stream: AudioStream) -> bool;
+  // pub fn UnloadAudioStream(stream: AudioStream);
+  // pub fn UpdateAudioStream(stream: AudioStream, data: *const c_void, frame_count: i32);
+  // pub fn IsAudioStreamProcessed(stream: AudioStream) -> bool;
+  // pub fn PlayAudioStream(stream: AudioStream);
+  // pub fn PauseAudioStream(stream: AudioStream);
+  // pub fn ResumeAudioStream(stream: AudioStream);
+  // pub fn IsAudioStreamPlaying(stream: AudioStream) -> bool;
+  // pub fn StopAudioStream(stream: AudioStream);
+  // pub fn SetAudioStreamVolume(stream: AudioStream, volume: f32);
+  // pub fn SetAudioStreamPitch(stream: AudioStream, pitch: f32);
+  // pub fn SetAudioStreamPan(stream: AudioStream, pan: f32);
+  // pub fn SetAudioStreamBufferSizeDefault(size: i32);
+  // pub fn SetAudioStreamCallback(stream: AudioStream, callback: super::AudioCallback);
+
+  // pub fn AttachAudioStreamProcessor(stream: AudioStream, processor: super::AudioCallback);
+  // pub fn DetachAudioStreamProcessor(stream: AudioStream, processor: super::AudioCallback);
+
+  // pub fn AttachAudioMixedProcessor(processor: super::AudioCallback);
+  // pub fn DetachAudioMixedProcessor(processor: super::AudioCallback);
+}

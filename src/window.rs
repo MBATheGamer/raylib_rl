@@ -7,43 +7,43 @@ impl Window {
     let title = CString::new(title).expect("You must add title to your application");
 
     unsafe {
-      crate::ffi::core::InitWindow(width, height, title.as_ptr());
+      crate::ffi::InitWindow(width, height, title.as_ptr());
     };
 
     return Window;
   }
 
   pub fn get_frame_time(&self) -> f32 {
-    return unsafe { crate::ffi::core::GetFrameTime() };
+    return unsafe { crate::ffi::GetFrameTime() };
   }
 
   pub fn get_fps(&self) -> i32 {
-    return unsafe { crate::ffi::core::GetFPS() };
+    return unsafe { crate::ffi::GetFPS() };
   }
 
   pub fn set_target_fps(&self, fps: i32) {
-    unsafe { crate::ffi::core::SetTargetFPS(fps) };
+    unsafe { crate::ffi::SetTargetFPS(fps) };
   }
 
   pub fn should_close(&self) -> bool {
-    return unsafe { crate::ffi::core::WindowShouldClose() };
+    return unsafe { crate::ffi::WindowShouldClose() };
   }
 
   pub fn prepare(&self) {
-    unsafe { crate::ffi::core::BeginDrawing() };
+    unsafe { crate::ffi::BeginDrawing() };
   }
 
   pub fn clear_background(&self, color: crate::color::Color) {
-    unsafe { crate::ffi::core::ClearBackground(color) };
+    unsafe { crate::ffi::ClearBackground(color) };
   }
 
   pub fn display(&self) {
-    unsafe { crate::ffi::core::EndDrawing() };
+    unsafe { crate::ffi::EndDrawing() };
   }
 }
 
 impl Drop for Window {
   fn drop(&mut self) {
-    unsafe { crate::ffi::core::CloseWindow() };
+    unsafe { crate::ffi::CloseWindow() };
   }
 }

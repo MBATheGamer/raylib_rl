@@ -41,6 +41,6 @@ impl Circle {
   }
 
   pub fn draw(&self) {
-    unsafe { crate::ffi::shapes::DrawCircleV(self.center, self.radius, self.color) };
+    unsafe { crate::ffi::DrawCircleV(self.center, self.radius, self.color) };
   }
 }
