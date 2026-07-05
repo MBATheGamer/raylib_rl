@@ -15,3 +15,7 @@ path = "examples/core/basic_window.rs"
 [[example]]
 name = "02_delta_time"
 path = "examples/core/delta_time.rs"
+
+[[example]]
+name = "03_input_keys"
+path = "examples/core/input_keys.rs"
