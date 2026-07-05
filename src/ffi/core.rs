@@ -183,7 +183,7 @@ unsafe extern "C" {
   // Input-related functions: keyboard
   pub fn IsKeyPressed(key: KeyboardKey) -> bool;
   // pub fn IsKeyPressedRepeat(key: i32) -> bool;
-  // pub fn IsKeyDown(key: i32) -> bool;
+  pub fn IsKeyDown(key: KeyboardKey) -> bool;
   // pub fn IsKeyReleased(key: i32) -> bool;
   // pub fn IsKeyUp(key: i32) -> bool;
   // pub fn GetKeyPressed() -> i32;
