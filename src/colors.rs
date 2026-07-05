@@ -3,6 +3,7 @@ use crate::color::Color;
 pub const LIGHTGRAY: Color = Color::new(200, 200, 200, 255);
 pub const DARKGRAY: Color = Color::new(80, 80, 80, 255);
 pub const RED: Color = Color::new(230, 41, 55, 255);
+pub const MAROON: Color = Color::new(190, 33, 55, 255);
 pub const BLUE: Color = Color::new(0, 121, 241, 255);
 
 pub const BLACK: Color = Color::new(0, 0, 0, 255);
