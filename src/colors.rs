@@ -7,6 +7,7 @@ pub const MAROON: Color = Color::new(190, 33, 55, 255);
 pub const LIME: Color = Color::new(0, 158, 47, 255);
 pub const BLUE: Color = Color::new(0, 121, 241, 255);
 pub const DARKBLUE: Color = Color::new(0, 82, 172, 255);
+pub const PURPLE: Color = Color::new(200, 122, 255, 255);
 
 pub const BLACK: Color = Color::new(0, 0, 0, 255);
 pub const RAYWHITE: Color = Color::new(245, 245, 245, 255);
