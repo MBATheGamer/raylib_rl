@@ -1,5 +1,6 @@
 use crate::{
   color::Color,
+  mouse_button::MouseButton,
   prelude::{KeyboardKey, Vector2},
 };
 
@@ -208,7 +209,7 @@ unsafe extern "C" {
   // pub fn SetGamepadVibration(gamepad: i32, left_motor: f32, right_motor: f32, duration: f32);
 
   // Input-related functions: mouse
-  // pub fn IsMouseButtonPressed(button: i32) -> bool;
+  pub fn IsMouseButtonPressed(button: MouseButton) -> bool;
   // pub fn IsMouseButtonDown(button: i32) -> bool;
   // pub fn IsMouseButtonReleased(button: i32) -> bool;
   // pub fn IsMouseButtonUp(button: i32) -> bool;

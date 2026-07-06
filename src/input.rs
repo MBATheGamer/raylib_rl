@@ -1,4 +1,4 @@
-use crate::{keyboard_key::KeyboardKey, prelude::Vector2};
+use crate::{keyboard_key::KeyboardKey, mouse_button::MouseButton, prelude::Vector2};
 
 pub struct Input;
 
@@ -13,6 +13,10 @@ impl Input {
 
   pub fn is_key_down(&self, key: KeyboardKey) -> bool {
     return unsafe { crate::ffi::IsKeyDown(key) };
+  }
+
+  pub fn is_mouse_button_pressed(&self, button: MouseButton) -> bool {
+    return unsafe { crate::ffi::IsMouseButtonPressed(button) };
   }
 
   pub fn get_mouse_position(&self) -> Vector2<f32> {
