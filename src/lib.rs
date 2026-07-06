@@ -11,5 +11,6 @@ mod window;
 mod vector2;
 
 mod keyboard_key;
+mod mouse_button;
 
 mod colors;
