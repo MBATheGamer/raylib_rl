@@ -53,7 +53,7 @@ unsafe extern "C" {
   // pub fn DisableEventWaiting();
 
   // Cursor-related functions
-  // pub fn ShowCursor();
+  pub fn ShowCursor();
   // pub fn HideCursor();
   pub fn IsCursorHidden() -> bool;
   // pub fn EnableCursor();
