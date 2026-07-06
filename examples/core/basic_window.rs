@@ -12,11 +12,13 @@ fn main() {
 
   window.set_target_fps(60);
 
-  let mut text = Text::new("Congrats! You created your first window!");
-
-  text.set_position(190, 200);
-  text.set_font_size(20);
-  text.set_color(LIGHTGRAY);
+  let text = Text::with_all(
+    "Congrats! You created your first window!",
+    190,
+    200,
+    20,
+    LIGHTGRAY,
+  );
 
   while !window.should_close() {
     window.prepare();
