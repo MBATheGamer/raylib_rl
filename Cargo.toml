@@ -19,3 +19,7 @@ path = "examples/core/delta_time.rs"
 [[example]]
 name = "03_input_keys"
 path = "examples/core/input_keys.rs"
+
+[[example]]
+name = "04_input_mouse"
+path = "examples/core/input_mouse.rs"
