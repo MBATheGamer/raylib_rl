@@ -1,4 +1,7 @@
-use crate::{color::Color, prelude::KeyboardKey};
+use crate::{
+  color::Color,
+  prelude::{KeyboardKey, Vector2},
+};
 
 unsafe extern "C" {
   // Window-related functions
@@ -211,7 +214,7 @@ unsafe extern "C" {
   // pub fn IsMouseButtonUp(button: i32) -> bool;
   // pub fn GetMouseX() -> i32;
   // pub fn GetMouseY() -> i32;
-  // pub fn GetMousePosition() -> Vector2;
+  pub fn GetMousePosition() -> Vector2<f32>;
   // pub fn GetMouseDelta() -> Vector2;
   // pub fn SetMousePosition(x: i32, y: i32);
   // pub fn SetMouseOffset(offset_x: i32, offset_y: i32);

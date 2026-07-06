@@ -36,6 +36,10 @@ impl Circle {
     self.center.y = y;
   }
 
+  pub fn set_center_v(&mut self, center: Vector2<f32>) {
+    self.center = center;
+  }
+
   pub fn set_color(&mut self, color: Color) {
     self.color = color;
   }
