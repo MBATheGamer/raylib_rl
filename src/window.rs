@@ -40,6 +40,10 @@ impl Window {
   pub fn display(&self) {
     unsafe { crate::ffi::EndDrawing() };
   }
+
+  pub fn is_cursor_hidden(&self) -> bool {
+    return unsafe { crate::ffi::IsCursorHidden() };
+  }
 }
 
 impl Drop for Window {
