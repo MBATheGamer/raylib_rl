@@ -45,6 +45,10 @@ impl Window {
     unsafe { crate::ffi::ShowCursor() };
   }
 
+  pub fn hide_cursor(&self) {
+    unsafe { crate::ffi::HideCursor() };
+  }
+
   pub fn is_cursor_hidden(&self) -> bool {
     return unsafe { crate::ffi::IsCursorHidden() };
   }
