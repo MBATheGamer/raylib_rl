@@ -5,6 +5,7 @@ mod ffi;
 mod circle;
 mod color;
 mod input;
+mod rectangle;
 mod text;
 mod window;
 
