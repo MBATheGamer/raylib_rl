@@ -23,3 +23,7 @@ path = "examples/core/input_keys.rs"
 [[example]]
 name = "04_input_mouse"
 path = "examples/core/input_mouse.rs"
+
+[[example]]
+name = "05_input_mouse_wheel"
+path = "examples/core/input_mouse_wheel.rs"
