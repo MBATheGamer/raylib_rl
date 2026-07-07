@@ -5,3 +5,14 @@ pub struct Rectangle {
   pub width: f32,
   pub height: f32,
 }
+
+impl Rectangle {
+  pub const fn new(x: f32, y: f32, width: f32, height: f32) -> Self {
+    return Self {
+      x,
+      y,
+      width,
+      height,
+    };
+  }
+}
