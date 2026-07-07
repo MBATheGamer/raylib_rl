@@ -1,3 +1,5 @@
+use crate::color::Color;
+
 #[repr(C)]
 pub struct Rectangle {
   pub x: f32,
@@ -13,6 +15,18 @@ impl Rectangle {
       y,
       width,
       height,
+    };
+  }
+
+  pub fn draw(&self, color: Color) {
+    unsafe {
+      crate::ffi::DrawRectangle(
+        self.x as i32,
+        self.y as i32,
+        self.width as i32,
+        self.height as i32,
+        color,
+      );
     };
   }
 }
