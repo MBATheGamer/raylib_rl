@@ -20,4 +20,14 @@ impl RectangleRounded {
       color,
     };
   }
+
+  pub fn with_all(rectangle: Rectangle, roundness: f32, segments: i32, color: Color) -> Self {
+    let rectangle = RectangleRaw::new(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
+    return Self {
+      rectangle,
+      roundness,
+      segments,
+      color,
+    };
+  }
 }
