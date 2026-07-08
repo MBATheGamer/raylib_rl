@@ -1,7 +1,7 @@
 use crate::{
   color::Color,
   mouse_button::MouseButton,
-  prelude::{KeyboardKey, Vector2},
+  prelude::{GamepadAxis, KeyboardKey, Vector2},
 };
 
 unsafe extern "C" {
@@ -204,7 +204,7 @@ unsafe extern "C" {
   // pub fn IsGamepadButtonUp(gamepad: i32, button: i32) -> bool;
   // pub fn GetGamepadButtonPressed() -> i32;
   pub fn GetGamepadAxisCount(gamepad: i32) -> i32;
-  // pub fn GetGamepadAxisMovement(gamepad: i32, axis: i32) -> f32;
+  pub fn GetGamepadAxisMovement(gamepad: i32, axis: GamepadAxis) -> f32;
   // pub fn SetGamepadMappings(mappings: *const i8) -> i32;
   pub fn SetGamepadVibration(gamepad: i32, left_motor: f32, right_motor: f32, duration: f32);
 

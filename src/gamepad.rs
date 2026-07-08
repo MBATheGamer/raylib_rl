@@ -1,3 +1,5 @@
+use crate::prelude::GamepadAxis;
+
 pub struct Gamepad {
   id: i32,
 }
@@ -17,5 +19,9 @@ impl Gamepad {
 
   pub fn set_vibration(&self, left_motor: f32, right_motor: f32, duration: f32) {
     unsafe { crate::ffi::SetGamepadVibration(self.id, left_motor, right_motor, duration) };
+  }
+
+  pub fn get_axis_movement(&self, gamepad_axis: GamepadAxis) -> f32 {
+    return unsafe { crate::ffi::GetGamepadAxisMovement(self.id, gamepad_axis) };
   }
 }
