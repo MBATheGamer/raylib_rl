@@ -4,6 +4,7 @@ pub const LIGHTGRAY: Color = Color::new(200, 200, 200, 255);
 pub const GRAY: Color = Color::new(130, 130, 130, 255);
 pub const DARKGRAY: Color = Color::new(80, 80, 80, 255);
 pub const YELLOW: Color = Color::new(253, 249, 0, 255);
+pub const GOLD: Color = Color::new(255, 203, 0, 255);
 pub const ORANGE: Color = Color::new(255, 161, 0, 255);
 pub const RED: Color = Color::new(230, 41, 55, 255);
 pub const MAROON: Color = Color::new(190, 33, 55, 255);
