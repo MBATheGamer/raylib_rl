@@ -14,4 +14,8 @@ impl Gamepad {
   pub fn get_axis_count(&self) -> i32 {
     return unsafe { crate::ffi::GetGamepadAxisCount(self.id) };
   }
+
+  pub fn set_vibration(&self, left_motor: f32, right_motor: f32, duration: f32) {
+    unsafe { crate::ffi::SetGamepadVibration(self.id, left_motor, right_motor, duration) };
+  }
 }

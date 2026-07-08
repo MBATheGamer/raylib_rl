@@ -206,7 +206,7 @@ unsafe extern "C" {
   pub fn GetGamepadAxisCount(gamepad: i32) -> i32;
   // pub fn GetGamepadAxisMovement(gamepad: i32, axis: i32) -> f32;
   // pub fn SetGamepadMappings(mappings: *const i8) -> i32;
-  // pub fn SetGamepadVibration(gamepad: i32, left_motor: f32, right_motor: f32, duration: f32);
+  pub fn SetGamepadVibration(gamepad: i32, left_motor: f32, right_motor: f32, duration: f32);
 
   // Input-related functions: mouse
   pub fn IsMouseButtonPressed(button: MouseButton) -> bool;
