@@ -3,6 +3,7 @@ pub use crate::color::Color;
 pub use crate::input::Input;
 pub use crate::rectangle::Rectangle;
 pub use crate::text::Text;
+pub use crate::texture::Texture;
 pub use crate::window::Window;
 
 pub use crate::vector2::Vector2;

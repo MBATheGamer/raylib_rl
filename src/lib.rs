@@ -2,11 +2,13 @@ pub mod prelude;
 
 mod ffi;
 
+mod _texture;
 mod circle;
 mod color;
 mod input;
 mod rectangle;
 mod text;
+mod texture;
 mod window;
 
 mod vector2;
