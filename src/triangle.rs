@@ -16,4 +16,8 @@ impl Triangle {
       color: BLACK,
     };
   }
+
+  pub const fn with_all(a: Vector2<f32>, b: Vector2<f32>, c: Vector2<f32>, color: Color) -> Self {
+    return Self { a, b, c, color };
+  }
 }
