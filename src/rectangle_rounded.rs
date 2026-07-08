@@ -30,4 +30,10 @@ impl RectangleRounded {
       color,
     };
   }
+
+  pub fn draw(&self) {
+    unsafe {
+      crate::ffi::DrawRectangleRounded(self.rectangle, self.roundness, self.segments, self.color)
+    };
+  }
 }
