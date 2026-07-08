@@ -27,6 +27,14 @@ impl Gamepad {
     return self.id;
   }
 
+  pub fn get_name(&self) -> &'static str {
+    let gamepad_name = unsafe { CStr::from_ptr(crate::ffi::GetGamepadName(self.id)) };
+
+    return gamepad_name
+      .to_str()
+      .expect("[ERROR] Expecting valid string");
+  }
+
   pub fn get_axis_movement(&self, gamepad_axis: GamepadAxis) -> f32 {
     return unsafe { crate::ffi::GetGamepadAxisMovement(self.id, gamepad_axis) };
   }
