@@ -2,7 +2,9 @@ pub mod prelude;
 
 mod ffi;
 
-mod _texture;
+mod rectangle_raw;
+mod texture_raw;
+
 mod circle;
 mod color;
 mod gamepad;
@@ -10,6 +12,7 @@ mod input;
 mod rectangle;
 mod text;
 mod texture;
+mod triangle;
 mod window;
 
 mod vector2;

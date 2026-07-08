@@ -3,10 +3,10 @@ use std::ffi::CString;
 use crate::colors::BLACK;
 
 pub struct Texture {
-  texture: crate::_texture::_Texture,
-  pos_x: i32,
-  pos_y: i32,
-  tint: crate::color::Color,
+  texture: crate::texture_raw::TextureRaw,
+  pub x: i32,
+  pub y: i32,
+  pub tint: crate::color::Color,
 }
 
 impl Texture {
@@ -16,8 +16,8 @@ impl Texture {
     return unsafe {
       Texture {
         texture: crate::ffi::LoadTexture(file_name.as_ptr()),
-        pos_x: 0,
-        pos_y: 0,
+        x: 0,
+        y: 0,
         tint: BLACK,
       }
     };
@@ -34,14 +34,14 @@ impl Texture {
     return unsafe {
       Texture {
         texture: crate::ffi::LoadTexture(file_name.as_ptr()),
-        pos_x,
-        pos_y,
+        x: pos_x,
+        y: pos_y,
         tint,
       }
     };
   }
 
   pub fn draw(&self) {
-    unsafe { crate::ffi::DrawTexture(self.texture, self.pos_x, self.pos_y, self.tint) };
+    unsafe { crate::ffi::DrawTexture(self.texture, self.x, self.y, self.tint) };
   }
 }

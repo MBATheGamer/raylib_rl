@@ -1,4 +1,4 @@
-use crate::{_texture::_Texture, color::Color};
+use crate::{color::Color, texture_raw::TextureRaw};
 
 unsafe extern "C" {
   // Image loading functions
@@ -89,7 +89,7 @@ unsafe extern "C" {
   // pub fn ImageDrawTextEx(dst: *mut Image, font: Font, text: *const i8, position: Vector2, font_size: f32, spacing: f32, tint: Color);
 
   // Texture loading functions
-  pub fn LoadTexture(file_name: *const i8) -> _Texture;
+  pub fn LoadTexture(file_name: *const i8) -> TextureRaw;
   // pub fn LoadTextureFromImage(image: Image) -> Texture;
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
   // pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
@@ -106,7 +106,7 @@ unsafe extern "C" {
   // pub fn SetTextureWrap(texture: Texture, wrap: i32);
 
   // Texture drawing functions
-  pub fn DrawTexture(texture: _Texture, pos_x: i32, pos_y: i32, tint: Color);
+  pub fn DrawTexture(texture: TextureRaw, pos_x: i32, pos_y: i32, tint: Color);
   // pub fn DrawTextureV(texture: Texture, position: Vector2, tint: Color);
   // pub fn DrawTextureEx(texture: Texture, position: Vector2, rotation: f32, scale: f32, tint: Color);
   // pub fn DrawTextureRec(texture: Texture, source: Rectangle, position: Vector2, tint: Color);

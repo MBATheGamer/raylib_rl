@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::{config_flags, prelude::ConfigFlags};
+use crate::prelude::ConfigFlags;
 
 pub struct Window;
 

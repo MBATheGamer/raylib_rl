@@ -4,10 +4,10 @@ use crate::{color::Color, colors::BLACK};
 
 pub struct Text {
   content: CString,
-  pos_x: i32,
-  pos_y: i32,
-  font_size: i32,
-  color: Color,
+  pub x: i32,
+  pub y: i32,
+  pub font_size: i32,
+  pub color: Color,
 }
 
 impl Text {
@@ -16,8 +16,8 @@ impl Text {
 
     return Self {
       content: content,
-      pos_x: 0,
-      pos_y: 0,
+      x: 0,
+      y: 0,
       font_size: 10,
       color: BLACK,
     };
@@ -28,8 +28,8 @@ impl Text {
 
     return Self {
       content,
-      pos_x,
-      pos_y,
+      x: pos_x,
+      y: pos_y,
       font_size,
       color,
     };
@@ -40,8 +40,8 @@ impl Text {
   }
 
   pub fn set_position(&mut self, x: i32, y: i32) {
-    self.pos_x = x;
-    self.pos_y = y;
+    self.x = x;
+    self.y = y;
   }
 
   pub fn set_font_size(&mut self, font_size: i32) {
@@ -56,8 +56,8 @@ impl Text {
     unsafe {
       crate::ffi::DrawText(
         self.content.as_ptr(),
-        self.pos_x,
-        self.pos_y,
+        self.x,
+        self.y,
         self.font_size,
         self.color,
       )

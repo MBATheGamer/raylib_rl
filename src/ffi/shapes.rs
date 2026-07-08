@@ -1,7 +1,4 @@
-use crate::{
-  color::Color,
-  prelude::{Rectangle, Vector2},
-};
+use crate::{color::Color, prelude::Vector2, rectangle_raw::RectangleRaw};
 
 unsafe extern "C" {
   // pub fn SetShapesTexture(texture: Texture, source: Rectangle);
@@ -74,7 +71,7 @@ unsafe extern "C" {
   // pub fn CheckCollisionCircles(center1: Vector2<f32>, radius1: f32, center2: Vector2<f32>, radius2: f32) -> bool;
   // pub fn CheckCollisionCircleRec(center: Vector2<f32>, radius: f32, rec: Rectangle) -> bool;
   // pub fn CheckCollisionCircleLine(center: Vector2<f32>, radius: f32, p1: Vector2<f32>, p2: Vector2<f32>) -> bool;
-  pub fn CheckCollisionPointRec(point: Vector2<f32>, rec: Rectangle) -> bool;
+  pub fn CheckCollisionPointRec(point: Vector2<f32>, rec: RectangleRaw) -> bool;
   // pub fn CheckCollisionPointCircle(point: Vector2<f32>, center: Vector2<f32>, radius: f32) -> bool;
   // pub fn CheckCollisionPointTriangle(point: Vector2<f32>, p1: Vector2<f32>, p2: Vector2<f32>, p3: Vector2<f32>) -> bool;
   // pub fn CheckCollisionPointLine(point: Vector2<f32>, p1: Vector2<f32>, p2: Vector2<f32>, threshold: i32) -> bool;
