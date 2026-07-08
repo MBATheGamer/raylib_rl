@@ -6,7 +6,7 @@ pub struct Texture {
   texture: crate::_texture::_Texture,
   pos_x: i32,
   pos_y: i32,
-  color: crate::color::Color,
+  tint: crate::color::Color,
 }
 
 impl Texture {
@@ -18,7 +18,7 @@ impl Texture {
         texture: crate::ffi::LoadTexture(file_name.as_ptr()),
         pos_x: 0,
         pos_y: 0,
-        color: BLACK,
+        tint: BLACK,
       }
     };
   }
@@ -27,7 +27,7 @@ impl Texture {
     file_name: &str,
     pos_x: i32,
     pos_y: i32,
-    color: crate::color::Color,
+    tint: crate::color::Color,
   ) -> Texture {
     let file_name = CString::new(file_name).expect("[ERROR]: Expecting a valid path");
 
@@ -36,8 +36,12 @@ impl Texture {
         texture: crate::ffi::LoadTexture(file_name.as_ptr()),
         pos_x,
         pos_y,
-        color,
+        tint,
       }
     };
+  }
+
+  pub fn draw(&self) {
+    unsafe { crate::ffi::DrawTexture(self.texture, self.pos_x, self.pos_y, self.tint) };
   }
 }
