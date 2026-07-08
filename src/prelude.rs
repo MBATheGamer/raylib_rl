@@ -10,6 +10,7 @@ pub use crate::window::Window;
 pub use crate::vector2::Vector2;
 
 pub use crate::config_flags::ConfigFlags;
+pub use crate::gamepad_axis::GamepadAxis;
 pub use crate::keyboard_key::KeyboardKey;
 pub use crate::mouse_button::MouseButton;
 
