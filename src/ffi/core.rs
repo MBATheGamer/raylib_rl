@@ -196,7 +196,7 @@ unsafe extern "C" {
   // pub fn SetExitKey(key: i32);
 
   // Input-related functions: gamepads
-  // pub fn IsGamepadAvailable(gamepad: i32) -> bool;
+  pub fn IsGamepadAvailable(gamepad: i32) -> bool;
   // pub fn GetGamepadName(gamepad: i32) -> *const i8;
   // pub fn IsGamepadButtonPressed(gamepad: i32, button: i32) -> bool;
   // pub fn IsGamepadButtonDown(gamepad: i32, button: i32) -> bool;
