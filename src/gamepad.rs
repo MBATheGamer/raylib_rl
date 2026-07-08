@@ -1,6 +1,6 @@
 use std::ffi::CStr;
 
-use crate::prelude::GamepadAxis;
+use crate::prelude::{GamepadAxis, GamepadButton};
 
 pub struct Gamepad {
   id: i32,
@@ -35,7 +35,11 @@ impl Gamepad {
       .expect("[ERROR] Expecting valid string");
   }
 
-  pub fn get_axis_movement(&self, gamepad_axis: GamepadAxis) -> f32 {
-    return unsafe { crate::ffi::GetGamepadAxisMovement(self.id, gamepad_axis) };
+  pub fn get_axis_movement(&self, axis: GamepadAxis) -> f32 {
+    return unsafe { crate::ffi::GetGamepadAxisMovement(self.id, axis) };
+  }
+
+  pub fn is_button_down(&self, button: GamepadButton) -> bool {
+    return unsafe { crate::ffi::IsGamepadButtonDown(self.id, button) };
   }
 }

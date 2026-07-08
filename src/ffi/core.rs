@@ -1,7 +1,7 @@
 use crate::{
   color::Color,
   mouse_button::MouseButton,
-  prelude::{GamepadAxis, KeyboardKey, Vector2},
+  prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
 };
 
 unsafe extern "C" {
@@ -199,7 +199,7 @@ unsafe extern "C" {
   pub fn IsGamepadAvailable(gamepad: i32) -> bool;
   pub fn GetGamepadName(gamepad: i32) -> *const i8;
   // pub fn IsGamepadButtonPressed(gamepad: i32, button: i32) -> bool;
-  // pub fn IsGamepadButtonDown(gamepad: i32, button: i32) -> bool;
+  pub fn IsGamepadButtonDown(gamepad: i32, button: GamepadButton) -> bool;
   // pub fn IsGamepadButtonReleased(gamepad: i32, button: i32) -> bool;
   // pub fn IsGamepadButtonUp(gamepad: i32, button: i32) -> bool;
   // pub fn GetGamepadButtonPressed() -> i32;
