@@ -3,6 +3,7 @@ pub use crate::color::Color;
 pub use crate::gamepad::Gamepad;
 pub use crate::input::Input;
 pub use crate::rectangle::Rectangle;
+pub use crate::rectangle_rounded::RectangleRounded;
 pub use crate::text::Text;
 pub use crate::texture::Texture;
 pub use crate::triangle::Triangle;

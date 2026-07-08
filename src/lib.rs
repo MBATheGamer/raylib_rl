@@ -10,6 +10,7 @@ mod color;
 mod gamepad;
 mod input;
 mod rectangle;
+mod rectangle_rounded;
 mod text;
 mod texture;
 mod triangle;
