@@ -8,3 +8,4 @@ mod textures;
 pub use core::*;
 pub use shapes::*;
 pub use text::*;
+pub use textures::*;
