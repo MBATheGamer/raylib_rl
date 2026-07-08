@@ -1,5 +1,7 @@
 use std::ffi::CString;
 
+use crate::{config_flags, prelude::ConfigFlags};
+
 pub struct Window;
 
 impl Window {
@@ -51,6 +53,16 @@ impl Window {
 
   pub fn is_cursor_hidden(&self) -> bool {
     return unsafe { crate::ffi::IsCursorHidden() };
+  }
+
+  pub fn set_config_flags(&self, flags: &[ConfigFlags]) {
+    let mut sum = 0u32;
+
+    for flag in flags {
+      sum = *flag | sum;
+    }
+
+    unsafe { crate::ffi::SetConfigFlags(sum) };
   }
 }
 
