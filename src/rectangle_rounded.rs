@@ -6,3 +6,18 @@ pub struct RectangleRounded {
   segments: i32,
   color: Color,
 }
+
+impl RectangleRounded {
+  pub fn new(rectangle: Rectangle, roundness: f32, segments: i32) -> Self {
+    let (rectangle, color) = (
+      RectangleRaw::new(rectangle.x, rectangle.y, rectangle.width, rectangle.height),
+      rectangle.color,
+    );
+    return Self {
+      rectangle,
+      roundness,
+      segments,
+      color,
+    };
+  }
+}
