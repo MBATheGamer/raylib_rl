@@ -11,6 +11,17 @@ impl Gamepad {
     return Self { id };
   }
 
+  pub const fn get_axis(&self, index: i32) -> GamepadAxis {
+    return match index {
+      1 => GamepadAxis::LeftY,
+      2 => GamepadAxis::RightX,
+      3 => GamepadAxis::RightY,
+      4 => GamepadAxis::LeftTrigger,
+      5 => GamepadAxis::RightTrigger,
+      _ => GamepadAxis::LeftX,
+    };
+  }
+
   pub fn is_available(&self) -> bool {
     return unsafe { crate::ffi::IsGamepadAvailable(self.id) };
   }
