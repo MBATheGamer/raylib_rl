@@ -202,7 +202,7 @@ unsafe extern "C" {
   pub fn IsGamepadButtonDown(gamepad: i32, button: GamepadButton) -> bool;
   // pub fn IsGamepadButtonReleased(gamepad: i32, button: i32) -> bool;
   // pub fn IsGamepadButtonUp(gamepad: i32, button: i32) -> bool;
-  // pub fn GetGamepadButtonPressed() -> i32;
+  pub fn GetGamepadButtonPressed() -> i32;
   pub fn GetGamepadAxisCount(gamepad: i32) -> i32;
   pub fn GetGamepadAxisMovement(gamepad: i32, axis: GamepadAxis) -> f32;
   // pub fn SetGamepadMappings(mappings: *const i8) -> i32;

@@ -53,4 +53,29 @@ impl Gamepad {
   pub fn is_button_down(&self, button: GamepadButton) -> bool {
     return unsafe { crate::ffi::IsGamepadButtonDown(self.id, button) };
   }
+
+  pub fn get_button_pressed(&self) -> GamepadButton {
+    let button_id = unsafe { crate::ffi::GetGamepadButtonPressed() };
+
+    return match button_id {
+      1 => GamepadButton::LeftFaceUp,
+      2 => GamepadButton::LeftFaceRight,
+      3 => GamepadButton::LeftFaceDown,
+      4 => GamepadButton::LeftFaceLeft,
+      5 => GamepadButton::RightFaceUp,
+      6 => GamepadButton::RightFaceRight,
+      7 => GamepadButton::RightFaceDown,
+      8 => GamepadButton::RightFaceLeft,
+      9 => GamepadButton::LeftTrigger1,
+      10 => GamepadButton::LeftTrigger2,
+      11 => GamepadButton::RightTrigger1,
+      12 => GamepadButton::RightTrigger2,
+      13 => GamepadButton::MiddleLeft,
+      14 => GamepadButton::Middle,
+      15 => GamepadButton::MiddleRight,
+      16 => GamepadButton::LeftThumb,
+      17 => GamepadButton::RightThumb,
+      _ => GamepadButton::Unknown,
+    };
+  }
 }
