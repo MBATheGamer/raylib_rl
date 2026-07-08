@@ -5,6 +5,7 @@ mod ffi;
 mod _texture;
 mod circle;
 mod color;
+mod gamepad;
 mod input;
 mod rectangle;
 mod text;
