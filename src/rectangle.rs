@@ -1,4 +1,4 @@
-use crate::color::Color;
+use crate::{color::Color, prelude::Vector2};
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -17,6 +17,10 @@ impl Rectangle {
       width,
       height,
     };
+  }
+
+  pub fn contains(&self, point: Vector2<f32>) -> bool {
+    return unsafe { crate::ffi::CheckCollisionPointRec(point, *self) };
   }
 
   pub fn draw(&self, color: Color) {
