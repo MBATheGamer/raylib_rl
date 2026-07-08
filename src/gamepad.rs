@@ -10,4 +10,8 @@ impl Gamepad {
   pub fn is_available(&self) -> bool {
     return unsafe { crate::ffi::IsGamepadAvailable(self.id) };
   }
+
+  pub fn get_axis_count(&self) -> i32 {
+    return unsafe { crate::ffi::GetGamepadAxisCount(self.id) };
+  }
 }
