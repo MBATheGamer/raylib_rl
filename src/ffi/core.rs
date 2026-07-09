@@ -229,7 +229,7 @@ unsafe extern "C" {
   // pub fn GetTouchY() -> i32;
   // pub fn GetTouchPosition(index: i32) -> Vector2;
   // pub fn GetTouchPointId(index: i32) -> i32;
-  // pub fn GetTouchPointCount() -> i32;
+  pub fn GetTouchPointCount() -> i32;
 
   // Gestures and Touch Handling Functions
   // pub fn SetGesturesEnabled(flags: u32);
