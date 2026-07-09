@@ -6,6 +6,7 @@ pub use crate::rectangle::Rectangle;
 pub use crate::rectangle_rounded::RectangleRounded;
 pub use crate::text::Text;
 pub use crate::texture::Texture;
+pub use crate::touch::Touch;
 pub use crate::triangle::Triangle;
 pub use crate::window::Window;
 

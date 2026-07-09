@@ -13,6 +13,7 @@ mod rectangle;
 mod rectangle_rounded;
 mod text;
 mod texture;
+mod touch;
 mod triangle;
 mod window;
 
