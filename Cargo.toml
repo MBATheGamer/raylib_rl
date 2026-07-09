@@ -31,3 +31,7 @@ path = "examples/core/input_mouse_wheel.rs"
 [[example]]
 name = "06_input_gamepad"
 path = "examples/core/input_gamepad.rs"
+
+[[example]]
+name = "07_input_multitouch"
+path = "examples/core/input_multitouch.rs"
