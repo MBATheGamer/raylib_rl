@@ -227,7 +227,7 @@ unsafe extern "C" {
   // Input-related functions: touch
   // pub fn GetTouchX() -> i32;
   // pub fn GetTouchY() -> i32;
-  // pub fn GetTouchPosition(index: i32) -> Vector2;
+  pub fn GetTouchPosition(index: i32) -> Vector2<f32>;
   // pub fn GetTouchPointId(index: i32) -> i32;
   pub fn GetTouchPointCount() -> i32;
 
