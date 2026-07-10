@@ -16,4 +16,21 @@ impl Color {
       alpha,
     };
   }
+
+  pub fn fade(&self, alpha: f32) -> Color {
+    let alpha = if alpha < 0.0 {
+      0.0
+    } else if alpha > 1.0 {
+      1.0
+    } else {
+      alpha
+    };
+
+    return Color {
+      red: self.red,
+      green: self.green,
+      blue: self.blue,
+      alpha: (alpha * 255.0) as u8,
+    };
+  }
 }
