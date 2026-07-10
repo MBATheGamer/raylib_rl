@@ -24,17 +24,15 @@ fn main() {
     DARKGRAY,
   );
 
-  let touch = Touch::new();
-
   while !window.should_close() {
-    let mut t_count = touch.get_point_count();
+    let mut t_count = Touch::get_point_count();
 
     if t_count > MAX_TOUCH_POINT {
       t_count = MAX_TOUCH_POINT;
     }
 
     for i in 0..t_count {
-      touch_positions[i as usize] = touch.get_position(i);
+      touch_positions[i as usize] = Touch::get_position(i);
     }
 
     window.prepare();
