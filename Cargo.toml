@@ -35,3 +35,7 @@ path = "examples/core/input_gamepad.rs"
 [[example]]
 name = "07_input_multitouch"
 path = "examples/core/input_multitouch.rs"
+
+[[example]]
+name = "08_input_gesture"
+path = "examples/core/input_gesture.rs"
