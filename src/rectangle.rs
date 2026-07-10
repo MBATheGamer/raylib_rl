@@ -55,4 +55,16 @@ impl Rectangle {
       );
     };
   }
+
+  pub fn draw_lines(&self) {
+    unsafe {
+      crate::ffi::DrawRectangleLines(
+        self.rectangle.x as i32,
+        self.rectangle.y as i32,
+        self.rectangle.width as i32,
+        self.rectangle.height as i32,
+        self.color,
+      );
+    };
+  }
 }
