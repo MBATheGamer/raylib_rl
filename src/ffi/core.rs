@@ -234,7 +234,7 @@ unsafe extern "C" {
   // Gestures and Touch Handling Functions
   // pub fn SetGesturesEnabled(flags: u32);
   // pub fn IsGestureDetected(gesture: u32) -> bool;
-  // pub fn GetGestureDetected() -> i32;
+  pub fn GetGestureDetected() -> i32;
   // pub fn GetGestureHoldDuration() -> f32;
   // pub fn GetGestureDragVector() -> Vector2;
   // pub fn GetGestureDragAngle() -> f32;

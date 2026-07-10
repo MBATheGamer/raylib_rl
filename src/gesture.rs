@@ -1,6 +1,6 @@
 /// Gesture
 #[repr(i32)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 /// NOTE: Provided as bit-wise flags to enable only desired gestures
 pub enum Gesture {
   /// No gesture
@@ -35,4 +35,24 @@ pub enum Gesture {
 
   /// Pinch out gesture
   PinchOut = 512,
+}
+
+impl Gesture {
+  pub fn get_detected() -> Gesture {
+    let detected = unsafe { crate::ffi::GetGestureDetected() };
+
+    return match detected {
+      1 => Gesture::Tap,
+      2 => Gesture::DoubleTap,
+      4 => Gesture::Hold,
+      8 => Gesture::Drag,
+      16 => Gesture::SwipeRight,
+      32 => Gesture::SwipeLeft,
+      64 => Gesture::SwipeUp,
+      128 => Gesture::SwipeDown,
+      256 => Gesture::PinchIn,
+      512 => Gesture::PinchOut,
+      _ => Gesture::None,
+    };
+  }
 }
