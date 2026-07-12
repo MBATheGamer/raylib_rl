@@ -1,6 +1,7 @@
 pub use crate::circle::Circle;
 pub use crate::color::Color;
 pub use crate::gamepad::Gamepad;
+pub use crate::line::Line;
 pub use crate::mouse::Mouse;
 pub use crate::rectangle::Rectangle;
 pub use crate::rectangle_rounded::RectangleRounded;

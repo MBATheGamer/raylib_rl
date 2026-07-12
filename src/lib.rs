@@ -8,6 +8,7 @@ mod texture_raw;
 mod circle;
 mod color;
 mod gamepad;
+mod line;
 mod mouse;
 mod rectangle;
 mod rectangle_rounded;
