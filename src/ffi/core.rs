@@ -237,7 +237,7 @@ unsafe extern "C" {
   pub fn GetGestureDetected() -> i32;
   // pub fn GetGestureHoldDuration() -> f32;
   // pub fn GetGestureDragVector() -> Vector2;
-  // pub fn GetGestureDragAngle() -> f32;
+  pub fn GetGestureDragAngle() -> f32;
   // pub fn GetGesturePinchVector() -> Vector2;
   // pub fn GetGesturePinchAngle() -> f32;
 
