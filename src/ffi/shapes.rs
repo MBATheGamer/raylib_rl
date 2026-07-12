@@ -9,7 +9,7 @@ unsafe extern "C" {
   // pub fn DrawPixel(pos_x: i32, pos_y: i32, color: Color);
   // pub fn DrawPixelV(position: Vector2<f32>, color: Color);
   // pub fn DrawLine(start_pos_x: i32, start_pos_y: i32, end_pos_x: i32, end_pos_y: i32, color: Color);
-  // pub fn DrawLineV(start_pos: Vector2<f32>, end_pos: Vector2<f32>, color: Color);
+  pub fn DrawLineV(start_pos: Vector2<f32>, end_pos: Vector2<f32>, color: Color);
   // pub fn DrawLineEx(start_pos: Vector2<f32>, end_pos: Vector2<f32>, thick: f32, color: Color);
   // pub fn DrawLineStrip(points: *const Vector2<f32>, point_count: i32, color: Color);
   // pub fn DrawLineBezier(start_pos: Vector2<f32>, end_pos: Vector2<f32>, thick: f32, color: Color);
