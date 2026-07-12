@@ -1,5 +1,6 @@
 #[repr(C)]
 /// Mouse buttons
+#[derive(Clone, Copy)]
 pub enum MouseButton {
   /// Mouse button left
   Left = 0,
@@ -21,4 +22,10 @@ pub enum MouseButton {
 
   /// Mouse button back (advanced mouse device)
   Back = 6,
+}
+
+impl MouseButton {
+  pub fn is_pressed(&self) -> bool {
+    return unsafe { crate::ffi::IsMouseButtonPressed(*self) };
+  }
 }

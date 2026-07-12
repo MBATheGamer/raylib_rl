@@ -18,22 +18,20 @@ fn main() {
 
   let hint = Text::with_all("move the ball with arrow keys", 10, 10, 20, DARKGRAY);
 
-  let input = Input::new();
-
   window.set_target_fps(60);
 
   while !window.should_close() {
-    ball.mut_center().x += if input.is_key_down(KeyboardKey::Right) {
+    ball.mut_center().x += if KeyboardKey::Right.is_down() {
       2.0
-    } else if input.is_key_down(KeyboardKey::Left) {
+    } else if KeyboardKey::Left.is_down() {
       -2.0
     } else {
       0.0
     };
 
-    ball.mut_center().y += if input.is_key_down(KeyboardKey::Up) {
+    ball.mut_center().y += if KeyboardKey::Up.is_down() {
       -2.0
-    } else if input.is_key_down(KeyboardKey::Down) {
+    } else if KeyboardKey::Down.is_down() {
       2.0
     } else {
       0.0

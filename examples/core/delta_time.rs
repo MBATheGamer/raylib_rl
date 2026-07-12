@@ -49,10 +49,8 @@ fn main() {
     Text::with_all("FUNC: x += speed", 10, 240, 20, BLUE),
   ];
 
-  let input = Input::new();
-
   while !window.should_close() {
-    let mouse_wheel = input.get_mouse_wheel_move();
+    let mouse_wheel = Mouse::get_wheel_move();
 
     if mouse_wheel != 0.0 {
       current_fps += mouse_wheel as i32;
@@ -75,7 +73,7 @@ fn main() {
       frame_circle.mut_center().x = 0.0;
     }
 
-    if input.is_key_pressed(KeyboardKey::R) {
+    if KeyboardKey::R.is_pressed() {
       delta_circle.mut_center().x = 0.0;
       frame_circle.mut_center().x = 0.0;
     }

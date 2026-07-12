@@ -30,12 +30,10 @@ fn main() {
     Text::with_all("CURSOR VISIBLE", 20, 60, 20, LIME),
   ];
 
-  let input = Input::new();
-
   window.set_target_fps(60);
 
   while !window.should_close() {
-    if input.is_key_pressed(KeyboardKey::H) {
+    if KeyboardKey::H.is_pressed() {
       if window.is_cursor_hidden() {
         window.show_cursor();
         hints[2].set_content("CURSOR VISIBLE");
@@ -47,21 +45,21 @@ fn main() {
       }
     }
 
-    ball.set_center_v(input.get_mouse_position());
+    ball.set_center_v(Mouse::get_position());
 
-    if input.is_mouse_button_pressed(MouseButton::Left) {
+    if MouseButton::Left.is_pressed() {
       ball.set_color(MAROON);
-    } else if input.is_mouse_button_pressed(MouseButton::Middle) {
+    } else if MouseButton::Middle.is_pressed() {
       ball.set_color(LIME);
-    } else if input.is_mouse_button_pressed(MouseButton::Right) {
+    } else if MouseButton::Right.is_pressed() {
       ball.set_color(DARKBLUE);
-    } else if input.is_mouse_button_pressed(MouseButton::Side) {
+    } else if MouseButton::Side.is_pressed() {
       ball.set_color(PURPLE);
-    } else if input.is_mouse_button_pressed(MouseButton::Extra) {
+    } else if MouseButton::Extra.is_pressed() {
       ball.set_color(YELLOW);
-    } else if input.is_mouse_button_pressed(MouseButton::Forward) {
+    } else if MouseButton::Forward.is_pressed() {
       ball.set_color(ORANGE);
-    } else if input.is_mouse_button_pressed(MouseButton::Back) {
+    } else if MouseButton::Back.is_pressed() {
       ball.set_color(BEIGE);
     }
 

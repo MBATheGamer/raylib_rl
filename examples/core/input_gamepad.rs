@@ -40,19 +40,17 @@ fn main() {
 
   let mut gamepad_id = 0;
 
-  let input = Input::new();
-
   let mut left_stick = Vector2::new(0.0, 0.0);
   let mut right_stick = Vector2::new(0.0, 0.0);
 
   while !window.should_close() {
-    if input.is_key_pressed(KeyboardKey::Left) && gamepad_id > 0 {
+    if KeyboardKey::Left.is_pressed() && gamepad_id > 0 {
       gamepad_id -= 1;
     }
-    if input.is_key_pressed(KeyboardKey::Right) {
+    if KeyboardKey::Right.is_pressed() {
       gamepad_id += 1;
     }
-    let mouse_position = input.get_mouse_position();
+    let mouse_position = Mouse::get_position();
 
     window.prepare();
 
@@ -64,8 +62,7 @@ fn main() {
       vibrate_button.y = 70.0 + 20.0 * gamepad.get_axis_count() as f32 + 20.0;
       hint_vibration.y = vibrate_button.y as i32 + 1;
 
-      if input.is_mouse_button_pressed(MouseButton::Left) && vibrate_button.contains(mouse_position)
-      {
+      if MouseButton::Left.is_pressed() && vibrate_button.contains(mouse_position) {
         gamepad.set_vibration(1.0, 1.0, 1.0);
       }
 

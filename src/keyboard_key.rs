@@ -235,7 +235,6 @@ pub enum KeyboardKey {
 }
 
 impl KeyboardKey {
-  #[inline]
   pub fn get(key: i32) -> Self {
     return match key {
       // Alphanumeric keys
@@ -357,5 +356,13 @@ impl KeyboardKey {
 
       _ => KeyboardKey::Null,
     };
+  }
+
+  pub fn is_pressed(&self) -> bool {
+    return unsafe { crate::ffi::IsKeyPressed(*self) };
+  }
+
+  pub fn is_down(&self) -> bool {
+    return unsafe { crate::ffi::IsKeyDown(*self) };
   }
 }
