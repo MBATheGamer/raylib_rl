@@ -34,4 +34,8 @@ impl Line {
   pub fn draw(&self) {
     unsafe { crate::ffi::DrawLineV(self.start_pos, self.end_pos, self.color) };
   }
+
+  pub fn draw_ex(&self) {
+    unsafe { crate::ffi::DrawLineEx(self.start_pos, self.end_pos, self.thick, self.color) };
+  }
 }
