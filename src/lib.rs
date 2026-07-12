@@ -11,6 +11,7 @@ mod gamepad;
 mod mouse;
 mod rectangle;
 mod rectangle_rounded;
+mod ring;
 mod text;
 mod texture;
 mod touch;
