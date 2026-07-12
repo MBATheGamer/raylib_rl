@@ -25,7 +25,15 @@ unsafe extern "C" {
   // pub fn DrawEllipseV(center: Vector2<f32>, radius_h: f32, radius_v: f32, color: Color);
   // pub fn DrawEllipseLines(center_x: i32, center_y: i32, radius_h: f32, radius_v: f32, color: Color);
   // pub fn DrawEllipseLinesV(center: Vector2<f32>, radius_h: f32, radius_v: f32, color: Color);
-  // pub fn DrawRing(center: Vector2<f32>, inner_radius: f32, outer_radius: f32, start_angle: f32, end_angle: f32, segments: i32, color: Color);
+  pub fn DrawRing(
+    center: Vector2<f32>,
+    inner_radius: f32,
+    outer_radius: f32,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    color: Color,
+  );
   // pub fn DrawRingLines(center: Vector2<f32>, inner_radius: f32, outer_radius: f32, start_angle: f32, end_angle: f32, segments: i32, color: Color);
   pub fn DrawRectangle(pos_x: i32, pos_y: i32, width: i32, height: i32, color: Color);
   // pub fn DrawRectangleV(position: Vector2<f32>, size: Vector2<f32>, color: Color);

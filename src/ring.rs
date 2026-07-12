@@ -6,7 +6,7 @@ pub struct Ring {
   outer_radius: f32,
   start_angle: f32,
   end_angle: f32,
-  segment: i32,
+  segments: i32,
   color: Color,
 }
 
@@ -17,7 +17,7 @@ impl Ring {
     outer_radius: f32,
     start_angle: f32,
     end_angle: f32,
-    segment: i32,
+    segments: i32,
   ) -> Self {
     return Self {
       center,
@@ -25,7 +25,7 @@ impl Ring {
       outer_radius,
       start_angle,
       end_angle,
-      segment,
+      segments,
       color: BLACK,
     };
   }
@@ -36,7 +36,7 @@ impl Ring {
     outer_radius: f32,
     start_angle: f32,
     end_angle: f32,
-    segment: i32,
+    segments: i32,
     color: Color,
   ) -> Self {
     return Self {
@@ -45,8 +45,22 @@ impl Ring {
       outer_radius,
       start_angle,
       end_angle,
-      segment,
+      segments,
       color,
     };
+  }
+
+  pub fn draw(&self) {
+    unsafe {
+      crate::ffi::DrawRing(
+        self.center,
+        self.inner_radius,
+        self.outer_radius,
+        self.start_angle,
+        self.end_angle,
+        self.segments,
+        self.color,
+      );
+    }
   }
 }
