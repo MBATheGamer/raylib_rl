@@ -1,4 +1,4 @@
-#[repr(C)]
+#[repr(i32)]
 /// Mouse buttons
 #[derive(Clone, Copy)]
 pub enum MouseButton {
@@ -27,5 +27,9 @@ pub enum MouseButton {
 impl MouseButton {
   pub fn is_pressed(&self) -> bool {
     return unsafe { crate::ffi::IsMouseButtonPressed(*self) };
+  }
+
+  pub fn is_released(&self) -> bool {
+    return unsafe { crate::ffi::IsMouseButtonReleased(*self) };
   }
 }
