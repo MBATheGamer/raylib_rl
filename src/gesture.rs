@@ -1,6 +1,6 @@
 /// Gesture
 #[repr(i32)]
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// NOTE: Provided as bit-wise flags to enable only desired gestures
 pub enum Gesture {
   /// No gesture
