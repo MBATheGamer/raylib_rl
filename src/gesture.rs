@@ -59,4 +59,8 @@ impl Gesture {
   pub fn get_drag_angle() -> f32 {
     return unsafe { crate::ffi::GetGestureDragAngle() };
   }
+
+  pub fn get_pinch_angle() -> f32 {
+    return unsafe { crate::ffi::GetGesturePinchAngle() };
+  }
 }
