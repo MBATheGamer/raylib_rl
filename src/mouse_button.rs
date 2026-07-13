@@ -29,6 +29,10 @@ impl MouseButton {
     return unsafe { crate::ffi::IsMouseButtonPressed(*self) };
   }
 
+  pub fn is_down(&self) -> bool {
+    return unsafe { crate::ffi::IsMouseButtonDown(*self) };
+  }
+
   pub fn is_released(&self) -> bool {
     return unsafe { crate::ffi::IsMouseButtonReleased(*self) };
   }

@@ -210,7 +210,7 @@ unsafe extern "C" {
 
   // Input-related functions: mouse
   pub fn IsMouseButtonPressed(button: MouseButton) -> bool;
-  // pub fn IsMouseButtonDown(button: i32) -> bool;
+  pub fn IsMouseButtonDown(button: MouseButton) -> bool;
   pub fn IsMouseButtonReleased(button: MouseButton) -> bool;
   // pub fn IsMouseButtonUp(button: i32) -> bool;
   // pub fn GetMouseX() -> i32;
