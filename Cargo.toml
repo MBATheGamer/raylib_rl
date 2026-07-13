@@ -40,7 +40,10 @@ path = "examples/core/input_multitouch.rs"
 name = "08_input_gesture"
 path = "examples/core/input_gesture.rs"
 
-
 [[example]]
 name = "09_input_gestures_testbed"
 path = "examples/core/input_gestures_testbed.rs"
+
+[[example]]
+name = "10_input_virtual_console"
+path = "examples/core/input_virtual_console.rs"
