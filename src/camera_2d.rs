@@ -8,3 +8,14 @@ pub struct Camera2D {
   pub rotation: f32,
   pub zoom: f32,
 }
+
+impl Camera2D {
+  pub fn new(offset: Vector2<f32>, target: Vector2<f32>, rotation: f32, zoom: f32) -> Self {
+    return Self {
+      offset,
+      target,
+      rotation,
+      zoom,
+    };
+  }
+}
