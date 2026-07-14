@@ -10,6 +10,7 @@ pub use crate::text::Text;
 pub use crate::texture::Texture;
 pub use crate::touch::Touch;
 pub use crate::triangle::Triangle;
+pub use crate::utils::Utils;
 pub use crate::window::Window;
 
 pub use crate::vector2::Vector2;

@@ -17,6 +17,7 @@ mod text;
 mod texture;
 mod touch;
 mod triangle;
+mod utils;
 mod window;
 
 mod vector2;
