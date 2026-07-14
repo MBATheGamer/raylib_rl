@@ -1,4 +1,5 @@
 use crate::{
+  camera_2d::Camera2D,
   color::Color,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
@@ -68,8 +69,8 @@ unsafe extern "C" {
   pub fn ClearBackground(color: Color);
   pub fn BeginDrawing();
   pub fn EndDrawing();
-  // pub fn BeginMode2D(camera: Camera2D);
-  // pub fn EndMode2D();
+  pub fn BeginMode2D(camera: Camera2D);
+  pub fn EndMode2D();
   // pub fn BeginMode3D(camera: Camera3D);
   // pub fn EndMode3D();
   // pub fn BeginTextureMode(target: RenderTexture);

@@ -18,4 +18,10 @@ impl Camera2D {
       zoom,
     };
   }
+
+  pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginMode2D(self.clone()) };
+    fun();
+    unsafe { crate::ffi::EndMode2D() };
+  }
 }
