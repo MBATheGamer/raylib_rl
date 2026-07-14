@@ -47,3 +47,7 @@ path = "examples/core/input_gestures_testbed.rs"
 [[example]]
 name = "10_input_virtual_console"
 path = "examples/core/input_virtual_console.rs"
+
+[[example]]
+name = "11_2d_camera"
+path = "examples/core/2d_camera.rs"
