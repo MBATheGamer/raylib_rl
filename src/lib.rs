@@ -12,6 +12,7 @@ mod circle;
 mod color;
 mod gamepad;
 mod grid;
+mod image;
 mod line;
 mod mouse;
 mod rectangle;
