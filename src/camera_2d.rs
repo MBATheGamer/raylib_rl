@@ -24,4 +24,8 @@ impl Camera2D {
     fun();
     unsafe { crate::ffi::EndMode2D() };
   }
+
+  pub fn get_screen_to_world(&self, position: Vector2) -> Vector2 {
+    return unsafe { crate::ffi::GetScreenToWorld2D(position, *self) };
+  }
 }

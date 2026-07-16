@@ -107,7 +107,7 @@ unsafe extern "C" {
   // pub fn GetWorldToScreen(position: Vector3, camera: Camera3D) -> Vector2;
   // pub fn GetWorldToScreenEx(position: Vector3, camera: Camera3D, width: i32, height: i32) -> Vector2;
   // pub fn GetWorldToScreen2D(position: Vector2, camera: Camera2D) -> Vector2;
-  // pub fn GetScreenToWorld2D(position: Vector2, camera: Camera2D) -> Vector2;
+  pub fn GetScreenToWorld2D(position: Vector2, camera: Camera2D) -> Vector2;
   // pub fn GetCameraMatrix(camera: Camera3D) -> Matrix;
   // pub fn GetCameraMatrix2D(camera: Camera2D) -> Matrix;
 
