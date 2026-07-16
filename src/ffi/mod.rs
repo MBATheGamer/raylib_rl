@@ -8,6 +8,7 @@ mod textures;
 mod rl;
 
 pub use core::*;
+pub use models::*;
 pub use rl::*;
 pub use shapes::*;
 pub use text::*;
