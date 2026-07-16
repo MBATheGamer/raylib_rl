@@ -51,3 +51,7 @@ path = "examples/core/input_virtual_console.rs"
 [[example]]
 name = "11_2d_camera"
 path = "examples/core/2d_camera.rs"
+
+[[example]]
+name = "12_2d_camera_mouse_zoom"
+path = "examples/core/2d_camera_mouse_zoom.rs"
