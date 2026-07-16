@@ -6,4 +6,8 @@ impl Rl {
     fun();
     unsafe { crate::ffi::rlPopMatrix() };
   }
+
+  pub fn translate(x: f32, y: f32, z: f32) {
+    unsafe { crate::ffi::rlTranslatef(x, y, z) };
+  }
 }
