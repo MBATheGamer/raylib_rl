@@ -4,6 +4,7 @@ pub use crate::camera_2d::Camera2D;
 pub use crate::circle::Circle;
 pub use crate::color::Color;
 pub use crate::gamepad::Gamepad;
+pub use crate::grid::Grid;
 pub use crate::line::Line;
 pub use crate::mouse::Mouse;
 pub use crate::rectangle::Rectangle;

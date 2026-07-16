@@ -11,6 +11,7 @@ mod camera_2d;
 mod circle;
 mod color;
 mod gamepad;
+mod grid;
 mod line;
 mod mouse;
 mod rectangle;
