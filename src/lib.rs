@@ -11,6 +11,7 @@ mod camera_2d;
 mod circle;
 mod color;
 mod gamepad;
+mod glyph_info;
 mod grid;
 mod image;
 mod line;
