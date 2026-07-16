@@ -10,3 +10,9 @@ pub struct Font {
   recs: *mut RectangleRaw, // Rectangles in texture for the glyphs
   glyphs: *mut GlyphInfo,  // Glyphs info data
 }
+
+impl Default for Font {
+  fn default() -> Self {
+    return unsafe { crate::ffi::GetFontDefault() };
+  }
+}

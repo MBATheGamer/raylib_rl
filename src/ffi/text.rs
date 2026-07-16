@@ -1,8 +1,8 @@
-use crate::color::Color;
+use crate::{color::Color, font::Font};
 
 unsafe extern "C" {
   // Font loading/unloading functions
-  // pub fn GetFontDefault() -> Font;
+  pub fn GetFontDefault() -> Font;
   // pub fn LoadFont(file_name: *const i8) -> Font;
   // pub fn LoadFontEx(file_name: *const i8, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
   // pub fn LoadFontFromImage(image: Image, key: Color, first_char: i32) -> Font;
