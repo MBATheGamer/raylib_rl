@@ -2,6 +2,8 @@ pub mod prelude;
 
 mod ffi;
 
+mod rl;
+
 mod rectangle_raw;
 mod texture_raw;
 
