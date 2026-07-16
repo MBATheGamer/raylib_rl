@@ -5,7 +5,10 @@ mod shapes;
 mod text;
 mod textures;
 
+mod rl;
+
 pub use core::*;
+pub use rl::*;
 pub use shapes::*;
 pub use text::*;
 pub use textures::*;
