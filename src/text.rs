@@ -60,4 +60,19 @@ impl Text {
       );
     }
   }
+
+  pub fn draw_pro(&self, font: &Font, origin: Vector2, rotation: f32, spacing: f32) {
+    unsafe {
+      crate::ffi::DrawTextPro(
+        *font,
+        self.content.as_ptr(),
+        self.position,
+        origin,
+        rotation,
+        self.font_size as f32,
+        spacing,
+        self.color,
+      );
+    }
+  }
 }

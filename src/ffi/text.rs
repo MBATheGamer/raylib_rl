@@ -25,7 +25,16 @@ unsafe extern "C" {
     spacing: f32,
     tint: Color,
   );
-  // pub fn DrawTextPro(font: Font, text: *const i8, position: Vector2, origin: Vector2, rotation: f32, font_size: f32, spacing: f32, tint: Color);
+  pub fn DrawTextPro(
+    font: Font,
+    text: *const i8,
+    position: Vector2,
+    origin: Vector2,
+    rotation: f32,
+    font_size: f32,
+    spacing: f32,
+    tint: Color,
+  );
   // pub fn DrawTextCodepoint(font: Font, codepoint: i32, position: Vector2, font_size: f32, tint: Color);
   // pub fn DrawTextCodepoints(font: Font, codepoints: *const i32, codepoint_count: i32, position: Vector2, font_size: f32, spacing: f32, tint: Color);
 
