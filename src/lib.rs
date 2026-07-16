@@ -32,5 +32,6 @@ mod gamepad_button;
 mod gesture;
 mod keyboard_key;
 mod mouse_button;
+mod pixel_format;
 
 mod colors;
