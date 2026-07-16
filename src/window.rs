@@ -68,6 +68,10 @@ impl Window {
   pub fn get_screen_width(&self) -> i32 {
     return unsafe { crate::ffi::GetScreenWidth() };
   }
+
+  pub fn get_screen_height(&self) -> i32 {
+    return unsafe { crate::ffi::GetScreenHeight() };
+  }
 }
 
 impl Drop for Window {
