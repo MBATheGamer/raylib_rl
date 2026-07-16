@@ -10,4 +10,8 @@ impl Rl {
   pub fn translate(x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlTranslatef(x, y, z) };
   }
+
+  pub fn rotate(angle: f32, x: f32, y: f32, z: f32) {
+    unsafe { crate::ffi::rlRotatef(angle, x, y, z) };
+  }
 }
