@@ -3,6 +3,7 @@ pub use crate::rl::Rl;
 pub use crate::camera_2d::Camera2D;
 pub use crate::circle::Circle;
 pub use crate::color::Color;
+pub use crate::font::Font;
 pub use crate::gamepad::Gamepad;
 pub use crate::grid::Grid;
 pub use crate::line::Line;

@@ -10,6 +10,7 @@ mod texture_raw;
 mod camera_2d;
 mod circle;
 mod color;
+mod font;
 mod gamepad;
 mod glyph_info;
 mod grid;
