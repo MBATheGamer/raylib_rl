@@ -18,4 +18,8 @@ impl Mouse {
   pub fn get_x() -> i32 {
     return unsafe { crate::ffi::GetMouseX() };
   }
+
+  pub fn get_y() -> i32 {
+    return unsafe { crate::ffi::GetMouseY() };
+  }
 }

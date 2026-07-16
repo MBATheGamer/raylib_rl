@@ -215,7 +215,7 @@ unsafe extern "C" {
   pub fn IsMouseButtonReleased(button: MouseButton) -> bool;
   // pub fn IsMouseButtonUp(button: i32) -> bool;
   pub fn GetMouseX() -> i32;
-  // pub fn GetMouseY() -> i32;
+  pub fn GetMouseY() -> i32;
   pub fn GetMousePosition() -> Vector2;
   pub fn GetMouseDelta() -> Vector2;
   // pub fn SetMousePosition(x: i32, y: i32);
