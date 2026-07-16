@@ -14,4 +14,8 @@ impl Mouse {
   pub fn get_delta() -> Vector2 {
     return unsafe { crate::ffi::GetMouseDelta() };
   }
+
+  pub fn get_x() -> i32 {
+    return unsafe { crate::ffi::GetMouseX() };
+  }
 }
