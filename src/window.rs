@@ -64,6 +64,10 @@ impl Window {
 
     unsafe { crate::ffi::SetConfigFlags(sum) };
   }
+
+  pub fn get_screen_width(&self) -> i32 {
+    return unsafe { crate::ffi::GetScreenWidth() };
+  }
 }
 
 impl Drop for Window {

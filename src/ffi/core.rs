@@ -36,7 +36,7 @@ unsafe extern "C" {
   // pub fn SetWindowOpacity(opacity: f32);
   // pub fn SetWindowFocused();
   // pub fn GetWindowHandle() -> *mut c_void;
-  // pub fn GetScreenWidth() -> i32;
+  pub fn GetScreenWidth() -> i32;
   // pub fn GetScreenHeight() -> i32;
   // pub fn GetRenderWidth() -> i32;
   // pub fn GetRenderHeight() -> i32;
