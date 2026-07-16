@@ -1,7 +1,7 @@
 use crate::{color::Color, colors::BLACK, vector2::Vector2};
 
 pub struct Ring {
-  center: Vector2<f32>,
+  center: Vector2,
   inner_radius: f32,
   outer_radius: f32,
   start_angle: f32,
@@ -12,7 +12,7 @@ pub struct Ring {
 
 impl Ring {
   pub fn new(
-    center: Vector2<f32>,
+    center: Vector2,
     inner_radius: f32,
     outer_radius: f32,
     start_angle: f32,
@@ -31,7 +31,7 @@ impl Ring {
   }
 
   pub fn with_all(
-    center: Vector2<f32>,
+    center: Vector2,
     inner_radius: f32,
     outer_radius: f32,
     start_angle: f32,

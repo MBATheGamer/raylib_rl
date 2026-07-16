@@ -24,14 +24,14 @@ fn main() {
   let pad_position = Vector2::new(100.0, 350.0);
   let button_radius: f32 = 30.0;
 
-  let button_positions: Vec<Vector2<f32>> = vec![
+  let button_positions: Vec<Vector2> = vec![
     Vector2::new(pad_position.x, pad_position.y - button_radius * 1.5),
     Vector2::new(pad_position.x - button_radius * 1.5, pad_position.y),
     Vector2::new(pad_position.x + button_radius * 1.5, pad_position.y),
     Vector2::new(pad_position.x, pad_position.y + button_radius * 1.5),
   ];
 
-  let arrow_tris: Vec<Vec<Vector2<f32>>> = vec![
+  let arrow_tris: Vec<Vec<Vector2>> = vec![
     vec![
       Vector2::new(button_positions[0].x, button_positions[0].y - 12.0),
       Vector2::new(button_positions[0].x - 9.0, button_positions[0].y + 9.0),
@@ -62,7 +62,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let input_position: Vector2<f32>;
+    let input_position: Vector2;
 
     if Touch::get_point_count() > 0 {
       input_position = Touch::get_position(0);

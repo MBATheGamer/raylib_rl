@@ -117,8 +117,8 @@ fn main() {
       (angle_length * current_angle_radians.cos()) + protractor_position.y,
     );
 
-    let mut touch_position: Vec<Vector2<f32>> = vec![];
-    let mut mouse_position: Vector2<f32> = Vector2::default();
+    let mut touch_position: Vec<Vector2> = vec![];
+    let mut mouse_position: Vector2 = Vector2::default();
 
     if current_gesture != Gesture::None {
       if touch_count != 0 {

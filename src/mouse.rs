@@ -3,7 +3,7 @@ use crate::vector2::Vector2;
 pub struct Mouse;
 
 impl Mouse {
-  pub fn get_position() -> Vector2<f32> {
+  pub fn get_position() -> Vector2 {
     return unsafe { crate::ffi::GetMousePosition() };
   }
 
@@ -11,7 +11,7 @@ impl Mouse {
     return unsafe { crate::ffi::GetMouseWheelMove() };
   }
 
-  pub fn get_delta() -> Vector2<f32> {
+  pub fn get_delta() -> Vector2 {
     return unsafe { crate::ffi::GetMouseDelta() };
   }
 }

@@ -19,8 +19,8 @@ fn main() {
   let ps3_pad_texture = Texture::load("resources/ps3.png");
   let xbox_pad_texture = Texture::load("resources/xbox.png");
 
-  const LEFT_STICK_DEADZONE: Vector2<f32> = Vector2::new(0.1, 0.1);
-  const RIGHT_STICK_DEADZONE: Vector2<f32> = Vector2::new(0.1, 0.1);
+  const LEFT_STICK_DEADZONE: Vector2 = Vector2::new(0.1, 0.1);
+  const RIGHT_STICK_DEADZONE: Vector2 = Vector2::new(0.1, 0.1);
   const LEFT_TRIGGER_DEADZONE: f32 = -0.9;
   const RIGHT_TRIGGER_DEADZONE: f32 = -0.9;
 

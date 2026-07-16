@@ -36,7 +36,7 @@ impl Rectangle {
     };
   }
 
-  pub fn contains(&self, point: Vector2<f32>) -> bool {
+  pub fn contains(&self, point: Vector2) -> bool {
     return unsafe { crate::ffi::CheckCollisionPointRec(point, self.rectangle) };
   }
 

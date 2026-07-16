@@ -1,7 +1,7 @@
 use crate::{color::Color, colors::BLACK, prelude::Vector2};
 
 pub struct Circle {
-  center: Vector2<f32>,
+  center: Vector2,
   radius: f32,
   color: Color,
 }
@@ -15,7 +15,7 @@ impl Circle {
     }
   }
 
-  pub fn with_all(center: Vector2<f32>, radius: f32, color: Color) -> Self {
+  pub fn with_all(center: Vector2, radius: f32, color: Color) -> Self {
     return Self {
       center,
       radius,
@@ -23,11 +23,11 @@ impl Circle {
     };
   }
 
-  pub fn center(&self) -> Vector2<f32> {
+  pub fn center(&self) -> Vector2 {
     return self.center;
   }
 
-  pub fn mut_center(&mut self) -> &mut Vector2<f32> {
+  pub fn mut_center(&mut self) -> &mut Vector2 {
     return &mut self.center;
   }
 
@@ -36,7 +36,7 @@ impl Circle {
     self.center.y = y;
   }
 
-  pub fn set_center_v(&mut self, center: Vector2<f32>) {
+  pub fn set_center_v(&mut self, center: Vector2) {
     self.center = center;
   }
 

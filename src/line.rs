@@ -1,14 +1,14 @@
 use crate::{color::Color, colors::BLACK, vector2::Vector2};
 
 pub struct Line {
-  start_pos: Vector2<f32>,
-  end_pos: Vector2<f32>,
+  start_pos: Vector2,
+  end_pos: Vector2,
   thick: f32,
   color: Color,
 }
 
 impl Line {
-  pub fn new(start_pos: Vector2<f32>, end_pos: Vector2<f32>) -> Self {
+  pub fn new(start_pos: Vector2, end_pos: Vector2) -> Self {
     return Self {
       start_pos,
       end_pos,
@@ -17,12 +17,7 @@ impl Line {
     };
   }
 
-  pub fn with_all(
-    start_pos: Vector2<f32>,
-    end_pos: Vector2<f32>,
-    thick: f32,
-    color: Color,
-  ) -> Self {
+  pub fn with_all(start_pos: Vector2, end_pos: Vector2, thick: f32, color: Color) -> Self {
     return Self {
       start_pos,
       end_pos,

@@ -7,7 +7,7 @@ impl Touch {
     return unsafe { crate::ffi::GetTouchPointCount() };
   }
 
-  pub fn get_position(index: i32) -> Vector2<f32> {
+  pub fn get_position(index: i32) -> Vector2 {
     return unsafe { crate::ffi::GetTouchPosition(index) };
   }
 }

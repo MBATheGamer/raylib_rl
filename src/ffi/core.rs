@@ -216,8 +216,8 @@ unsafe extern "C" {
   // pub fn IsMouseButtonUp(button: i32) -> bool;
   // pub fn GetMouseX() -> i32;
   // pub fn GetMouseY() -> i32;
-  pub fn GetMousePosition() -> Vector2<f32>;
-  pub fn GetMouseDelta() -> Vector2<f32>;
+  pub fn GetMousePosition() -> Vector2;
+  pub fn GetMouseDelta() -> Vector2;
   // pub fn SetMousePosition(x: i32, y: i32);
   // pub fn SetMouseOffset(offset_x: i32, offset_y: i32);
   // pub fn SetMouseScale(scale_x: f32, scale_y: f32);
@@ -228,7 +228,7 @@ unsafe extern "C" {
   // Input-related functions: touch
   // pub fn GetTouchX() -> i32;
   // pub fn GetTouchY() -> i32;
-  pub fn GetTouchPosition(index: i32) -> Vector2<f32>;
+  pub fn GetTouchPosition(index: i32) -> Vector2;
   // pub fn GetTouchPointId(index: i32) -> i32;
   pub fn GetTouchPointCount() -> i32;
 
