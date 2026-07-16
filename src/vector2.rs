@@ -26,6 +26,31 @@ impl Vector2 {
       y: self.y * scaler,
     };
   }
+
+  pub const fn add(self, other_vector: Vector2) -> Self {
+    return Self {
+      x: self.x + other_vector.x,
+      y: self.y + other_vector.y,
+    };
+  }
+}
+
+impl Add for Vector2 {
+  type Output = Self;
+
+  fn add(self, rhs: Self) -> Self {
+    return Self {
+      x: self.x + rhs.x,
+      y: self.y + rhs.y,
+    };
+  }
+}
+
+impl AddAssign for Vector2 {
+  fn add_assign(&mut self, rhs: Self) {
+    self.x += rhs.x;
+    self.y += rhs.y;
+  }
 }
 
 impl Mul<f32> for Vector2 {
