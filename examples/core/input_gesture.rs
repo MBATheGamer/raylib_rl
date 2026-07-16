@@ -28,14 +28,14 @@ fn main() {
   );
   let touch_area_hint = Text::with_all(
     "GESTURES TEST AREA",
-    SCREEN_WIDTH - 270,
-    SCREEN_HEIGHT - 40,
+    Vector2::new(SCREEN_WIDTH as f32 - 270.0, SCREEN_HEIGHT as f32 - 40.0),
     20,
     GRAY.fade(0.5),
   );
   let detected_gesture_rect =
     Rectangle::with_all(10.0, 29.0, 200.0, SCREEN_HEIGHT as f32 - 50.0, GRAY);
-  let detected_gesture_hint = Text::with_all("DETECTED GESTURES", 50, 15, 10, GRAY);
+  let detected_gesture_hint =
+    Text::with_all("DETECTED GESTURES", Vector2::new(50.0, 15.0), 10, GRAY);
 
   let mut gesture_hints: Vec<Text> = vec![];
   let mut gesture_rects: Vec<Rectangle> = vec![];
@@ -72,8 +72,7 @@ fn main() {
 
           gesture_hints.push(Text::with_all(
             gesture_hint,
-            35,
-            36 + 20 * gesture_hints.len() as i32,
+            Vector2::new(35.0, 36.0 + 20.0 * gesture_hints.len() as f32),
             10,
             MAROON,
           ));
@@ -97,7 +96,7 @@ fn main() {
           } else {
             0
           };
-          gesture_hints[last_gesture_index].set_color(DARKGRAY);
+          gesture_hints[last_gesture_index].color = DARKGRAY;
 
           if gesture_hints.len() >= MAX_GESTURE_STRINGS as usize {
             gesture_hints.clear();

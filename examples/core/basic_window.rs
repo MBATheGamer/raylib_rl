@@ -14,8 +14,7 @@ fn main() {
 
   let text = Text::with_all(
     "Congrats! You created your first window!",
-    190,
-    200,
+    Vector2::new(190.0, 200.0),
     20,
     LIGHTGRAY,
   );

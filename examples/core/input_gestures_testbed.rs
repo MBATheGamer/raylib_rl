@@ -135,32 +135,28 @@ fn main() {
 
     Text::with_all(
       "*",
-      message_position.x as i32 + 5,
-      message_position.y as i32 + 5,
+      Vector2::new(message_position.x + 5.0, message_position.y + 5.0),
       10,
       BLACK,
     )
     .draw();
     Text::with_all(
       "Example optimized for Web/HTML5\non Smartphones with Touch Screen.",
-      message_position.x as i32 + 15,
-      message_position.y as i32 + 5,
+      Vector2::new(message_position.x + 15.0, message_position.y + 5.0),
       10,
       BLACK,
     )
     .draw();
     Text::with_all(
       "*",
-      message_position.x as i32 + 5,
-      message_position.y as i32 + 35,
+      Vector2::new(message_position.x + 5.0, message_position.y + 35.0),
       10,
       BLACK,
     )
     .draw();
     Text::with_all(
       "While running on Desktop Web Browsers,\ninspect and turn on Touch Emulation.",
-      message_position.x as i32 + 15,
-      message_position.y as i32 + 35,
+      Vector2::new(message_position.x + 15.0, message_position.y + 35.0),
       10,
       BLACK,
     )
@@ -168,16 +164,20 @@ fn main() {
 
     Text::with_all(
       "Last gesture",
-      last_gesture_position.x as i32 + 33,
-      last_gesture_position.y as i32 - 47,
+      Vector2::new(
+        last_gesture_position.x + 33.0,
+        last_gesture_position.y - 47.0,
+      ),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "Swipe         Tap       Pinch  Touch",
-      last_gesture_position.x as i32 + 17,
-      last_gesture_position.y as i32 - 18,
+      Vector2::new(
+        last_gesture_position.x + 17.0,
+        last_gesture_position.y - 18.0,
+      ),
       10,
       BLACK,
     )
@@ -382,21 +382,16 @@ fn main() {
       .draw();
     }
 
-    Text::with_all(
-      "Log",
-      gesture_log_position.x as i32,
-      gesture_log_position.y as i32,
-      20,
-      BLACK,
-    )
-    .draw();
+    Text::with_all("Log", gesture_log_position, 20, BLACK).draw();
 
     let mut ii = gesture_log_index;
     for i in 0..GESTURE_LOG_SIZE {
       Text::with_all(
         gesture_log[ii as usize],
-        gesture_log_position.x as i32,
-        gesture_log_position.y as i32 + 410 - i * 20,
+        Vector2::new(
+          gesture_log_position.x,
+          gesture_log_position.y + 410.0 - i as f32 * 20.0,
+        ),
         20,
         if i == 0 { gesture_color } else { LIGHTGRAY },
       )
@@ -428,16 +423,14 @@ fn main() {
     log_button1.draw();
     Text::with_all(
       "Hide",
-      log_button1.x as i32 + 7,
-      log_button1.y as i32 + 3,
+      Vector2::new(log_button1.x + 7.0, log_button1.y + 3.0),
       10,
       WHITE,
     )
     .draw();
     Text::with_all(
       "Repeat",
-      log_button1.x as i32 + 7,
-      log_button1.y as i32 + 13,
+      Vector2::new(log_button1.x + 7.0, log_button1.y + 13.0),
       10,
       WHITE,
     )
@@ -446,16 +439,14 @@ fn main() {
     log_button2.draw();
     Text::with_all(
       "Hide",
-      log_button1.x as i32 + 62,
-      log_button1.y as i32 + 3,
+      Vector2::new(log_button1.x + 62.0, log_button1.y + 3.0),
       10,
       WHITE,
     )
     .draw();
     Text::with_all(
       "Hold",
-      log_button1.x as i32 + 62,
-      log_button1.y as i32 + 13,
+      Vector2::new(log_button1.x + 62.0, log_button1.y + 13.0),
       10,
       WHITE,
     )
@@ -463,8 +454,7 @@ fn main() {
 
     Text::with_all(
       "Angle",
-      protractor_position.x as i32 + 55,
-      protractor_position.y as i32 + 76,
+      Vector2::new(protractor_position.x + 55.0, protractor_position.y + 76.0),
       10,
       BLACK,
     )
@@ -476,8 +466,7 @@ fn main() {
         let angle_string_trim: &str = &angle_string[0..index + 3];
         Text::with_all(
           angle_string_trim,
-          protractor_position.x as i32 + 55,
-          protractor_position.y as i32 + 92,
+          Vector2::new(protractor_position.x + 55.0, protractor_position.y + 92.0),
           20,
           gesture_color,
         )
@@ -516,64 +505,56 @@ fn main() {
     .draw_ex();
     Text::with_all(
       "0",
-      protractor_position.x as i32 + 96,
-      protractor_position.y as i32 - 9,
+      Vector2::new(protractor_position.x + 96.0, protractor_position.y - 9.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "30",
-      protractor_position.x as i32 + 74,
-      protractor_position.y as i32 - 68,
+      Vector2::new(protractor_position.x + 74.0, protractor_position.y - 68.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "90",
-      protractor_position.x as i32 - 11,
-      protractor_position.y as i32 - 110,
+      Vector2::new(protractor_position.x - 11.0, protractor_position.y - 110.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "150",
-      protractor_position.x as i32 - 100,
-      protractor_position.y as i32 - 68,
+      Vector2::new(protractor_position.x - 100.0, protractor_position.y - 68.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "180",
-      protractor_position.x as i32 - 124,
-      protractor_position.y as i32 - 9,
+      Vector2::new(protractor_position.x - 124.0, protractor_position.y - 9.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "210",
-      protractor_position.x as i32 - 100,
-      protractor_position.y as i32 + 50,
+      Vector2::new(protractor_position.x - 100.0, protractor_position.y + 50.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "270",
-      protractor_position.x as i32 - 18,
-      protractor_position.y as i32 + 92,
+      Vector2::new(protractor_position.x - 18.0, protractor_position.y + 92.0),
       20,
       BLACK,
     )
     .draw();
     Text::with_all(
       "330",
-      protractor_position.x as i32 + 72,
-      protractor_position.y as i32 + 50,
+      Vector2::new(protractor_position.x + 72.0, protractor_position.y + 50.0),
       20,
       BLACK,
     )

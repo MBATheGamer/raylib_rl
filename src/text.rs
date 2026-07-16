@@ -1,11 +1,10 @@
 use std::ffi::CString;
 
-use crate::{color::Color, colors::BLACK};
+use crate::{color::Color, colors::BLACK, font::Font, vector2::Vector2};
 
 pub struct Text {
   content: CString,
-  pub x: i32,
-  pub y: i32,
+  pub position: Vector2,
   pub font_size: i32,
   pub color: Color,
 }
@@ -16,20 +15,18 @@ impl Text {
 
     return Self {
       content: content,
-      x: 0,
-      y: 0,
+      position: Vector2::zero(),
       font_size: 10,
       color: BLACK,
     };
   }
 
-  pub fn with_all(content: &str, pos_x: i32, pos_y: i32, font_size: i32, color: Color) -> Self {
+  pub fn with_all(content: &str, position: Vector2, font_size: i32, color: Color) -> Self {
     let content = CString::new(content).expect("[ERROR]: Expecting a valid string");
 
     return Self {
       content,
-      x: pos_x,
-      y: pos_y,
+      position,
       font_size,
       color,
     };
@@ -39,28 +36,28 @@ impl Text {
     self.content = CString::new(content).expect("[ERROR]: Expecting a valid string");
   }
 
-  pub fn set_position(&mut self, x: i32, y: i32) {
-    self.x = x;
-    self.y = y;
-  }
-
-  pub fn set_font_size(&mut self, font_size: i32) {
-    self.font_size = font_size;
-  }
-
-  pub fn set_color(&mut self, color: Color) {
-    self.color = color;
-  }
-
   pub fn draw(&self) {
     unsafe {
       crate::ffi::DrawText(
         self.content.as_ptr(),
-        self.x,
-        self.y,
+        self.position.x as i32,
+        self.position.y as i32,
         self.font_size,
         self.color,
       )
+    }
+  }
+
+  pub fn draw_ex(&self, font: &Font, spacing: f32) {
+    unsafe {
+      crate::ffi::DrawTextEx(
+        *font,
+        self.content.as_ptr(),
+        self.position,
+        self.font_size as f32,
+        spacing,
+        self.color,
+      );
     }
   }
 }

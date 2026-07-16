@@ -1,4 +1,4 @@
-use crate::{color::Color, font::Font};
+use crate::{color::Color, font::Font, vector2::Vector2};
 
 unsafe extern "C" {
   // Font loading/unloading functions
@@ -17,7 +17,14 @@ unsafe extern "C" {
   // Text drawing functions
   // pub fn DrawFPS(pos_x: i32, pos_y: i32);
   pub fn DrawText(text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
-  // pub fn DrawTextEx(font: Font, text: *const i8, position: Vector2, font_size: f32, spacing: f32, tint: Color);
+  pub fn DrawTextEx(
+    font: Font,
+    text: *const i8,
+    position: Vector2,
+    font_size: f32,
+    spacing: f32,
+    tint: Color,
+  );
   // pub fn DrawTextPro(font: Font, text: *const i8, position: Vector2, origin: Vector2, rotation: f32, font_size: f32, spacing: f32, tint: Color);
   // pub fn DrawTextCodepoint(font: Font, codepoint: i32, position: Vector2, font_size: f32, tint: Color);
   // pub fn DrawTextCodepoints(font: Font, codepoints: *const i32, codepoint_count: i32, position: Vector2, font_size: f32, spacing: f32, tint: Color);

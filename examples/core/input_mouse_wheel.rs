@@ -22,12 +22,11 @@ fn main() {
   let mut hints = [
     Text::with_all(
       "Use mouse wheel to move the cube up and down!",
-      10,
-      10,
+      Vector2::new(10.0, 10.0),
       20,
       GRAY,
     ),
-    Text::with_all("", 10, 40, 20, LIGHTGRAY),
+    Text::with_all("", Vector2::new(10.0, 40.0), 20, LIGHTGRAY),
   ];
 
   window.set_target_fps(60);

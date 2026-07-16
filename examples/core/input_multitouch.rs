@@ -18,8 +18,7 @@ fn main() {
 
   let text = Text::with_all(
     "touch the screen at multiple locations to get multiple balls",
-    10,
-    10,
+    Vector2::new(10.0, 10.0),
     20,
     DARKGRAY,
   );
@@ -43,8 +42,7 @@ fn main() {
         Circle::with_all(touch_positions[i], 34.0, ORANGE).draw();
         Text::with_all(
           &format!("{}", i),
-          touch_positions[i].x as i32 - 10,
-          touch_positions[i].y as i32 - 70,
+          Vector2::new(touch_positions[i].x - 10.0, touch_positions[i].y - 70.0),
           40,
           BLACK,
         )

@@ -30,23 +30,21 @@ fn main() {
   window.set_target_fps(current_fps);
 
   let mut hints: [Text; 5] = [
-    Text::with_all("", 10, 10, 20, DARKGRAY),
-    Text::with_all("", 10, 30, 20, DARKGRAY),
+    Text::with_all("", Vector2::new(10.0, 10.0), 20, DARKGRAY),
+    Text::with_all("", Vector2::new(10.0, 30.0), 20, DARKGRAY),
     Text::with_all(
       "Use the scroll wheel to change the fps limit, r to reset",
-      10,
-      50,
+      Vector2::new(10.0, 50.0),
       20,
       DARKGRAY,
     ),
     Text::with_all(
       "FUNC: x += window.get_frame_time() * speed",
-      10,
-      90,
+      Vector2::new(10.0, 90.0),
       20,
       RED,
     ),
-    Text::with_all("FUNC: x += speed", 10, 240, 20, BLUE),
+    Text::with_all("FUNC: x += speed", Vector2::new(10.0, 240.0), 20, BLUE),
   ];
 
   while !window.should_close() {

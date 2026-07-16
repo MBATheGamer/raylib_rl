@@ -28,15 +28,15 @@ fn main() {
 
   window.set_target_fps(60);
 
-  let mut hint_detected = Text::with_all("GP0: NOT DETECTED", 10, 10, 10, GRAY);
+  let mut hint_detected = Text::with_all("GP0: NOT DETECTED", Vector2::new(10.0, 10.0), 10, GRAY);
   let mut hint_vibration = Text::with_all(
     "VIBRATE",
-    vibrate_button.x as i32 + 14,
-    vibrate_button.y as i32 + 1,
+    Vector2::new(vibrate_button.x + 14.0, vibrate_button.y + 1.0),
     10,
     DARKGRAY,
   );
-  let mut hint_button_detected = Text::with_all("DETECTED BUTTON: NONE", 10, 430, 10, GRAY);
+  let mut hint_button_detected =
+    Text::with_all("DETECTED BUTTON: NONE", Vector2::new(10.0, 430.0), 10, GRAY);
 
   let mut gamepad_id = 0;
 
@@ -60,14 +60,14 @@ fn main() {
 
     if gamepad.is_available() {
       vibrate_button.y = 70.0 + 20.0 * gamepad.get_axis_count() as f32 + 20.0;
-      hint_vibration.y = vibrate_button.y as i32 + 1;
+      hint_vibration.position.y = vibrate_button.y + 1.0;
 
       if MouseButton::Left.is_pressed() && vibrate_button.contains(mouse_position) {
         gamepad.set_vibration(1.0, 1.0, 1.0);
       }
 
       hint_detected.set_content(&format!("GP{}: {}", gamepad_id, gamepad.get_name()));
-      hint_detected.set_color(BLACK);
+      hint_detected.color = BLACK;
       hint_detected.draw();
 
       left_stick.x = gamepad.get_axis_movement(GamepadAxis::LeftX);
@@ -374,7 +374,7 @@ fn main() {
         .draw();
       }
 
-      Text::with_all("DETECTED AXIS 0:", 10, 50, 10, MAROON).draw();
+      Text::with_all("DETECTED AXIS 0:", Vector2::new(10.0, 50.0), 10, MAROON).draw();
 
       for i in 0..gamepad.get_axis_count() {
         Text::with_all(
@@ -383,8 +383,7 @@ fn main() {
             i,
             gamepad.get_axis_movement(gamepad.get_axis(i as i32))
           ),
-          20,
-          70 + i * 20,
+          Vector2::new(20.0, 70.0 + i as f32 * 20.0),
           10,
           DARKGRAY,
         )
@@ -400,10 +399,10 @@ fn main() {
           "DETECTED BUTTON: {}",
           gamepad.get_button_pressed() as i32
         ));
-        hint_button_detected.set_color(RED);
+        hint_button_detected.color = RED;
       } else {
         hint_button_detected.set_content("DETECTED BUTTON: NONE");
-        hint_button_detected.set_color(GRAY);
+        hint_button_detected.color = GRAY;
       }
       hint_button_detected.draw();
     } else {
