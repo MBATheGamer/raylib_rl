@@ -40,6 +40,10 @@ impl Vector2 {
       y: self.y - other_vector.y,
     };
   }
+
+  pub fn length(self) -> f32 {
+    return (self.x * self.x + self.y * self.y).sqrt();
+  }
 }
 
 impl Add for Vector2 {
