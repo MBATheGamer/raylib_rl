@@ -1,4 +1,4 @@
-use std::ops::{Add, AddAssign, Mul, MulAssign};
+use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -33,6 +33,13 @@ impl Vector2 {
       y: self.y + other_vector.y,
     };
   }
+
+  pub const fn subtract(self, other_vector: Vector2) -> Self {
+    return Self {
+      x: self.x - other_vector.x,
+      y: self.y - other_vector.y,
+    };
+  }
 }
 
 impl Add for Vector2 {
@@ -50,6 +57,24 @@ impl AddAssign for Vector2 {
   fn add_assign(&mut self, rhs: Self) {
     self.x += rhs.x;
     self.y += rhs.y;
+  }
+}
+
+impl Sub for Vector2 {
+  type Output = Self;
+
+  fn sub(self, rhs: Self) -> Self {
+    return Self {
+      x: self.x - rhs.x,
+      y: self.y - rhs.y,
+    };
+  }
+}
+
+impl SubAssign for Vector2 {
+  fn sub_assign(&mut self, rhs: Self) {
+    self.x -= rhs.x;
+    self.y -= rhs.y;
   }
 }
 
