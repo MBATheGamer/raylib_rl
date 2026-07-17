@@ -28,4 +28,8 @@ impl Camera2D {
   pub fn get_screen_to_world(&self, position: Vector2) -> Vector2 {
     return unsafe { crate::ffi::GetScreenToWorld2D(position, *self) };
   }
+
+  pub fn get_world_to_screen(&self, position: Vector2) -> Vector2 {
+    return unsafe { crate::ffi::GetWorldToScreen2D(position, *self) };
+  }
 }
