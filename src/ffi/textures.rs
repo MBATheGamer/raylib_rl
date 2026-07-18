@@ -1,4 +1,4 @@
-use crate::{color::Color, texture_raw::TextureRaw};
+use crate::{color::Color, render_texture::RenderTexture, texture_raw::TextureRaw};
 
 unsafe extern "C" {
   // Image loading functions
@@ -92,7 +92,7 @@ unsafe extern "C" {
   pub fn LoadTexture(file_name: *const i8) -> TextureRaw;
   // pub fn LoadTextureFromImage(image: Image) -> Texture;
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
-  // pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
+  pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
   // pub fn IsTextureValid(texture: Texture) -> bool;
   // pub fn UnloadTexture(texture: Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
