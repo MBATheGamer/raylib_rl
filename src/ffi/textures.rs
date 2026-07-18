@@ -99,7 +99,7 @@ unsafe extern "C" {
   // pub fn IsTextureValid(texture: Texture) -> bool;
   // pub fn UnloadTexture(texture: Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
-  // pub fn UnloadRenderTexture(target: RenderTexture);
+  pub fn UnloadRenderTexture(target: RenderTexture);
   // pub fn UpdateTexture(texture: Texture, pixels: *const c_void);
   // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 
