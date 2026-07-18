@@ -3,6 +3,7 @@ use crate::{
   color::Color,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
+  render_texture::RenderTexture,
 };
 
 unsafe extern "C" {
@@ -73,8 +74,8 @@ unsafe extern "C" {
   pub fn EndMode2D();
   // pub fn BeginMode3D(camera: Camera3D);
   // pub fn EndMode3D();
-  // pub fn BeginTextureMode(target: RenderTexture);
-  // pub fn EndTextureMode();
+  pub fn BeginTextureMode(target: RenderTexture);
+  pub fn EndTextureMode();
   // pub fn BeginShaderMode(shader: Shader);
   // pub fn EndShaderMode();
   // pub fn BeginBlendMode(mode: BlendMode);
