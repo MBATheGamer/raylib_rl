@@ -5,7 +5,6 @@ mod ffi;
 mod rl;
 
 mod rectangle_raw;
-mod texture_raw;
 
 mod camera_2d;
 mod circle;

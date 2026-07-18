@@ -99,7 +99,7 @@ fn main() {
       if gamepad.get_name().to_lowercase().find(XBOX_ALIAS_1) != None
         || gamepad.get_name().to_lowercase().find(XBOX_ALIAS_2) != None
       {
-        xbox_pad_texture.draw();
+        xbox_pad_texture.draw(0, 0, DARKGRAY);
 
         if gamepad.is_button_down(GamepadButton::Middle) {
           Circle::with_all(Vector2::new(394.0, 89.0), 19.0, RED).draw();
@@ -182,7 +182,7 @@ fn main() {
       } else if gamepad.get_name().to_lowercase().find(PS_ALIAS_1) != None
         || gamepad.get_name().to_lowercase().find(PS_ALIAS_2) != None
       {
-        ps3_pad_texture.draw();
+        ps3_pad_texture.draw(0, 0, DARKGRAY);
 
         if gamepad.is_button_down(GamepadButton::Middle) {
           Circle::with_all(Vector2::new(396.0, 222.0), 13.0, RED).draw();
@@ -408,7 +408,7 @@ fn main() {
     } else {
       hint_detected.set_content(&format!("GP{}: NOT DETECTED", gamepad_id));
       hint_detected.draw();
-      xbox_pad_texture.draw();
+      xbox_pad_texture.draw(0, 0, LIGHTGRAY);
     }
 
     window.display();
