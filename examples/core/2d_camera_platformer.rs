@@ -13,6 +13,7 @@ struct Player {
 struct EnvItem {
   rect: Rectangle,
   blocking: bool,
+  color: Color,
 }
 
 struct CameraUpdater {
@@ -53,24 +54,29 @@ fn main() {
     },
     vec![
       EnvItem {
-        rect: Rectangle::with_all(0.0, 0.0, 1000.0, 400.0, LIGHTGRAY),
+        rect: Rectangle::new(0.0, 0.0, 1000.0, 400.0),
         blocking: false,
+        color: LIGHTGRAY,
       },
       EnvItem {
-        rect: Rectangle::with_all(0.0, 400.0, 1000.0, 200.0, GRAY),
+        rect: Rectangle::new(0.0, 400.0, 1000.0, 200.0),
         blocking: true,
+        color: GRAY,
       },
       EnvItem {
-        rect: Rectangle::with_all(300.0, 200.0, 400.0, 10.0, GRAY),
+        rect: Rectangle::new(300.0, 200.0, 400.0, 10.0),
         blocking: true,
+        color: GRAY,
       },
       EnvItem {
-        rect: Rectangle::with_all(250.0, 300.0, 100.0, 10.0, GRAY),
+        rect: Rectangle::new(250.0, 300.0, 100.0, 10.0),
         blocking: true,
+        color: GRAY,
       },
       EnvItem {
-        rect: Rectangle::with_all(650.0, 300.0, 100.0, 10.0, GRAY),
+        rect: Rectangle::new(650.0, 300.0, 100.0, 10.0),
         blocking: true,
+        color: GRAY,
       },
     ],
     0.0,
@@ -129,17 +135,18 @@ fn main() {
 
     camera_updater.camera.draw_mode(|| {
       for i in 0..camera_updater.env_items.len() {
-        camera_updater.env_items[i].rect.draw();
+        camera_updater.env_items[i]
+          .rect
+          .draw(camera_updater.env_items[i].color);
       }
 
-      let player_rect = Rectangle::with_all(
+      let player_rect = Rectangle::new(
         camera_updater.player.position.x - 20.0,
         camera_updater.player.position.y - 40.0,
         40.0,
         40.0,
-        RED,
       );
-      player_rect.draw();
+      player_rect.draw(RED);
 
       Circle::with_all(camera_updater.player.position, 5.0, GOLD).draw();
     });

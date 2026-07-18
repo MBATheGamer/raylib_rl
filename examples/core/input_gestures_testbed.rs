@@ -29,8 +29,8 @@ fn main() {
   let mut log_mode = 1;
 
   let mut gesture_color = BLACK;
-  let mut log_button1 = Rectangle::new(53.0, 7.0, 48.0, 26.0);
-  let mut log_button2 = Rectangle::new(108.0, 7.0, 36.0, 26.0);
+  let log_button1 = Rectangle::new(53.0, 7.0, 48.0, 26.0);
+  let log_button2 = Rectangle::new(108.0, 7.0, 36.0, 26.0);
   let gesture_log_position = Vector2::new(10.0, 10.0);
 
   let angle_length = 90.0;
@@ -182,54 +182,50 @@ fn main() {
       BLACK,
     )
     .draw();
-    Rectangle::with_all(
+    Rectangle::new(
       last_gesture_position.x + 20.0,
       last_gesture_position.y,
       20.0,
       20.0,
-      if last_gesture == Gesture::SwipeUp {
-        RED
-      } else {
-        LIGHTGRAY
-      },
     )
-    .draw();
-    Rectangle::with_all(
+    .draw(if last_gesture == Gesture::SwipeUp {
+      RED
+    } else {
+      LIGHTGRAY
+    });
+    Rectangle::new(
       last_gesture_position.x,
       last_gesture_position.y + 20.0,
       20.0,
       20.0,
-      if last_gesture == Gesture::SwipeLeft {
-        RED
-      } else {
-        LIGHTGRAY
-      },
     )
-    .draw();
-    Rectangle::with_all(
+    .draw(if last_gesture == Gesture::SwipeLeft {
+      RED
+    } else {
+      LIGHTGRAY
+    });
+    Rectangle::new(
       last_gesture_position.x + 40.0,
       last_gesture_position.y + 20.0,
       20.0,
       20.0,
-      if last_gesture == Gesture::SwipeRight {
-        RED
-      } else {
-        LIGHTGRAY
-      },
     )
-    .draw();
-    Rectangle::with_all(
+    .draw(if last_gesture == Gesture::SwipeRight {
+      RED
+    } else {
+      LIGHTGRAY
+    });
+    Rectangle::new(
       last_gesture_position.x + 20.0,
       last_gesture_position.y + 40.0,
       20.0,
       20.0,
-      if last_gesture == Gesture::SwipeDown {
-        RED
-      } else {
-        LIGHTGRAY
-      },
     )
-    .draw();
+    .draw(if last_gesture == Gesture::SwipeDown {
+      RED
+    } else {
+      LIGHTGRAY
+    });
     Circle::with_all(
       Vector2::new(
         last_gesture_position.x + 80.0,
@@ -419,8 +415,7 @@ fn main() {
         log_button2_color = GRAY;
       }
     }
-    log_button1.set_color(log_button1_color);
-    log_button1.draw();
+    log_button1.draw(log_button1_color);
     Text::with_all(
       "Hide",
       Vector2::new(log_button1.x + 7.0, log_button1.y + 3.0),
@@ -435,8 +430,7 @@ fn main() {
       WHITE,
     )
     .draw();
-    log_button2.set_color(log_button2_color);
-    log_button2.draw();
+    log_button2.draw(log_button2_color);
     Text::with_all(
       "Hide",
       Vector2::new(log_button1.x + 62.0, log_button1.y + 3.0),

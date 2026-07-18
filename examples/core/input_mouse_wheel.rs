@@ -10,12 +10,11 @@ fn main() {
     "raylib [core] example - input mouse wheel",
   );
 
-  let mut small_box = Rectangle::with_all(
+  let mut small_box = Rectangle::new(
     SCREEN_WIDTH as f32 / 2.0 - 40.0,
     SCREEN_HEIGHT as f32 / 2.0 - 40.0,
     80.0,
     80.0,
-    MAROON,
   );
   let scroll_speed = 4.0;
 
@@ -39,7 +38,7 @@ fn main() {
     window.prepare();
     window.clear_background(RAYWHITE);
 
-    small_box.draw();
+    small_box.draw(MAROON);
 
     for hint in &hints {
       hint.draw();

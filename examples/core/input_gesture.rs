@@ -12,19 +12,17 @@ fn main() {
     "raylib [core] example - input gesture",
   );
 
-  let touch_area_border = Rectangle::with_all(
+  let touch_area_border = Rectangle::new(
     220.0,
     10.0,
     SCREEN_WIDTH as f32 - 230.0,
     SCREEN_HEIGHT as f32 - 20.0,
-    GRAY,
   );
-  let touch_area = Rectangle::with_all(
+  let touch_area = Rectangle::new(
     225.0,
     15.0,
     SCREEN_WIDTH as f32 - 240.0,
     SCREEN_HEIGHT as f32 - 30.0,
-    RAYWHITE,
   );
   let touch_area_hint = Text::with_all(
     "GESTURES TEST AREA",
@@ -32,8 +30,7 @@ fn main() {
     20,
     GRAY.fade(0.5),
   );
-  let detected_gesture_rect =
-    Rectangle::with_all(10.0, 29.0, 200.0, SCREEN_HEIGHT as f32 - 50.0, GRAY);
+  let detected_gesture_rect = Rectangle::new(10.0, 29.0, 200.0, SCREEN_HEIGHT as f32 - 50.0);
   let detected_gesture_hint =
     Text::with_all("DETECTED GESTURES", Vector2::new(50.0, 15.0), 10, GRAY);
 
@@ -77,18 +74,11 @@ fn main() {
             MAROON,
           ));
 
-          let gesture_rect_color = if gesture_rects.len() % 2 == 0 {
-            LIGHTGRAY.fade(0.5)
-          } else {
-            LIGHTGRAY.fade(0.3)
-          };
-
-          gesture_rects.push(Rectangle::with_all(
+          gesture_rects.push(Rectangle::new(
             10.0,
             30.0 + 20.0 * gesture_rects.len() as f32,
             200.0,
             20.0,
-            gesture_rect_color,
           ));
 
           last_gesture_index = if last_gesture_index > 1 {
@@ -108,14 +98,18 @@ fn main() {
 
     window.prepare();
     window.clear_background(RAYWHITE);
-    touch_area_border.draw();
-    touch_area.draw();
+    touch_area_border.draw(GRAY);
+    touch_area.draw(RAYWHITE);
     touch_area_hint.draw();
     for i in 0..gesture_hints.len() {
-      gesture_rects[i].draw();
+      gesture_rects[i].draw(if gesture_rects.len() % 2 == 0 {
+        LIGHTGRAY.fade(0.5)
+      } else {
+        LIGHTGRAY.fade(0.3)
+      });
       gesture_hints[i].draw();
     }
-    detected_gesture_rect.draw_lines();
+    detected_gesture_rect.draw_border(GRAY);
     detected_gesture_hint.draw();
 
     if current_gesture != Gesture::None {

@@ -11,24 +11,26 @@ fn main() {
     "raylib [core] example - 2d camera",
   );
 
-  let mut player = Rectangle::with_all(400.0, 280.0, 40.0, 40.0, RED);
+  let mut player = Rectangle::new(400.0, 280.0, 40.0, 40.0);
   let mut buildings: Vec<Rectangle> = vec![];
+  let mut building_colors: Vec<Color> = vec![];
 
   let mut spacing = 0.0;
 
   for i in 0..MAX_BUILDINGS {
     let height = Utils::get_random_value(100, 800);
-    buildings.push(Rectangle::with_all(
+    buildings.push(Rectangle::new(
       -6000.0 + spacing,
       (SCREEN_HEIGHT - 130 - height) as f32,
       Utils::get_random_value(50, 200) as f32,
       height as f32,
-      Color::new(
-        Utils::get_random_value(200, 240) as u8,
-        Utils::get_random_value(200, 240) as u8,
-        Utils::get_random_value(200, 250) as u8,
-        255,
-      ),
+    ));
+
+    building_colors.push(Color::new(
+      Utils::get_random_value(200, 240) as u8,
+      Utils::get_random_value(200, 240) as u8,
+      Utils::get_random_value(200, 250) as u8,
+      255,
     ));
 
     spacing += buildings[i as usize].width;
@@ -82,53 +84,41 @@ fn main() {
     window.clear_background(RAYWHITE);
 
     camera.draw_mode(|| {
-      Rectangle::with_all(-6000.0, 320.0, 13000.0, 8000.0, DARKGRAY).draw();
+      Rectangle::new(-6000.0, 320.0, 13000.0, 8000.0).draw(DARKGRAY);
 
       for i in 0..MAX_BUILDINGS {
-        buildings[i].draw();
+        buildings[i].draw(building_colors[i]);
       }
 
-      player.draw();
+      player.draw(RED);
 
-      Line::with_all(
+      Line::new(
         Vector2::new(camera.target.x, -SCREEN_HEIGHT as f32 * 10.0),
         Vector2::new(camera.target.x, SCREEN_HEIGHT as f32 * 10.0),
-        1.0,
-        GREEN,
       )
-      .draw();
-      Line::with_all(
+      .draw(GREEN);
+      Line::new(
         Vector2::new(-SCREEN_WIDTH as f32 * 10.0, camera.target.y),
         Vector2::new(SCREEN_WIDTH as f32 * 10.0, camera.target.y),
-        1.0,
-        GREEN,
       )
-      .draw();
+      .draw(GREEN);
     });
 
     Text::with_all("SCREEN AREA", Vector2::new(640.0, 10.0), 20, RED).draw();
 
-    Rectangle::with_all(0.0, 0.0, SCREEN_WIDTH as f32, 5.0, RED).draw();
-    Rectangle::with_all(0.0, 5.0, 5.0, SCREEN_HEIGHT as f32 - 10.0, RED).draw();
-    Rectangle::with_all(
+    Rectangle::new(0.0, 0.0, SCREEN_WIDTH as f32, 5.0).draw(RED);
+    Rectangle::new(0.0, 5.0, 5.0, SCREEN_HEIGHT as f32 - 10.0).draw(RED);
+    Rectangle::new(
       SCREEN_WIDTH as f32 - 5.0,
       5.0,
       5.0,
       SCREEN_HEIGHT as f32 - 10.0,
-      RED,
     )
-    .draw();
-    Rectangle::with_all(
-      0.0,
-      SCREEN_HEIGHT as f32 - 5.0,
-      SCREEN_WIDTH as f32,
-      5.0,
-      RED,
-    )
-    .draw();
+    .draw(RED);
+    Rectangle::new(0.0, SCREEN_HEIGHT as f32 - 5.0, SCREEN_WIDTH as f32, 5.0).draw(RED);
 
-    Rectangle::with_all(10.0, 10.0, 250.0, 113.0, SKYBLUE.fade(0.5)).draw();
-    Rectangle::with_all(10.0, 10.0, 250.0, 113.0, BLUE).draw_lines();
+    Rectangle::new(10.0, 10.0, 250.0, 113.0).draw(SKYBLUE.fade(0.5));
+    Rectangle::new(10.0, 10.0, 250.0, 113.0).draw_border(BLUE);
 
     Text::with_all(
       "Free 2D camera controls:",

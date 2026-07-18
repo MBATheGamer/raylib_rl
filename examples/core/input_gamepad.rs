@@ -24,7 +24,7 @@ fn main() {
   const LEFT_TRIGGER_DEADZONE: f32 = -0.9;
   const RIGHT_TRIGGER_DEADZONE: f32 = -0.9;
 
-  let mut vibrate_button = Rectangle::with_all(10.0, 90.0, 75.0, 24.0, SKYBLUE);
+  let mut vibrate_button = Rectangle::new(10.0, 90.0, 75.0, 24.0);
 
   window.set_target_fps(60);
 
@@ -124,20 +124,20 @@ fn main() {
           Circle::with_all(Vector2::new(536.0, 115.0), 15.0, GOLD).draw();
         }
 
-        Rectangle::with_all(317.0, 202.0, 19.0, 71.0, BLACK).draw();
-        Rectangle::with_all(293.0, 228.0, 69.0, 19.0, BLACK).draw();
+        Rectangle::new(317.0, 202.0, 19.0, 71.0).draw(BLACK);
+        Rectangle::new(293.0, 228.0, 69.0, 19.0).draw(BLACK);
 
         if gamepad.is_button_down(GamepadButton::LeftFaceUp) {
-          Rectangle::with_all(317.0, 202.0, 19.0, 26.0, RED).draw();
+          Rectangle::new(317.0, 202.0, 19.0, 26.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceDown) {
-          Rectangle::with_all(317.0, 202.0 + 45.0, 19.0, 26.0, RED).draw();
+          Rectangle::new(317.0, 202.0 + 45.0, 19.0, 26.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceLeft) {
-          Rectangle::with_all(292.0, 228.0, 25.0, 19.0, RED).draw();
+          Rectangle::new(292.0, 228.0, 25.0, 19.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceRight) {
-          Rectangle::with_all(292.0 + 44.0, 228.0, 26.0, 19.0, RED).draw();
+          Rectangle::new(292.0 + 44.0, 228.0, 26.0, 19.0).draw(RED);
         }
 
         if gamepad.is_button_down(GamepadButton::LeftTrigger1) {
@@ -175,10 +175,10 @@ fn main() {
         )
         .draw();
 
-        Rectangle::with_all(170.0, 30.0, 15.0, 70.0, GRAY).draw();
-        Rectangle::with_all(604.0, 30.0, 15.0, 70.0, GRAY).draw();
-        Rectangle::with_all(170.0, 30.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0, RED).draw();
-        Rectangle::with_all(604.0, 30.0, 15.0, ((1.0 + right_trigger) / 2.0) * 70.0, RED).draw();
+        Rectangle::new(170.0, 30.0, 15.0, 70.0).draw(GRAY);
+        Rectangle::new(604.0, 30.0, 15.0, 70.0).draw(GRAY);
+        Rectangle::new(170.0, 30.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0).draw(RED);
+        Rectangle::new(604.0, 30.0, 15.0, ((1.0 + right_trigger) / 2.0) * 70.0).draw(RED);
       } else if gamepad.get_name().to_lowercase().find(PS_ALIAS_1) != None
         || gamepad.get_name().to_lowercase().find(PS_ALIAS_2) != None
       {
@@ -189,7 +189,7 @@ fn main() {
         }
 
         if gamepad.is_button_down(GamepadButton::MiddleLeft) {
-          Rectangle::with_all(328.0, 170.0, 32.0, 13.0, RED).draw();
+          Rectangle::new(328.0, 170.0, 32.0, 13.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::MiddleRight) {
           Triangle::with_all(
@@ -213,19 +213,19 @@ fn main() {
           Circle::with_all(Vector2::new(527.0, 173.0), 13.0, PINK).draw();
         }
 
-        Rectangle::with_all(225.0, 132.0, 24.0, 84.0, BLACK).draw();
-        Rectangle::with_all(195.0, 161.0, 84.0, 25.0, BLACK).draw();
+        Rectangle::new(225.0, 132.0, 24.0, 84.0).draw(BLACK);
+        Rectangle::new(195.0, 161.0, 84.0, 25.0).draw(BLACK);
         if gamepad.is_button_down(GamepadButton::LeftFaceUp) {
-          Rectangle::with_all(225.0, 132.0, 24.0, 29.0, RED).draw();
+          Rectangle::new(225.0, 132.0, 24.0, 29.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceDown) {
-          Rectangle::with_all(225.0, 132.0 + 54.0, 24.0, 30.0, RED).draw();
+          Rectangle::new(225.0, 132.0 + 54.0, 24.0, 30.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceLeft) {
-          Rectangle::with_all(195.0, 161.0, 30.0, 25.0, RED).draw();
+          Rectangle::new(195.0, 161.0, 30.0, 25.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceRight) {
-          Rectangle::with_all(195.0 + 54.0, 161.0, 30.0, 25.0, RED).draw();
+          Rectangle::new(195.0 + 54.0, 161.0, 30.0, 25.0).draw(RED);
         }
 
         if gamepad.is_button_down(GamepadButton::LeftTrigger1) {
@@ -263,18 +263,12 @@ fn main() {
         )
         .draw();
 
-        Rectangle::with_all(169.0, 48.0, 15.0, 70.0, GRAY).draw();
-        Rectangle::with_all(611.0, 48.0, 15.0, 70.0, GRAY).draw();
-        Rectangle::with_all(169.0, 48.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0, RED).draw();
-        Rectangle::with_all(611.0, 48.0, 15.0, ((1.0 + right_trigger) / 2.0) * 70.0, RED).draw();
+        Rectangle::new(169.0, 48.0, 15.0, 70.0).draw(GRAY);
+        Rectangle::new(611.0, 48.0, 15.0, 70.0).draw(GRAY);
+        Rectangle::new(169.0, 48.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0).draw(RED);
+        Rectangle::new(611.0, 48.0, 15.0, ((1.0 + right_trigger) / 2.0) * 70.0).draw(RED);
       } else {
-        RectangleRounded::with_all(
-          Rectangle::new(175.0, 110.0, 460.0, 220.0),
-          0.3,
-          16,
-          DARKGRAY,
-        )
-        .draw();
+        Rectangle::new(175.0, 110.0, 460.0, 220.0).draw_rounded(0.3, 16, DARKGRAY);
 
         Circle::with_all(Vector2::new(365.0, 170.0), 12.0, RAYWHITE).draw();
         Circle::with_all(Vector2::new(405.0, 170.0), 12.0, RAYWHITE).draw();
@@ -305,32 +299,30 @@ fn main() {
           Circle::with_all(Vector2::new(551.0, 155.0), 15.0, RED).draw();
         }
 
-        Rectangle::with_all(245.0, 145.0, 28.0, 88.0, RAYWHITE).draw();
-        Rectangle::with_all(215.0, 174.0, 88.0, 29.0, RAYWHITE).draw();
-        Rectangle::with_all(247.0, 147.0, 24.0, 84.0, BLACK).draw();
-        Rectangle::with_all(217.0, 176.0, 84.0, 25.0, BLACK).draw();
+        Rectangle::new(245.0, 145.0, 28.0, 88.0).draw(RAYWHITE);
+        Rectangle::new(215.0, 174.0, 88.0, 29.0).draw(RAYWHITE);
+        Rectangle::new(247.0, 147.0, 24.0, 84.0).draw(BLACK);
+        Rectangle::new(217.0, 176.0, 84.0, 25.0).draw(BLACK);
         if gamepad.is_button_down(GamepadButton::LeftFaceUp) {
-          Rectangle::with_all(247.0, 147.0, 24.0, 29.0, RED).draw();
+          Rectangle::new(247.0, 147.0, 24.0, 29.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceDown) {
-          Rectangle::with_all(247.0, 147.0 + 54.0, 24.0, 30.0, RED).draw();
+          Rectangle::new(247.0, 147.0 + 54.0, 24.0, 30.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceLeft) {
-          Rectangle::with_all(217.0, 176.0, 30.0, 25.0, RED).draw();
+          Rectangle::new(217.0, 176.0, 30.0, 25.0).draw(RED);
         }
         if gamepad.is_button_down(GamepadButton::LeftFaceRight) {
-          Rectangle::with_all(217.0 + 54.0, 176.0, 30.0, 25.0, RED).draw();
+          Rectangle::new(217.0 + 54.0, 176.0, 30.0, 25.0).draw(RED);
         }
 
-        RectangleRounded::with_all(Rectangle::new(215.0, 98.0, 100.0, 10.0), 0.5, 16, DARKGRAY)
-          .draw();
-        RectangleRounded::with_all(Rectangle::new(495.0, 98.0, 100.0, 10.0), 0.5, 16, DARKGRAY)
-          .draw();
+        Rectangle::new(215.0, 98.0, 100.0, 10.0).draw_rounded(0.5, 16, DARKGRAY);
+        Rectangle::new(495.0, 98.0, 100.0, 10.0).draw_rounded(0.5, 16, DARKGRAY);
         if gamepad.is_button_down(GamepadButton::LeftTrigger1) {
-          RectangleRounded::with_all(Rectangle::new(215.0, 98.0, 100.0, 10.0), 0.5, 16, RED);
+          Rectangle::new(215.0, 98.0, 100.0, 10.0).draw_rounded(0.5, 16, RED);
         }
         if gamepad.is_button_down(GamepadButton::RightTrigger1) {
-          RectangleRounded::with_all(Rectangle::new(495.0, 98.0, 100.0, 10.0), 0.5, 16, RED);
+          Rectangle::new(495.0, 98.0, 100.0, 10.0).draw_rounded(0.5, 16, RED);
         }
 
         let left_gamepad_color = if gamepad.is_button_down(GamepadButton::LeftThumb) {
@@ -361,17 +353,10 @@ fn main() {
         )
         .draw();
 
-        Rectangle::with_all(151.0, 110.0, 15.0, 70.0, GRAY).draw();
-        Rectangle::with_all(644.0, 110.0, 15.0, 70.0, GRAY).draw();
-        Rectangle::with_all(151.0, 110.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0, RED).draw();
-        Rectangle::with_all(
-          644.0,
-          110.0,
-          15.0,
-          ((1.0 + right_trigger) / 2.0) * 70.0,
-          RED,
-        )
-        .draw();
+        Rectangle::new(151.0, 110.0, 15.0, 70.0).draw(GRAY);
+        Rectangle::new(644.0, 110.0, 15.0, 70.0).draw(GRAY);
+        Rectangle::new(151.0, 110.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0).draw(RED);
+        Rectangle::new(644.0, 110.0, 15.0, ((1.0 + right_trigger) / 2.0) * 70.0).draw(RED);
       }
 
       Text::with_all("DETECTED AXIS 0:", Vector2::new(10.0, 50.0), 10, MAROON).draw();
@@ -390,7 +375,7 @@ fn main() {
         .draw();
       }
 
-      vibrate_button.draw();
+      vibrate_button.draw(SKYBLUE);
 
       hint_vibration.draw();
 

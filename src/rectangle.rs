@@ -1,70 +1,53 @@
-use std::ops::{Deref, DerefMut};
+use crate::{color::Color, vector2::Vector2};
 
-use crate::{color::Color, colors::BLACK, prelude::Vector2, rectangle_raw::RectangleRaw};
-
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
 pub struct Rectangle {
-  rectangle: RectangleRaw,
-  pub color: Color,
-}
-
-impl Deref for Rectangle {
-  type Target = RectangleRaw;
-
-  fn deref(&self) -> &RectangleRaw {
-    return &self.rectangle;
-  }
-}
-
-impl DerefMut for Rectangle {
-  fn deref_mut(&mut self) -> &mut RectangleRaw {
-    return &mut self.rectangle;
-  }
+  pub x: f32,
+  pub y: f32,
+  pub width: f32,
+  pub height: f32,
 }
 
 impl Rectangle {
   pub const fn new(x: f32, y: f32, width: f32, height: f32) -> Self {
     return Self {
-      rectangle: RectangleRaw::new(x, y, width, height),
-      color: BLACK,
-    };
-  }
-
-  pub const fn with_all(x: f32, y: f32, width: f32, height: f32, color: Color) -> Self {
-    return Self {
-      rectangle: RectangleRaw::new(x, y, width, height),
-      color,
+      x,
+      y,
+      width,
+      height,
     };
   }
 
   pub fn contains(&self, point: Vector2) -> bool {
-    return unsafe { crate::ffi::CheckCollisionPointRec(point, self.rectangle) };
+    return unsafe { crate::ffi::CheckCollisionPointRec(point, *self) };
   }
 
-  pub fn set_color(&mut self, color: Color) {
-    self.color = color;
-  }
-
-  pub fn draw(&self) {
+  pub fn draw(&self, color: Color) {
     unsafe {
       crate::ffi::DrawRectangle(
-        self.rectangle.x as i32,
-        self.rectangle.y as i32,
-        self.rectangle.width as i32,
-        self.rectangle.height as i32,
-        self.color,
+        self.x as i32,
+        self.y as i32,
+        self.width as i32,
+        self.height as i32,
+        color,
       );
     };
   }
 
-  pub fn draw_lines(&self) {
+  pub fn draw_border(&self, color: Color) {
     unsafe {
       crate::ffi::DrawRectangleLines(
-        self.rectangle.x as i32,
-        self.rectangle.y as i32,
-        self.rectangle.width as i32,
-        self.rectangle.height as i32,
-        self.color,
+        self.x as i32,
+        self.y as i32,
+        self.width as i32,
+        self.height as i32,
+        color,
       );
     };
+  }
+
+  pub fn draw_rounded(&self, roundness: f32, segments: i32, color: Color) {
+    unsafe { crate::ffi::DrawRectangleRounded(*self, roundness, segments, color) };
   }
 }

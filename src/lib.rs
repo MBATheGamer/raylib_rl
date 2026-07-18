@@ -4,8 +4,6 @@ mod ffi;
 
 mod rl;
 
-mod rectangle_raw;
-
 mod camera_2d;
 mod circle;
 mod color;
@@ -17,7 +15,6 @@ mod image;
 mod line;
 mod mouse;
 mod rectangle;
-mod rectangle_rounded;
 mod render_texture;
 mod ring;
 mod text;
