@@ -469,34 +469,26 @@ fn main() {
       None => {}
     }
     Circle::with_all(protractor_position, 80.0, WHITE).draw();
-    Line::with_all(
+    Line::new(
       Vector2::new(protractor_position.x - 90.0, protractor_position.y),
       Vector2::new(protractor_position.x + 90.0, protractor_position.y),
-      3.0,
-      LIGHTGRAY,
     )
-    .draw_ex();
-    Line::with_all(
+    .draw_ex(3.0, LIGHTGRAY);
+    Line::new(
       Vector2::new(protractor_position.x, protractor_position.y - 90.0),
       Vector2::new(protractor_position.x, protractor_position.y + 90.0),
-      3.0,
-      LIGHTGRAY,
     )
-    .draw_ex();
-    Line::with_all(
+    .draw_ex(3.0, LIGHTGRAY);
+    Line::new(
       Vector2::new(protractor_position.x - 80.0, protractor_position.y - 45.0),
       Vector2::new(protractor_position.x + 80.0, protractor_position.y + 45.0),
-      3.0,
-      GREEN,
     )
-    .draw_ex();
-    Line::with_all(
+    .draw_ex(3.0, GREEN);
+    Line::new(
       Vector2::new(protractor_position.x - 80.0, protractor_position.y + 45.0),
       Vector2::new(protractor_position.x + 80.0, protractor_position.y - 45.0),
-      3.0,
-      GREEN,
     )
-    .draw_ex();
+    .draw_ex(3.0, GREEN);
     Text::with_all(
       "0",
       Vector2::new(protractor_position.x + 96.0, protractor_position.y - 9.0),
@@ -555,7 +547,7 @@ fn main() {
     .draw();
 
     if current_angle_degrees != 0.0 {
-      Line::with_all(protractor_position, final_vector, 3.0, gesture_color).draw_ex();
+      Line::new(protractor_position, final_vector).draw_ex(3.0, gesture_color);
     }
 
     if current_gesture != Gesture::None {
@@ -566,17 +558,14 @@ fn main() {
         }
 
         if touch_count == 2 {
-          Line::with_all(
-            touch_position[0],
-            touch_position[1],
+          Line::new(touch_position[0], touch_position[1]).draw_ex(
             if current_gesture == Gesture::PinchOut {
               8.0
             } else {
               12.0
             },
             gesture_color,
-          )
-          .draw_ex();
+          );
         }
       } else {
         Circle::with_all(mouse_position, 35.0, gesture_color.fade(0.5)).draw();
