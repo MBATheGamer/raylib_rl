@@ -59,3 +59,7 @@ path = "examples/core/2d_camera_mouse_zoom.rs"
 [[example]]
 name = "13_2d_camera_platformer"
 path = "examples/core/2d_camera_platformer.rs"
+
+[[example]]
+name = "14_2d_camera_split_screen"
+path = "examples/core/2d_camera_split_screen.rs"
