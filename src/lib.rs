@@ -19,6 +19,7 @@ mod line;
 mod mouse;
 mod rectangle;
 mod rectangle_rounded;
+mod render_texture;
 mod ring;
 mod text;
 mod texture;
