@@ -1,13 +1,13 @@
 use std::ffi::CString;
 
-use crate::color::Color;
+use crate::{color::Color, rectangle::Rectangle, vector2::Vector2};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Texture {
   id: u32,
-  width: i32,
-  height: i32,
+  pub width: i32,
+  pub height: i32,
   mipmaps: i32,
   format: i32,
 }
@@ -21,5 +21,9 @@ impl Texture {
 
   pub fn draw(&self, x: i32, y: i32, tint: Color) {
     unsafe { crate::ffi::DrawTexture(*self, x, y, tint) };
+  }
+
+  pub fn draw_rec(&self, source: Rectangle, position: Vector2, tint: Color) {
+    unsafe { crate::ffi::DrawTextureRec(*self, source, position, tint) };
   }
 }
