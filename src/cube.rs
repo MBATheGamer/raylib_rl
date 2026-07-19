@@ -20,4 +20,10 @@ impl Cube {
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawCube(self.position, self.width, self.height, self.length, color) };
   }
+
+  pub fn draw_wires(&self, color: Color) {
+    unsafe {
+      crate::ffi::DrawCubeWires(self.position, self.width, self.height, self.length, color)
+    };
+  }
 }

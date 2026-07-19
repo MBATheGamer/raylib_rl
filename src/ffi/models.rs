@@ -9,7 +9,7 @@ unsafe extern "C" {
   // pub fn DrawTriangleStrip3D(points: *const Vector3, point_count: i32, color: Color);
   pub fn DrawCube(position: Vector3, width: f32, height: f32, length: f32, color: Color);
   // pub fn DrawCubeV(position: Vector3, size: Vector3, color: Color);
-  // pub fn DrawCubeWires(position: Vector3, width: f32, height: f32, length: f32, color: Color);
+  pub fn DrawCubeWires(position: Vector3, width: f32, height: f32, length: f32, color: Color);
   // pub fn DrawCubeWiresV(position: Vector3, size: Vector3, color: Color);
   // pub fn DrawSphere(center_pos: Vector3, radius: f32, color: Color);
   // pub fn DrawSphereEx(center_pos: Vector3, radius: f32, rings: i32, slices: i32, color: Color);
