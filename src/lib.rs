@@ -25,6 +25,7 @@ mod utils;
 mod window;
 
 mod vector2;
+mod vector3;
 
 mod config_flags;
 mod gamepad_axis;
