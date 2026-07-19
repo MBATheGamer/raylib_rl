@@ -31,16 +31,14 @@ impl Window {
     return unsafe { crate::ffi::WindowShouldClose() };
   }
 
-  pub fn prepare(&self) {
+  pub fn draw<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginDrawing() };
+    fun();
+    unsafe { crate::ffi::EndDrawing() };
   }
 
   pub fn clear_background(&self, color: crate::color::Color) {
     unsafe { crate::ffi::ClearBackground(color) };
-  }
-
-  pub fn display(&self) {
-    unsafe { crate::ffi::EndDrawing() };
   }
 
   pub fn show_cursor(&self) {

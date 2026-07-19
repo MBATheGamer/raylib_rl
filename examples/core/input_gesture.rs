@@ -76,35 +76,34 @@ fn main() {
       }
     }
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
-    touch_area_border.draw(GRAY);
-    touch_area.draw(RAYWHITE);
-    touch_area_hint.draw(SCREEN_WIDTH - 270, SCREEN_HEIGHT - 40, GRAY.fade(0.5));
-    for i in 0..gesture_hints.len() {
-      gesture_rects[i].draw(if gesture_rects.len() % 2 == 0 {
-        LIGHTGRAY.fade(0.5)
-      } else {
-        LIGHTGRAY.fade(0.3)
-      });
-      gesture_hints[i].draw(
-        35,
-        36 + 20 * gesture_hints.len() as i32,
-        if i == gesture_hints.len() - 1 {
-          MAROON
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
+      touch_area_border.draw(GRAY);
+      touch_area.draw(RAYWHITE);
+      touch_area_hint.draw(SCREEN_WIDTH - 270, SCREEN_HEIGHT - 40, GRAY.fade(0.5));
+      for i in 0..gesture_hints.len() {
+        gesture_rects[i].draw(if gesture_rects.len() % 2 == 0 {
+          LIGHTGRAY.fade(0.5)
         } else {
-          DARKGRAY
-        },
-      );
-    }
-    detected_gesture_rect.draw_border(GRAY);
-    detected_gesture_hint.draw(50, 15, GRAY);
+          LIGHTGRAY.fade(0.3)
+        });
+        gesture_hints[i].draw(
+          35,
+          36 + 20 * gesture_hints.len() as i32,
+          if i == gesture_hints.len() - 1 {
+            MAROON
+          } else {
+            DARKGRAY
+          },
+        );
+      }
+      detected_gesture_rect.draw_border(GRAY);
+      detected_gesture_hint.draw(50, 15, GRAY);
 
-    if current_gesture != Gesture::None {
-      current_gesture_shape.set_center(touch_position.x, touch_position.y);
-      current_gesture_shape.draw();
-    }
-
-    window.display();
+      if current_gesture != Gesture::None {
+        current_gesture_shape.set_center(touch_position.x, touch_position.y);
+        current_gesture_shape.draw();
+      }
+    });
   }
 }

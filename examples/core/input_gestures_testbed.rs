@@ -130,395 +130,394 @@ fn main() {
       }
     }
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
 
-    Text::new("*", 10).draw(
-      message_position.x as i32 + 5,
-      message_position.y as i32 + 5,
-      BLACK,
-    );
-    Text::new(
-      "Example optimized for Web/HTML5\non Smartphones with Touch Screen.",
-      10,
-    )
-    .draw(
-      message_position.x as i32 + 15,
-      message_position.y as i32 + 5,
-      BLACK,
-    );
-    Text::new("*", 10).draw(
-      message_position.x as i32 + 5,
-      message_position.y as i32 + 35,
-      BLACK,
-    );
-    Text::new(
-      "While running on Desktop Web Browsers,\ninspect and turn on Touch Emulation.",
-      10,
-    )
-    .draw(
-      message_position.x as i32 + 15,
-      message_position.y as i32 + 35,
-      BLACK,
-    );
+      Text::new("*", 10).draw(
+        message_position.x as i32 + 5,
+        message_position.y as i32 + 5,
+        BLACK,
+      );
+      Text::new(
+        "Example optimized for Web/HTML5\non Smartphones with Touch Screen.",
+        10,
+      )
+      .draw(
+        message_position.x as i32 + 15,
+        message_position.y as i32 + 5,
+        BLACK,
+      );
+      Text::new("*", 10).draw(
+        message_position.x as i32 + 5,
+        message_position.y as i32 + 35,
+        BLACK,
+      );
+      Text::new(
+        "While running on Desktop Web Browsers,\ninspect and turn on Touch Emulation.",
+        10,
+      )
+      .draw(
+        message_position.x as i32 + 15,
+        message_position.y as i32 + 35,
+        BLACK,
+      );
 
-    Text::new("Last gesture", 20).draw(
-      last_gesture_position.x as i32 + 33,
-      last_gesture_position.y as i32 - 47,
-      BLACK,
-    );
-    Text::new("Swipe         Tap       Pinch  Touch", 10).draw(
-      last_gesture_position.x as i32 + 17,
-      last_gesture_position.y as i32 - 18,
-      BLACK,
-    );
-    Rectangle::new(
-      last_gesture_position.x + 20.0,
-      last_gesture_position.y,
-      20.0,
-      20.0,
-    )
-    .draw(if last_gesture == Gesture::SwipeUp {
-      RED
-    } else {
-      LIGHTGRAY
-    });
-    Rectangle::new(
-      last_gesture_position.x,
-      last_gesture_position.y + 20.0,
-      20.0,
-      20.0,
-    )
-    .draw(if last_gesture == Gesture::SwipeLeft {
-      RED
-    } else {
-      LIGHTGRAY
-    });
-    Rectangle::new(
-      last_gesture_position.x + 40.0,
-      last_gesture_position.y + 20.0,
-      20.0,
-      20.0,
-    )
-    .draw(if last_gesture == Gesture::SwipeRight {
-      RED
-    } else {
-      LIGHTGRAY
-    });
-    Rectangle::new(
-      last_gesture_position.x + 20.0,
-      last_gesture_position.y + 40.0,
-      20.0,
-      20.0,
-    )
-    .draw(if last_gesture == Gesture::SwipeDown {
-      RED
-    } else {
-      LIGHTGRAY
-    });
-    Circle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 80.0,
-        last_gesture_position.y + 16.0,
-      ),
-      10.0,
-      if last_gesture == Gesture::Tap {
-        BLUE
+      Text::new("Last gesture", 20).draw(
+        last_gesture_position.x as i32 + 33,
+        last_gesture_position.y as i32 - 47,
+        BLACK,
+      );
+      Text::new("Swipe         Tap       Pinch  Touch", 10).draw(
+        last_gesture_position.x as i32 + 17,
+        last_gesture_position.y as i32 - 18,
+        BLACK,
+      );
+      Rectangle::new(
+        last_gesture_position.x + 20.0,
+        last_gesture_position.y,
+        20.0,
+        20.0,
+      )
+      .draw(if last_gesture == Gesture::SwipeUp {
+        RED
       } else {
         LIGHTGRAY
-      },
-    )
-    .draw();
-    Ring::with_all(
-      Vector2::new(
-        last_gesture_position.x + 103.0,
-        last_gesture_position.y + 16.0,
-      ),
-      6.0,
-      11.0,
-      0.0,
-      360.0,
-      0,
-      if last_gesture == Gesture::Drag {
-        LIME
+      });
+      Rectangle::new(
+        last_gesture_position.x,
+        last_gesture_position.y + 20.0,
+        20.0,
+        20.0,
+      )
+      .draw(if last_gesture == Gesture::SwipeLeft {
+        RED
       } else {
         LIGHTGRAY
-      },
-    )
-    .draw();
-    Circle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 80.0,
-        last_gesture_position.y + 43.0,
-      ),
-      10.0,
-      if last_gesture == Gesture::DoubleTap {
-        SKYBLUE
+      });
+      Rectangle::new(
+        last_gesture_position.x + 40.0,
+        last_gesture_position.y + 20.0,
+        20.0,
+        20.0,
+      )
+      .draw(if last_gesture == Gesture::SwipeRight {
+        RED
       } else {
         LIGHTGRAY
-      },
-    )
-    .draw();
-    Circle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 103.0,
-        last_gesture_position.y + 43.0,
-      ),
-      10.0,
-      if last_gesture == Gesture::DoubleTap {
-        SKYBLUE
+      });
+      Rectangle::new(
+        last_gesture_position.x + 20.0,
+        last_gesture_position.y + 40.0,
+        20.0,
+        20.0,
+      )
+      .draw(if last_gesture == Gesture::SwipeDown {
+        RED
       } else {
         LIGHTGRAY
-      },
-    )
-    .draw();
-    Triangle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 122.0,
-        last_gesture_position.y + 16.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 137.0,
-        last_gesture_position.y + 26.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 137.0,
-        last_gesture_position.y + 6.0,
-      ),
-      if last_gesture == Gesture::PinchOut {
-        ORANGE
-      } else {
-        LIGHTGRAY
-      },
-    )
-    .draw();
-    Triangle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 147.0,
-        last_gesture_position.y + 6.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 147.0,
-        last_gesture_position.y + 26.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 162.0,
-        last_gesture_position.y + 16.0,
-      ),
-      if last_gesture == Gesture::PinchOut {
-        ORANGE
-      } else {
-        LIGHTGRAY
-      },
-    )
-    .draw();
-    Triangle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 125.0,
-        last_gesture_position.y + 33.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 125.0,
-        last_gesture_position.y + 53.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 140.0,
-        last_gesture_position.y + 43.0,
-      ),
-      if last_gesture == Gesture::PinchIn {
-        VIOLET
-      } else {
-        LIGHTGRAY
-      },
-    )
-    .draw();
-    Triangle::with_all(
-      Vector2::new(
-        last_gesture_position.x + 144.0,
-        last_gesture_position.y + 43.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 159.0,
-        last_gesture_position.y + 53.0,
-      ),
-      Vector2::new(
-        last_gesture_position.x + 159.0,
-        last_gesture_position.y + 33.0,
-      ),
-      if last_gesture == Gesture::PinchIn {
-        VIOLET
-      } else {
-        LIGHTGRAY
-      },
-    )
-    .draw();
-    for i in 0..4 {
+      });
       Circle::with_all(
         Vector2::new(
-          last_gesture_position.x + 180.0,
-          last_gesture_position.y + 7.0 + i as f32 * 15.0,
+          last_gesture_position.x + 80.0,
+          last_gesture_position.y + 16.0,
         ),
-        5.0,
-        if touch_count <= i {
-          LIGHTGRAY
+        10.0,
+        if last_gesture == Gesture::Tap {
+          BLUE
         } else {
-          gesture_color
+          LIGHTGRAY
         },
       )
       .draw();
-    }
+      Ring::with_all(
+        Vector2::new(
+          last_gesture_position.x + 103.0,
+          last_gesture_position.y + 16.0,
+        ),
+        6.0,
+        11.0,
+        0.0,
+        360.0,
+        0,
+        if last_gesture == Gesture::Drag {
+          LIME
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      Circle::with_all(
+        Vector2::new(
+          last_gesture_position.x + 80.0,
+          last_gesture_position.y + 43.0,
+        ),
+        10.0,
+        if last_gesture == Gesture::DoubleTap {
+          SKYBLUE
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      Circle::with_all(
+        Vector2::new(
+          last_gesture_position.x + 103.0,
+          last_gesture_position.y + 43.0,
+        ),
+        10.0,
+        if last_gesture == Gesture::DoubleTap {
+          SKYBLUE
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      Triangle::with_all(
+        Vector2::new(
+          last_gesture_position.x + 122.0,
+          last_gesture_position.y + 16.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 137.0,
+          last_gesture_position.y + 26.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 137.0,
+          last_gesture_position.y + 6.0,
+        ),
+        if last_gesture == Gesture::PinchOut {
+          ORANGE
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      Triangle::with_all(
+        Vector2::new(
+          last_gesture_position.x + 147.0,
+          last_gesture_position.y + 6.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 147.0,
+          last_gesture_position.y + 26.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 162.0,
+          last_gesture_position.y + 16.0,
+        ),
+        if last_gesture == Gesture::PinchOut {
+          ORANGE
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      Triangle::with_all(
+        Vector2::new(
+          last_gesture_position.x + 125.0,
+          last_gesture_position.y + 33.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 125.0,
+          last_gesture_position.y + 53.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 140.0,
+          last_gesture_position.y + 43.0,
+        ),
+        if last_gesture == Gesture::PinchIn {
+          VIOLET
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      Triangle::with_all(
+        Vector2::new(
+          last_gesture_position.x + 144.0,
+          last_gesture_position.y + 43.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 159.0,
+          last_gesture_position.y + 53.0,
+        ),
+        Vector2::new(
+          last_gesture_position.x + 159.0,
+          last_gesture_position.y + 33.0,
+        ),
+        if last_gesture == Gesture::PinchIn {
+          VIOLET
+        } else {
+          LIGHTGRAY
+        },
+      )
+      .draw();
+      for i in 0..4 {
+        Circle::with_all(
+          Vector2::new(
+            last_gesture_position.x + 180.0,
+            last_gesture_position.y + 7.0 + i as f32 * 15.0,
+          ),
+          5.0,
+          if touch_count <= i {
+            LIGHTGRAY
+          } else {
+            gesture_color
+          },
+        )
+        .draw();
+      }
 
-    Text::new("Log", 20).draw(
-      gesture_log_position.x as i32,
-      gesture_log_position.y as i32,
-      BLACK,
-    );
-
-    let mut ii = gesture_log_index;
-    for i in 0..GESTURE_LOG_SIZE {
-      Text::new(gesture_log[ii as usize], 20).draw(
+      Text::new("Log", 20).draw(
         gesture_log_position.x as i32,
-        gesture_log_position.y as i32 + 410 - i * 20,
-        if i == 0 { gesture_color } else { LIGHTGRAY },
+        gesture_log_position.y as i32,
+        BLACK,
       );
 
-      ii = (ii + 1) % GESTURE_LOG_SIZE;
-    }
-    let log_button1_color: Color;
-    let log_button2_color: Color;
-    match log_mode {
-      3 => {
-        log_button1_color = MAROON;
-        log_button2_color = MAROON;
-      }
-      2 => {
-        log_button1_color = GRAY;
-        log_button2_color = MAROON;
-      }
-      1 => {
-        log_button1_color = MAROON;
-        log_button2_color = GRAY;
-      }
-      _ => {
-        log_button1_color = GRAY;
-        log_button2_color = GRAY;
-      }
-    }
-    log_button1.draw(log_button1_color);
-    Text::new("Hide", 10).draw(log_button1.x as i32 + 7, log_button1.y as i32 + 3, WHITE);
-    Text::new("Repeat", 10).draw(log_button1.x as i32 + 7, log_button1.y as i32 + 13, WHITE);
-    log_button2.draw(log_button2_color);
-    Text::new("Hide", 10).draw(log_button1.x as i32 + 62, log_button1.y as i32 + 3, WHITE);
-    Text::new("Hold", 10).draw(log_button1.x as i32 + 62, log_button1.y as i32 + 13, WHITE);
-
-    Text::new("Angle", 10).draw(
-      protractor_position.x as i32 + 55,
-      protractor_position.y as i32 + 76,
-      BLACK,
-    );
-    let angle_string: &str = &format!("{}", current_angle_degrees);
-    let angle_string_dot = angle_string.find(".");
-    match angle_string_dot {
-      Some(index) => {
-        let angle_string_trim: &str = &angle_string[0..index + 3];
-        Text::new(angle_string_trim, 20).draw(
-          protractor_position.x as i32 + 55,
-          protractor_position.y as i32 + 92,
-          gesture_color,
+      let mut ii = gesture_log_index;
+      for i in 0..GESTURE_LOG_SIZE {
+        Text::new(gesture_log[ii as usize], 20).draw(
+          gesture_log_position.x as i32,
+          gesture_log_position.y as i32 + 410 - i * 20,
+          if i == 0 { gesture_color } else { LIGHTGRAY },
         );
+
+        ii = (ii + 1) % GESTURE_LOG_SIZE;
       }
-      None => {}
-    }
-    Circle::with_all(protractor_position, 80.0, WHITE).draw();
-    Line::new(
-      Vector2::new(protractor_position.x - 90.0, protractor_position.y),
-      Vector2::new(protractor_position.x + 90.0, protractor_position.y),
-    )
-    .draw_ex(3.0, LIGHTGRAY);
-    Line::new(
-      Vector2::new(protractor_position.x, protractor_position.y - 90.0),
-      Vector2::new(protractor_position.x, protractor_position.y + 90.0),
-    )
-    .draw_ex(3.0, LIGHTGRAY);
-    Line::new(
-      Vector2::new(protractor_position.x - 80.0, protractor_position.y - 45.0),
-      Vector2::new(protractor_position.x + 80.0, protractor_position.y + 45.0),
-    )
-    .draw_ex(3.0, GREEN);
-    Line::new(
-      Vector2::new(protractor_position.x - 80.0, protractor_position.y + 45.0),
-      Vector2::new(protractor_position.x + 80.0, protractor_position.y - 45.0),
-    )
-    .draw_ex(3.0, GREEN);
-    Text::new("0", 20).draw(
-      protractor_position.x as i32 + 96,
-      protractor_position.y as i32 - 9,
-      BLACK,
-    );
-    Text::new("30", 20).draw(
-      protractor_position.x as i32 + 74,
-      protractor_position.y as i32 - 68,
-      BLACK,
-    );
-    Text::new("90", 20).draw(
-      protractor_position.x as i32 - 11,
-      protractor_position.y as i32 - 110,
-      BLACK,
-    );
-    Text::new("150", 20).draw(
-      protractor_position.x as i32 - 100,
-      protractor_position.y as i32 - 68,
-      BLACK,
-    );
-    Text::new("180", 20).draw(
-      protractor_position.x as i32 - 124,
-      protractor_position.y as i32 - 9,
-      BLACK,
-    );
-    Text::new("210", 20).draw(
-      protractor_position.x as i32 - 100,
-      protractor_position.y as i32 + 50,
-      BLACK,
-    );
-    Text::new("270", 20).draw(
-      protractor_position.x as i32 - 18,
-      protractor_position.y as i32 + 92,
-      BLACK,
-    );
-    Text::new("330", 20).draw(
-      protractor_position.x as i32 + 72,
-      protractor_position.y as i32 + 50,
-      BLACK,
-    );
-
-    if current_angle_degrees != 0.0 {
-      Line::new(protractor_position, final_vector).draw_ex(3.0, gesture_color);
-    }
-
-    if current_gesture != Gesture::None {
-      if touch_count != 0 {
-        for i in 0..touch_count {
-          Circle::with_all(touch_position[i as usize], 50.0, gesture_color.fade(0.5)).draw();
-          Circle::with_all(touch_position[i as usize], 5.0, gesture_color).draw();
+      let log_button1_color: Color;
+      let log_button2_color: Color;
+      match log_mode {
+        3 => {
+          log_button1_color = MAROON;
+          log_button2_color = MAROON;
         }
+        2 => {
+          log_button1_color = GRAY;
+          log_button2_color = MAROON;
+        }
+        1 => {
+          log_button1_color = MAROON;
+          log_button2_color = GRAY;
+        }
+        _ => {
+          log_button1_color = GRAY;
+          log_button2_color = GRAY;
+        }
+      }
+      log_button1.draw(log_button1_color);
+      Text::new("Hide", 10).draw(log_button1.x as i32 + 7, log_button1.y as i32 + 3, WHITE);
+      Text::new("Repeat", 10).draw(log_button1.x as i32 + 7, log_button1.y as i32 + 13, WHITE);
+      log_button2.draw(log_button2_color);
+      Text::new("Hide", 10).draw(log_button1.x as i32 + 62, log_button1.y as i32 + 3, WHITE);
+      Text::new("Hold", 10).draw(log_button1.x as i32 + 62, log_button1.y as i32 + 13, WHITE);
 
-        if touch_count == 2 {
-          Line::new(touch_position[0], touch_position[1]).draw_ex(
-            if current_gesture == Gesture::PinchOut {
-              8.0
-            } else {
-              12.0
-            },
+      Text::new("Angle", 10).draw(
+        protractor_position.x as i32 + 55,
+        protractor_position.y as i32 + 76,
+        BLACK,
+      );
+      let angle_string: &str = &format!("{}", current_angle_degrees);
+      let angle_string_dot = angle_string.find(".");
+      match angle_string_dot {
+        Some(index) => {
+          let angle_string_trim: &str = &angle_string[0..index + 3];
+          Text::new(angle_string_trim, 20).draw(
+            protractor_position.x as i32 + 55,
+            protractor_position.y as i32 + 92,
             gesture_color,
           );
         }
-      } else {
-        Circle::with_all(mouse_position, 35.0, gesture_color.fade(0.5)).draw();
-        Circle::with_all(mouse_position, 5.0, gesture_color).draw();
+        None => {}
       }
-    }
+      Circle::with_all(protractor_position, 80.0, WHITE).draw();
+      Line::new(
+        Vector2::new(protractor_position.x - 90.0, protractor_position.y),
+        Vector2::new(protractor_position.x + 90.0, protractor_position.y),
+      )
+      .draw_ex(3.0, LIGHTGRAY);
+      Line::new(
+        Vector2::new(protractor_position.x, protractor_position.y - 90.0),
+        Vector2::new(protractor_position.x, protractor_position.y + 90.0),
+      )
+      .draw_ex(3.0, LIGHTGRAY);
+      Line::new(
+        Vector2::new(protractor_position.x - 80.0, protractor_position.y - 45.0),
+        Vector2::new(protractor_position.x + 80.0, protractor_position.y + 45.0),
+      )
+      .draw_ex(3.0, GREEN);
+      Line::new(
+        Vector2::new(protractor_position.x - 80.0, protractor_position.y + 45.0),
+        Vector2::new(protractor_position.x + 80.0, protractor_position.y - 45.0),
+      )
+      .draw_ex(3.0, GREEN);
+      Text::new("0", 20).draw(
+        protractor_position.x as i32 + 96,
+        protractor_position.y as i32 - 9,
+        BLACK,
+      );
+      Text::new("30", 20).draw(
+        protractor_position.x as i32 + 74,
+        protractor_position.y as i32 - 68,
+        BLACK,
+      );
+      Text::new("90", 20).draw(
+        protractor_position.x as i32 - 11,
+        protractor_position.y as i32 - 110,
+        BLACK,
+      );
+      Text::new("150", 20).draw(
+        protractor_position.x as i32 - 100,
+        protractor_position.y as i32 - 68,
+        BLACK,
+      );
+      Text::new("180", 20).draw(
+        protractor_position.x as i32 - 124,
+        protractor_position.y as i32 - 9,
+        BLACK,
+      );
+      Text::new("210", 20).draw(
+        protractor_position.x as i32 - 100,
+        protractor_position.y as i32 + 50,
+        BLACK,
+      );
+      Text::new("270", 20).draw(
+        protractor_position.x as i32 - 18,
+        protractor_position.y as i32 + 92,
+        BLACK,
+      );
+      Text::new("330", 20).draw(
+        protractor_position.x as i32 + 72,
+        protractor_position.y as i32 + 50,
+        BLACK,
+      );
 
-    window.display();
+      if current_angle_degrees != 0.0 {
+        Line::new(protractor_position, final_vector).draw_ex(3.0, gesture_color);
+      }
+
+      if current_gesture != Gesture::None {
+        if touch_count != 0 {
+          for i in 0..touch_count {
+            Circle::with_all(touch_position[i as usize], 50.0, gesture_color.fade(0.5)).draw();
+            Circle::with_all(touch_position[i as usize], 5.0, gesture_color).draw();
+          }
+
+          if touch_count == 2 {
+            Line::new(touch_position[0], touch_position[1]).draw_ex(
+              if current_gesture == Gesture::PinchOut {
+                8.0
+              } else {
+                12.0
+              },
+              gesture_color,
+            );
+          }
+        } else {
+          Circle::with_all(mouse_position, 35.0, gesture_color.fade(0.5)).draw();
+          Circle::with_all(mouse_position, 5.0, gesture_color).draw();
+        }
+      }
+    });
   }
 }
 

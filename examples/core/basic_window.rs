@@ -15,9 +15,9 @@ fn main() {
   let text = Text::new("Congrats! You created your first window!", 20);
 
   while !window.should_close() {
-    window.prepare();
-    window.clear_background(RAYWHITE);
-    text.draw(190, 200, LIGHTGRAY);
-    window.display();
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
+      text.draw(190, 200, LIGHTGRAY);
+    });
   }
 }

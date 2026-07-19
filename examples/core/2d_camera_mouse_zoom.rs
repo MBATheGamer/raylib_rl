@@ -60,45 +60,44 @@ fn main() {
       }
     }
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
 
-    camera.draw_mode(|| {
-      Rl::matrix(|| {
-        Rl::translate(0.0, 25.0 * 50.0, 0.0);
-        Rl::rotate(90.0, 1.0, 0.0, 0.0);
-        Grid::new(100, 50.0).draw();
+      camera.draw_mode(|| {
+        Rl::matrix(|| {
+          Rl::translate(0.0, 25.0 * 50.0, 0.0);
+          Rl::rotate(90.0, 1.0, 0.0, 0.0);
+          Grid::new(100, 50.0).draw();
+        });
+
+        Circle::with_all(
+          Vector2::new(
+            window.get_screen_width() as f32 / 2.0,
+            window.get_screen_height() as f32 / 2.0,
+          ),
+          50.0,
+          MAROON,
+        );
       });
 
-      Circle::with_all(
-        Vector2::new(
-          window.get_screen_width() as f32 / 2.0,
-          window.get_screen_height() as f32 / 2.0,
-        ),
-        50.0,
-        MAROON,
+      Circle::with_all(Mouse::get_position(), 4.0, DARKGRAY).draw();
+      Text::new(&format!("[{}, {}]", Mouse::get_x(), Mouse::get_y()), 20).draw_ex(
+        &Font::default(),
+        Mouse::get_position() + Vector2::new(-44.0, -24.0),
+        2.0,
+        BLACK,
       );
+
+      Text::new("[1][2] Select mouse zoom mode (Wheel or Move)", 20).draw(20, 20, DARKGRAY);
+      if zoom_mode == 0 {
+        Text::new("Mouse left button drag to move, mouse wheel to zoom", 20).draw(20, 50, DARKGRAY);
+      } else {
+        Text::new(
+          "Mouse left button drag to move, mouse press and move to zoom",
+          20,
+        )
+        .draw(20, 50, DARKGRAY);
+      }
     });
-
-    Circle::with_all(Mouse::get_position(), 4.0, DARKGRAY).draw();
-    Text::new(&format!("[{}, {}]", Mouse::get_x(), Mouse::get_y()), 20).draw_ex(
-      &Font::default(),
-      Mouse::get_position() + Vector2::new(-44.0, -24.0),
-      2.0,
-      BLACK,
-    );
-
-    Text::new("[1][2] Select mouse zoom mode (Wheel or Move)", 20).draw(20, 20, DARKGRAY);
-    if zoom_mode == 0 {
-      Text::new("Mouse left button drag to move, mouse wheel to zoom", 20).draw(20, 50, DARKGRAY);
-    } else {
-      Text::new(
-        "Mouse left button drag to move, mouse press and move to zoom",
-        20,
-      )
-      .draw(20, 50, DARKGRAY);
-    }
-
-    window.display();
   }
 }

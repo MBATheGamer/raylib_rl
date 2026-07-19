@@ -80,17 +80,16 @@ fn main() {
     let frame_time_content = format!("Frame time: {:2.2}ms", window.get_frame_time());
     hints[1].set_content(&frame_time_content);
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
-    delta_circle.draw();
-    frame_circle.draw();
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
+      delta_circle.draw();
+      frame_circle.draw();
 
-    hints[0].draw(10, 10, DARKGRAY);
-    hints[1].draw(10, 30, DARKGRAY);
-    hints[2].draw(10, 50, DARKGRAY);
-    hints[3].draw(10, 90, RED);
-    hints[4].draw(10, 240, BLUE);
-
-    window.display();
+      hints[0].draw(10, 10, DARKGRAY);
+      hints[1].draw(10, 30, DARKGRAY);
+      hints[2].draw(10, 50, DARKGRAY);
+      hints[3].draw(10, 90, RED);
+      hints[4].draw(10, 240, BLUE);
+    });
   }
 }

@@ -30,14 +30,13 @@ fn main() {
 
     hints[1].set_content(&format!("Box position Y: {:03.0}", small_box.y));
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
 
-    small_box.draw(MAROON);
+      small_box.draw(MAROON);
 
-    hints[0].draw(10, 10, GRAY);
-    hints[1].draw(10, 40, LIGHTGRAY);
-
-    window.display();
+      hints[0].draw(10, 10, GRAY);
+      hints[1].draw(10, 40, LIGHTGRAY);
+    });
   }
 }

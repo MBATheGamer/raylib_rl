@@ -145,24 +145,24 @@ fn main() {
       Text::new("PLAYER2: UP/DOWN/LEFT/RIGHT to move", 10).draw(10, 10, DARKBLUE);
     });
 
-    window.prepare();
-    window.clear_background(BLACK);
+    window.draw(|| {
+      window.clear_background(BLACK);
 
-    screen_camera1
-      .texture
-      .draw_rec(split_screen_rect, Vector2::zero(), WHITE);
-    screen_camera2.texture.draw_rec(
-      split_screen_rect,
-      Vector2::new((SCREEN_WIDTH / 2) as f32, 0.0),
-      WHITE,
-    );
-    Rectangle::new(
-      window.get_screen_width() as f32 / 2.0 - 2.0,
-      0.0,
-      4.0,
-      window.get_screen_height() as f32,
-    )
-    .draw(LIGHTGRAY);
-    window.display();
+      screen_camera1
+        .texture
+        .draw_rec(split_screen_rect, Vector2::zero(), WHITE);
+      screen_camera2.texture.draw_rec(
+        split_screen_rect,
+        Vector2::new((SCREEN_WIDTH / 2) as f32, 0.0),
+        WHITE,
+      );
+      Rectangle::new(
+        window.get_screen_width() as f32 / 2.0 - 2.0,
+        0.0,
+        4.0,
+        window.get_screen_height() as f32,
+      )
+      .draw(LIGHTGRAY);
+    });
   }
 }

@@ -100,34 +100,33 @@ fn main() {
       _ => {}
     };
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
 
-    Circle::with_all(player_position, 50.0, MAROON).draw();
+      Circle::with_all(player_position, 50.0, MAROON).draw();
 
-    for i in 0..MAX_BUTTON as usize {
-      Circle::with_all(
-        button_positions[i],
-        button_radius,
-        if i == pressed_button as usize {
-          DARKGRAY
-        } else {
-          BLACK
-        },
-      )
-      .draw();
+      for i in 0..MAX_BUTTON as usize {
+        Circle::with_all(
+          button_positions[i],
+          button_radius,
+          if i == pressed_button as usize {
+            DARKGRAY
+          } else {
+            BLACK
+          },
+        )
+        .draw();
 
-      Triangle::with_all(
-        arrow_tris[i][0],
-        arrow_tris[i][1],
-        arrow_tris[i][2],
-        button_label_colors[i],
-      )
-      .draw();
-    }
+        Triangle::with_all(
+          arrow_tris[i][0],
+          arrow_tris[i][1],
+          arrow_tris[i][2],
+          button_label_colors[i],
+        )
+        .draw();
+      }
 
-    Text::new("move the player with D-Pad buttons", 20).draw(10, 10, DARKGRAY);
-
-    window.display();
+      Text::new("move the player with D-Pad buttons", 20).draw(10, 10, DARKGRAY);
+    });
   }
 }

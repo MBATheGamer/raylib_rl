@@ -129,39 +129,37 @@ fn main() {
       _ => {}
     }
 
-    window.prepare();
+    window.draw(|| {
+      window.clear_background(LIGHTGRAY);
 
-    window.clear_background(LIGHTGRAY);
+      camera_updater.camera.draw_mode(|| {
+        for i in 0..camera_updater.env_items.len() {
+          camera_updater.env_items[i]
+            .rect
+            .draw(camera_updater.env_items[i].color);
+        }
 
-    camera_updater.camera.draw_mode(|| {
-      for i in 0..camera_updater.env_items.len() {
-        camera_updater.env_items[i]
-          .rect
-          .draw(camera_updater.env_items[i].color);
-      }
+        let player_rect = Rectangle::new(
+          camera_updater.player.position.x - 20.0,
+          camera_updater.player.position.y - 40.0,
+          40.0,
+          40.0,
+        );
+        player_rect.draw(RED);
 
-      let player_rect = Rectangle::new(
-        camera_updater.player.position.x - 20.0,
-        camera_updater.player.position.y - 40.0,
-        40.0,
-        40.0,
-      );
-      player_rect.draw(RED);
+        Circle::with_all(camera_updater.player.position, 5.0, GOLD).draw();
+      });
 
-      Circle::with_all(camera_updater.player.position, 5.0, GOLD).draw();
+      Text::new("Controls:", 10).draw(20, 20, BLACK);
+      Text::new("- Right/Left to move", 10).draw(40, 40, DARKGRAY);
+      Text::new("- Space to jump", 10).draw(40, 60, DARKGRAY);
+      Text::new("- Mouse Wheel to Zoom in-out", 10).draw(40, 80, DARKGRAY);
+
+      Text::new("- R to reset zoom", 10).draw(40, 100, DARKGRAY);
+      Text::new("- C to change camera mode", 10).draw(40, 120, DARKGRAY);
+      Text::new("Current camera mode:", 10).draw(20, 140, BLACK);
+      Text::new(camera_descriptions[camera_option], 10).draw(40, 160, DARKGRAY);
     });
-
-    Text::new("Controls:", 10).draw(20, 20, BLACK);
-    Text::new("- Right/Left to move", 10).draw(40, 40, DARKGRAY);
-    Text::new("- Space to jump", 10).draw(40, 60, DARKGRAY);
-    Text::new("- Mouse Wheel to Zoom in-out", 10).draw(40, 80, DARKGRAY);
-
-    Text::new("- R to reset zoom", 10).draw(40, 100, DARKGRAY);
-    Text::new("- C to change camera mode", 10).draw(40, 120, DARKGRAY);
-    Text::new("Current camera mode:", 10).draw(20, 140, BLACK);
-    Text::new(camera_descriptions[camera_option], 10).draw(40, 160, DARKGRAY);
-
-    window.display();
   }
 }
 

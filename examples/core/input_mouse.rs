@@ -52,15 +52,14 @@ fn main() {
       ball.set_color(BEIGE);
     }
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
 
-    ball.draw();
+      ball.draw();
 
-    hints[0].draw(10, 10, DARKGRAY);
-    hints[1].draw(10, 30, DARKGRAY);
-    hints[2].draw(20, 60, if window.is_cursor_hidden() { RED } else { LIME });
-
-    window.display();
+      hints[0].draw(10, 10, DARKGRAY);
+      hints[1].draw(10, 30, DARKGRAY);
+      hints[2].draw(20, 60, if window.is_cursor_hidden() { RED } else { LIME });
+    });
   }
 }

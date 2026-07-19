@@ -37,10 +37,10 @@ fn main() {
       0.0
     };
 
-    window.prepare();
-    window.clear_background(RAYWHITE);
-    hint.draw(10, 10, DARKGRAY);
-    ball.draw();
-    window.display();
+    window.draw(|| {
+      window.clear_background(RAYWHITE);
+      hint.draw(10, 10, DARKGRAY);
+      ball.draw();
+    });
   }
 }
