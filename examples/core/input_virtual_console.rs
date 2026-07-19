@@ -126,13 +126,7 @@ fn main() {
       .draw();
     }
 
-    Text::with_all(
-      "move the player with D-Pad buttons",
-      Vector2::new(10.0, 10.0),
-      20,
-      DARKGRAY,
-    )
-    .draw();
+    Text::new("move the player with D-Pad buttons", 20).draw(10, 10, DARKGRAY);
 
     window.display();
   }

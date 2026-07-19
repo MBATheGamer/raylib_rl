@@ -16,11 +16,9 @@ fn main() {
 
   window.set_target_fps(60);
 
-  let text = Text::with_all(
+  let text = Text::new(
     "touch the screen at multiple locations to get multiple balls",
-    Vector2::new(10.0, 10.0),
     20,
-    DARKGRAY,
   );
 
   while !window.should_close() {
@@ -40,17 +38,15 @@ fn main() {
     for i in 0..t_count as usize {
       if touch_positions[i].x > 0.0 && touch_positions[i].y > 0.0 {
         Circle::with_all(touch_positions[i], 34.0, ORANGE).draw();
-        Text::with_all(
-          &format!("{}", i),
-          Vector2::new(touch_positions[i].x - 10.0, touch_positions[i].y - 70.0),
-          40,
+        Text::new(&format!("{}", i), 40).draw(
+          touch_positions[i].x as i32 - 10,
+          touch_positions[i].y as i32 - 70,
           BLACK,
-        )
-        .draw();
+        );
       }
     }
 
-    text.draw();
+    text.draw(10, 10, DARKGRAY);
     window.display();
   }
 }

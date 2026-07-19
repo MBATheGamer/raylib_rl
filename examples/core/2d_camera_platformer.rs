@@ -151,39 +151,15 @@ fn main() {
       Circle::with_all(camera_updater.player.position, 5.0, GOLD).draw();
     });
 
-    Text::with_all("Controls:", Vector2::new(20.0, 20.0), 10, BLACK).draw();
-    Text::with_all(
-      "- Right/Left to move",
-      Vector2::new(40.0, 40.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
-    Text::with_all("- Space to jump", Vector2::new(40.0, 60.0), 10, DARKGRAY).draw();
-    Text::with_all(
-      "- Mouse Wheel to Zoom in-out",
-      Vector2::new(40.0, 80.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
+    Text::new("Controls:", 10).draw(20, 20, BLACK);
+    Text::new("- Right/Left to move", 10).draw(40, 40, DARKGRAY);
+    Text::new("- Space to jump", 10).draw(40, 60, DARKGRAY);
+    Text::new("- Mouse Wheel to Zoom in-out", 10).draw(40, 80, DARKGRAY);
 
-    Text::with_all("- R to reset zoom", Vector2::new(40.0, 100.0), 10, DARKGRAY).draw();
-    Text::with_all(
-      "- C to change camera mode",
-      Vector2::new(40.0, 120.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
-    Text::with_all("Current camera mode:", Vector2::new(20.0, 140.0), 10, BLACK).draw();
-    Text::with_all(
-      camera_descriptions[camera_option],
-      Vector2::new(40.0, 160.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
+    Text::new("- R to reset zoom", 10).draw(40, 100, DARKGRAY);
+    Text::new("- C to change camera mode", 10).draw(40, 120, DARKGRAY);
+    Text::new("Current camera mode:", 10).draw(20, 140, BLACK);
+    Text::new(camera_descriptions[camera_option], 10).draw(40, 160, DARKGRAY);
 
     window.display();
   }

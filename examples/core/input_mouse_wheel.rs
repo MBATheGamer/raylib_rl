@@ -19,13 +19,8 @@ fn main() {
   let scroll_speed = 4.0;
 
   let mut hints = [
-    Text::with_all(
-      "Use mouse wheel to move the cube up and down!",
-      Vector2::new(10.0, 10.0),
-      20,
-      GRAY,
-    ),
-    Text::with_all("", Vector2::new(10.0, 40.0), 20, LIGHTGRAY),
+    Text::new("Use mouse wheel to move the cube up and down!", 20),
+    Text::new("", 20),
   ];
 
   window.set_target_fps(60);
@@ -40,9 +35,8 @@ fn main() {
 
     small_box.draw(MAROON);
 
-    for hint in &hints {
-      hint.draw();
-    }
+    hints[0].draw(10, 10, GRAY);
+    hints[1].draw(10, 40, LIGHTGRAY);
 
     window.display();
   }

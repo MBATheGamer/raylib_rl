@@ -13,19 +13,12 @@ fn main() {
   let mut ball = Circle::with_all(Vector2::new(-100.0, -100.0), 40.0, DARKBLUE);
 
   let mut hints = [
-    Text::with_all(
+    Text::new(
       "move ball with mouse and click mouse button to change color",
-      Vector2::new(10.0, 10.0),
       20,
-      DARKGRAY,
     ),
-    Text::with_all(
-      "Press 'H' to toggle cursor visibility",
-      Vector2::new(10.0, 30.0),
-      20,
-      DARKGRAY,
-    ),
-    Text::with_all("CURSOR VISIBLE", Vector2::new(20.0, 60.0), 20, LIME),
+    Text::new("Press 'H' to toggle cursor visibility", 20),
+    Text::new("CURSOR VISIBLE", 20),
   ];
 
   window.set_target_fps(60);
@@ -35,11 +28,9 @@ fn main() {
       if window.is_cursor_hidden() {
         window.show_cursor();
         hints[2].set_content("CURSOR VISIBLE");
-        hints[2].color = LIME;
       } else {
         window.hide_cursor();
         hints[2].set_content("CURSOR HIDDEN");
-        hints[2].color = RED;
       }
     }
 
@@ -66,9 +57,9 @@ fn main() {
 
     ball.draw();
 
-    for hint in &hints {
-      hint.draw();
-    }
+    hints[0].draw(10, 10, DARKGRAY);
+    hints[1].draw(10, 30, DARKGRAY);
+    hints[2].draw(20, 60, if window.is_cursor_hidden() { RED } else { LIME });
 
     window.display();
   }

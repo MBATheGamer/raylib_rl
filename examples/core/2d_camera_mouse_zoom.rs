@@ -81,37 +81,22 @@ fn main() {
     });
 
     Circle::with_all(Mouse::get_position(), 4.0, DARKGRAY).draw();
-    Text::with_all(
-      &format!("[{}, {}]", Mouse::get_x(), Mouse::get_y()),
+    Text::new(&format!("[{}, {}]", Mouse::get_x(), Mouse::get_y()), 20).draw_ex(
+      &Font::default(),
       Mouse::get_position() + Vector2::new(-44.0, -24.0),
-      20,
+      2.0,
       BLACK,
-    )
-    .draw_ex(&Font::default(), 2.0);
+    );
 
-    Text::with_all(
-      "[1][2] Select mouse zoom mode (Wheel or Move)",
-      Vector2::new(20.0, 20.0),
-      20,
-      DARKGRAY,
-    )
-    .draw();
+    Text::new("[1][2] Select mouse zoom mode (Wheel or Move)", 20).draw(20, 20, DARKGRAY);
     if zoom_mode == 0 {
-      Text::with_all(
-        "Mouse left button drag to move, mouse wheel to zoom",
-        Vector2::new(20.0, 50.0),
-        20,
-        DARKGRAY,
-      )
-      .draw();
+      Text::new("Mouse left button drag to move, mouse wheel to zoom", 20).draw(20, 50, DARKGRAY);
     } else {
-      Text::with_all(
+      Text::new(
         "Mouse left button drag to move, mouse press and move to zoom",
-        Vector2::new(20.0, 50.0),
         20,
-        DARKGRAY,
       )
-      .draw();
+      .draw(20, 50, DARKGRAY);
     }
 
     window.display();

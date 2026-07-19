@@ -24,15 +24,9 @@ fn main() {
     SCREEN_WIDTH as f32 - 240.0,
     SCREEN_HEIGHT as f32 - 30.0,
   );
-  let touch_area_hint = Text::with_all(
-    "GESTURES TEST AREA",
-    Vector2::new(SCREEN_WIDTH as f32 - 270.0, SCREEN_HEIGHT as f32 - 40.0),
-    20,
-    GRAY.fade(0.5),
-  );
+  let touch_area_hint = Text::new("GESTURES TEST AREA", 20);
   let detected_gesture_rect = Rectangle::new(10.0, 29.0, 200.0, SCREEN_HEIGHT as f32 - 50.0);
-  let detected_gesture_hint =
-    Text::with_all("DETECTED GESTURES", Vector2::new(50.0, 15.0), 10, GRAY);
+  let detected_gesture_hint = Text::new("DETECTED GESTURES", 10);
 
   let mut gesture_hints: Vec<Text> = vec![];
   let mut gesture_rects: Vec<Rectangle> = vec![];
@@ -65,14 +59,7 @@ fn main() {
         };
 
         if gesture_hint != "GESTURE NONE" {
-          let mut last_gesture_index = gesture_hints.len();
-
-          gesture_hints.push(Text::with_all(
-            gesture_hint,
-            Vector2::new(35.0, 36.0 + 20.0 * gesture_hints.len() as f32),
-            10,
-            MAROON,
-          ));
+          gesture_hints.push(Text::new(gesture_hint, 10));
 
           gesture_rects.push(Rectangle::new(
             10.0,
@@ -80,13 +67,6 @@ fn main() {
             200.0,
             20.0,
           ));
-
-          last_gesture_index = if last_gesture_index > 1 {
-            last_gesture_index - 1
-          } else {
-            0
-          };
-          gesture_hints[last_gesture_index].color = DARKGRAY;
 
           if gesture_hints.len() >= MAX_GESTURE_STRINGS as usize {
             gesture_hints.clear();
@@ -100,17 +80,25 @@ fn main() {
     window.clear_background(RAYWHITE);
     touch_area_border.draw(GRAY);
     touch_area.draw(RAYWHITE);
-    touch_area_hint.draw();
+    touch_area_hint.draw(SCREEN_WIDTH - 270, SCREEN_HEIGHT - 40, GRAY.fade(0.5));
     for i in 0..gesture_hints.len() {
       gesture_rects[i].draw(if gesture_rects.len() % 2 == 0 {
         LIGHTGRAY.fade(0.5)
       } else {
         LIGHTGRAY.fade(0.3)
       });
-      gesture_hints[i].draw();
+      gesture_hints[i].draw(
+        35,
+        36 + 20 * gesture_hints.len() as i32,
+        if i == gesture_hints.len() - 1 {
+          MAROON
+        } else {
+          DARKGRAY
+        },
+      );
     }
     detected_gesture_rect.draw_border(GRAY);
-    detected_gesture_hint.draw();
+    detected_gesture_hint.draw(50, 15, GRAY);
 
     if current_gesture != Gesture::None {
       current_gesture_shape.set_center(touch_position.x, touch_position.y);

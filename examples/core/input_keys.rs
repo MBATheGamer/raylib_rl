@@ -16,12 +16,7 @@ fn main() {
     MAROON,
   );
 
-  let hint = Text::with_all(
-    "move the ball with arrow keys",
-    Vector2::new(10.0, 10.0),
-    20,
-    DARKGRAY,
-  );
+  let hint = Text::new("move the ball with arrow keys", 20);
 
   window.set_target_fps(60);
 
@@ -44,7 +39,7 @@ fn main() {
 
     window.prepare();
     window.clear_background(RAYWHITE);
-    hint.draw();
+    hint.draw(10, 10, DARKGRAY);
     ball.draw();
     window.display();
   }

@@ -29,22 +29,15 @@ fn main() {
 
   window.set_target_fps(current_fps);
 
-  let mut hints: [Text; 5] = [
-    Text::with_all("", Vector2::new(10.0, 10.0), 20, DARKGRAY),
-    Text::with_all("", Vector2::new(10.0, 30.0), 20, DARKGRAY),
-    Text::with_all(
+  let mut hints = [
+    Text::new("", 20),
+    Text::new("", 20),
+    Text::new(
       "Use the scroll wheel to change the fps limit, r to reset",
-      Vector2::new(10.0, 50.0),
       20,
-      DARKGRAY,
     ),
-    Text::with_all(
-      "FUNC: x += window.get_frame_time() * speed",
-      Vector2::new(10.0, 90.0),
-      20,
-      RED,
-    ),
-    Text::with_all("FUNC: x += speed", Vector2::new(10.0, 240.0), 20, BLUE),
+    Text::new("FUNC: x += window.get_frame_time() * speed", 20),
+    Text::new("FUNC: x += speed", 20),
   ];
 
   while !window.should_close() {
@@ -92,9 +85,11 @@ fn main() {
     delta_circle.draw();
     frame_circle.draw();
 
-    for hint in &hints {
-      hint.draw();
-    }
+    hints[0].draw(10, 10, DARKGRAY);
+    hints[1].draw(10, 30, DARKGRAY);
+    hints[2].draw(10, 50, DARKGRAY);
+    hints[3].draw(10, 90, RED);
+    hints[4].draw(10, 240, BLUE);
 
     window.display();
   }

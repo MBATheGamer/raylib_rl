@@ -89,16 +89,11 @@ fn main() {
 
         for i in 0..(SCREEN_WIDTH / PLAYER_SIZE) {
           for j in 0..(SCREEN_HEIGHT / PLAYER_SIZE) {
-            Text::with_all(
-              &format!("[{},{}]", i, j),
-              Vector2::new(
-                10.0 + (PLAYER_SIZE * i) as f32,
-                15.0 + (PLAYER_SIZE * j) as f32,
-              ),
-              10,
+            Text::new(&format!("[{},{}]", i, j), 10).draw(
+              10 + PLAYER_SIZE * i,
+              15 + PLAYER_SIZE * j,
               LIGHTGRAY,
-            )
-            .draw();
+            );
           }
         }
 
@@ -108,13 +103,7 @@ fn main() {
 
       Rectangle::new(0.0, 0.0, window.get_screen_width() as f32 / 2.0, 30.0)
         .draw(RAYWHITE.fade(0.6));
-      Text::with_all(
-        "PLAYER1: W/S/A/D to move",
-        Vector2::new(10.0, 10.0),
-        10,
-        MAROON,
-      )
-      .draw();
+      Text::new("PLAYER1: W/S/A/D to move", 10).draw(10, 10, MAROON);
     });
 
     screen_camera2.texture_mode(|| {
@@ -139,16 +128,11 @@ fn main() {
 
         for i in 0..(SCREEN_WIDTH / PLAYER_SIZE) {
           for j in 0..(SCREEN_HEIGHT / PLAYER_SIZE) {
-            Text::with_all(
-              &format!("[{},{}]", i, j),
-              Vector2::new(
-                10.0 + (PLAYER_SIZE * i) as f32,
-                15.0 + (PLAYER_SIZE * j) as f32,
-              ),
-              10,
+            Text::new(&format!("[{},{}]", i, j), 10).draw(
+              10 + PLAYER_SIZE * i,
+              15 + PLAYER_SIZE * j,
               LIGHTGRAY,
-            )
-            .draw();
+            );
           }
         }
 
@@ -158,13 +142,7 @@ fn main() {
 
       Rectangle::new(0.0, 0.0, window.get_screen_width() as f32 / 2.0, 30.0)
         .draw(RAYWHITE.fade(0.6));
-      Text::with_all(
-        "PLAYER2: UP/DOWN/LEFT/RIGHT to move",
-        Vector2::new(10.0, 10.0),
-        10,
-        DARKBLUE,
-      )
-      .draw();
+      Text::new("PLAYER2: UP/DOWN/LEFT/RIGHT to move", 10).draw(10, 10, DARKBLUE);
     });
 
     window.prepare();

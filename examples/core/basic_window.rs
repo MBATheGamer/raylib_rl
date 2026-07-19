@@ -12,17 +12,12 @@ fn main() {
 
   window.set_target_fps(60);
 
-  let text = Text::with_all(
-    "Congrats! You created your first window!",
-    Vector2::new(190.0, 200.0),
-    20,
-    LIGHTGRAY,
-  );
+  let text = Text::new("Congrats! You created your first window!", 20);
 
   while !window.should_close() {
     window.prepare();
     window.clear_background(RAYWHITE);
-    text.draw();
+    text.draw(190, 200, LIGHTGRAY);
     window.display();
   }
 }

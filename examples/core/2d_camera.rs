@@ -104,7 +104,7 @@ fn main() {
       .draw(GREEN);
     });
 
-    Text::with_all("SCREEN AREA", Vector2::new(640.0, 10.0), 20, RED).draw();
+    Text::new("SCREEN AREA", 20).draw(640, 10, RED);
 
     Rectangle::new(0.0, 0.0, SCREEN_WIDTH as f32, 5.0).draw(RED);
     Rectangle::new(0.0, 5.0, 5.0, SCREEN_HEIGHT as f32 - 10.0).draw(RED);
@@ -120,35 +120,11 @@ fn main() {
     Rectangle::new(10.0, 10.0, 250.0, 113.0).draw(SKYBLUE.fade(0.5));
     Rectangle::new(10.0, 10.0, 250.0, 113.0).draw_border(BLUE);
 
-    Text::with_all(
-      "Free 2D camera controls:",
-      Vector2::new(20.0, 20.0),
-      10,
-      BLACK,
-    )
-    .draw();
-    Text::with_all(
-      "- Right/Left to move player",
-      Vector2::new(40.0, 40.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
-    Text::with_all(
-      "- Mouse Wheel to Zoom in-out",
-      Vector2::new(40.0, 60.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
-    Text::with_all("- A / S to Rotate", Vector2::new(40.0, 80.0), 10, DARKGRAY).draw();
-    Text::with_all(
-      "- R to reset Zoom and Rotation",
-      Vector2::new(40.0, 100.0),
-      10,
-      DARKGRAY,
-    )
-    .draw();
+    Text::new("Free 2D camera controls:", 10).draw(20, 20, BLACK);
+    Text::new("- Right/Left to move player", 10).draw(40, 40, DARKGRAY);
+    Text::new("- Mouse Wheel to Zoom in-out", 10).draw(40, 60, DARKGRAY);
+    Text::new("- A / S to Rotate", 10).draw(40, 80, DARKGRAY);
+    Text::new("- R to reset Zoom and Rotation", 10).draw(40, 100, DARKGRAY);
 
     window.display();
   }
