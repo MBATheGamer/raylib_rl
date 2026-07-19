@@ -1,4 +1,4 @@
-use crate::vector3::Vector3;
+use crate::{color::Color, vector3::Vector3};
 
 pub struct Cube {
   position: Vector3,
@@ -15,5 +15,9 @@ impl Cube {
       height,
       length,
     };
+  }
+
+  pub fn draw(&self, color: Color) {
+    unsafe { crate::ffi::DrawCube(self.position, self.width, self.height, self.length, color) };
   }
 }

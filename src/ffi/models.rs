@@ -1,3 +1,5 @@
+use crate::{color::Color, vector3::Vector3};
+
 unsafe extern "C" {
   // Basic geometric 3D shapes drawing functions
   // pub fn DrawLine3D(start_pos: Vector3, end_pos: Vector3, color: Color);
@@ -5,7 +7,7 @@ unsafe extern "C" {
   // pub fn DrawCircle3D(center: Vector3, radius: f32, rotation_axis: Vector3, rotation_angle: f32, color: Color);
   // pub fn DrawTriangle3D(v1: Vector3, v2: Vector3, v3: Vector3, color: Color);
   // pub fn DrawTriangleStrip3D(points: *const Vector3, point_count: i32, color: Color);
-  // pub fn DrawCube(position: Vector3, width: f32, height: f32, length: f32, color: Color);
+  pub fn DrawCube(position: Vector3, width: f32, height: f32, length: f32, color: Color);
   // pub fn DrawCubeV(position: Vector3, size: Vector3, color: Color);
   // pub fn DrawCubeWires(position: Vector3, width: f32, height: f32, length: f32, color: Color);
   // pub fn DrawCubeWiresV(position: Vector3, size: Vector3, color: Color);
