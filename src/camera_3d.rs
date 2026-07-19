@@ -8,3 +8,21 @@ pub struct Camera3D {
   pub fovy: f32,
   pub projection: CameraProjection,
 }
+
+impl Camera3D {
+  pub const fn new(
+    position: Vector3,
+    target: Vector3,
+    up: Vector3,
+    fovy: f32,
+    projection: CameraProjection,
+  ) -> Self {
+    return Self {
+      position,
+      target,
+      up,
+      fovy,
+      projection,
+    };
+  }
+}
