@@ -27,6 +27,7 @@ mod window;
 mod vector2;
 mod vector3;
 
+mod camera_projection;
 mod config_flags;
 mod gamepad_axis;
 mod gamepad_button;
