@@ -1,6 +1,7 @@
 use crate::{camera_projection::CameraProjection, vector3::Vector3};
 
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct Camera3D {
   pub position: Vector3,
   pub target: Vector3,
@@ -24,5 +25,11 @@ impl Camera3D {
       fovy,
       projection,
     };
+  }
+
+  pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginMode3D(*self) };
+    fun();
+    unsafe { crate::ffi::EndMode3D() };
   }
 }
