@@ -15,7 +15,7 @@ unsafe extern "C" {
   // pub fn ExportFontAsCode(font: Font, file_name: *const i8) -> bool;
 
   // Text drawing functions
-  // pub fn DrawFPS(pos_x: i32, pos_y: i32);
+  pub fn DrawFPS(pos_x: i32, pos_y: i32);
   pub fn DrawText(text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
   pub fn DrawTextEx(
     font: Font,
