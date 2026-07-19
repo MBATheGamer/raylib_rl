@@ -5,6 +5,7 @@ mod ffi;
 mod rl;
 
 mod camera_2d;
+mod camera_3d;
 mod circle;
 mod color;
 mod font;
