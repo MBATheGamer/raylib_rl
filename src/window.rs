@@ -53,6 +53,10 @@ impl Window {
     return unsafe { crate::ffi::IsCursorHidden() };
   }
 
+  pub fn disable_cursor(&self) {
+    return unsafe { crate::ffi::DisableCursor() };
+  }
+
   pub fn set_config_flags(&self, flags: &[ConfigFlags]) {
     let mut sum = 0u32;
 

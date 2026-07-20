@@ -64,7 +64,7 @@ unsafe extern "C" {
   pub fn HideCursor();
   pub fn IsCursorHidden() -> bool;
   // pub fn EnableCursor();
-  // pub fn DisableCursor();
+  pub fn DisableCursor();
   // pub fn IsCursorOnScreen() -> bool;
 
   // Drawing-related functions
