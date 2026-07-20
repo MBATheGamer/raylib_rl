@@ -1,6 +1,7 @@
 use crate::{
   camera_2d::Camera2D,
   camera_3d::Camera3D,
+  camera_mode::CameraMode,
   color::Color,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
@@ -243,5 +244,9 @@ unsafe extern "C" {
   pub fn GetGestureDragAngle() -> f32;
   // pub fn GetGesturePinchVector() -> Vector2;
   pub fn GetGesturePinchAngle() -> f32;
+
+  // Camera System Functions
+  pub fn UpdateCamera(camera: *mut Camera3D, mode: CameraMode);
+  // pub fn UpdateCameraPro(camera: *mut Camera3D, movement: Vector3, rotation: Vector3, zoom: f32);
 
 }

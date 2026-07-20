@@ -1,4 +1,4 @@
-use crate::{camera_projection::CameraProjection, vector3::Vector3};
+use crate::{camera_mode::CameraMode, camera_projection::CameraProjection, vector3::Vector3};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -31,5 +31,9 @@ impl Camera3D {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
     unsafe { crate::ffi::EndMode3D() };
+  }
+
+  pub fn update(&mut self, mode: CameraMode) {
+    unsafe { crate::ffi::UpdateCamera(self, mode) };
   }
 }
