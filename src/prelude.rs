@@ -23,6 +23,7 @@ pub use crate::window::Window;
 pub use crate::vector2::Vector2;
 pub use crate::vector3::Vector3;
 
+pub use crate::camera_mode::CameraMode;
 pub use crate::camera_projection::CameraProjection;
 pub use crate::config_flags::ConfigFlags;
 pub use crate::gamepad_axis::GamepadAxis;
