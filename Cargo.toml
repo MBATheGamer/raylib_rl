@@ -71,3 +71,7 @@ path = "examples/core/3d_camera_mode.rs"
 [[example]]
 name = "16_3d_camera_free"
 path = "examples/core/3d_camera_free.rs"
+
+[[example]]
+name = "17_3d_camera_first_person"
+path = "examples/core/3d_camera_first_person.rs"
