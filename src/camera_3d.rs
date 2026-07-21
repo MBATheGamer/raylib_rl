@@ -40,4 +40,14 @@ impl Camera3D {
   pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {
     unsafe { crate::ffi::CameraYaw(self, angle, rotate_around_target) };
   }
+
+  pub fn camera_pitch(
+    &mut self,
+    angle: f32,
+    lock_view: bool,
+    rotate_around_target: bool,
+    rotate_up: bool,
+  ) {
+    unsafe { crate::ffi::CameraPitch(self, angle, lock_view, rotate_around_target, rotate_up) };
+  }
 }
