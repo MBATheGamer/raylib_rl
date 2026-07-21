@@ -1,5 +1,5 @@
 #[repr(i32)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 /// Camera projection
 pub enum CameraProjection {
   /// Perspective projection

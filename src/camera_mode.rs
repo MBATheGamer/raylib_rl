@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// Camera system modes
+#[derive(PartialEq)]
 pub enum CameraMode {
   /// Camera custom, controlled by user
   Custom = 0,
