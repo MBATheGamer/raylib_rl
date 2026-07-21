@@ -36,4 +36,8 @@ impl Camera3D {
   pub fn update(&mut self, mode: CameraMode) {
     unsafe { crate::ffi::UpdateCamera(self, mode) };
   }
+
+  pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {
+    unsafe { crate::ffi::CameraYaw(self, angle, rotate_around_target) };
+  }
 }
