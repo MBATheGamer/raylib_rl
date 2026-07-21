@@ -16,6 +16,7 @@ mod grid;
 mod image;
 mod line;
 mod mouse;
+mod plane;
 mod rectangle;
 mod render_texture;
 mod ring;
