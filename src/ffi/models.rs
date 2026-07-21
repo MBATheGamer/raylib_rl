@@ -1,4 +1,4 @@
-use crate::{color::Color, vector3::Vector3};
+use crate::{color::Color, vector2::Vector2, vector3::Vector3};
 
 unsafe extern "C" {
   // Basic geometric 3D shapes drawing functions
@@ -20,7 +20,7 @@ unsafe extern "C" {
   // pub fn DrawCylinderWiresEx(start_pos: Vector3, end_pos: Vector3, start_radius: f32, end_radius: f32, sides: i32, color: Color);
   // pub fn DrawCapsule(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
   // pub fn DrawCapsuleWires(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
-  // pub fn DrawPlane(center_pos: Vector3, size: Vector2, color: Color);
+  pub fn DrawPlane(center_pos: Vector3, size: Vector2, color: Color);
   // pub fn DrawRay(ray: Ray, color: Color);
   pub fn DrawGrid(slices: i32, spacing: f32);
 
