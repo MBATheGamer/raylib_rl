@@ -38,4 +38,8 @@ impl Vector3 {
   pub fn length(self) -> f32 {
     return (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
   }
+
+  pub fn dot_product(self, other: Vector3) -> f32 {
+    return self.x * other.x + self.y * other.y + self.z * other.z;
+  }
 }
