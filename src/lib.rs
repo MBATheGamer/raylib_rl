@@ -20,6 +20,7 @@ mod plane;
 mod rectangle;
 mod render_texture;
 mod ring;
+mod sphere;
 mod text;
 mod texture;
 mod touch;

@@ -14,6 +14,7 @@ pub use crate::plane::Plane;
 pub use crate::rectangle::Rectangle;
 pub use crate::render_texture::RenderTexture;
 pub use crate::ring::Ring;
+pub use crate::sphere::Sphere;
 pub use crate::text::Text;
 pub use crate::texture::Texture;
 pub use crate::touch::Touch;
