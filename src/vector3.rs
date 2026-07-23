@@ -125,6 +125,22 @@ impl Vector3 {
       z: self.x * other.y - self.y * other.x,
     };
   }
+
+  pub fn normalize(self) -> Vector3 {
+    let length = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
+
+    if length != 0.0 {
+      let length = 1.0 / length;
+
+      return Vector3 {
+        x: self.x * length,
+        y: self.y * length,
+        z: self.z * length,
+      };
+    }
+
+    return self;
+  }
 }
 
 impl Neg for Vector3 {
