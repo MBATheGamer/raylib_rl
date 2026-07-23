@@ -1,4 +1,4 @@
-use std::ops::{Mul, MulAssign, Neg};
+use std::ops::{Add, AddAssign, Mul, MulAssign, Neg};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -160,6 +160,26 @@ impl Neg for Vector3 {
       y: -self.y,
       z: -self.z,
     };
+  }
+}
+
+impl Add for Vector3 {
+  type Output = Self;
+
+  fn add(self, rhs: Self) -> Self {
+    return Self {
+      x: self.x + rhs.x,
+      y: self.y + rhs.y,
+      z: self.z + rhs.z,
+    };
+  }
+}
+
+impl AddAssign for Vector3 {
+  fn add_assign(&mut self, rhs: Self) {
+    self.x += rhs.x;
+    self.y += rhs.y;
+    self.z += rhs.z;
   }
 }
 
