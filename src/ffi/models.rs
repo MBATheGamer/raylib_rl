@@ -11,7 +11,7 @@ unsafe extern "C" {
   // pub fn DrawCubeV(position: Vector3, size: Vector3, color: Color);
   pub fn DrawCubeWires(position: Vector3, width: f32, height: f32, length: f32, color: Color);
   // pub fn DrawCubeWiresV(position: Vector3, size: Vector3, color: Color);
-  // pub fn DrawSphere(center_pos: Vector3, radius: f32, color: Color);
+  pub fn DrawSphere(center_pos: Vector3, radius: f32, color: Color);
   // pub fn DrawSphereEx(center_pos: Vector3, radius: f32, rings: i32, slices: i32, color: Color);
   // pub fn DrawSphereWires(center_pos: Vector3, radius: f32, rings: i32, slices: i32, color: Color);
   // pub fn DrawCylinder(position: Vector3, radius_top: f32, radius_bottom: f32, height: f32, slices: i32, color: Color);
