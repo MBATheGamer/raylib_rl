@@ -1,3 +1,5 @@
+use std::ops::Neg;
+
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Vector3 {
@@ -114,5 +116,17 @@ impl Vector3 {
     let dot = self.x * other.x + self.y * other.y + self.z * other.z;
 
     return len.atan2(dot);
+  }
+}
+
+impl Neg for Vector3 {
+  type Output = Self;
+
+  fn neg(self) -> Self {
+    return Self {
+      x: -self.x,
+      y: -self.y,
+      z: -self.z,
+    };
   }
 }
