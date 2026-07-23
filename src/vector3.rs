@@ -34,4 +34,8 @@ impl Vector3 {
       z: self.z + amount * (other.z - self.z),
     };
   }
+
+  pub fn length(self) -> f32 {
+    return (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
+  }
 }
