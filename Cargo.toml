@@ -79,3 +79,7 @@ path = "examples/core/3d_camera_first_person.rs"
 [[example]]
 name = "18_3d_camera_split_screen"
 path = "examples/core/3d_camera_split_screen.rs"
+
+[[example]]
+name = "19_3d_camera_fps"
+path = "examples/core/3d_camera_fps.rs"
