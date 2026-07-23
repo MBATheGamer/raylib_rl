@@ -44,6 +44,20 @@ impl Vector2 {
   pub fn length(self) -> f32 {
     return (self.x * self.x + self.y * self.y).sqrt();
   }
+
+  pub fn normalize(self) -> Vector2 {
+    let length = (self.x * self.x + self.y * self.y).sqrt();
+
+    if length > 0.0 {
+      let length = 1.0 / length;
+      return Vector2 {
+        x: self.x * length,
+        y: self.y * length,
+      };
+    }
+
+    return Vector2 { x: 0.0, y: 0.0 };
+  }
 }
 
 impl Add for Vector2 {
