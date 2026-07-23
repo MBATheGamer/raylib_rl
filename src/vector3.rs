@@ -26,4 +26,12 @@ impl Vector3 {
       z: 1.0,
     };
   }
+
+  pub fn lerp(self, other: Vector3, amount: f32) -> Vector3 {
+    return Vector3 {
+      x: self.x + amount * (other.x - self.x),
+      y: self.y + amount * (other.y - self.y),
+      z: self.z + amount * (other.z - self.z),
+    };
+  }
 }
