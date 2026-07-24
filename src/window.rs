@@ -53,6 +53,10 @@ impl Window {
     return unsafe { crate::ffi::IsCursorHidden() };
   }
 
+  pub fn enable_cursor(&self) {
+    return unsafe { crate::ffi::EnableCursor() };
+  }
+
   pub fn disable_cursor(&self) {
     return unsafe { crate::ffi::DisableCursor() };
   }
