@@ -5,3 +5,9 @@ pub struct BoundingBox {
   min: Vector3,
   max: Vector3,
 }
+
+impl BoundingBox {
+  pub fn new(min: Vector3, max: Vector3) -> Self {
+    return Self { min, max };
+  }
+}
