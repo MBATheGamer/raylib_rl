@@ -18,6 +18,7 @@ mod line;
 mod mouse;
 mod plane;
 mod ray;
+mod ray_collision;
 mod rectangle;
 mod render_texture;
 mod ring;
