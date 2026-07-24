@@ -11,6 +11,7 @@ pub use crate::grid::Grid;
 pub use crate::line::Line;
 pub use crate::mouse::Mouse;
 pub use crate::plane::Plane;
+pub use crate::ray::Ray;
 pub use crate::rectangle::Rectangle;
 pub use crate::render_texture::RenderTexture;
 pub use crate::ring::Ring;
