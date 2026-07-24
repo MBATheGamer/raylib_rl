@@ -1,4 +1,7 @@
-use crate::{camera_mode::CameraMode, camera_projection::CameraProjection, vector3::Vector3};
+use crate::{
+  camera_mode::CameraMode, camera_projection::CameraProjection, ray::Ray, vector2::Vector2,
+  vector3::Vector3,
+};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -35,6 +38,10 @@ impl Camera3D {
 
   pub fn update(&mut self, mode: CameraMode) {
     unsafe { crate::ffi::UpdateCamera(self, mode) };
+  }
+
+  pub fn get_screen_to_world_ray(&self, position: Vector2) -> Ray {
+    return unsafe { crate::ffi::GetScreenToWorldRay(position, *self) };
   }
 
   pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {

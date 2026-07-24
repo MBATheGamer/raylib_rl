@@ -5,6 +5,7 @@ use crate::{
   color::Color,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
+  ray::Ray,
   render_texture::RenderTexture,
 };
 
@@ -105,7 +106,7 @@ unsafe extern "C" {
   // pub fn UnloadShader(shader: Shader);
 
   // Screen-space-related functions
-  // pub fn GetScreenToWorldRay(position: Vector2, camera: Camera3D) -> Ray;
+  pub fn GetScreenToWorldRay(position: Vector2, camera: Camera3D) -> Ray;
   // pub fn GetScreenToWorldRayEx(position: Vector2, camera: Camera3D, width: i32, height: i32) -> Ray;
   // pub fn GetWorldToScreen(position: Vector3, camera: Camera3D) -> Vector2;
   // pub fn GetWorldToScreenEx(position: Vector3, camera: Camera3D, width: i32, height: i32) -> Vector2;

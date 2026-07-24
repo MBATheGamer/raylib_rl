@@ -2,10 +2,10 @@ use crate::vector3::Vector3;
 
 #[repr(C)]
 pub struct RayCollision {
-  hit: bool,
-  distance: f32,
-  point: Vector3,
-  normal: Vector3,
+  pub hit: bool,
+  pub distance: f32,
+  pub point: Vector3,
+  pub normal: Vector3,
 }
 
 impl Default for RayCollision {
