@@ -1,5 +1,6 @@
 pub use crate::rl::Rl;
 
+pub use crate::bounding_box::BoundingBox;
 pub use crate::camera_2d::Camera2D;
 pub use crate::camera_3d::Camera3D;
 pub use crate::circle::Circle;
