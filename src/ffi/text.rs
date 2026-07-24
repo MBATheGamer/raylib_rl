@@ -40,7 +40,7 @@ unsafe extern "C" {
 
   // Text font info functions
   // pub fn SetTextLineSpacing(spacing: i32);
-  // pub fn MeasureText(text: *const i8, font_size: i32);
+  pub fn MeasureText(text: *const i8, font_size: i32) -> i32;
   // pub fn MeasureTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32) -> Vector2;
   // pub fn MesureTextCodepoints(font: Font, codepoints: *const i32, length: i32, font_size: f32, spacing: f32);
   // pub fn GetGlyphIndex(font: Font, codepoint: i32) -> i32;

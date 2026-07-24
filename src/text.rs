@@ -14,12 +14,16 @@ impl Text {
     return Self { content, font_size };
   }
 
-  pub fn draw_fps(pos_x: i32, pos_y: i32) {
-    unsafe { crate::ffi::DrawFPS(pos_x, pos_y) };
-  }
-
   pub fn set_content(&mut self, content: &str) {
     self.content = CString::new(content).expect("[ERROR]: Expecting a valid string");
+  }
+
+  pub fn measure(&self) -> i32 {
+    return unsafe { crate::ffi::MeasureText(self.content.as_ptr(), self.font_size) };
+  }
+
+  pub fn draw_fps(pos_x: i32, pos_y: i32) {
+    unsafe { crate::ffi::DrawFPS(pos_x, pos_y) };
   }
 
   pub fn draw(&self, pos_x: i32, pos_y: i32, color: Color) {
