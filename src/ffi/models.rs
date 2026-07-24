@@ -24,7 +24,7 @@ unsafe extern "C" {
   // pub fn DrawCapsule(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
   // pub fn DrawCapsuleWires(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
   pub fn DrawPlane(center_pos: Vector3, size: Vector2, color: Color);
-  // pub fn DrawRay(ray: Ray, color: Color);
+  pub fn DrawRay(ray: Ray, color: Color);
   pub fn DrawGrid(slices: i32, spacing: f32);
 
   // Model management functions
