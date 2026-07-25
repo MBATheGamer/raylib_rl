@@ -44,6 +44,10 @@ impl Camera3D {
     return unsafe { crate::ffi::GetScreenToWorldRay(position, *self) };
   }
 
+  pub fn get_world_to_screen(&self, position: Vector3) -> Vector2 {
+    return unsafe { crate::ffi::GetWorldToScreen(position, *self) };
+  }
+
   pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {
     unsafe { crate::ffi::CameraYaw(self, angle, rotate_around_target) };
   }
