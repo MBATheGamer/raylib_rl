@@ -87,3 +87,7 @@ path = "examples/core/3d_camera_fps.rs"
 [[example]]
 name = "20_3d_picking"
 path = "examples/core/3d_picking.rs"
+
+[[example]]
+name = "21_world_screen"
+path = "examples/core/world_screen.rs"
