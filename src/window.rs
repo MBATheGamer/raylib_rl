@@ -86,6 +86,10 @@ impl Window {
   pub fn is_state(&self, flag: ConfigFlags) -> bool {
     return unsafe { crate::ffi::IsWindowState(flag) };
   }
+
+  pub fn clear_state(&self, flag: ConfigFlags) {
+    unsafe { crate::ffi::ClearWindowState(flag) };
+  }
 }
 
 impl Drop for Window {

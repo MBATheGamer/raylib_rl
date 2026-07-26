@@ -25,7 +25,7 @@ unsafe extern "C" {
   // pub fn IsWindowResized() -> bool;
   pub fn IsWindowState(flag: ConfigFlags) -> bool;
   // pub fn SetWindowState(flags: u32);
-  // pub fn ClearWindowState(flags: u32);
+  pub fn ClearWindowState(flags: ConfigFlags);
   pub fn ToggleFullscreen();
   // pub fn ToggleBorderlessWindowed();
   // pub fn MaximizeWindow();
