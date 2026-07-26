@@ -47,6 +47,12 @@ impl Rectangle {
     };
   }
 
+  pub fn draw_border_ex(&self, line_thick: f32, color: Color) {
+    unsafe {
+      crate::ffi::DrawRectangleLinesEx(*self, line_thick, color);
+    };
+  }
+
   pub fn draw_rounded(&self, roundness: f32, segments: i32, color: Color) {
     unsafe { crate::ffi::DrawRectangleRounded(*self, roundness, segments, color) };
   }
