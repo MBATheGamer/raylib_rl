@@ -269,7 +269,7 @@ fn main() {
       } else {
         LIGHTGRAY
       });
-      Triangle::with_all(
+      Triangle::new(
         Vector2::new(
           last_gesture_position.x + 122.0,
           last_gesture_position.y + 16.0,
@@ -282,14 +282,13 @@ fn main() {
           last_gesture_position.x + 137.0,
           last_gesture_position.y + 6.0,
         ),
-        if last_gesture == Gesture::PinchOut {
-          ORANGE
-        } else {
-          LIGHTGRAY
-        },
       )
-      .draw();
-      Triangle::with_all(
+      .draw(if last_gesture == Gesture::PinchOut {
+        ORANGE
+      } else {
+        LIGHTGRAY
+      });
+      Triangle::new(
         Vector2::new(
           last_gesture_position.x + 147.0,
           last_gesture_position.y + 6.0,
@@ -302,14 +301,13 @@ fn main() {
           last_gesture_position.x + 162.0,
           last_gesture_position.y + 16.0,
         ),
-        if last_gesture == Gesture::PinchOut {
-          ORANGE
-        } else {
-          LIGHTGRAY
-        },
       )
-      .draw();
-      Triangle::with_all(
+      .draw(if last_gesture == Gesture::PinchOut {
+        ORANGE
+      } else {
+        LIGHTGRAY
+      });
+      Triangle::new(
         Vector2::new(
           last_gesture_position.x + 125.0,
           last_gesture_position.y + 33.0,
@@ -322,14 +320,13 @@ fn main() {
           last_gesture_position.x + 140.0,
           last_gesture_position.y + 43.0,
         ),
-        if last_gesture == Gesture::PinchIn {
-          VIOLET
-        } else {
-          LIGHTGRAY
-        },
       )
-      .draw();
-      Triangle::with_all(
+      .draw(if last_gesture == Gesture::PinchIn {
+        VIOLET
+      } else {
+        LIGHTGRAY
+      });
+      Triangle::new(
         Vector2::new(
           last_gesture_position.x + 144.0,
           last_gesture_position.y + 43.0,
@@ -342,13 +339,12 @@ fn main() {
           last_gesture_position.x + 159.0,
           last_gesture_position.y + 33.0,
         ),
-        if last_gesture == Gesture::PinchIn {
-          VIOLET
-        } else {
-          LIGHTGRAY
-        },
       )
-      .draw();
+      .draw(if last_gesture == Gesture::PinchIn {
+        VIOLET
+      } else {
+        LIGHTGRAY
+      });
       for i in 0..4 {
         Circle::new(
           Vector2::new(

@@ -1,27 +1,17 @@
-use crate::{color::Color, colors::BLACK, prelude::Vector2};
+use crate::{color::Color, prelude::Vector2};
 
 pub struct Triangle {
   a: Vector2,
   b: Vector2,
   c: Vector2,
-  color: Color,
 }
 
 impl Triangle {
   pub const fn new(a: Vector2, b: Vector2, c: Vector2) -> Self {
-    return Self {
-      a,
-      b,
-      c,
-      color: BLACK,
-    };
+    return Self { a, b, c };
   }
 
-  pub const fn with_all(a: Vector2, b: Vector2, c: Vector2, color: Color) -> Self {
-    return Self { a, b, c, color };
-  }
-
-  pub fn draw(&self) {
-    unsafe { crate::ffi::DrawTriangle(self.a, self.b, self.c, self.color) };
+  pub fn draw(&self, color: Color) {
+    unsafe { crate::ffi::DrawTriangle(self.a, self.b, self.c, color) };
   }
 }

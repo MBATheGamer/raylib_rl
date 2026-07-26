@@ -112,13 +112,8 @@ fn main() {
           BLACK
         });
 
-        Triangle::with_all(
-          arrow_tris[i][0],
-          arrow_tris[i][1],
-          arrow_tris[i][2],
-          button_label_colors[i],
-        )
-        .draw();
+        Triangle::new(arrow_tris[i][0], arrow_tris[i][1], arrow_tris[i][2])
+          .draw(button_label_colors[i]);
       }
 
       Text::new("move the player with D-Pad buttons", 20).draw(10, 10, DARKGRAY);

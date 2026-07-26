@@ -181,13 +181,12 @@ fn main() {
             Rectangle::new(328.0, 170.0, 32.0, 13.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::MiddleRight) {
-            Triangle::with_all(
+            Triangle::new(
               Vector2::new(436.0, 168.0),
               Vector2::new(436.0, 185.0),
               Vector2::new(464.0, 177.0),
-              RED,
             )
-            .draw();
+            .draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceUp) {
             Circle::new(Vector2::new(557.0, 144.0), 13.0).draw(LIME);
