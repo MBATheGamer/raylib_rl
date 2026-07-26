@@ -82,6 +82,10 @@ impl Window {
   pub fn toggle_fullscreen(&self) {
     unsafe { crate::ffi::ToggleFullscreen() };
   }
+
+  pub fn is_state(&self, flag: ConfigFlags) -> bool {
+    return unsafe { crate::ffi::IsWindowState(flag) };
+  }
 }
 
 impl Drop for Window {

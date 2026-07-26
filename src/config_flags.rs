@@ -1,5 +1,6 @@
 use std::ops::BitOr;
 
+#[repr(u32)]
 #[derive(Clone, Copy)]
 pub enum ConfigFlags {
   /// Set to try enabling V-Sync on GPU

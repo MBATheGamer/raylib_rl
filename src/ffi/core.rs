@@ -3,6 +3,7 @@ use crate::{
   camera_3d::Camera3D,
   camera_mode::CameraMode,
   color::Color,
+  config_flags::ConfigFlags,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
@@ -22,7 +23,7 @@ unsafe extern "C" {
   // pub fn IsWindowMaximized() -> bool;
   // pub fn IsWindowFocused() -> bool;
   // pub fn IsWindowResized() -> bool;
-  // pub fn IsWindowState(flag: u32) -> bool;
+  pub fn IsWindowState(flag: ConfigFlags) -> bool;
   // pub fn SetWindowState(flags: u32);
   // pub fn ClearWindowState(flags: u32);
   pub fn ToggleFullscreen();
