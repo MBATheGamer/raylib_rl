@@ -102,6 +102,10 @@ impl Window {
   pub fn restore(&self) {
     unsafe { crate::ffi::RestoreWindow() };
   }
+
+  pub fn maximize(&self) {
+    unsafe { crate::ffi::MaximizeWindow() };
+  }
 }
 
 impl Drop for Window {
