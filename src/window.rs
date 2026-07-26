@@ -78,6 +78,10 @@ impl Window {
   pub fn get_screen_height(&self) -> i32 {
     return unsafe { crate::ffi::GetScreenHeight() };
   }
+
+  pub fn toggle_fullscreen(&self) {
+    unsafe { crate::ffi::ToggleFullscreen() };
+  }
 }
 
 impl Drop for Window {

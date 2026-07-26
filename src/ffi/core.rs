@@ -25,7 +25,7 @@ unsafe extern "C" {
   // pub fn IsWindowState(flag: u32) -> bool;
   // pub fn SetWindowState(flags: u32);
   // pub fn ClearWindowState(flags: u32);
-  // pub fn ToggleFullscreen();
+  pub fn ToggleFullscreen();
   // pub fn ToggleBorderlessWindowed();
   // pub fn MaximizeWindow();
   // pub fn MinimizeWindow();
