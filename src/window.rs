@@ -98,6 +98,10 @@ impl Window {
   pub fn minimize(&self) {
     unsafe { crate::ffi::MinimizeWindow() };
   }
+
+  pub fn restore(&self) {
+    unsafe { crate::ffi::RestoreWindow() };
+  }
 }
 
 impl Drop for Window {

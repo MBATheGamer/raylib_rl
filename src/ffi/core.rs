@@ -30,7 +30,7 @@ unsafe extern "C" {
   // pub fn ToggleBorderlessWindowed();
   // pub fn MaximizeWindow();
   pub fn MinimizeWindow();
-  // pub fn RestoreWindow();
+  pub fn RestoreWindow();
   // pub fn SetWindowIcon(image: Image);
   // pub fn SetWindowIcons(images: *const Image, count: i32);
   // pub fn SetWindowTitle(title: *const i8);
