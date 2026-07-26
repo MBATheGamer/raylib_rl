@@ -37,7 +37,7 @@ fn main() {
 
       for i in 0..t_count as usize {
         if touch_positions[i].x > 0.0 && touch_positions[i].y > 0.0 {
-          Circle::with_all(touch_positions[i], 34.0, ORANGE).draw();
+          Circle::new(touch_positions[i], 34.0).draw(ORANGE);
           Text::new(&format!("{}", i), 40).draw(
             touch_positions[i].x as i32 - 10,
             touch_positions[i].y as i32 - 70,

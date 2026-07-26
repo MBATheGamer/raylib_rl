@@ -147,7 +147,7 @@ fn main() {
         );
         player_rect.draw(RED);
 
-        Circle::with_all(camera_updater.player.position, 5.0, GOLD).draw();
+        Circle::new(camera_updater.player.position, 5.0).draw(GOLD);
       });
 
       Text::new("Controls:", 10).draw(20, 20, BLACK);

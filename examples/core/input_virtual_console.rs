@@ -103,19 +103,14 @@ fn main() {
     window.draw(|| {
       window.clear_background(RAYWHITE);
 
-      Circle::with_all(player_position, 50.0, MAROON).draw();
+      Circle::new(player_position, 50.0).draw(MAROON);
 
       for i in 0..MAX_BUTTON as usize {
-        Circle::with_all(
-          button_positions[i],
-          button_radius,
-          if i == pressed_button as usize {
-            DARKGRAY
-          } else {
-            BLACK
-          },
-        )
-        .draw();
+        Circle::new(button_positions[i], button_radius).draw(if i == pressed_button as usize {
+          DARKGRAY
+        } else {
+          BLACK
+        });
 
         Triangle::with_all(
           arrow_tris[i][0],

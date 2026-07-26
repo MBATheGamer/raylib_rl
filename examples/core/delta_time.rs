@@ -15,16 +15,11 @@ fn main() {
   const SPEED: f32 = 10.0;
   const CIRCLE_RADIUS: f32 = 32.0;
 
-  let mut delta_circle = Circle::with_all(
-    Vector2::new(0.0, SCREEN_HEIGHT as f32 / 3.0),
-    CIRCLE_RADIUS,
-    RED,
-  );
+  let mut delta_circle = Circle::new(Vector2::new(0.0, SCREEN_HEIGHT as f32 / 3.0), CIRCLE_RADIUS);
 
-  let mut frame_circle = Circle::with_all(
+  let mut frame_circle = Circle::new(
     Vector2::new(0.0, SCREEN_HEIGHT as f32 * (2.0 / 3.0)),
     CIRCLE_RADIUS,
-    BLUE,
   );
 
   window.set_target_fps(current_fps);
@@ -53,20 +48,20 @@ fn main() {
       window.set_target_fps(current_fps);
     }
 
-    delta_circle.mut_center().x += window.get_frame_time() * 6.0 * SPEED;
-    frame_circle.mut_center().x += 0.1 * SPEED;
+    delta_circle.center.x += window.get_frame_time() * 6.0 * SPEED;
+    frame_circle.center.x += 0.1 * SPEED;
 
-    if delta_circle.center().x > SCREEN_WIDTH as f32 {
-      delta_circle.mut_center().x = 0.0;
+    if delta_circle.center.x > SCREEN_WIDTH as f32 {
+      delta_circle.center.x = 0.0;
     }
 
-    if frame_circle.center().x > SCREEN_WIDTH as f32 {
-      frame_circle.mut_center().x = 0.0;
+    if frame_circle.center.x > SCREEN_WIDTH as f32 {
+      frame_circle.center.x = 0.0;
     }
 
     if KeyboardKey::R.is_pressed() {
-      delta_circle.mut_center().x = 0.0;
-      frame_circle.mut_center().x = 0.0;
+      delta_circle.center.x = 0.0;
+      frame_circle.center.x = 0.0;
     }
 
     let fps_text_content = if current_fps <= 0 {
@@ -82,8 +77,8 @@ fn main() {
 
     window.draw(|| {
       window.clear_background(RAYWHITE);
-      delta_circle.draw();
-      frame_circle.draw();
+      delta_circle.draw(RED);
+      frame_circle.draw(BLUE);
 
       hints[0].draw(10, 10, DARKGRAY);
       hints[1].draw(10, 30, DARKGRAY);

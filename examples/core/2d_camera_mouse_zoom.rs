@@ -70,17 +70,17 @@ fn main() {
           Grid::new(100, 50.0).draw();
         });
 
-        Circle::with_all(
+        Circle::new(
           Vector2::new(
             window.get_screen_width() as f32 / 2.0,
             window.get_screen_height() as f32 / 2.0,
           ),
           50.0,
-          MAROON,
-        );
+        )
+        .draw(MAROON);
       });
 
-      Circle::with_all(Mouse::get_position(), 4.0, DARKGRAY).draw();
+      Circle::new(Mouse::get_position(), 4.0).draw(DARKGRAY);
       Text::new(&format!("[{}, {}]", Mouse::get_x(), Mouse::get_y()), 20).draw_ex(
         &Font::default(),
         Mouse::get_position() + Vector2::new(-44.0, -24.0),

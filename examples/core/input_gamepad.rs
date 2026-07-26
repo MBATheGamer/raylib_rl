@@ -93,26 +93,26 @@ fn main() {
           xbox_pad_texture.draw(0, 0, DARKGRAY);
 
           if gamepad.is_button_down(GamepadButton::Middle) {
-            Circle::with_all(Vector2::new(394.0, 89.0), 19.0, RED).draw();
+            Circle::new(Vector2::new(394.0, 89.0), 19.0).draw(RED);
           }
 
           if gamepad.is_button_down(GamepadButton::MiddleRight) {
-            Circle::with_all(Vector2::new(436.0, 150.0), 9.0, RED).draw();
+            Circle::new(Vector2::new(436.0, 150.0), 9.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::MiddleLeft) {
-            Circle::with_all(Vector2::new(352.0, 150.0), 9.0, RED).draw();
+            Circle::new(Vector2::new(352.0, 150.0), 9.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceLeft) {
-            Circle::with_all(Vector2::new(501.0, 151.0), 15.0, BLUE).draw();
+            Circle::new(Vector2::new(501.0, 151.0), 15.0).draw(BLUE);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceDown) {
-            Circle::with_all(Vector2::new(536.0, 187.0), 15.0, LIME).draw();
+            Circle::new(Vector2::new(536.0, 187.0), 15.0).draw(LIME);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceRight) {
-            Circle::with_all(Vector2::new(572.0, 151.0), 15.0, MAROON).draw();
+            Circle::new(Vector2::new(572.0, 151.0), 15.0).draw(MAROON);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceUp) {
-            Circle::with_all(Vector2::new(536.0, 115.0), 15.0, GOLD).draw();
+            Circle::new(Vector2::new(536.0, 115.0), 15.0).draw(GOLD);
           }
 
           Rectangle::new(317.0, 202.0, 19.0, 71.0).draw(BLACK);
@@ -132,10 +132,10 @@ fn main() {
           }
 
           if gamepad.is_button_down(GamepadButton::LeftTrigger1) {
-            Circle::with_all(Vector2::new(259.0, 61.0), 20.0, RED).draw();
+            Circle::new(Vector2::new(259.0, 61.0), 20.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::RightTrigger1) {
-            Circle::with_all(Vector2::new(536.0, 61.0), 20.0, RED).draw();
+            Circle::new(Vector2::new(536.0, 61.0), 20.0).draw(RED);
           }
 
           let left_gamepad_color = if gamepad.is_button_down(GamepadButton::LeftThumb) {
@@ -143,28 +143,26 @@ fn main() {
           } else {
             BLACK
           };
-          Circle::with_all(Vector2::new(259.0, 152.0), 39.0, BLACK).draw();
-          Circle::with_all(Vector2::new(259.0, 152.0), 34.0, LIGHTGRAY).draw();
-          Circle::with_all(
+          Circle::new(Vector2::new(259.0, 152.0), 39.0).draw(BLACK);
+          Circle::new(Vector2::new(259.0, 152.0), 34.0).draw(LIGHTGRAY);
+          Circle::new(
             Vector2::new(259.0 + left_stick.x * 20.0, 152.0 + left_stick.y * 20.0),
             25.0,
-            left_gamepad_color,
           )
-          .draw();
+          .draw(left_gamepad_color);
 
           let right_gamepad_color = if gamepad.is_button_down(GamepadButton::RightThumb) {
             RED
           } else {
             BLACK
           };
-          Circle::with_all(Vector2::new(461.0, 237.0), 38.0, BLACK).draw();
-          Circle::with_all(Vector2::new(461.0, 237.0), 33.0, LIGHTGRAY).draw();
-          Circle::with_all(
+          Circle::new(Vector2::new(461.0, 237.0), 38.0).draw(BLACK);
+          Circle::new(Vector2::new(461.0, 237.0), 33.0).draw(LIGHTGRAY);
+          Circle::new(
             Vector2::new(461.0 + right_stick.x * 20.0, 237.0 + right_stick.y * 20.0),
             25.0,
-            right_gamepad_color,
           )
-          .draw();
+          .draw(right_gamepad_color);
 
           Rectangle::new(170.0, 30.0, 15.0, 70.0).draw(GRAY);
           Rectangle::new(604.0, 30.0, 15.0, 70.0).draw(GRAY);
@@ -176,7 +174,7 @@ fn main() {
           ps3_pad_texture.draw(0, 0, DARKGRAY);
 
           if gamepad.is_button_down(GamepadButton::Middle) {
-            Circle::with_all(Vector2::new(396.0, 222.0), 13.0, RED).draw();
+            Circle::new(Vector2::new(396.0, 222.0), 13.0).draw(RED);
           }
 
           if gamepad.is_button_down(GamepadButton::MiddleLeft) {
@@ -192,16 +190,16 @@ fn main() {
             .draw();
           }
           if gamepad.is_button_down(GamepadButton::RightFaceUp) {
-            Circle::with_all(Vector2::new(557.0, 144.0), 13.0, LIME).draw();
+            Circle::new(Vector2::new(557.0, 144.0), 13.0).draw(LIME);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceRight) {
-            Circle::with_all(Vector2::new(586.0, 173.0), 13.0, RED).draw();
+            Circle::new(Vector2::new(586.0, 173.0), 13.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceDown) {
-            Circle::with_all(Vector2::new(557.0, 203.0), 13.0, VIOLET).draw();
+            Circle::new(Vector2::new(557.0, 203.0), 13.0).draw(VIOLET);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceLeft) {
-            Circle::with_all(Vector2::new(527.0, 173.0), 13.0, PINK).draw();
+            Circle::new(Vector2::new(527.0, 173.0), 13.0).draw(PINK);
           }
 
           Rectangle::new(225.0, 132.0, 24.0, 84.0).draw(BLACK);
@@ -220,10 +218,10 @@ fn main() {
           }
 
           if gamepad.is_button_down(GamepadButton::LeftTrigger1) {
-            Circle::with_all(Vector2::new(239.0, 82.0), 20.0, RED).draw();
+            Circle::new(Vector2::new(239.0, 82.0), 20.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::RightTrigger1) {
-            Circle::with_all(Vector2::new(557.0, 82.0), 20.0, RED).draw();
+            Circle::new(Vector2::new(557.0, 82.0), 20.0).draw(RED);
           }
 
           let left_gamepad_color = if gamepad.is_button_down(GamepadButton::LeftThumb) {
@@ -231,28 +229,26 @@ fn main() {
           } else {
             BLACK
           };
-          Circle::with_all(Vector2::new(319.0, 255.0), 35.0, BLACK).draw();
-          Circle::with_all(Vector2::new(319.0, 255.0), 31.0, LIGHTGRAY).draw();
-          Circle::with_all(
+          Circle::new(Vector2::new(319.0, 255.0), 35.0).draw(BLACK);
+          Circle::new(Vector2::new(319.0, 255.0), 31.0).draw(LIGHTGRAY);
+          Circle::new(
             Vector2::new(319.0 + left_stick.x * 20.0, 255.0 + left_stick.y * 20.0),
             25.0,
-            left_gamepad_color,
           )
-          .draw();
+          .draw(left_gamepad_color);
 
           let right_gamepad_color = if gamepad.is_button_down(GamepadButton::RightThumb) {
             RED
           } else {
             BLACK
           };
-          Circle::with_all(Vector2::new(475.0, 255.0), 35.0, BLACK).draw();
-          Circle::with_all(Vector2::new(475.0, 255.0), 31.0, LIGHTGRAY).draw();
-          Circle::with_all(
+          Circle::new(Vector2::new(475.0, 255.0), 35.0).draw(BLACK);
+          Circle::new(Vector2::new(475.0, 255.0), 31.0).draw(LIGHTGRAY);
+          Circle::new(
             Vector2::new(475.0 + right_stick.x * 20.0, 255.0 + right_stick.y * 20.0),
             25.0,
-            right_gamepad_color,
           )
-          .draw();
+          .draw(right_gamepad_color);
 
           Rectangle::new(169.0, 48.0, 15.0, 70.0).draw(GRAY);
           Rectangle::new(611.0, 48.0, 15.0, 70.0).draw(GRAY);
@@ -261,33 +257,33 @@ fn main() {
         } else {
           Rectangle::new(175.0, 110.0, 460.0, 220.0).draw_rounded(0.3, 16, DARKGRAY);
 
-          Circle::with_all(Vector2::new(365.0, 170.0), 12.0, RAYWHITE).draw();
-          Circle::with_all(Vector2::new(405.0, 170.0), 12.0, RAYWHITE).draw();
-          Circle::with_all(Vector2::new(445.0, 170.0), 12.0, RAYWHITE).draw();
-          Circle::with_all(Vector2::new(516.0, 191.0), 17.0, RAYWHITE).draw();
-          Circle::with_all(Vector2::new(551.0, 227.0), 17.0, RAYWHITE).draw();
-          Circle::with_all(Vector2::new(587.0, 191.0), 17.0, RAYWHITE).draw();
-          Circle::with_all(Vector2::new(551.0, 155.0), 17.0, RAYWHITE).draw();
+          Circle::new(Vector2::new(365.0, 170.0), 12.0).draw(RAYWHITE);
+          Circle::new(Vector2::new(405.0, 170.0), 12.0).draw(RAYWHITE);
+          Circle::new(Vector2::new(445.0, 170.0), 12.0).draw(RAYWHITE);
+          Circle::new(Vector2::new(516.0, 191.0), 17.0).draw(RAYWHITE);
+          Circle::new(Vector2::new(551.0, 227.0), 17.0).draw(RAYWHITE);
+          Circle::new(Vector2::new(587.0, 191.0), 17.0).draw(RAYWHITE);
+          Circle::new(Vector2::new(551.0, 155.0), 17.0).draw(RAYWHITE);
           if gamepad.is_button_down(GamepadButton::MiddleLeft) {
-            Circle::with_all(Vector2::new(365.0, 170.0), 10.0, RED).draw();
+            Circle::new(Vector2::new(365.0, 170.0), 10.0).draw(RED);
           }
           if gamepad.is_button_down(GamepadButton::Middle) {
-            Circle::with_all(Vector2::new(405.0, 170.0), 10.0, GREEN).draw();
+            Circle::new(Vector2::new(405.0, 170.0), 10.0).draw(GREEN);
           }
           if gamepad.is_button_down(GamepadButton::MiddleRight) {
-            Circle::with_all(Vector2::new(445.0, 170.0), 10.0, BLUE).draw();
+            Circle::new(Vector2::new(445.0, 170.0), 10.0).draw(BLUE);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceLeft) {
-            Circle::with_all(Vector2::new(516.0, 191.0), 15.0, GOLD).draw();
+            Circle::new(Vector2::new(516.0, 191.0), 15.0).draw(GOLD);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceDown) {
-            Circle::with_all(Vector2::new(551.0, 227.0), 15.0, BLUE).draw();
+            Circle::new(Vector2::new(551.0, 227.0), 15.0).draw(BLUE);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceRight) {
-            Circle::with_all(Vector2::new(587.0, 191.0), 15.0, GREEN).draw();
+            Circle::new(Vector2::new(587.0, 191.0), 15.0).draw(GREEN);
           }
           if gamepad.is_button_down(GamepadButton::RightFaceUp) {
-            Circle::with_all(Vector2::new(551.0, 155.0), 15.0, RED).draw();
+            Circle::new(Vector2::new(551.0, 155.0), 15.0).draw(RED);
           }
 
           Rectangle::new(245.0, 145.0, 28.0, 88.0).draw(RAYWHITE);
@@ -321,28 +317,26 @@ fn main() {
           } else {
             BLACK
           };
-          Circle::with_all(Vector2::new(345.0, 260.0), 40.0, BLACK).draw();
-          Circle::with_all(Vector2::new(345.0, 260.0), 35.0, LIGHTGRAY).draw();
-          Circle::with_all(
+          Circle::new(Vector2::new(345.0, 260.0), 40.0).draw(BLACK);
+          Circle::new(Vector2::new(345.0, 260.0), 35.0).draw(LIGHTGRAY);
+          Circle::new(
             Vector2::new(345.0 + left_stick.x * 20.0, 260.0 + left_stick.y * 20.0),
             25.0,
-            left_gamepad_color,
           )
-          .draw();
+          .draw(left_gamepad_color);
 
           let right_gamepad_color = if gamepad.is_button_down(GamepadButton::RightThumb) {
             RED
           } else {
             BLACK
           };
-          Circle::with_all(Vector2::new(465.0, 260.0), 40.0, BLACK).draw();
-          Circle::with_all(Vector2::new(465.0, 260.0), 35.0, LIGHTGRAY).draw();
-          Circle::with_all(
+          Circle::new(Vector2::new(465.0, 260.0), 40.0).draw(BLACK);
+          Circle::new(Vector2::new(465.0, 260.0), 35.0).draw(LIGHTGRAY);
+          Circle::new(
             Vector2::new(465.0 + right_stick.x * 20.0, 260.0 + right_stick.y * 20.0),
             25.0,
-            right_gamepad_color,
           )
-          .draw();
+          .draw(right_gamepad_color);
 
           Rectangle::new(151.0, 110.0, 15.0, 70.0).draw(GRAY);
           Rectangle::new(644.0, 110.0, 15.0, 70.0).draw(GRAY);

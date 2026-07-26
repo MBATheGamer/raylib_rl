@@ -10,7 +10,7 @@ fn main() {
     "raylib [core] example - input mouse",
   );
 
-  let mut ball = Circle::with_all(Vector2::new(-100.0, -100.0), 40.0, DARKBLUE);
+  let mut ball = Circle::new(Vector2::new(-100.0, -100.0), 40.0);
 
   let mut hints = [
     Text::new(
@@ -23,6 +23,8 @@ fn main() {
 
   window.set_target_fps(60);
 
+  let mut ball_color = DARKBLUE;
+
   while !window.should_close() {
     if KeyboardKey::H.is_pressed() {
       if window.is_cursor_hidden() {
@@ -34,28 +36,30 @@ fn main() {
       }
     }
 
-    ball.set_center_v(Mouse::get_position());
+    ball.center = Mouse::get_position();
 
-    if MouseButton::Left.is_pressed() {
-      ball.set_color(MAROON);
+    ball_color = if MouseButton::Left.is_pressed() {
+      MAROON
     } else if MouseButton::Middle.is_pressed() {
-      ball.set_color(LIME);
+      LIME
     } else if MouseButton::Right.is_pressed() {
-      ball.set_color(DARKBLUE);
+      DARKBLUE
     } else if MouseButton::Side.is_pressed() {
-      ball.set_color(PURPLE);
+      PURPLE
     } else if MouseButton::Extra.is_pressed() {
-      ball.set_color(YELLOW);
+      YELLOW
     } else if MouseButton::Forward.is_pressed() {
-      ball.set_color(ORANGE);
+      ORANGE
     } else if MouseButton::Back.is_pressed() {
-      ball.set_color(BEIGE);
-    }
+      BEIGE
+    } else {
+      ball_color
+    };
 
     window.draw(|| {
       window.clear_background(RAYWHITE);
 
-      ball.draw();
+      ball.draw(ball_color);
 
       hints[0].draw(10, 10, DARKGRAY);
       hints[1].draw(10, 30, DARKGRAY);

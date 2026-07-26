@@ -32,7 +32,7 @@ fn main() {
   let mut gesture_rects: Vec<Rectangle> = vec![];
 
   let mut current_gesture = Gesture::None;
-  let mut current_gesture_shape = Circle::with_all(Vector2::new(0.0, 0.0), 30.0, MAROON);
+  let mut current_gesture_shape = Circle::new(Vector2::new(0.0, 0.0), 30.0);
 
   window.set_target_fps(60);
 
@@ -101,8 +101,8 @@ fn main() {
       detected_gesture_hint.draw(50, 15, GRAY);
 
       if current_gesture != Gesture::None {
-        current_gesture_shape.set_center(touch_position.x, touch_position.y);
-        current_gesture_shape.draw();
+        current_gesture_shape.center = touch_position;
+        current_gesture_shape.draw(MAROON);
       }
     });
   }
