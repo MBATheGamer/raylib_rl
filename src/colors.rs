@@ -22,4 +22,5 @@ pub const BROWN: Color = Color::new(127, 106, 79, 255);
 
 pub const WHITE: Color = Color::new(255, 255, 255, 255);
 pub const BLACK: Color = Color::new(0, 0, 0, 255);
+pub const BLANK: Color = Color::new(0, 0, 0, 0);
 pub const RAYWHITE: Color = Color::new(245, 245, 245, 255);
