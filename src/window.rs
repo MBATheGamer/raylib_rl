@@ -90,6 +90,10 @@ impl Window {
   pub fn clear_state(&self, flag: ConfigFlags) {
     unsafe { crate::ffi::ClearWindowState(flag) };
   }
+
+  pub fn set_state(&self, flag: ConfigFlags) {
+    unsafe { crate::ffi::SetWindowState(flag) };
+  }
 }
 
 impl Drop for Window {
