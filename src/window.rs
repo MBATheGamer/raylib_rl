@@ -106,6 +106,10 @@ impl Window {
   pub fn maximize(&self) {
     unsafe { crate::ffi::MaximizeWindow() };
   }
+
+  pub fn toggle_borderless(&self) {
+    unsafe { crate::ffi::ToggleBorderlessWindowed() };
+  }
 }
 
 impl Drop for Window {

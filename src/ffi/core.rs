@@ -27,7 +27,7 @@ unsafe extern "C" {
   pub fn SetWindowState(flags: ConfigFlags);
   pub fn ClearWindowState(flags: ConfigFlags);
   pub fn ToggleFullscreen();
-  // pub fn ToggleBorderlessWindowed();
+  pub fn ToggleBorderlessWindowed();
   pub fn MaximizeWindow();
   pub fn MinimizeWindow();
   pub fn RestoreWindow();
