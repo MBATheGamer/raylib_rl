@@ -94,6 +94,10 @@ impl Window {
   pub fn set_state(&self, flag: ConfigFlags) {
     unsafe { crate::ffi::SetWindowState(flag) };
   }
+
+  pub fn minimize(&self) {
+    unsafe { crate::ffi::MinimizeWindow() };
+  }
 }
 
 impl Drop for Window {
