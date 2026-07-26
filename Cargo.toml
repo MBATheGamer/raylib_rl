@@ -91,3 +91,7 @@ path = "examples/core/3d_picking.rs"
 [[example]]
 name = "21_world_screen"
 path = "examples/core/world_screen.rs"
+
+[[example]]
+name = "22_window_flags"
+path = "examples/core/window_flags.rs"
