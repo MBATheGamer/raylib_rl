@@ -30,4 +30,15 @@ impl Texture {
   pub fn draw_rec(&self, source: Rectangle, position: Vector2, tint: Color) {
     unsafe { crate::ffi::DrawTextureRec(*self, source, position, tint) };
   }
+
+  pub fn draw_pro(
+    &self,
+    source: Rectangle,
+    dest: Rectangle,
+    origin: Vector2,
+    rotation: f32,
+    tint: Color,
+  ) {
+    unsafe { crate::ffi::DrawTexturePro(*self, source, dest, origin, rotation, tint) };
+  }
 }

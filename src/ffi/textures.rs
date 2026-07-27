@@ -113,6 +113,13 @@ unsafe extern "C" {
   // pub fn DrawTextureV(texture: Texture, position: Vector2, tint: Color);
   // pub fn DrawTextureEx(texture: Texture, position: Vector2, rotation: f32, scale: f32, tint: Color);
   pub fn DrawTextureRec(texture: Texture, source: Rectangle, position: Vector2, tint: Color);
-  // pub fn DrawTexturePro(texture: Texture, source: Rectangle, dest: Rectangle, origin: Vector2, rotation: f32, tint: Color);
+  pub fn DrawTexturePro(
+    texture: Texture,
+    source: Rectangle,
+    dest: Rectangle,
+    origin: Vector2,
+    rotation: f32,
+    tint: Color,
+  );
   // pub fn DrawTextureNPatch(texture: Texture, n_patch_info: NPatchInfo, dest: Rectangle, origin: Vector2, rotation: f32, tint: Color);
 }
