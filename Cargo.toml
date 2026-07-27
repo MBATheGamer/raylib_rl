@@ -95,3 +95,7 @@ path = "examples/core/world_screen.rs"
 [[example]]
 name = "22_window_flags"
 path = "examples/core/window_flags.rs"
+
+[[example]]
+name = "23_window_letterbox"
+path = "examples/core/window_letterbox.rs"
