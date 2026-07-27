@@ -1,6 +1,6 @@
 use crate::{
   color::Color, rectangle::Rectangle, render_texture::RenderTexture, texture::Texture,
-  vector2::Vector2,
+  texture_filter::TextureFilter, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -105,7 +105,7 @@ unsafe extern "C" {
 
   // Texture configuration functions
   // pub fn GenTextureMipmaps(texture: *mut Texture);
-  // pub fn SetTextureFilter(texture: Texture, filter: i32);
+  pub fn SetTextureFilter(texture: Texture, filter: TextureFilter);
   // pub fn SetTextureWrap(texture: Texture, wrap: i32);
 
   // Texture drawing functions
