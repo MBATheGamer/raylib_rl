@@ -36,5 +36,6 @@ pub use crate::gamepad_button::GamepadButton;
 pub use crate::gesture::Gesture;
 pub use crate::keyboard_key::KeyboardKey;
 pub use crate::mouse_button::MouseButton;
+pub use crate::texture_filter::TextureFilter;
 
 pub use crate::colors::*;
