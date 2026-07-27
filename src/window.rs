@@ -110,6 +110,10 @@ impl Window {
   pub fn toggle_borderless(&self) {
     unsafe { crate::ffi::ToggleBorderlessWindowed() };
   }
+
+  pub fn set_min_size(&self, width: i32, height: i32) {
+    unsafe { crate::ffi::SetWindowMinSize(width, height) };
+  }
 }
 
 impl Drop for Window {
