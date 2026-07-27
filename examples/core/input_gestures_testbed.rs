@@ -118,7 +118,7 @@ fn main() {
     );
 
     let mut touch_position: Vec<Vector2> = vec![];
-    let mut mouse_position: Vector2 = Vector2::default();
+    let mut mouse_position: Vector2 = Vector2::zero();
 
     if current_gesture != Gesture::None {
       if touch_count != 0 {

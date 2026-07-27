@@ -1,7 +1,7 @@
 use crate::vector2::Vector2;
 
 #[repr(C)]
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Camera2D {
   pub offset: Vector2,
   pub target: Vector2,
@@ -31,5 +31,16 @@ impl Camera2D {
 
   pub fn get_world_to_screen(&self, position: Vector2) -> Vector2 {
     return unsafe { crate::ffi::GetWorldToScreen2D(position, *self) };
+  }
+}
+
+impl Default for Camera2D {
+  fn default() -> Self {
+    Self {
+      offset: Vector2::zero(),
+      target: Vector2::zero(),
+      rotation: 0.0,
+      zoom: 0.0,
+    }
   }
 }

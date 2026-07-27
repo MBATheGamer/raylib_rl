@@ -1,7 +1,7 @@
 use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
 
 #[repr(C)]
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Vector2 {
   pub x: f32,
   pub y: f32,
@@ -57,6 +57,13 @@ impl Vector2 {
     }
 
     return Vector2 { x: 0.0, y: 0.0 };
+  }
+
+  pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
+    return Vector2 {
+      x: max.x.min(min.x.max(self.x)),
+      y: max.y.min(min.y.max(self.y)),
+    };
   }
 }
 
