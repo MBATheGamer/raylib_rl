@@ -99,3 +99,7 @@ path = "examples/core/window_flags.rs"
 [[example]]
 name = "23_window_letterbox"
 path = "examples/core/window_letterbox.rs"
+
+[[example]]
+name = "24_window_should_close"
+path = "examples/core/window_should_close.rs"
