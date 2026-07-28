@@ -200,7 +200,7 @@ unsafe extern "C" {
   // pub fn GetKeyPressed() -> i32;
   // pub fn GetCharPressed() -> i32;
   // pub fn GetKeyName(key: i32) -> *const i8;
-  // pub fn SetExitKey(key: i32);
+  pub fn SetExitKey(key: KeyboardKey);
 
   // Input-related functions: gamepads
   pub fn IsGamepadAvailable(gamepad: i32) -> bool;

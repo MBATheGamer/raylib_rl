@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::prelude::ConfigFlags;
+use crate::{keyboard_key::KeyboardKey, prelude::ConfigFlags};
 
 pub struct Window;
 
@@ -113,6 +113,10 @@ impl Window {
 
   pub fn set_min_size(&self, width: i32, height: i32) {
     unsafe { crate::ffi::SetWindowMinSize(width, height) };
+  }
+
+  pub fn set_exit_key(&self, key: KeyboardKey) {
+    unsafe { crate::ffi::SetExitKey(key) }
   }
 }
 
