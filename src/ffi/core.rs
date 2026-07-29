@@ -49,7 +49,7 @@ unsafe extern "C" {
   pub fn GetMonitorCount() -> i32;
   pub fn GetCurrentMonitor() -> i32;
   pub fn GetMonitorPosition(monitor: i32) -> Vector2;
-  // pub fn GetMonitorWidth(monitor: i32) -> i32;
+  pub fn GetMonitorWidth(monitor: i32) -> i32;
   // pub fn GetMonitorHeight(monitor: i32) -> i32;
   // pub fn GetMonitorPhysicalWidth(monitor: i32) -> i32;
   // pub fn GetMonitorPhysicalHeight(monitor: i32) -> i32;

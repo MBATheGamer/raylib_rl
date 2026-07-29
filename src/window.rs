@@ -144,6 +144,10 @@ impl Window {
         .expect("[ERROR] Expecting a valid monitor name");
     };
   }
+
+  pub fn get_monitor_width(&self, monitor: i32) -> i32 {
+    return unsafe { crate::ffi::GetMonitorWidth(monitor) };
+  }
 }
 
 impl Drop for Window {
