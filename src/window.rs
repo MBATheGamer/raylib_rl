@@ -156,6 +156,10 @@ impl Window {
   pub fn get_monitor_physical_width(&self, monitor: i32) -> i32 {
     return unsafe { crate::ffi::GetMonitorPhysicalWidth(monitor) };
   }
+
+  pub fn get_monitor_physical_height(&self, monitor: i32) -> i32 {
+    return unsafe { crate::ffi::GetMonitorPhysicalHeight(monitor) };
+  }
 }
 
 impl Drop for Window {
