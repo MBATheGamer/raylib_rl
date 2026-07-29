@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::{keyboard_key::KeyboardKey, prelude::ConfigFlags};
+use crate::{keyboard_key::KeyboardKey, prelude::ConfigFlags, vector2::Vector2};
 
 pub struct Window;
 
@@ -119,12 +119,16 @@ impl Window {
     unsafe { crate::ffi::SetExitKey(key) }
   }
 
-  pub fn get_current_monitor(&self) {
-    unsafe { crate::ffi::GetCurrentMonitor() };
+  pub fn get_current_monitor(&self) -> i32 {
+    return unsafe { crate::ffi::GetCurrentMonitor() };
   }
 
-  pub fn get_monitor_count(&self) {
-    unsafe { crate::ffi::GetMonitorCount() };
+  pub fn get_monitor_count(&self) -> i32 {
+    return unsafe { crate::ffi::GetMonitorCount() };
+  }
+
+  pub fn get_monitor_position(&self, monitor: i32) -> Vector2 {
+    return unsafe { crate::ffi::GetMonitorPosition(monitor) };
   }
 }
 
