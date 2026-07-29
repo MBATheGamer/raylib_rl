@@ -160,6 +160,10 @@ impl Window {
   pub fn get_monitor_physical_height(&self, monitor: i32) -> i32 {
     return unsafe { crate::ffi::GetMonitorPhysicalHeight(monitor) };
   }
+
+  pub fn get_monitor_refresh_rate(&self, monitor: i32) -> i32 {
+    return unsafe { crate::ffi::GetMonitorRefreshRate(monitor) };
+  }
 }
 
 impl Drop for Window {
