@@ -103,3 +103,7 @@ path = "examples/core/window_letterbox.rs"
 [[example]]
 name = "24_window_should_close"
 path = "examples/core/window_should_close.rs"
+
+[[example]]
+name = "25_monitor_detector"
+path = "examples/core/monitor_detector.rs"
