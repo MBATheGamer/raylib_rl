@@ -118,6 +118,10 @@ impl Window {
   pub fn set_exit_key(&self, key: KeyboardKey) {
     unsafe { crate::ffi::SetExitKey(key) }
   }
+
+  pub fn get_current_monitor(&self) {
+    unsafe { crate::ffi::GetCurrentMonitor() };
+  }
 }
 
 impl Drop for Window {
