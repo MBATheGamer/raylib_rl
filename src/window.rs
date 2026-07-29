@@ -168,6 +168,10 @@ impl Window {
   pub fn set_window_monitor(&self, monitor: i32) {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
   }
+
+  pub fn get_window_position(&self) -> Vector2 {
+    return unsafe { crate::ffi::GetWindowPosition() };
+  }
 }
 
 impl Drop for Window {
