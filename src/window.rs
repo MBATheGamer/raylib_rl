@@ -164,6 +164,10 @@ impl Window {
   pub fn get_monitor_refresh_rate(&self, monitor: i32) -> i32 {
     return unsafe { crate::ffi::GetMonitorRefreshRate(monitor) };
   }
+
+  pub fn set_window_monitor(&self, monitor: i32) {
+    unsafe { crate::ffi::SetWindowMonitor(monitor) };
+  }
 }
 
 impl Drop for Window {

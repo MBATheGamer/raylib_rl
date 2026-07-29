@@ -35,7 +35,7 @@ unsafe extern "C" {
   // pub fn SetWindowIcons(images: *const Image, count: i32);
   // pub fn SetWindowTitle(title: *const i8);
   // pub fn SetWindowPosition(x: i32, y: i32);
-  // pub fn SetWindowMonitor(monitor: i32);
+  pub fn SetWindowMonitor(monitor: i32);
   pub fn SetWindowMinSize(width: i32, height: i32);
   // pub fn SetWindowMaxSize(width: i32, height: i32);
   // pub fn SetWindowSize(width: i32, height: i32);
