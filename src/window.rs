@@ -1,4 +1,4 @@
-use std::ffi::CString;
+use std::ffi::{CStr, CString};
 
 use crate::{keyboard_key::KeyboardKey, prelude::ConfigFlags, vector2::Vector2};
 
@@ -129,6 +129,20 @@ impl Window {
 
   pub fn get_monitor_position(&self, monitor: i32) -> Vector2 {
     return unsafe { crate::ffi::GetMonitorPosition(monitor) };
+  }
+
+  pub fn get_monitor_name(&self, monitor: i32) -> &'static str {
+    unsafe {
+      let monitor_name = super::ffi::GetMonitorName(monitor);
+
+      if monitor_name.is_null() {
+        return "";
+      }
+
+      return CStr::from_ptr(monitor_name)
+        .to_str()
+        .expect("[ERROR] Expecting a valid monitor name");
+    };
   }
 }
 
