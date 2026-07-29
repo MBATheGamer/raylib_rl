@@ -122,6 +122,10 @@ impl Window {
   pub fn get_current_monitor(&self) {
     unsafe { crate::ffi::GetCurrentMonitor() };
   }
+
+  pub fn get_monitor_count(&self) {
+    unsafe { crate::ffi::GetMonitorCount() };
+  }
 }
 
 impl Drop for Window {
