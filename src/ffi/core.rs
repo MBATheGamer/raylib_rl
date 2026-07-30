@@ -165,7 +165,7 @@ unsafe extern "C" {
   // pub fn LoadDirectoryFiles(dir_path: *const i8) -> FilePathList;
   // pub fn LoadDirectoryFilesEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> FilePathList;
   // pub fn UnloadDirectoryFiles(files: FilePathList);
-  // pub fn IsFileDropped() -> bool;
+  pub fn IsFileDropped() -> bool;
   // pub fn LoadDroppedFiles() -> FilePathList;
   // pub fn UnloadDroppedFiles(files: FilePathList);
   // pub fn GetDirectoryFileCount(dir_path: *const i8) -> u32;

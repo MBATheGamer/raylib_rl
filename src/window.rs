@@ -172,6 +172,10 @@ impl Window {
   pub fn get_window_position(&self) -> Vector2 {
     return unsafe { crate::ffi::GetWindowPosition() };
   }
+
+  pub fn is_file_dropped(&self) -> bool {
+    return unsafe { crate::ffi::IsFileDropped() };
+  }
 }
 
 impl Drop for Window {
