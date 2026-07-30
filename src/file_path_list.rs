@@ -1,6 +1,7 @@
 use std::ffi::CStr;
 
 #[repr(C)]
+#[derive(Clone)]
 pub struct FilePathList {
   pub capacity: u32,
   pub count: u32,
@@ -15,12 +16,21 @@ impl FilePathList {
       let c_ptr = unsafe { *self.paths.add(i) };
 
       if !c_ptr.is_null() {
-        if let Ok(s) = unsafe { CStr::from_ptr(c_ptr).to_str() } {
-          out.push(s.to_string());
-        }
+        let s = unsafe {
+          CStr::from_ptr(c_ptr)
+            .to_str()
+            .expect("[ERROR] Expecting a valid path")
+        };
+        out.push(s.to_string());
       }
     }
 
     return out;
+  }
+}
+
+impl Drop for FilePathList {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadDroppedFiles(self.clone()) }
   }
 }
