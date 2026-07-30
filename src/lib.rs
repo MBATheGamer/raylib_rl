@@ -10,6 +10,7 @@ mod camera_3d;
 mod circle;
 mod color;
 mod cube;
+mod file_path_list;
 mod font;
 mod gamepad;
 mod glyph_info;

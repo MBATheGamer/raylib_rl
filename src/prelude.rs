@@ -6,6 +6,7 @@ pub use crate::camera_3d::Camera3D;
 pub use crate::circle::Circle;
 pub use crate::color::Color;
 pub use crate::cube::Cube;
+pub use crate::file_path_list::FilePathList;
 pub use crate::font::Font;
 pub use crate::gamepad::Gamepad;
 pub use crate::grid::Grid;
