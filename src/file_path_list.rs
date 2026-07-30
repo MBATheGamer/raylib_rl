@@ -1,6 +1,26 @@
+use std::ffi::CStr;
+
 #[repr(C)]
 pub struct FilePathList {
   pub capacity: u32,
   pub count: u32,
   paths: *mut *mut i8,
+}
+
+impl FilePathList {
+  pub fn get_paths(&self) -> Vec<String> {
+    let mut out = Vec::with_capacity(self.count as usize);
+
+    for i in 0..self.count as usize {
+      let c_ptr = unsafe { *self.paths.add(i) };
+
+      if !c_ptr.is_null() {
+        if let Ok(s) = unsafe { CStr::from_ptr(c_ptr).to_str() } {
+          out.push(s.to_string());
+        }
+      }
+    }
+
+    return out;
+  }
 }
