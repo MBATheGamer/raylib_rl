@@ -1,6 +1,8 @@
 use std::ffi::{CStr, CString};
 
-use crate::{keyboard_key::KeyboardKey, prelude::ConfigFlags, vector2::Vector2};
+use crate::{
+  file_path_list::FilePathList, keyboard_key::KeyboardKey, prelude::ConfigFlags, vector2::Vector2,
+};
 
 pub struct Window;
 
@@ -175,6 +177,10 @@ impl Window {
 
   pub fn is_file_dropped(&self) -> bool {
     return unsafe { crate::ffi::IsFileDropped() };
+  }
+
+  pub fn load_dropped_files(&self) -> FilePathList {
+    return unsafe { crate::ffi::LoadDroppedFiles() };
   }
 }
 

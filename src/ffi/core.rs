@@ -4,6 +4,7 @@ use crate::{
   camera_mode::CameraMode,
   color::Color,
   config_flags::ConfigFlags,
+  file_path_list::FilePathList,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
@@ -166,7 +167,7 @@ unsafe extern "C" {
   // pub fn LoadDirectoryFilesEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> FilePathList;
   // pub fn UnloadDirectoryFiles(files: FilePathList);
   pub fn IsFileDropped() -> bool;
-  // pub fn LoadDroppedFiles() -> FilePathList;
+  pub fn LoadDroppedFiles() -> FilePathList;
   // pub fn UnloadDroppedFiles(files: FilePathList);
   // pub fn GetDirectoryFileCount(dir_path: *const i8) -> u32;
   // pub fn GetDirectoryFileCountEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> u32;
