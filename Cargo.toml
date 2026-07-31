@@ -111,3 +111,7 @@ path = "examples/core/monitor_detector.rs"
 [[example]]
 name = "27_drop_files"
 path = "examples/core/drop_files.rs"
+
+[[example]]
+name = "28_random_values"
+path = "examples/core/random_values.rs"
