@@ -118,7 +118,7 @@ unsafe extern "C" {
   // pub fn SetShaderValueV(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32, count: i32);
   // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
   // pub fn SetShaderValueTexture(shader: Shader, loc_index: i32, texture: Texture);
-  // pub fn UnloadShader(shader: Shader);
+  pub fn UnloadShader(shader: Shader);
 
   // Screen-space-related functions
   pub fn GetScreenToWorldRay(position: Vector2, camera: Camera3D) -> Ray;
