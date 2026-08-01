@@ -9,6 +9,7 @@ use crate::{
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
   render_texture::RenderTexture,
+  shader::Shader,
   trace_log_level::TraceLogLevel,
   vector3::Vector3,
   vr_device_info::VrDeviceInfo,
@@ -100,7 +101,7 @@ unsafe extern "C" {
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1
-  // pub fn LoadShader(vs_file_name: *const i8, fs_file_name: *const i8) -> Shader;
+  pub fn LoadShader(vs_file_name: *const i8, fs_file_name: *const i8) -> Shader;
   // pub fn LoadShaderFromMemory(vs_code: *const i8, fs_code: *const i8) -> Shader;
   // pub fn IsShaderValid(shader: Shader) -> bool;
   // pub fn GetShaderLocation(shader: Shader, uniform_name: *const i8) -> i32;
