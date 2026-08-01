@@ -115,3 +115,7 @@ path = "examples/core/drop_files.rs"
 [[example]]
 name = "28_random_values"
 path = "examples/core/random_values.rs"
+
+[[example]]
+name = "30_vr_simulator"
+path = "examples/core/vr_simulator.rs"
