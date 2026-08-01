@@ -33,6 +33,12 @@ impl Shader {
       )
     };
   }
+
+  pub fn shader_mode<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginShaderMode(self.clone()) };
+    fun();
+    unsafe { crate::ffi::EndShaderMode() };
+  }
 }
 
 impl Drop for Shader {

@@ -89,8 +89,8 @@ unsafe extern "C" {
   pub fn EndMode3D();
   pub fn BeginTextureMode(target: RenderTexture);
   pub fn EndTextureMode();
-  // pub fn BeginShaderMode(shader: Shader);
-  // pub fn EndShaderMode();
+  pub fn BeginShaderMode(shader: Shader);
+  pub fn EndShaderMode();
   // pub fn BeginBlendMode(mode: BlendMode);
   // pub fn EndBlendMode();
   // pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
