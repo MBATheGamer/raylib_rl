@@ -28,6 +28,7 @@ fn main() {
   println!("cargo:rustc-link-search=./lib");
 
   let target = std::env::var("TARGET").expect("TARGET environment variable not set.");
+  let mut platform = "DESKTOP";
 
   match target.as_str() {
     // arm64 architecture
@@ -46,7 +47,10 @@ fn main() {
     "x86_64-pc-windows-msvc" => windows_msvc_target("raylib_w64"),
     "x86_64-unknown-linux-gnu" => linux_target("raylib_x64"),
 
-    "wasm32-unknown-unknown" => println!("cargo:rustc-link-lib=static=raylib_wasm"),
+    "wasm32-unknown-unknown" => {
+      println!("cargo:rustc-link-lib=static=raylib_wasm");
+      platform = "WEB";
+    }
 
     _ => panic!("cargo:error=Unsupported target architecture"),
   }
@@ -56,4 +60,6 @@ fn main() {
   if let Ok(profile) = profile {
     println!("cargo:rustc-env=PROFILE={}", profile);
   }
+
+  println!("cargo:rustc-env=PLATFORM={}", platform);
 }
