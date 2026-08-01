@@ -30,6 +30,7 @@ mod texture;
 mod touch;
 mod triangle;
 mod utils;
+mod vr_device_info;
 mod window;
 
 mod vector2;
