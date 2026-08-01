@@ -33,6 +33,7 @@ mod utils;
 mod vr_device_info;
 mod window;
 
+mod matrix;
 mod vector2;
 mod vector3;
 

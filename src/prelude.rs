@@ -27,6 +27,7 @@ pub use crate::utils::Utils;
 pub use crate::vr_device_info::VrDeviceInfo;
 pub use crate::window::Window;
 
+pub use crate::matrix::Matrix;
 pub use crate::vector2::Vector2;
 pub use crate::vector3::Vector3;
 
