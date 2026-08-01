@@ -11,6 +11,8 @@ use crate::{
   render_texture::RenderTexture,
   trace_log_level::TraceLogLevel,
   vector3::Vector3,
+  vr_device_info::VrDeviceInfo,
+  vr_stereo_config::VrStereoConfig,
 };
 
 unsafe extern "C" {
@@ -93,7 +95,7 @@ unsafe extern "C" {
   // pub fn EndVrStereoMode();
 
   // VR stereo config functions for VR simulator
-  // pub fn LoadVrStereoConfig(device: VrDeviceInfo) -> VrStereoConfig;
+  pub fn LoadVrStereoConfig(device: VrDeviceInfo) -> VrStereoConfig;
   // pub fn UnloadVrStereoConfig(config: VrStereoConfig);
 
   // Shader management functions

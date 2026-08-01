@@ -1,4 +1,4 @@
-use crate::matrix::Matrix;
+use crate::{matrix::Matrix, vr_device_info::VrDeviceInfo};
 
 #[repr(C)]
 pub struct VrStereoConfig {
@@ -10,4 +10,10 @@ pub struct VrStereoConfig {
   pub right_screen_center: [f32; 2],
   pub scale: [f32; 2],
   pub scale_in: [f32; 2],
+}
+
+impl VrStereoConfig {
+  pub fn load(device: VrDeviceInfo) -> VrStereoConfig {
+    return unsafe { super::ffi::LoadVrStereoConfig(device) };
+  }
 }
