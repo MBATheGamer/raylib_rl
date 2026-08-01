@@ -1,3 +1,5 @@
+use std::ffi::c_void;
+
 use crate::{
   camera_2d::Camera2D,
   camera_3d::Camera3D,
@@ -10,6 +12,7 @@ use crate::{
   ray::Ray,
   render_texture::RenderTexture,
   shader::Shader,
+  shader_uniform_data_type::ShaderUniformDataType,
   trace_log_level::TraceLogLevel,
   vector3::Vector3,
   vr_device_info::VrDeviceInfo,
@@ -106,7 +109,12 @@ unsafe extern "C" {
   // pub fn IsShaderValid(shader: Shader) -> bool;
   pub fn GetShaderLocation(shader: Shader, uniform_name: *const i8) -> i32;
   // pub fn GetShaderLocationAttrib(shader: Shader, attrib_name: *const i8) -> i32;
-  // pub fn SetShaderValue(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32);
+  pub fn SetShaderValue(
+    shader: Shader,
+    loc_index: i32,
+    value: *const c_void,
+    uniform_type: ShaderUniformDataType,
+  );
   // pub fn SetShaderValueV(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32, count: i32);
   // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
   // pub fn SetShaderValueTexture(shader: Shader, loc_index: i32, texture: Texture);

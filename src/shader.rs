@@ -1,4 +1,6 @@
-use std::ffi::CString;
+use std::{ffi::CString, os::raw::c_void};
+
+use crate::shader_uniform_data_type::ShaderUniformDataType;
 
 #[repr(C)]
 #[derive(Clone)]
@@ -19,5 +21,16 @@ impl Shader {
     let uniform_name = CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
 
     return unsafe { crate::ffi::GetShaderLocation(self.clone(), uniform_name.as_ptr()) };
+  }
+
+  pub fn set_value(&self, loc_index: i32, value: &[f32], uniform_type: ShaderUniformDataType) {
+    return unsafe {
+      crate::ffi::SetShaderValue(
+        self.clone(),
+        loc_index,
+        value.as_ptr() as *const c_void,
+        uniform_type,
+      )
+    };
   }
 }
