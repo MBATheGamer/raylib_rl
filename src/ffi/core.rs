@@ -9,6 +9,7 @@ use crate::{
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
   render_texture::RenderTexture,
+  trace_log_level::TraceLogLevel,
   vector3::Vector3,
 };
 
@@ -139,6 +140,11 @@ unsafe extern "C" {
   // pub fn TakeScreenshot(file_name: *const i8);
   pub fn SetConfigFlags(flags: u32);
   // pub fn OpenURL(url: *const i8);
+
+  // Loggin system function
+  pub fn SetTraceLogLevel(log_level: TraceLogLevel);
+  // pub fn TraceLog(log_level: TraceLogLevel, text: *const i8, ...);
+  // pub fn SetTraceLogCallback(callback: extern "C" fn(log_level: TraceLogLevel, text: *const i8, ...));
 
   // File system functions
   // pub fn FileRename(file_name: *const i8, file_rename: *const i8) -> i32;

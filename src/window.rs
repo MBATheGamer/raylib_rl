@@ -1,7 +1,8 @@
 use std::ffi::{CStr, CString};
 
 use crate::{
-  file_path_list::FilePathList, keyboard_key::KeyboardKey, prelude::ConfigFlags, vector2::Vector2,
+  file_path_list::FilePathList, keyboard_key::KeyboardKey, prelude::ConfigFlags,
+  trace_log_level::TraceLogLevel, vector2::Vector2,
 };
 
 pub struct Window;
@@ -10,7 +11,12 @@ impl Window {
   pub fn new(width: i32, height: i32, title: &str) -> Window {
     let title = CString::new(title).expect("You must add title to your application");
 
+    let profile = env!("PROFILE");
+
     unsafe {
+      if profile == "release" {
+        crate::ffi::SetTraceLogLevel(TraceLogLevel::None);
+      }
       crate::ffi::InitWindow(width, height, title.as_ptr());
     };
 
