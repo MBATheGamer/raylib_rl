@@ -24,6 +24,7 @@ mod ray_collision;
 mod rectangle;
 mod render_texture;
 mod ring;
+mod shader;
 mod sphere;
 mod text;
 mod texture;
