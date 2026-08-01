@@ -95,8 +95,8 @@ unsafe extern "C" {
   // pub fn EndBlendMode();
   // pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
   // pub fn EndScissorMode();
-  // pub fn BeginVrStereoMode(config: VrStereoConfig);
-  // pub fn EndVrStereoMode();
+  pub fn BeginVrStereoMode(config: VrStereoConfig);
+  pub fn EndVrStereoMode();
 
   // VR stereo config functions for VR simulator
   pub fn LoadVrStereoConfig(device: VrDeviceInfo) -> VrStereoConfig;

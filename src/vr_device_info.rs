@@ -1,4 +1,5 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct VrDeviceInfo {
   pub h_resolution: i32,
   pub v_resolution: i32,

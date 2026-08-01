@@ -17,6 +17,12 @@ impl VrStereoConfig {
   pub fn load(device: VrDeviceInfo) -> VrStereoConfig {
     return unsafe { crate::ffi::LoadVrStereoConfig(device) };
   }
+
+  pub fn vr_mode<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginVrStereoMode(self.clone()) };
+    fun();
+    unsafe { crate::ffi::EndVrStereoMode() };
+  }
 }
 
 impl Drop for VrStereoConfig {
