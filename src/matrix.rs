@@ -1,4 +1,5 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct Matrix {
   pub m0: f32,
   pub m4: f32,

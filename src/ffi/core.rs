@@ -96,7 +96,7 @@ unsafe extern "C" {
 
   // VR stereo config functions for VR simulator
   pub fn LoadVrStereoConfig(device: VrDeviceInfo) -> VrStereoConfig;
-  // pub fn UnloadVrStereoConfig(config: VrStereoConfig);
+  pub fn UnloadVrStereoConfig(config: VrStereoConfig);
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1

@@ -1,6 +1,7 @@
 use crate::{matrix::Matrix, vr_device_info::VrDeviceInfo};
 
 #[repr(C)]
+#[derive(Clone)]
 pub struct VrStereoConfig {
   pub projection: [Matrix; 2],
   pub view_offset: [Matrix; 2],
@@ -14,6 +15,12 @@ pub struct VrStereoConfig {
 
 impl VrStereoConfig {
   pub fn load(device: VrDeviceInfo) -> VrStereoConfig {
-    return unsafe { super::ffi::LoadVrStereoConfig(device) };
+    return unsafe { crate::ffi::LoadVrStereoConfig(device) };
+  }
+}
+
+impl Drop for VrStereoConfig {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadVrStereoConfig(self.clone()) };
   }
 }
