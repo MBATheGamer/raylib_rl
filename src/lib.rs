@@ -31,6 +31,7 @@ mod touch;
 mod triangle;
 mod utils;
 mod vr_device_info;
+mod vr_stereo_config;
 mod window;
 
 mod matrix;
