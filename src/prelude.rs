@@ -18,6 +18,7 @@ pub use crate::ray_collision::RayCollision;
 pub use crate::rectangle::Rectangle;
 pub use crate::render_texture::RenderTexture;
 pub use crate::ring::Ring;
+pub use crate::scissor::Scissor;
 pub use crate::shader::Shader;
 pub use crate::sphere::Sphere;
 pub use crate::text::Text;
