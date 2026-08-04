@@ -93,8 +93,8 @@ unsafe extern "C" {
   pub fn EndShaderMode();
   // pub fn BeginBlendMode(mode: BlendMode);
   // pub fn EndBlendMode();
-  // pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
-  // pub fn EndScissorMode();
+  pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
+  pub fn EndScissorMode();
   pub fn BeginVrStereoMode(config: VrStereoConfig);
   pub fn EndVrStereoMode();
 

@@ -14,4 +14,10 @@ impl Scissor {
       height,
     }
   }
+
+  pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginScissorMode(self.x, self.y, self.width, self.height) };
+    fun();
+    unsafe { crate::ffi::EndScissorMode() };
+  }
 }
