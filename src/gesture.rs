@@ -63,4 +63,8 @@ impl Gesture {
   pub fn get_pinch_angle() -> f32 {
     return unsafe { crate::ffi::GetGesturePinchAngle() };
   }
+
+  pub fn is_detected(&self) -> bool {
+    unsafe { crate::ffi::IsGestureDetected(*self) }
+  }
 }

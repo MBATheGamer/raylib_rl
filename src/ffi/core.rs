@@ -7,6 +7,7 @@ use crate::{
   color::Color,
   config_flags::ConfigFlags,
   file_path_list::FilePathList,
+  gesture::Gesture,
   mouse_button::MouseButton,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
@@ -258,7 +259,7 @@ unsafe extern "C" {
 
   // Gestures and Touch Handling Functions
   // pub fn SetGesturesEnabled(flags: u32);
-  // pub fn IsGestureDetected(gesture: u32) -> bool;
+  pub fn IsGestureDetected(gesture: Gesture) -> bool;
   pub fn GetGestureDetected() -> i32;
   // pub fn GetGestureHoldDuration() -> f32;
   // pub fn GetGestureDragVector() -> Vector2;
