@@ -11,6 +11,7 @@ pub const RED: Color = Color::new(230, 41, 55, 255);
 pub const MAROON: Color = Color::new(190, 33, 55, 255);
 pub const GREEN: Color = Color::new(0, 228, 48, 255);
 pub const LIME: Color = Color::new(0, 158, 47, 255);
+pub const DARKGREEN: Color = Color::new(0, 117, 44, 255);
 pub const SKYBLUE: Color = Color::new(102, 191, 255, 255);
 pub const BLUE: Color = Color::new(0, 121, 241, 255);
 pub const DARKBLUE: Color = Color::new(0, 82, 172, 255);
