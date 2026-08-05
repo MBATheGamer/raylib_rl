@@ -123,3 +123,7 @@ path = "examples/core/vr_simulator.rs"
 [[example]]
 name = "31_scissor_test"
 path = "examples/core/scissor_test.rs"
+
+[[example]]
+name = "32_basic_screen_manager"
+path = "examples/core/basic_screen_manager.rs"
