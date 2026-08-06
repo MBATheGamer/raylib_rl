@@ -139,7 +139,7 @@ unsafe extern "C" {
 
   // Custom frame control functions
   // pub fn SwapScreenBuffer();
-  // pub fn PollInputEvents();
+  pub fn PollInputEvents();
   // pub fn WaitTime(seconds: f32);
 
   // Random values generation functions

@@ -192,6 +192,10 @@ impl Window {
   pub fn get_time(&self) -> f64 {
     unsafe { crate::ffi::GetTime() }
   }
+
+  pub fn poll_input_events(&self) {
+    unsafe { crate::ffi::PollInputEvents() }
+  }
 }
 
 impl Drop for Window {
