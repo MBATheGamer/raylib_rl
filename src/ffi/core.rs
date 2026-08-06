@@ -134,7 +134,7 @@ unsafe extern "C" {
   // Timing-related functions
   pub fn SetTargetFPS(fps: i32);
   pub fn GetFrameTime() -> f32;
-  // pub fn GetTime() -> f64;
+  pub fn GetTime() -> f64;
   pub fn GetFPS() -> i32;
 
   // Custom frame control functions

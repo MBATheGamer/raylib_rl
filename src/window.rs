@@ -188,6 +188,10 @@ impl Window {
   pub fn load_dropped_files(&self) -> FilePathList {
     return unsafe { crate::ffi::LoadDroppedFiles() };
   }
+
+  pub fn get_time(&self) -> f64 {
+    unsafe { crate::ffi::GetTime() }
+  }
 }
 
 impl Drop for Window {
