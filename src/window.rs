@@ -196,6 +196,10 @@ impl Window {
   pub fn poll_input_events(&self) {
     unsafe { crate::ffi::PollInputEvents() }
   }
+
+  pub fn swap_screen_buffer(&self) {
+    unsafe { crate::ffi::SwapScreenBuffer() }
+  }
 }
 
 impl Drop for Window {

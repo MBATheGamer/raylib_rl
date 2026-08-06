@@ -138,7 +138,7 @@ unsafe extern "C" {
   pub fn GetFPS() -> i32;
 
   // Custom frame control functions
-  // pub fn SwapScreenBuffer();
+  pub fn SwapScreenBuffer();
   pub fn PollInputEvents();
   // pub fn WaitTime(seconds: f32);
 
