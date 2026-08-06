@@ -127,3 +127,7 @@ path = "examples/core/scissor_test.rs"
 [[example]]
 name = "32_basic_screen_manager"
 path = "examples/core/basic_screen_manager.rs"
+
+[[example]]
+name = "33_custom_frame_control"
+path = "examples/core/custom_frame_control.rs"
