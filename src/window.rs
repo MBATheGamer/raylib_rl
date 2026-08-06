@@ -200,6 +200,10 @@ impl Window {
   pub fn swap_screen_buffer(&self) {
     unsafe { crate::ffi::SwapScreenBuffer() }
   }
+
+  pub fn wait_time(&self, seconds: f32) {
+    unsafe { crate::ffi::WaitTime(seconds) }
+  }
 }
 
 impl Drop for Window {
