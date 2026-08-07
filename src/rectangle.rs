@@ -25,13 +25,7 @@ impl Rectangle {
 
   pub fn draw(&self, color: Color) {
     unsafe {
-      crate::ffi::DrawRectangle(
-        self.x as i32,
-        self.y as i32,
-        self.width as i32,
-        self.height as i32,
-        color,
-      );
+      crate::ffi::DrawRectangleRec(*self, color);
     };
   }
 
@@ -55,5 +49,9 @@ impl Rectangle {
 
   pub fn draw_rounded(&self, roundness: f32, segments: i32, color: Color) {
     unsafe { crate::ffi::DrawRectangleRounded(*self, roundness, segments, color) };
+  }
+
+  pub fn draw_pro(&self, origin: Vector2, rotation: f32, color: Color) {
+    unsafe { crate::ffi::DrawRectanglePro(*self, origin, rotation, color) }
   }
 }

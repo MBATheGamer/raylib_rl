@@ -35,10 +35,10 @@ unsafe extern "C" {
     color: Color,
   );
   // pub fn DrawRingLines(center: Vector2<f32>, inner_radius: f32, outer_radius: f32, start_angle: f32, end_angle: f32, segments: i32, color: Color);
-  pub fn DrawRectangle(pos_x: i32, pos_y: i32, width: i32, height: i32, color: Color);
+  // pub fn DrawRectangle(pos_x: i32, pos_y: i32, width: i32, height: i32, color: Color);
   // pub fn DrawRectangleV(position: Vector2<f32>, size: Vector2<f32>, color: Color);
-  // pub fn DrawRectangleRec(rec: Rectangle, color: Color);
-  // pub fn DrawRectanglePro(rec: Rectangle, origin: Vector2<f32>, rotation: f32, color: Color);
+  pub fn DrawRectangleRec(rec: Rectangle, color: Color);
+  pub fn DrawRectanglePro(rec: Rectangle, origin: Vector2, rotation: f32, color: Color);
   // pub fn DrawRectangleGradientV(pos_x: i32, pos_y: i32, width: i32, height: i32, top: Color, bottom: Color);
   // pub fn DrawRectangleGradientH(pos_x: i32, pos_y: i32, width: i32, height: i32, left: Color, right: Color);
   // pub fn DrawRectangleGradientEx(rec: Rectangle, top_left: Color, bottom_left: Color, bottom_right: Color, top_right: Color);
