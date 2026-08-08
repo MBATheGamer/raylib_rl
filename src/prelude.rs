@@ -13,6 +13,7 @@ pub use crate::grid::Grid;
 pub use crate::line::Line;
 pub use crate::mouse::Mouse;
 pub use crate::plane::Plane;
+pub use crate::random::Random;
 pub use crate::ray::Ray;
 pub use crate::ray_collision::RayCollision;
 pub use crate::rectangle::Rectangle;

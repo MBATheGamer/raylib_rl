@@ -19,6 +19,7 @@ mod image;
 mod line;
 mod mouse;
 mod plane;
+mod random;
 mod ray;
 mod ray_collision;
 mod rectangle;
