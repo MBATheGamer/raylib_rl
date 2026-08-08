@@ -16,6 +16,12 @@ impl Random {
   }
 }
 
+impl Drop for Random {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadRandomSequence(self.sequence) }
+  }
+}
+
 impl Index<usize> for Random {
   type Output = i32;
 
