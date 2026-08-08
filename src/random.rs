@@ -15,3 +15,11 @@ impl Random {
     return Self { sequence: seq };
   }
 }
+
+impl Index<usize> for Random {
+  type Output = i32;
+
+  fn index(&self, index: usize) -> &i32 {
+    return unsafe { &*self.sequence.add(index) };
+  }
+}
