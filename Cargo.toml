@@ -135,3 +135,7 @@ path = "examples/core/custom_frame_control.rs"
 [[example]]
 name = "34_smooth_pixelperfect"
 path = "examples/core/smooth_pixelperfect.rs"
+
+[[example]]
+name = "35_random_sequence"
+path = "examples/core/random_sequence.rs"
