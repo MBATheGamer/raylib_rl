@@ -23,9 +23,9 @@ fn main() {
 
   for _ in 0..10 {
     colors.push(Color::new(
-      Utils::get_random_value(100, 250) as u8,
-      Utils::get_random_value(50, 150) as u8,
-      Utils::get_random_value(10, 100) as u8,
+      Random::get_value(100, 250) as u8,
+      Random::get_value(50, 150) as u8,
+      Random::get_value(10, 100) as u8,
       255,
     ));
   }
@@ -39,9 +39,9 @@ fn main() {
     if KeyboardKey::Space.is_pressed() {
       for i in 0..10 {
         colors[i] = Color::new(
-          Utils::get_random_value(100, 250) as u8,
-          Utils::get_random_value(50, 150) as u8,
-          Utils::get_random_value(10, 100) as u8,
+          Random::get_value(100, 250) as u8,
+          Random::get_value(50, 150) as u8,
+          Random::get_value(10, 100) as u8,
           255,
         );
       }
