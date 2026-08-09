@@ -3,7 +3,7 @@ use std::{ffi::CString, ops::Index};
 use crate::automation_event::AutomationEvent;
 
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub struct AutomationEventList {
   pub capacity: u32,
   pub count: u32,
@@ -20,7 +20,7 @@ impl AutomationEventList {
   pub fn export(&self, file_name: &str) -> bool {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
-    unsafe { crate::ffi::ExportAutomationEventList(*self, file_name.as_ptr()) }
+    unsafe { crate::ffi::ExportAutomationEventList(self.clone(), file_name.as_ptr()) }
   }
 
   pub fn set(&mut self) {
@@ -33,5 +33,11 @@ impl Index<usize> for AutomationEventList {
 
   fn index(&self, index: usize) -> &AutomationEvent {
     unsafe { &*self.events.add(index) }
+  }
+}
+
+impl Drop for AutomationEventList {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadAutomationEventList(self.clone()) }
   }
 }
