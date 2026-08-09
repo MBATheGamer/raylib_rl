@@ -4,6 +4,8 @@ mod ffi;
 
 mod rl;
 
+mod file_extension;
+
 mod automation_event;
 mod automation_event_list;
 mod bounding_box;

@@ -168,7 +168,7 @@ unsafe extern "C" {
   // pub fn FileTextFindIndex(file_name: *const i8, search: *const i8) -> i32;
   // pub fn FileExists(file_name: *const i8) -> bool;
   // pub fn DirectoryExists(dir_path: *const i8) -> bool;
-  // pub fn IsFileExtension(file_name: *const i8, ext: *const i8) -> bool;
+  pub fn IsFileExtension(file_name: *const i8, ext: *const i8) -> bool;
   // pub fn GetFileLength(file_name: *const i8) -> i32;
   // pub fn GetFileModTime(file_name: *const i8) -> i64;
   // pub fn GetFileExtension(file_name: *const i8) -> *const i8;
@@ -205,7 +205,7 @@ unsafe extern "C" {
   pub fn LoadAutomationEventList(file_name: *const i8) -> AutomationEventList;
   // pub fn UnloadAutomationEventList(list: AutomationEventList);
   // pub fn ExportAutomationEventList(list: AutomationEventList, file_name: *const i8) -> bool;
-  // pub fn SetAutomationEventList(list: *mut AutomationEventList);
+  pub fn SetAutomationEventList(list: *mut AutomationEventList);
   // pub fn SetAutomationEventBaseFrame(frame: i32);
   // pub fn StartAutomationEventRecording();
   // pub fn StopAutomationEventRecording();
