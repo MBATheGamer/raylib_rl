@@ -17,6 +17,12 @@ impl AutomationEventList {
     unsafe { crate::ffi::LoadAutomationEventList(file_name.as_ptr()) }
   }
 
+  pub fn export(&self, file_name: &str) -> bool {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    unsafe { crate::ffi::ExportAutomationEventList(*self, file_name.as_ptr()) }
+  }
+
   pub fn set(&mut self) {
     unsafe { crate::ffi::SetAutomationEventList(self) }
   }
