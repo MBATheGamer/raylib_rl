@@ -207,7 +207,7 @@ unsafe extern "C" {
   // pub fn UnloadAutomationEventList(list: AutomationEventList);
   // pub fn ExportAutomationEventList(list: AutomationEventList, file_name: *const i8) -> bool;
   pub fn SetAutomationEventList(list: *mut AutomationEventList);
-  // pub fn SetAutomationEventBaseFrame(frame: i32);
+  pub fn SetAutomationEventBaseFrame(frame: i32);
   // pub fn StartAutomationEventRecording();
   // pub fn StopAutomationEventRecording();
   pub fn PlayAutomationEvent(event: AutomationEvent);

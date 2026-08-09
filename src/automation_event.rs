@@ -7,6 +7,10 @@ pub struct AutomationEvent {
 }
 
 impl AutomationEvent {
+  pub fn set_base_frame(frame: i32) {
+    unsafe { crate::ffi::SetAutomationEventBaseFrame(frame) }
+  }
+
   pub fn play(&self) {
     unsafe { crate::ffi::PlayAutomationEvent(*self) }
   }
