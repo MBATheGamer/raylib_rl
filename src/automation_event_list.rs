@@ -16,6 +16,10 @@ impl AutomationEventList {
 
     unsafe { crate::ffi::LoadAutomationEventList(file_name.as_ptr()) }
   }
+
+  pub fn set(&mut self) {
+    unsafe { crate::ffi::SetAutomationEventList(self) }
+  }
 }
 
 impl Index<usize> for AutomationEventList {
