@@ -1,4 +1,4 @@
-use std::ffi::CStr;
+use std::{ffi::CStr, ops::Index};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -26,6 +26,20 @@ impl FilePathList {
     }
 
     return out;
+  }
+}
+
+impl Index<usize> for FilePathList {
+  type Output = str;
+
+  fn index(&self, index: usize) -> &str {
+    let c_ptr = unsafe { *self.paths.add(index) };
+
+    unsafe {
+      CStr::from_ptr(c_ptr)
+        .to_str()
+        .expect("[ERROR] Expecting a valid path")
+    }
   }
 }
 
