@@ -1,6 +1,7 @@
 use std::ffi::c_void;
 
 use crate::{
+  automation_event_list::AutomationEventList,
   camera_2d::Camera2D,
   camera_3d::Camera3D,
   camera_mode::CameraMode,
@@ -201,7 +202,7 @@ unsafe extern "C" {
   // pub fn ComputeSHA256(data: *mut u8, data_size: i32) -> *mut u32;
 
   // Automation events functionality
-  // pub fn LoadAutomationEventList(file_name: *const i8) -> AutomationEventList;
+  pub fn LoadAutomationEventList(file_name: *const i8) -> AutomationEventList;
   // pub fn UnloadAutomationEventList(list: AutomationEventList);
   // pub fn ExportAutomationEventList(list: AutomationEventList, file_name: *const i8) -> bool;
   // pub fn SetAutomationEventList(list: *mut AutomationEventList);
