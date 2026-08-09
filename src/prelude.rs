@@ -1,6 +1,7 @@
 pub use crate::rl::Rl;
 
 pub use crate::automation_event::AutomationEvent;
+pub use crate::automation_event_list::AutomationEventList;
 pub use crate::bounding_box::BoundingBox;
 pub use crate::camera_2d::Camera2D;
 pub use crate::camera_3d::Camera3D;

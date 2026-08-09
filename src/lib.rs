@@ -5,6 +5,7 @@ mod ffi;
 mod rl;
 
 mod automation_event;
+mod automation_event_list;
 mod bounding_box;
 mod camera_2d;
 mod camera_3d;
