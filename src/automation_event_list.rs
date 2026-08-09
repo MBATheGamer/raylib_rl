@@ -17,3 +17,11 @@ impl AutomationEventList {
     unsafe { crate::ffi::LoadAutomationEventList(file_name.as_ptr()) }
   }
 }
+
+impl Index<usize> for AutomationEventList {
+  type Output = AutomationEvent;
+
+  fn index(&self, index: usize) -> &AutomationEvent {
+    unsafe { &*self.events.add(index) }
+  }
+}
