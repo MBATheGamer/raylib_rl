@@ -1,6 +1,7 @@
 use std::ffi::c_void;
 
 use crate::{
+  automation_event::AutomationEvent,
   automation_event_list::AutomationEventList,
   camera_2d::Camera2D,
   camera_3d::Camera3D,
@@ -209,7 +210,7 @@ unsafe extern "C" {
   // pub fn SetAutomationEventBaseFrame(frame: i32);
   // pub fn StartAutomationEventRecording();
   // pub fn StopAutomationEventRecording();
-  // pub fn PlayAutomationEvent(event: AutomationEvent);
+  pub fn PlayAutomationEvent(event: AutomationEvent);
 
   // Input-related functions: keyboard
   pub fn IsKeyPressed(key: KeyboardKey) -> bool;
