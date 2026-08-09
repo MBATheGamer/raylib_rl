@@ -11,6 +11,10 @@ impl AutomationEvent {
     unsafe { crate::ffi::SetAutomationEventBaseFrame(frame) }
   }
 
+  pub fn start_recording() {
+    unsafe { crate::ffi::StartAutomationEventRecording() }
+  }
+
   pub fn play(&self) {
     unsafe { crate::ffi::PlayAutomationEvent(*self) }
   }
