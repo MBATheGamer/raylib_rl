@@ -212,6 +212,10 @@ impl Window {
   pub fn get_render_width(&self) -> i32 {
     unsafe { crate::ffi::GetRenderWidth() }
   }
+
+  pub fn get_render_height(&self) -> i32 {
+    unsafe { crate::ffi::GetRenderHeight() }
+  }
 }
 
 impl Drop for Window {
