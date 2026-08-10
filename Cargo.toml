@@ -143,3 +143,7 @@ path = "examples/core/random_sequence.rs"
 [[example]]
 name = "36_automation_events"
 path = "examples/core/automation_events.rs"
+
+[[example]]
+name = "37_high_dpi"
+path = "examples/core/high_dpi.rs"
