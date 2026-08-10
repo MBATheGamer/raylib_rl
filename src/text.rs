@@ -22,6 +22,12 @@ impl Text {
     return unsafe { crate::ffi::MeasureText(self.content.as_ptr(), self.font_size) };
   }
 
+  pub fn measure_ex(&self, font: Font, spacing: f32) -> Vector2 {
+    unsafe {
+      crate::ffi::MeasureTextEx(font, self.content.as_ptr(), self.font_size as f32, spacing)
+    }
+  }
+
   pub fn draw_fps(pos_x: i32, pos_y: i32) {
     unsafe { crate::ffi::DrawFPS(pos_x, pos_y) };
   }
