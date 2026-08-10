@@ -208,6 +208,10 @@ impl Window {
   pub fn get_scale_dpi(&self) -> Vector2 {
     unsafe { crate::ffi::GetWindowScaleDPI() }
   }
+
+  pub fn get_render_width(&self) -> i32 {
+    unsafe { crate::ffi::GetRenderWidth() }
+  }
 }
 
 impl Drop for Window {
