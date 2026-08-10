@@ -83,7 +83,7 @@ fn main() {
         current_monitor_index = 0;
       }
 
-      window.set_window_monitor(current_monitor_index);
+      window.set_monitor(current_monitor_index);
     } else {
       current_monitor_index = window.get_current_monitor();
     }

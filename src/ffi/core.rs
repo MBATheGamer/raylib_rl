@@ -66,7 +66,7 @@ unsafe extern "C" {
   pub fn GetMonitorPhysicalHeight(monitor: i32) -> i32;
   pub fn GetMonitorRefreshRate(monitor: i32) -> i32;
   pub fn GetWindowPosition() -> Vector2;
-  // pub fn GetWindowScaleDPI() -> Vector2;
+  pub fn GetWindowScaleDPI() -> Vector2;
   pub fn GetMonitorName(monitor: i32) -> *const i8;
   // pub fn SetClipboardText(text: *const i8);
   // pub fn GetClipboardText() -> *const i8;

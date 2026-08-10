@@ -173,7 +173,7 @@ impl Window {
     return unsafe { crate::ffi::GetMonitorRefreshRate(monitor) };
   }
 
-  pub fn set_window_monitor(&self, monitor: i32) {
+  pub fn set_monitor(&self, monitor: i32) {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
   }
 
@@ -203,6 +203,10 @@ impl Window {
 
   pub fn wait_time(&self, seconds: f32) {
     unsafe { crate::ffi::WaitTime(seconds) }
+  }
+
+  pub fn get_scale_dpi(&self) -> Vector2 {
+    unsafe { crate::ffi::GetWindowScaleDPI() }
   }
 }
 
