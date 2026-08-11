@@ -147,3 +147,7 @@ path = "examples/core/automation_events.rs"
 [[example]]
 name = "37_high_dpi"
 path = "examples/core/high_dpi.rs"
+
+[[example]]
+name = "38_render_texture"
+path = "examples/core/render_texture.rs"
