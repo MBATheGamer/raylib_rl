@@ -151,3 +151,7 @@ path = "examples/core/high_dpi.rs"
 [[example]]
 name = "38_render_texture"
 path = "examples/core/render_texture.rs"
+
+[[example]]
+name = "39_undo_redo"
+path = "examples/core/undo_redo.rs"
