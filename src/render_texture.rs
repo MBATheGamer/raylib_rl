@@ -1,11 +1,13 @@
+use std::mem::ManuallyDrop;
+
 use crate::texture::Texture;
 
 #[repr(C)]
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub struct RenderTexture {
   id: u32,
-  pub texture: Texture,
-  pub depth: Texture,
+  pub texture: ManuallyDrop<Texture>,
+  pub depth: ManuallyDrop<Texture>,
 }
 
 impl RenderTexture {

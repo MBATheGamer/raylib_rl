@@ -3,7 +3,7 @@ use std::ffi::CString;
 use crate::{color::Color, rectangle::Rectangle, texture_filter::TextureFilter, vector2::Vector2};
 
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Default)]
 pub struct Texture {
   id: u32,
   pub width: i32,
@@ -20,15 +20,15 @@ impl Texture {
   }
 
   pub fn set_filter(&self, filter: TextureFilter) {
-    unsafe { crate::ffi::SetTextureFilter(*self, filter) }
+    unsafe { crate::ffi::SetTextureFilter(self.clone(), filter) }
   }
 
   pub fn draw(&self, x: i32, y: i32, tint: Color) {
-    unsafe { crate::ffi::DrawTexture(*self, x, y, tint) };
+    unsafe { crate::ffi::DrawTexture(self.clone(), x, y, tint) };
   }
 
   pub fn draw_rec(&self, source: Rectangle, position: Vector2, tint: Color) {
-    unsafe { crate::ffi::DrawTextureRec(*self, source, position, tint) };
+    unsafe { crate::ffi::DrawTextureRec(self.clone(), source, position, tint) };
   }
 
   pub fn draw_pro(
@@ -39,6 +39,12 @@ impl Texture {
     rotation: f32,
     tint: Color,
   ) {
-    unsafe { crate::ffi::DrawTexturePro(*self, source, dest, origin, rotation, tint) };
+    unsafe { crate::ffi::DrawTexturePro(self.clone(), source, dest, origin, rotation, tint) };
+  }
+}
+
+impl Drop for Texture {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadTexture(self.clone()) };
   }
 }

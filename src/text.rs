@@ -39,7 +39,7 @@ impl Text {
   pub fn draw_ex(&self, font: &Font, position: Vector2, spacing: f32, color: Color) {
     unsafe {
       crate::ffi::DrawTextEx(
-        *font,
+        font.clone(),
         self.content.as_ptr(),
         position,
         self.font_size as f32,
@@ -60,7 +60,7 @@ impl Text {
   ) {
     unsafe {
       crate::ffi::DrawTextPro(
-        *font,
+        font.clone(),
         self.content.as_ptr(),
         position,
         origin,

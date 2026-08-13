@@ -144,9 +144,8 @@ fn main() {
 
 fn draw_text_center(text: &str, x: i32, y: i32, font_size: i32, color: Color) {
   let text = Text::new(text, font_size);
-  let font = Font::default();
-  let size = text.measure_ex(font, 3.0);
+  let size = text.measure_ex(Font::default(), 3.0);
   let pos = Vector2::new(x as f32 - size.x / 2.0, y as f32 - size.y / 2.0);
 
-  text.draw_ex(&font, pos, 3.0, color);
+  text.draw_ex(&Font::default(), pos, 3.0, color);
 }

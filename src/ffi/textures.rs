@@ -97,7 +97,7 @@ unsafe extern "C" {
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
   pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
   // pub fn IsTextureValid(texture: Texture) -> bool;
-  // pub fn UnloadTexture(texture: Texture);
+  pub fn UnloadTexture(texture: Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
   pub fn UnloadRenderTexture(target: RenderTexture);
   // pub fn UpdateTexture(texture: Texture, pixels: *const c_void);
