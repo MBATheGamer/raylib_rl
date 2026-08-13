@@ -155,3 +155,7 @@ path = "examples/core/render_texture.rs"
 [[example]]
 name = "39_undo_redo"
 path = "examples/core/undo_redo.rs"
+
+[[example]]
+name = "40_viewport_scaling"
+path = "examples/core/viewport_scaling.rs"
