@@ -216,6 +216,10 @@ impl Window {
   pub fn get_render_height(&self) -> i32 {
     unsafe { crate::ffi::GetRenderHeight() }
   }
+
+  pub fn is_resized(&self) -> bool {
+    unsafe { crate::ffi::IsWindowResized() }
+  }
 }
 
 impl Drop for Window {

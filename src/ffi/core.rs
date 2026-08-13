@@ -33,7 +33,7 @@ unsafe extern "C" {
   // pub fn IsWindowMinimized() -> bool;
   // pub fn IsWindowMaximized() -> bool;
   // pub fn IsWindowFocused() -> bool;
-  // pub fn IsWindowResized() -> bool;
+  pub fn IsWindowResized() -> bool;
   pub fn IsWindowState(flag: ConfigFlags) -> bool;
   pub fn SetWindowState(flags: ConfigFlags);
   pub fn ClearWindowState(flags: ConfigFlags);
