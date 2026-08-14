@@ -159,3 +159,7 @@ path = "examples/core/undo_redo.rs"
 [[example]]
 name = "40_viewport_scaling"
 path = "examples/core/viewport_scaling.rs"
+
+[[example]]
+name = "41_input_actions"
+path = "examples/core/input_actions.rs"
