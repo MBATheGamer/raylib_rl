@@ -226,7 +226,7 @@ unsafe extern "C" {
   // Input-related functions: gamepads
   pub fn IsGamepadAvailable(gamepad: i32) -> bool;
   pub fn GetGamepadName(gamepad: i32) -> *const i8;
-  // pub fn IsGamepadButtonPressed(gamepad: i32, button: i32) -> bool;
+  pub fn IsGamepadButtonPressed(gamepad: i32, button: GamepadButton) -> bool;
   pub fn IsGamepadButtonDown(gamepad: i32, button: GamepadButton) -> bool;
   // pub fn IsGamepadButtonReleased(gamepad: i32, button: i32) -> bool;
   // pub fn IsGamepadButtonUp(gamepad: i32, button: i32) -> bool;

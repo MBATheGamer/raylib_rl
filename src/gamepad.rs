@@ -54,6 +54,10 @@ impl Gamepad {
     return unsafe { crate::ffi::IsGamepadButtonDown(self.id, button) };
   }
 
+  pub fn is_button_pressed(&self, button: GamepadButton) -> bool {
+    return unsafe { crate::ffi::IsGamepadButtonPressed(self.id, button) };
+  }
+
   pub fn get_button_pressed(&self) -> GamepadButton {
     let button_id = unsafe { crate::ffi::GetGamepadButtonPressed() };
 
