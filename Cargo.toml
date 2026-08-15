@@ -163,3 +163,7 @@ path = "examples/core/viewport_scaling.rs"
 [[example]]
 name = "41_input_actions"
 path = "examples/core/input_actions.rs"
+
+[[example]]
+name = "43_highdpi_testbed"
+path = "examples/core/highdpi_testbed.rs"
