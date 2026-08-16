@@ -167,3 +167,7 @@ path = "examples/core/input_actions.rs"
 [[example]]
 name = "43_highdpi_testbed"
 path = "examples/core/highdpi_testbed.rs"
+
+[[example]]
+name = "46_text_file_loading"
+path = "examples/core/text_file_loading.rs"
