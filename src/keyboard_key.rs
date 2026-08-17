@@ -1,5 +1,5 @@
 #[repr(i32)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// Keyboard keys (US keyboard layout)
 /// NOTE: Use get_key_pressed() to allow redefining
 /// required keys for alternative layouts
