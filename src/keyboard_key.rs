@@ -366,8 +366,12 @@ impl KeyboardKey {
     return unsafe { crate::ffi::IsKeyDown(*self) };
   }
 
-  pub fn get_pressed() -> KeyboardKey {
+  pub fn get_key_pressed() -> KeyboardKey {
     let key = unsafe { crate::ffi::GetKeyPressed() };
     KeyboardKey::get(key)
+  }
+
+  pub fn get_char_pressed() -> i32 {
+    unsafe { crate::ffi::GetCharPressed() }
   }
 }

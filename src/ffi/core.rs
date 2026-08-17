@@ -219,7 +219,7 @@ unsafe extern "C" {
   // pub fn IsKeyReleased(key: i32) -> bool;
   // pub fn IsKeyUp(key: i32) -> bool;
   pub fn GetKeyPressed() -> i32;
-  // pub fn GetCharPressed() -> i32;
+  pub fn GetCharPressed() -> i32;
   // pub fn GetKeyName(key: i32) -> *const i8;
   pub fn SetExitKey(key: KeyboardKey);
 
