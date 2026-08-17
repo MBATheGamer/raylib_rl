@@ -365,4 +365,9 @@ impl KeyboardKey {
   pub fn is_down(&self) -> bool {
     return unsafe { crate::ffi::IsKeyDown(*self) };
   }
+
+  pub fn get_pressed() -> KeyboardKey {
+    let key = unsafe { crate::ffi::GetKeyPressed() };
+    KeyboardKey::get(key)
+  }
 }
