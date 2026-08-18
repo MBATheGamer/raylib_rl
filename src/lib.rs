@@ -24,6 +24,7 @@ mod grid;
 mod image;
 mod line;
 mod mouse;
+mod music;
 mod plane;
 mod random;
 mod ray;
