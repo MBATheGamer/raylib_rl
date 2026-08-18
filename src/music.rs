@@ -26,4 +26,8 @@ impl Music {
   pub fn update(&self) {
     unsafe { crate::ffi::UpdateMusicStream(*self) }
   }
+
+  pub fn stop(&self) {
+    unsafe { crate::ffi::StopMusicStream(*self) }
+  }
 }
