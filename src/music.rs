@@ -42,4 +42,8 @@ impl Music {
   pub fn set_pitch(&self, pitch: f32) {
     unsafe { crate::ffi::SetMusicPitch(*self, pitch) }
   }
+
+  pub fn get_time_played(&self) -> f32 {
+    unsafe { crate::ffi::GetMusicTimePlayed(*self) }
+  }
 }
