@@ -3,7 +3,7 @@ use std::ffi::{c_void, CString};
 use crate::audio_stream::AudioStream;
 
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub struct Music {
   stream: AudioStream,
   frame_count: u32,
@@ -20,34 +20,40 @@ impl Music {
   }
 
   pub fn play(&self) {
-    unsafe { crate::ffi::PlayMusicStream(*self) }
+    unsafe { crate::ffi::PlayMusicStream(self.clone()) }
   }
 
   pub fn update(&self) {
-    unsafe { crate::ffi::UpdateMusicStream(*self) }
+    unsafe { crate::ffi::UpdateMusicStream(self.clone()) }
   }
 
   pub fn stop(&self) {
-    unsafe { crate::ffi::StopMusicStream(*self) }
+    unsafe { crate::ffi::StopMusicStream(self.clone()) }
   }
 
   pub fn pause(&self) {
-    unsafe { crate::ffi::PauseMusicStream(*self) }
+    unsafe { crate::ffi::PauseMusicStream(self.clone()) }
   }
 
   pub fn resume(&self) {
-    unsafe { crate::ffi::ResumeMusicStream(*self) }
+    unsafe { crate::ffi::ResumeMusicStream(self.clone()) }
   }
 
   pub fn set_pitch(&self, pitch: f32) {
-    unsafe { crate::ffi::SetMusicPitch(*self, pitch) }
+    unsafe { crate::ffi::SetMusicPitch(self.clone(), pitch) }
   }
 
   pub fn get_time_played(&self) -> f32 {
-    unsafe { crate::ffi::GetMusicTimePlayed(*self) }
+    unsafe { crate::ffi::GetMusicTimePlayed(self.clone()) }
   }
 
   pub fn get_time_length(&self) -> f32 {
-    unsafe { crate::ffi::GetMusicTimeLength(*self) }
+    unsafe { crate::ffi::GetMusicTimeLength(self.clone()) }
+  }
+}
+
+impl Drop for Music {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadMusicStream(self.clone()) }
   }
 }
