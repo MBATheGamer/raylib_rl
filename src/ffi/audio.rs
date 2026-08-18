@@ -51,7 +51,7 @@ unsafe extern "C" {
   pub fn ResumeMusicStream(music: Music);
   // pub fn SeekMusicStream(music: Music, position: f32);
   // pub fn SetMusicVolume(music: Music, volume: f32);
-  // pub fn SetMusicPitch(music: Music, pitch: f32);
+  pub fn SetMusicPitch(music: Music, pitch: f32);
   // pub fn SetMusicPan(music: Music, pan: f32);
   // pub fn GetMusicTimeLength(music: Music) -> f32;
   // pub fn GetMusicTimePlayed(music: Music) -> f32;

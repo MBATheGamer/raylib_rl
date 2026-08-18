@@ -38,4 +38,8 @@ impl Music {
   pub fn resume(&self) {
     unsafe { crate::ffi::ResumeMusicStream(*self) }
   }
+
+  pub fn set_pitch(&self, pitch: f32) {
+    unsafe { crate::ffi::SetMusicPitch(*self, pitch) }
+  }
 }
