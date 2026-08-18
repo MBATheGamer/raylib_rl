@@ -45,7 +45,7 @@ unsafe extern "C" {
   // pub fn UnloadMusicStream(music: Music);
   pub fn PlayMusicStream(music: Music);
   // pub fn IsMusicStreamPlaying(music: Music) -> bool;
-  // pub fn UpdateMusicStream(music: Music);
+  pub fn UpdateMusicStream(music: Music);
   // pub fn StopMusicStream(music: Music);
   // pub fn PauseMusicStream(music: Music);
   // pub fn ResumeMusicStream(music: Music);
