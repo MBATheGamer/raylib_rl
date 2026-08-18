@@ -8,170 +8,173 @@ build = "build.rs"
 crate-type = ["cdylib", "rlib"]
 
 [[example]]
-name = "01_basic_window"
+name = "core_01_basic_window"
 path = "examples/core/basic_window.rs"
 
-
 [[example]]
-name = "02_delta_time"
+name = "core_02_delta_time"
 path = "examples/core/delta_time.rs"
 
 [[example]]
-name = "03_input_keys"
+name = "core_03_input_keys"
 path = "examples/core/input_keys.rs"
 
 [[example]]
-name = "04_input_mouse"
+name = "core_04_input_mouse"
 path = "examples/core/input_mouse.rs"
 
 [[example]]
-name = "05_input_mouse_wheel"
+name = "core_05_input_mouse_wheel"
 path = "examples/core/input_mouse_wheel.rs"
 
 [[example]]
-name = "06_input_gamepad"
+name = "core_06_input_gamepad"
 path = "examples/core/input_gamepad.rs"
 
 [[example]]
-name = "07_input_multitouch"
+name = "core_07_input_multitouch"
 path = "examples/core/input_multitouch.rs"
 
 [[example]]
-name = "08_input_gesture"
+name = "core_08_input_gesture"
 path = "examples/core/input_gesture.rs"
 
 [[example]]
-name = "09_input_gestures_testbed"
+name = "core_09_input_gestures_testbed"
 path = "examples/core/input_gestures_testbed.rs"
 
 [[example]]
-name = "10_input_virtual_console"
+name = "core_10_input_virtual_console"
 path = "examples/core/input_virtual_console.rs"
 
 [[example]]
-name = "11_2d_camera"
+name = "core_11_2d_camera"
 path = "examples/core/2d_camera.rs"
 
 [[example]]
-name = "12_2d_camera_mouse_zoom"
+name = "core_12_2d_camera_mouse_zoom"
 path = "examples/core/2d_camera_mouse_zoom.rs"
 
 [[example]]
-name = "13_2d_camera_platformer"
+name = "core_13_2d_camera_platformer"
 path = "examples/core/2d_camera_platformer.rs"
 
 [[example]]
-name = "14_2d_camera_split_screen"
+name = "core_14_2d_camera_split_screen"
 path = "examples/core/2d_camera_split_screen.rs"
 
 [[example]]
-name = "15_3d_camera_mode"
+name = "core_15_3d_camera_mode"
 path = "examples/core/3d_camera_mode.rs"
 
 [[example]]
-name = "16_3d_camera_free"
+name = "core_16_3d_camera_free"
 path = "examples/core/3d_camera_free.rs"
 
 [[example]]
-name = "17_3d_camera_first_person"
+name = "core_17_3d_camera_first_person"
 path = "examples/core/3d_camera_first_person.rs"
 
 [[example]]
-name = "18_3d_camera_split_screen"
+name = "core_18_3d_camera_split_screen"
 path = "examples/core/3d_camera_split_screen.rs"
 
 [[example]]
-name = "19_3d_camera_fps"
+name = "core_19_3d_camera_fps"
 path = "examples/core/3d_camera_fps.rs"
 
 [[example]]
-name = "20_3d_picking"
+name = "core_20_3d_picking"
 path = "examples/core/3d_picking.rs"
 
 [[example]]
-name = "21_world_screen"
+name = "core_21_world_screen"
 path = "examples/core/world_screen.rs"
 
 [[example]]
-name = "22_window_flags"
+name = "core_22_window_flags"
 path = "examples/core/window_flags.rs"
 
 [[example]]
-name = "23_window_letterbox"
+name = "core_23_window_letterbox"
 path = "examples/core/window_letterbox.rs"
 
 [[example]]
-name = "24_window_should_close"
+name = "core_24_window_should_close"
 path = "examples/core/window_should_close.rs"
 
 [[example]]
-name = "25_monitor_detector"
+name = "core_25_monitor_detector"
 path = "examples/core/monitor_detector.rs"
 
 [[example]]
-name = "27_drop_files"
+name = "core_27_drop_files"
 path = "examples/core/drop_files.rs"
 
 [[example]]
-name = "28_random_values"
+name = "core_28_random_values"
 path = "examples/core/random_values.rs"
 
 [[example]]
-name = "30_vr_simulator"
+name = "core_30_vr_simulator"
 path = "examples/core/vr_simulator.rs"
 
 [[example]]
-name = "31_scissor_test"
+name = "core_31_scissor_test"
 path = "examples/core/scissor_test.rs"
 
 [[example]]
-name = "32_basic_screen_manager"
+name = "core_32_basic_screen_manager"
 path = "examples/core/basic_screen_manager.rs"
 
 [[example]]
-name = "33_custom_frame_control"
+name = "core_33_custom_frame_control"
 path = "examples/core/custom_frame_control.rs"
 
 [[example]]
-name = "34_smooth_pixelperfect"
+name = "core_34_smooth_pixelperfect"
 path = "examples/core/smooth_pixelperfect.rs"
 
 [[example]]
-name = "35_random_sequence"
+name = "core_35_random_sequence"
 path = "examples/core/random_sequence.rs"
 
 [[example]]
-name = "36_automation_events"
+name = "core_36_automation_events"
 path = "examples/core/automation_events.rs"
 
 [[example]]
-name = "37_high_dpi"
+name = "core_37_high_dpi"
 path = "examples/core/high_dpi.rs"
 
 [[example]]
-name = "38_render_texture"
+name = "core_38_render_texture"
 path = "examples/core/render_texture.rs"
 
 [[example]]
-name = "39_undo_redo"
+name = "core_39_undo_redo"
 path = "examples/core/undo_redo.rs"
 
 [[example]]
-name = "40_viewport_scaling"
+name = "core_40_viewport_scaling"
 path = "examples/core/viewport_scaling.rs"
 
 [[example]]
-name = "41_input_actions"
+name = "core_41_input_actions"
 path = "examples/core/input_actions.rs"
 
 [[example]]
-name = "43_highdpi_testbed"
+name = "core_43_highdpi_testbed"
 path = "examples/core/highdpi_testbed.rs"
 
 [[example]]
-name = "46_text_file_loading"
+name = "core_46_text_file_loading"
 path = "examples/core/text_file_loading.rs"
 
 [[example]]
-name = "48_keyboard_testbed"
+name = "core_48_keyboard_testbed"
 path = "examples/core/keyboard_testbed.rs"
+
+[[example]]
+name = "audio_01_module_playing"
+path = "examples/core/module_playing.rs"
