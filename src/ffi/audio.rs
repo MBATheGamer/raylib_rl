@@ -1,3 +1,5 @@
+use crate::music::Music;
+
 unsafe extern "C" {
   // Audio device management functions
   pub fn InitAudioDevice();
@@ -37,7 +39,7 @@ unsafe extern "C" {
   // pub fn UnloadWaveSamples(samples: *mut f32);
 
   // Music management functions
-  // pub fn LoadMusicStream(file_name: *const i8) -> Music;
+  pub fn LoadMusicStream(file_name: *const i8) -> Music;
   // pub fn LoadMusicStreamFromMemory(file_type: *const i8, data: *const u8, data_size: i32) -> Music;
   // pub fn IsMusicValid(music: Music) -> bool;
   // pub fn UnloadMusicStream(music: Music);
