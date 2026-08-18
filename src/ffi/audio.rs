@@ -53,7 +53,7 @@ unsafe extern "C" {
   // pub fn SetMusicVolume(music: Music, volume: f32);
   pub fn SetMusicPitch(music: Music, pitch: f32);
   // pub fn SetMusicPan(music: Music, pan: f32);
-  // pub fn GetMusicTimeLength(music: Music) -> f32;
+  pub fn GetMusicTimeLength(music: Music) -> f32;
   pub fn GetMusicTimePlayed(music: Music) -> f32;
 
   // AudioStream management functions

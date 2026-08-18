@@ -46,4 +46,8 @@ impl Music {
   pub fn get_time_played(&self) -> f32 {
     unsafe { crate::ffi::GetMusicTimePlayed(*self) }
   }
+
+  pub fn get_time_length(&self) -> f32 {
+    unsafe { crate::ffi::GetMusicTimeLength(*self) }
+  }
 }
