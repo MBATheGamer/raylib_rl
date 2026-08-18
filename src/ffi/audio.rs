@@ -1,6 +1,6 @@
 unsafe extern "C" {
   // Audio device management functions
-  // pub fn InitAudioDevice();
+  pub fn InitAudioDevice();
   // pub fn CloseAudioDevice();
   // pub fn IsAudioDeviceReady() -> bool;
   // pub fn SetMasterVolume(volume: f32);

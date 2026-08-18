@@ -7,6 +7,7 @@ mod textures;
 
 mod rl;
 
+pub use audio::*;
 pub use core::*;
 pub use models::*;
 pub use rl::*;
