@@ -7,6 +7,7 @@ mod rl;
 mod file_extension;
 
 mod audio_device;
+mod audio_stream;
 mod automation_event;
 mod automation_event_list;
 mod bounding_box;
