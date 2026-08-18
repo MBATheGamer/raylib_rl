@@ -9,6 +9,7 @@ struct AudioProcessor {
 }
 
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct AudioStream {
   buffer: *mut AudioBuffer,
   processor: *mut AudioProcessor,

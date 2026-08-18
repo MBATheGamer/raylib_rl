@@ -3,6 +3,7 @@ use std::ffi::{c_void, CString};
 use crate::audio_stream::AudioStream;
 
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct Music {
   stream: AudioStream,
   frame_count: u32,
@@ -16,5 +17,9 @@ impl Music {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid path");
 
     unsafe { crate::ffi::LoadMusicStream(file_name.as_ptr()) }
+  }
+
+  pub fn play(&self) {
+    unsafe { crate::ffi::PlayMusicStream(*self) }
   }
 }

@@ -43,7 +43,7 @@ unsafe extern "C" {
   // pub fn LoadMusicStreamFromMemory(file_type: *const i8, data: *const u8, data_size: i32) -> Music;
   // pub fn IsMusicValid(music: Music) -> bool;
   // pub fn UnloadMusicStream(music: Music);
-  // pub fn PlayMusicStream(music: Music);
+  pub fn PlayMusicStream(music: Music);
   // pub fn IsMusicStreamPlaying(music: Music) -> bool;
   // pub fn UpdateMusicStream(music: Music);
   // pub fn StopMusicStream(music: Music);
