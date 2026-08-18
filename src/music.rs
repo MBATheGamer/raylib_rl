@@ -30,4 +30,8 @@ impl Music {
   pub fn stop(&self) {
     unsafe { crate::ffi::StopMusicStream(*self) }
   }
+
+  pub fn pause(&self) {
+    unsafe { crate::ffi::PauseMusicStream(*self) }
+  }
 }
