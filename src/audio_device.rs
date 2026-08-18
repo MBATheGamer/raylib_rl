@@ -6,3 +6,9 @@ impl AudioDevice {
     Self
   }
 }
+
+impl Drop for AudioDevice {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::CloseAudioDevice() }
+  }
+}
