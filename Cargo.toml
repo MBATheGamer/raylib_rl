@@ -177,4 +177,8 @@ path = "examples/core/keyboard_testbed.rs"
 
 [[example]]
 name = "audio_01_module_playing"
-path = "examples/core/module_playing.rs"
+path = "examples/audio/module_playing.rs"
+
+[[example]]
+name = "audio_02_music_stream"
+path = "examples/audio/music_stream.rs"
