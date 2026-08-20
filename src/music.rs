@@ -47,6 +47,10 @@ impl Music {
     unsafe { crate::ffi::SetMusicPan(self.clone(), pan) }
   }
 
+  pub fn set_volume(&self, volume: f32) {
+    unsafe { crate::ffi::SetMusicVolume(self.clone(), volume) }
+  }
+
   pub fn get_time_played(&self) -> f32 {
     unsafe { crate::ffi::GetMusicTimePlayed(self.clone()) }
   }
