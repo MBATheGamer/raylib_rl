@@ -62,7 +62,7 @@ unsafe extern "C" {
   pub fn UnloadAudioStream(stream: AudioStream);
   // pub fn UpdateAudioStream(stream: AudioStream, data: *const c_void, frame_count: i32);
   // pub fn IsAudioStreamProcessed(stream: AudioStream) -> bool;
-  // pub fn PlayAudioStream(stream: AudioStream);
+  pub fn PlayAudioStream(stream: AudioStream);
   // pub fn PauseAudioStream(stream: AudioStream);
   // pub fn ResumeAudioStream(stream: AudioStream);
   // pub fn IsAudioStreamPlaying(stream: AudioStream) -> bool;

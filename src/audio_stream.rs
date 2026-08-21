@@ -28,6 +28,10 @@ impl AudioStream {
     unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) }
   }
 
+  pub fn play(&self) {
+    unsafe { crate::ffi::PlayAudioStream(self.clone()) }
+  }
+
   pub fn set_pan(&self, pan: f32) {
     unsafe { crate::ffi::SetAudioStreamPan(self.clone(), pan) }
   }
