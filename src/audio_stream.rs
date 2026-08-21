@@ -28,6 +28,10 @@ impl AudioStream {
     unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) }
   }
 
+  pub fn is_processed(&self) -> bool {
+    unsafe { crate::ffi::IsAudioStreamProcessed(self.clone()) }
+  }
+
   pub fn play(&self) {
     unsafe { crate::ffi::PlayAudioStream(self.clone()) }
   }
