@@ -1,3 +1,5 @@
+use std::ffi::c_void;
+
 #[repr(C)]
 struct AudioBuffer {
   _private: [u8; 0],
@@ -34,6 +36,12 @@ impl AudioStream {
 
   pub fn play(&self) {
     unsafe { crate::ffi::PlayAudioStream(self.clone()) }
+  }
+
+  pub fn update(&self, data: &[f32], frame_count: i32) {
+    unsafe {
+      crate::ffi::UpdateAudioStream(self.clone(), data.as_ptr() as *const c_void, frame_count)
+    }
   }
 
   pub fn set_pan(&self, pan: f32) {
