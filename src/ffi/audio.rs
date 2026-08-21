@@ -69,7 +69,7 @@ unsafe extern "C" {
   // pub fn StopAudioStream(stream: AudioStream);
   // pub fn SetAudioStreamVolume(stream: AudioStream, volume: f32);
   // pub fn SetAudioStreamPitch(stream: AudioStream, pitch: f32);
-  // pub fn SetAudioStreamPan(stream: AudioStream, pan: f32);
+  pub fn SetAudioStreamPan(stream: AudioStream, pan: f32);
   pub fn SetAudioStreamBufferSizeDefault(size: i32);
   // pub fn SetAudioStreamCallback(stream: AudioStream, callback: super::AudioCallback);
 
