@@ -9,7 +9,7 @@ struct AudioProcessor {
 }
 
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub struct AudioStream {
   buffer: *mut AudioBuffer,
   processor: *mut AudioProcessor,
@@ -26,5 +26,11 @@ impl AudioStream {
 
   pub fn load(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream {
     unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) }
+  }
+}
+
+impl Drop for AudioStream {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadAudioStream(self.clone()) }
   }
 }
