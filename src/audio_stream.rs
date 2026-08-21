@@ -23,4 +23,8 @@ impl AudioStream {
   pub fn set_buffer_default_size(size: i32) {
     unsafe { crate::ffi::SetAudioStreamBufferSizeDefault(size) }
   }
+
+  pub fn load(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream {
+    unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) }
+  }
 }

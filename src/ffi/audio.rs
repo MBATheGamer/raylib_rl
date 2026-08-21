@@ -1,4 +1,4 @@
-use crate::music::Music;
+use crate::{audio_stream::AudioStream, music::Music};
 
 unsafe extern "C" {
   // Audio device management functions
@@ -57,7 +57,7 @@ unsafe extern "C" {
   pub fn GetMusicTimePlayed(music: Music) -> f32;
 
   // AudioStream management functions
-  // pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream;
+  pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream;
   // pub fn IsAudioStreamValid(stream: AudioStream) -> bool;
   // pub fn UnloadAudioStream(stream: AudioStream);
   // pub fn UpdateAudioStream(stream: AudioStream, data: *const c_void, frame_count: i32);
