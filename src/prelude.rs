@@ -3,6 +3,7 @@ pub use crate::rl::Rl;
 pub use crate::file_extension::FileExtension;
 
 pub use crate::audio_device::AudioDevice;
+pub use crate::audio_stream::AudioStream;
 pub use crate::automation_event::AutomationEvent;
 pub use crate::automation_event_list::AutomationEventList;
 pub use crate::bounding_box::BoundingBox;

@@ -70,7 +70,7 @@ unsafe extern "C" {
   // pub fn SetAudioStreamVolume(stream: AudioStream, volume: f32);
   // pub fn SetAudioStreamPitch(stream: AudioStream, pitch: f32);
   // pub fn SetAudioStreamPan(stream: AudioStream, pan: f32);
-  // pub fn SetAudioStreamBufferSizeDefault(size: i32);
+  pub fn SetAudioStreamBufferSizeDefault(size: i32);
   // pub fn SetAudioStreamCallback(stream: AudioStream, callback: super::AudioCallback);
 
   // pub fn AttachAudioStreamProcessor(stream: AudioStream, processor: super::AudioCallback);

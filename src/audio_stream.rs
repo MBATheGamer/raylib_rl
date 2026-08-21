@@ -18,3 +18,9 @@ pub struct AudioStream {
   sample_size: u32,
   channels: u32,
 }
+
+impl AudioStream {
+  pub fn set_buffer_default_size(size: i32) {
+    unsafe { crate::ffi::SetAudioStreamBufferSizeDefault(size) }
+  }
+}
