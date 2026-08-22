@@ -20,7 +20,7 @@ unsafe extern "C" {
   // pub fn IsSoundValid(sound: Sound) -> bool;
   // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);
   // pub fn UnloadWave(wave: Wave);
-  // pub fn UnloadSound(sound: Sound);
+  pub fn UnloadSound(sound: Sound);
   // pub fn UnloadSoundAlias(alias: Sound);
   // pub fn ExportWave(wave: Wave, file_name: *const i8) -> bool;
   // pub fn ExportWaveAsCode(wave: Wave, file_name: *const i8) -> bool;

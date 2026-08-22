@@ -15,3 +15,9 @@ impl Sound {
     unsafe { crate::ffi::LoadSound(file_name.as_ptr()) }
   }
 }
+
+impl Drop for Sound {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadSound(self.clone()) }
+  }
+}
