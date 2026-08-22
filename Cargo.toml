@@ -186,3 +186,7 @@ path = "examples/audio/music_stream.rs"
 [[example]]
 name = "audio_03_raw_stream"
 path = "examples/audio/raw_stream.rs"
+
+[[example]]
+name = "audio_04_sound_loading"
+path = "examples/audio/sound_loading.rs"
