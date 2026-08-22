@@ -34,6 +34,7 @@ mod render_texture;
 mod ring;
 mod scissor;
 mod shader;
+mod sound;
 mod sphere;
 mod text;
 mod texture;

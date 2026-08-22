@@ -28,6 +28,7 @@ pub use crate::render_texture::RenderTexture;
 pub use crate::ring::Ring;
 pub use crate::scissor::Scissor;
 pub use crate::shader::Shader;
+pub use crate::sound::Sound;
 pub use crate::sphere::Sphere;
 pub use crate::text::Text;
 pub use crate::texture::Texture;
