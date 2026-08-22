@@ -26,7 +26,7 @@ unsafe extern "C" {
   // pub fn ExportWaveAsCode(wave: Wave, file_name: *const i8) -> bool;
 
   // Wave/Sound management functions
-  // pub fn PlaySound(sound: Sound);
+  pub fn PlaySound(sound: Sound);
   // pub fn StopSound(sound: Sound);
   // pub fn PauseSound(sound: Sound);
   // pub fn ResumeSound(sound: Sound);
