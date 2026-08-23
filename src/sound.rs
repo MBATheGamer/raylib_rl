@@ -15,6 +15,10 @@ impl Sound {
     unsafe { crate::ffi::LoadSound(file_name.as_ptr()) }
   }
 
+  pub fn load_alias(&self) -> Sound {
+    unsafe { crate::ffi::LoadSoundAlias(self.clone()) }
+  }
+
   pub fn play(&self) {
     unsafe { crate::ffi::PlaySound(self.clone()) }
   }

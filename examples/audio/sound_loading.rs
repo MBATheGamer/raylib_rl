@@ -32,7 +32,4 @@ fn main() {
       Text::new("Press ENTER to PLAY the OGG sound!", 20).draw(200, 220, LIGHTGRAY);
     });
   }
-
-  // UnloadSound(fx_wav);
-  // UnloadSound(fx_ogg);
 }
