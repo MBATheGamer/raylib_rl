@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use crate::{audio_stream::AudioStream, music::Music, sound::Sound};
+use crate::{audio_stream::AudioStream, music::Music, sound::SoundRaw};
 
 unsafe extern "C" {
   // Audio device management functions
@@ -14,19 +14,19 @@ unsafe extern "C" {
   // pub fn LoadWave(file_name: *const i8) -> Wave;
   // pub fn LoadWaveFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Wave;
   // pub fn IsWaveValid(wave: Wave) -> bool;
-  pub fn LoadSound(file_name: *const i8) -> Sound;
+  pub fn LoadSound(file_name: *const i8) -> SoundRaw;
   // pub fn LoadSoundFromWave(wave: Wave) -> Sound;
-  pub fn LoadSoundAlias(source: Sound) -> Sound;
+  pub fn LoadSoundAlias(source: SoundRaw) -> SoundRaw;
   // pub fn IsSoundValid(sound: Sound) -> bool;
   // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);
   // pub fn UnloadWave(wave: Wave);
-  pub fn UnloadSound(sound: Sound);
-  // pub fn UnloadSoundAlias(alias: Sound);
+  pub fn UnloadSound(sound: SoundRaw);
+  pub fn UnloadSoundAlias(alias: SoundRaw);
   // pub fn ExportWave(wave: Wave, file_name: *const i8) -> bool;
   // pub fn ExportWaveAsCode(wave: Wave, file_name: *const i8) -> bool;
 
   // Wave/Sound management functions
-  pub fn PlaySound(sound: Sound);
+  pub fn PlaySound(sound: SoundRaw);
   // pub fn StopSound(sound: Sound);
   // pub fn PauseSound(sound: Sound);
   // pub fn ResumeSound(sound: Sound);
