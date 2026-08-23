@@ -190,3 +190,7 @@ path = "examples/audio/raw_stream.rs"
 [[example]]
 name = "audio_04_sound_loading"
 path = "examples/audio/sound_loading.rs"
+
+[[example]]
+name = "audio_05_sound_multi"
+path = "examples/audio/sound_multi.rs"
