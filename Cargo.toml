@@ -194,3 +194,7 @@ path = "examples/audio/sound_loading.rs"
 [[example]]
 name = "audio_05_sound_multi"
 path = "examples/audio/sound_multi.rs"
+
+[[example]]
+name = "audio_06_sound_positioning"
+path = "examples/audio/sound_positioning.rs"
