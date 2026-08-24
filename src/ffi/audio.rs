@@ -31,7 +31,7 @@ unsafe extern "C" {
   // pub fn PauseSound(sound: Sound);
   // pub fn ResumeSound(sound: Sound);
   pub fn IsSoundPlaying(sound: SoundRaw) -> bool;
-  // pub fn SetSoundVolume(sound: Sound, volume: f32);
+  pub fn SetSoundVolume(sound: SoundRaw, volume: f32);
   // pub fn SetSoundPitch(sound: Sound, pitch: f32);
   // pub fn SetSoundPan(sound: Sound, pan: f32);
   // pub fn WaveCopy(wave: Wave) -> Wave;

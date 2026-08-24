@@ -38,6 +38,10 @@ impl Sound {
   pub fn play(&self) {
     unsafe { crate::ffi::PlaySound(self.sound.clone()) }
   }
+
+  pub fn set_volume(&self, volume: f32) {
+    unsafe { crate::ffi::SetSoundVolume(self.sound.clone(), volume) }
+  }
 }
 
 impl Drop for Sound {
