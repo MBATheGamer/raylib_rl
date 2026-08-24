@@ -31,6 +31,10 @@ impl Sound {
     }
   }
 
+  pub fn is_playing(&self) -> bool {
+    unsafe { crate::ffi::IsSoundPlaying(self.sound.clone()) }
+  }
+
   pub fn play(&self) {
     unsafe { crate::ffi::PlaySound(self.sound.clone()) }
   }
