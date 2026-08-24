@@ -1,4 +1,4 @@
-use std::ops::{Add, AddAssign, Mul, MulAssign, Neg};
+use std::ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -180,6 +180,26 @@ impl AddAssign for Vector3 {
     self.x += rhs.x;
     self.y += rhs.y;
     self.z += rhs.z;
+  }
+}
+
+impl Sub for Vector3 {
+  type Output = Self;
+
+  fn sub(self, rhs: Self) -> Self {
+    return Self {
+      x: self.x - rhs.x,
+      y: self.y - rhs.y,
+      z: self.z - rhs.z,
+    };
+  }
+}
+
+impl SubAssign for Vector3 {
+  fn sub_assign(&mut self, rhs: Self) {
+    self.x -= rhs.x;
+    self.y -= rhs.y;
+    self.z -= rhs.z;
   }
 }
 
