@@ -1,3 +1,5 @@
+use crate::vector4::Vector4;
+
 #[repr(C)]
 #[derive(Clone, Copy, PartialEq)]
 pub struct Color {
@@ -14,6 +16,15 @@ impl Color {
       green,
       blue,
       alpha,
+    };
+  }
+
+  pub const fn from_normalized(normalized: Vector4) -> Color {
+    return Color {
+      red: (normalized.x * 255.0) as u8,
+      green: (normalized.y * 255.0) as u8,
+      blue: (normalized.z * 255.0) as u8,
+      alpha: (normalized.w * 255.0) as u8,
     };
   }
 
