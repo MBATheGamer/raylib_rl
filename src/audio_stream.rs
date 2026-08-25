@@ -38,7 +38,7 @@ impl AudioStream {
     unsafe { crate::ffi::PlayAudioStream(self.clone()) }
   }
 
-  pub fn update(&self, data: &[f32], frame_count: i32) {
+  pub fn update<T>(&self, data: &[T], frame_count: i32) {
     unsafe {
       crate::ffi::UpdateAudioStream(self.clone(), data.as_ptr() as *const c_void, frame_count)
     }
