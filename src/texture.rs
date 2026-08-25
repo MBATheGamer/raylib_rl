@@ -1,4 +1,4 @@
-use std::ffi::CString;
+use std::ffi::{c_void, CString};
 
 use crate::{
   color::Color, image::Image, rectangle::Rectangle, texture_filter::TextureFilter, vector2::Vector2,
@@ -23,6 +23,10 @@ impl Texture {
 
   pub fn load_from_image(image: Image) -> Texture {
     return unsafe { crate::ffi::LoadTextureFromImage(image) };
+  }
+
+  pub fn update(&self, pixels: *const c_void) {
+    unsafe { crate::ffi::UpdateTexture(self.clone(), pixels) }
   }
 
   pub fn set_filter(&self, filter: TextureFilter) {

@@ -1,3 +1,5 @@
+use std::ffi::c_void;
+
 use crate::{
   color::Color, image::Image, rectangle::Rectangle, render_texture::RenderTexture,
   texture::Texture, texture_filter::TextureFilter, vector2::Vector2,
@@ -100,7 +102,7 @@ unsafe extern "C" {
   pub fn UnloadTexture(texture: Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
   pub fn UnloadRenderTexture(target: RenderTexture);
-  // pub fn UpdateTexture(texture: Texture, pixels: *const c_void);
+  pub fn UpdateTexture(texture: Texture, pixels: *const c_void);
   // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 
   // Texture configuration functions
