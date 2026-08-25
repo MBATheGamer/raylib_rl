@@ -24,7 +24,7 @@ impl Wave {
     unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
   }
 
-  pub fn get_data<T>(&self) -> Vec<T> {
+  pub fn data<T>(&self) -> Vec<T> {
     unsafe {
       Vec::from_raw_parts(
         self.data as *mut T,
