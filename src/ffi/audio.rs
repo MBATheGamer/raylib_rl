@@ -36,7 +36,7 @@ unsafe extern "C" {
   pub fn SetSoundPan(sound: SoundRaw, pan: f32);
   // pub fn WaveCopy(wave: Wave) -> Wave;
   // pub fn WaveCrop(wave: *mut Wave, init_frame: i32, final_frame: i32);
-  // pub fn WaveFormat(wave: *mut Wave, sample_rate: i32, sample_size: i32, channels: i32);
+  pub fn WaveFormat(wave: *mut Wave, sample_rate: i32, sample_size: i32, channels: i32);
   // pub fn LoadWaveSamples(wave: Wave) -> *mut f32;
   // pub fn UnloadWaveSamples(samples: *mut f32);
 

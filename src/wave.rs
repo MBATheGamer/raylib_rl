@@ -19,4 +19,8 @@ impl Wave {
 
     return unsafe { crate::ffi::LoadWave(file_name.as_ptr()) };
   }
+
+  pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
+    unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
+  }
 }
