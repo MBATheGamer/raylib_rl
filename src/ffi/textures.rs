@@ -93,7 +93,7 @@ unsafe extern "C" {
 
   // Texture loading functions
   pub fn LoadTexture(file_name: *const i8) -> Texture;
-  // pub fn LoadTextureFromImage(image: Image) -> Texture;
+  pub fn LoadTextureFromImage(image: Image) -> Texture;
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
   pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
   // pub fn IsTextureValid(texture: Texture) -> bool;

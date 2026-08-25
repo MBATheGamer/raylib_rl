@@ -1,6 +1,8 @@
 use std::ffi::CString;
 
-use crate::{color::Color, rectangle::Rectangle, texture_filter::TextureFilter, vector2::Vector2};
+use crate::{
+  color::Color, image::Image, rectangle::Rectangle, texture_filter::TextureFilter, vector2::Vector2,
+};
 
 #[repr(C)]
 #[derive(Clone, Default)]
@@ -17,6 +19,10 @@ impl Texture {
     let file_name = CString::new(file_name).expect("[ERROR]: Expecting a valid path");
 
     return unsafe { crate::ffi::LoadTexture(file_name.as_ptr()) };
+  }
+
+  pub fn load_from_image(image: Image) -> Texture {
+    return unsafe { crate::ffi::LoadTextureFromImage(image) };
   }
 
   pub fn set_filter(&self, filter: TextureFilter) {
