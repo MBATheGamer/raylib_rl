@@ -44,6 +44,7 @@ pub use crate::window::Window;
 pub use crate::matrix::Matrix;
 pub use crate::vector2::Vector2;
 pub use crate::vector3::Vector3;
+pub use crate::vector4::Vector4;
 
 pub use crate::camera_mode::CameraMode;
 pub use crate::camera_projection::CameraProjection;
