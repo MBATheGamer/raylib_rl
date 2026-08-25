@@ -16,6 +16,7 @@ use crate::{
   render_texture::RenderTexture,
   shader::Shader,
   shader_uniform_data_type::ShaderUniformDataType,
+  texture::Texture,
   trace_log_level::TraceLogLevel,
   vector3::Vector3,
   vr_device_info::VrDeviceInfo,
@@ -120,7 +121,7 @@ unsafe extern "C" {
   );
   // pub fn SetShaderValueV(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32, count: i32);
   // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
-  // pub fn SetShaderValueTexture(shader: Shader, loc_index: i32, texture: Texture);
+  pub fn SetShaderValueTexture(shader: Shader, loc_index: i32, texture: Texture);
   pub fn UnloadShader(shader: Shader);
 
   // Screen-space-related functions

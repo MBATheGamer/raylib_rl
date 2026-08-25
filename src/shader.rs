@@ -1,6 +1,6 @@
 use std::{ffi::CString, os::raw::c_void};
 
-use crate::shader_uniform_data_type::ShaderUniformDataType;
+use crate::{shader_uniform_data_type::ShaderUniformDataType, texture::Texture};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -32,6 +32,12 @@ impl Shader {
         uniform_type,
       )
     };
+  }
+
+  pub fn set_value_texture(&self, loc_index: i32, texture: Texture) {
+    unsafe {
+      crate::ffi::SetShaderValueTexture(self.clone(), loc_index, texture);
+    }
   }
 
   pub fn shader_mode<Fn: FnOnce()>(&self, fun: Fn) {
