@@ -1,6 +1,6 @@
 use crate::{
-  color::Color, rectangle::Rectangle, render_texture::RenderTexture, texture::Texture,
-  texture_filter::TextureFilter, vector2::Vector2,
+  color::Color, image::Image, rectangle::Rectangle, render_texture::RenderTexture,
+  texture::Texture, texture_filter::TextureFilter, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -19,7 +19,7 @@ unsafe extern "C" {
   // pub fn ExportImageAsCode(image: Image, file_name: *const i8) -> bool;
 
   // Image generation functions
-  // pub fn GenImageColor(width: i32, height: i32, color: Color) -> Image;
+  pub fn GenImageColor(width: i32, height: i32, color: Color) -> Image;
   // pub fn GenImageGradientLinear(width: i32, height: i32, direction: i32, start: Color, end: Color) -> Image;
   // pub fn GenImageGradientRadial(width: i32, height: i32, density: f32, inner: Color, outer: Color) -> Image;
   // pub fn GenImageGradientSquare(width: i32, height: i32, density: f32, inner: Color, outer: Color) -> Image;
