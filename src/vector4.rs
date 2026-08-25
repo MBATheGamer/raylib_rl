@@ -5,3 +5,9 @@ pub struct Vector4 {
   pub z: f32,
   pub w: f32,
 }
+
+impl Vector4 {
+  pub const fn new(x: f32, y: f32, z: f32, w: f32) -> Vector4 {
+    return Vector4 { x, y, z, w };
+  }
+}
