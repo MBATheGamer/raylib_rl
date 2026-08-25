@@ -1,4 +1,4 @@
-use std::ffi::c_void;
+use std::ffi::{c_void, CString};
 
 #[repr(C)]
 pub struct Wave {
@@ -11,4 +11,12 @@ pub struct Wave {
   pub channels: u32,
 
   data: *mut c_void,
+}
+
+impl Wave {
+  pub fn load(file_name: &str) -> Wave {
+    let file_name = CString::new(file_name).expect("[ERROR] `Wave::load`: Expecting a valid path");
+
+    return unsafe { crate::ffi::LoadWave(file_name.as_ptr()) };
+  }
 }

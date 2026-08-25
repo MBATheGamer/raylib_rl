@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use crate::{audio_stream::AudioStream, music::Music, sound::SoundRaw};
+use crate::{audio_stream::AudioStream, music::Music, sound::SoundRaw, wave::Wave};
 
 unsafe extern "C" {
   // Audio device management functions
@@ -11,7 +11,7 @@ unsafe extern "C" {
   // pub fn GetMasterVolume() -> f32;
 
   // Wave/Sound loading/unloading functions
-  // pub fn LoadWave(file_name: *const i8) -> Wave;
+  pub fn LoadWave(file_name: *const i8) -> Wave;
   // pub fn LoadWaveFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Wave;
   // pub fn IsWaveValid(wave: Wave) -> bool;
   pub fn LoadSound(file_name: *const i8) -> SoundRaw;
