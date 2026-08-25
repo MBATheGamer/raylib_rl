@@ -1,7 +1,7 @@
 use crate::image::Image;
 
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub struct GlyphInfo {
   value: i32,     // Character value (Unicode)
   offset_x: i32,  // Character offset X when drawing
