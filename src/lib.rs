@@ -43,6 +43,7 @@ mod triangle;
 mod utils;
 mod vr_device_info;
 mod vr_stereo_config;
+mod wave;
 mod window;
 
 mod matrix;
