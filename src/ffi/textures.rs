@@ -71,7 +71,7 @@ unsafe extern "C" {
 
   // Image drawing functions
   // pub fn ImageClearBackground(dst: *mut Image, color: Color);
-  // pub fn ImageDrawPixel(dst: *mut Image, pos_x: i32, pos_y: i32, color: Color);
+  pub fn ImageDrawPixel(dst: *mut Image, pos_x: i32, pos_y: i32, color: Color);
   // pub fn ImageDrawPixelV(dst: *mut Image, position: Vector2, color: Color);
   // pub fn ImageDrawLine(dst: *mut Image, start_pos_x: i32, start_pos_y: i32, end_pos_x: i32, end_pos_y: i32, color: Color);
   // pub fn ImageDrawLineV(dst: *mut Image, start: Vector2, end: Vector2, color: Color);

@@ -20,4 +20,8 @@ impl Image {
   pub fn data(&self) -> *const c_void {
     return self.data;
   }
+
+  pub fn draw_pixel(&mut self, pos_x: i32, pos_y: i32, color: Color) {
+    unsafe { crate::ffi::ImageDrawPixel(self, pos_x, pos_y, color) };
+  }
 }
