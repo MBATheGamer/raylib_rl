@@ -13,4 +13,16 @@ impl Circle {
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawCircleV(self.center, self.radius, color) };
   }
+
+  pub fn draw_gradient(&self, inner: Color, outer: Color) {
+    unsafe {
+      crate::ffi::DrawCircleGradient(
+        self.center.x as i32,
+        self.center.y as i32,
+        self.radius,
+        inner,
+        outer,
+      )
+    };
+  }
 }
