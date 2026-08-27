@@ -13,4 +13,8 @@ impl Ellipse {
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawEllipseV(self.center, self.radius.x, self.radius.y, color) }
   }
+
+  pub fn draw_border(&self, color: Color) {
+    unsafe { crate::ffi::DrawEllipseLinesV(self.center, self.radius.x, self.radius.y, color) }
+  }
 }

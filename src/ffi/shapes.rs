@@ -24,7 +24,7 @@ unsafe extern "C" {
   // pub fn DrawEllipse(center_x: i32, center_y: i32, radius_h: f32, radius_v: f32, color: Color);
   pub fn DrawEllipseV(center: Vector2, radius_h: f32, radius_v: f32, color: Color);
   // pub fn DrawEllipseLines(center_x: i32, center_y: i32, radius_h: f32, radius_v: f32, color: Color);
-  // pub fn DrawEllipseLinesV(center: Vector2, radius_h: f32, radius_v: f32, color: Color);
+  pub fn DrawEllipseLinesV(center: Vector2, radius_h: f32, radius_v: f32, color: Color);
   pub fn DrawRing(
     center: Vector2,
     inner_radius: f32,
