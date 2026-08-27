@@ -60,7 +60,14 @@ unsafe extern "C" {
   // pub fn DrawTriangleStrip(points: *const Vector2<f32>, point_count: i32, color: Color);
   pub fn DrawPoly(center: Vector2, sides: i32, radius: f32, rotation: f32, color: Color);
   pub fn DrawPolyLines(center: Vector2, sides: i32, radius: f32, rotation: f32, color: Color);
-  // pub fn DrawPolyLinesEx(center: Vector2<f32>, sides: i32, radius: f32, rotation: f32, line_thick: f32, color: Color);
+  pub fn DrawPolyLinesEx(
+    center: Vector2,
+    sides: i32,
+    radius: f32,
+    rotation: f32,
+    line_thick: f32,
+    color: Color,
+  );
 
   // Splines drawing functions
   // pub fn DrawSplineLinear(points: *const Vector2<f32>, point_count: i32, thick: f32, color: Color);

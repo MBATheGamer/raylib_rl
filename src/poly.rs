@@ -24,4 +24,17 @@ impl Poly {
   pub fn draw_border(&self, color: Color) {
     unsafe { crate::ffi::DrawPolyLines(self.center, self.sides, self.radius, self.rotation, color) }
   }
+
+  pub fn draw_border_ex(&self, line_thick: f32, color: Color) {
+    unsafe {
+      crate::ffi::DrawPolyLinesEx(
+        self.center,
+        self.sides,
+        self.radius,
+        self.rotation,
+        line_thick,
+        color,
+      )
+    }
+  }
 }
