@@ -198,3 +198,11 @@ path = "examples/audio/sound_multi.rs"
 [[example]]
 name = "audio_06_sound_positioning"
 path = "examples/audio/sound_positioning.rs"
+
+[[example]]
+name = "audio_07_spectrum_visualizer"
+path = "examples/audio/spectrum_visualizer.rs"
+
+[[example]]
+name = "shapes_01_basic_shapes"
+path = "examples/shapes/basic_shapes.rs"
