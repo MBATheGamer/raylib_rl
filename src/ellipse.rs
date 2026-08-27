@@ -1,4 +1,4 @@
-use crate::vector2::Vector2;
+use crate::{color::Color, vector2::Vector2};
 
 pub struct Ellipse {
   pub center: Vector2,
@@ -8,5 +8,9 @@ pub struct Ellipse {
 impl Ellipse {
   pub fn new(center: Vector2, radius: Vector2) -> Self {
     Self { center, radius }
+  }
+
+  pub fn draw(&self, color: Color) {
+    unsafe { crate::ffi::DrawEllipseV(self.center, self.radius.x, self.radius.y, color) }
   }
 }
