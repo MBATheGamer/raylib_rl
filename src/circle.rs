@@ -25,4 +25,8 @@ impl Circle {
       )
     };
   }
+
+  pub fn draw_border(&self, color: Color) {
+    unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
+  }
 }
