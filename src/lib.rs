@@ -27,6 +27,7 @@ mod line;
 mod mouse;
 mod music;
 mod plane;
+mod poly;
 mod random;
 mod ray;
 mod ray_collision;
