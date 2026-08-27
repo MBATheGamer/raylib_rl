@@ -1,4 +1,4 @@
-use crate::vector2::Vector2;
+use crate::{color::Color, vector2::Vector2};
 
 pub struct Poly {
   center: Vector2,
@@ -15,5 +15,9 @@ impl Poly {
       radius,
       rotation,
     }
+  }
+
+  pub fn draw(&self, color: Color) {
+    unsafe { crate::ffi::DrawPoly(self.center, self.sides, self.radius, self.rotation, color) }
   }
 }
