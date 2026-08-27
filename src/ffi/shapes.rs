@@ -40,7 +40,14 @@ unsafe extern "C" {
   pub fn DrawRectangleRec(rec: Rectangle, color: Color);
   pub fn DrawRectanglePro(rec: Rectangle, origin: Vector2, rotation: f32, color: Color);
   // pub fn DrawRectangleGradientV(pos_x: i32, pos_y: i32, width: i32, height: i32, top: Color, bottom: Color);
-  // pub fn DrawRectangleGradientH(pos_x: i32, pos_y: i32, width: i32, height: i32, left: Color, right: Color);
+  pub fn DrawRectangleGradientH(
+    pos_x: i32,
+    pos_y: i32,
+    width: i32,
+    height: i32,
+    left: Color,
+    right: Color,
+  );
   // pub fn DrawRectangleGradientEx(rec: Rectangle, top_left: Color, bottom_left: Color, bottom_right: Color, top_right: Color);
   pub fn DrawRectangleLines(pos_x: i32, pos_y: i32, width: i32, height: i32, color: Color);
   pub fn DrawRectangleLinesEx(rec: Rectangle, line_thick: f32, color: Color);

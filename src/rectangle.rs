@@ -29,6 +29,19 @@ impl Rectangle {
     };
   }
 
+  pub fn draw_gradient_h(&self, left: Color, right: Color) {
+    unsafe {
+      crate::ffi::DrawRectangleGradientH(
+        self.x as i32,
+        self.y as i32,
+        self.width as i32,
+        self.height as i32,
+        left,
+        right,
+      );
+    };
+  }
+
   pub fn draw_border(&self, color: Color) {
     unsafe {
       crate::ffi::DrawRectangleLines(
