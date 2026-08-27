@@ -14,4 +14,8 @@ impl Triangle {
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawTriangle(self.a, self.b, self.c, color) };
   }
+
+  pub fn draw_border(&self, color: Color) {
+    unsafe { crate::ffi::DrawTriangleLines(self.a, self.b, self.c, color) };
+  }
 }

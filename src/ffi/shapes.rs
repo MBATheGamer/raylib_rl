@@ -55,7 +55,7 @@ unsafe extern "C" {
   // pub fn DrawRectangleRoundedLines(rec: Rectangle, roundness: f32, segments: i32, color: Color);
   // pub fn DrawRectangleRoundedLinesEx(rec: Rectangle, roundness: f32, segments: i32, line_thick: f32, color: Color);
   pub fn DrawTriangle(v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
-  // pub fn DrawTriangleLines(v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
+  pub fn DrawTriangleLines(v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
   // pub fn DrawTriangleFan(points: *const Vector2, point_count: i32, color: Color);
   // pub fn DrawTriangleStrip(points: *const Vector2<f32>, point_count: i32, color: Color);
   // pub fn DrawPoly(center: Vector2<f32>, sides: i32, radius: f32, rotation: f32, color: Color);
