@@ -206,3 +206,7 @@ path = "examples/audio/spectrum_visualizer.rs"
 [[example]]
 name = "shapes_01_basic_shapes"
 path = "examples/shapes/basic_shapes.rs"
+
+[[example]]
+name = "shapes_02_bouncing_ball"
+path = "examples/shapes/bouncing_ball.rs"
