@@ -20,6 +20,7 @@ pub const VIOLET: Color = Color::new(135, 60, 190, 255);
 pub const DARKPURPLE: Color = Color::new(112, 31, 126, 255);
 pub const BEIGE: Color = Color::new(211, 176, 131, 255);
 pub const BROWN: Color = Color::new(127, 106, 79, 255);
+pub const DARKBROWN: Color = Color::new(76, 63, 47, 255);
 
 pub const WHITE: Color = Color::new(255, 255, 255, 255);
 pub const BLACK: Color = Color::new(0, 0, 0, 255);
