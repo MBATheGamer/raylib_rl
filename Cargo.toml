@@ -214,3 +214,6 @@ path = "examples/shapes/bouncing_ball.rs"
 [[example]]
 name = "shapes_03_bullet_hell"
 path = "examples/shapes/bullet_hell.rs"
+
+[profile.release]
+strip = true
