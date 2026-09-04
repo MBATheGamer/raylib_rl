@@ -224,8 +224,12 @@ name = "shapes_05_logo_raylib"
 path = "examples/shapes/logo_raylib.rs"
 
 [[example]]
-name = "shapes_05_logo_raylib_anim"
+name = "shapes_06_logo_raylib_anim"
 path = "examples/shapes/logo_raylib_anim.rs"
+
+[[example]]
+name = "shapes_07_rectangle_scaling"
+path = "examples/shapes/rectangle_scaling.rs"
 
 [profile.release]
 strip = true
