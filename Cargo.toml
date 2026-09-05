@@ -231,5 +231,9 @@ path = "examples/shapes/logo_raylib_anim.rs"
 name = "shapes_07_rectangle_scaling"
 path = "examples/shapes/rectangle_scaling.rs"
 
+[[example]]
+name = "shapes_08_lines_bezier"
+path = "examples/shapes/lines_bezier.rs"
+
 [profile.release]
 strip = true
