@@ -1,4 +1,4 @@
-use crate::{color::Color, vector2::Vector2};
+use crate::{color::Color, ffi::DrawLineBezier, vector2::Vector2};
 
 pub struct Line {
   start_pos: Vector2,
@@ -16,5 +16,9 @@ impl Line {
 
   pub fn draw_ex(&self, thick: f32, color: Color) {
     unsafe { crate::ffi::DrawLineEx(self.start_pos, self.end_pos, thick, color) };
+  }
+
+  pub fn draw_bezier(&self, thick: f32, color: Color) {
+    unsafe { DrawLineBezier(self.start_pos, self.end_pos, thick, color) }
   }
 }
