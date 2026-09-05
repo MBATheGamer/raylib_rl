@@ -10,6 +10,10 @@ impl Circle {
     Self { center, radius }
   }
 
+  pub fn contains(&self, point: Vector2) -> bool {
+    unsafe { crate::ffi::CheckCollisionPointCircle(point, self.center, self.radius) }
+  }
+
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawCircleV(self.center, self.radius, color) };
   }
