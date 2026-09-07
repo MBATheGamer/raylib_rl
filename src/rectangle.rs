@@ -27,6 +27,10 @@ impl Rectangle {
     unsafe { crate::ffi::CheckCollisionRecs(*self, other_rect) }
   }
 
+  pub fn intersection(&self, other_rect: Rectangle) -> Rectangle {
+    unsafe { crate::ffi::GetCollisionRec(*self, other_rect) }
+  }
+
   pub fn draw(&self, color: Color) {
     unsafe {
       crate::ffi::DrawRectangleRec(*self, color);
