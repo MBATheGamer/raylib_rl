@@ -235,5 +235,9 @@ path = "examples/shapes/rectangle_scaling.rs"
 name = "shapes_08_lines_bezier"
 path = "examples/shapes/lines_bezier.rs"
 
+[[example]]
+name = "shapes_09_collision_area"
+path = "examples/shapes/collision_area.rs"
+
 [profile.release]
 strip = true

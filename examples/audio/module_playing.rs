@@ -58,7 +58,6 @@ fn main() {
     circles[i].color = colors[Random::get_value(0, 13) as usize];
   }
 
-  // Music music = LoadMusicStream("resources/mini1111.xm");
   let mut music = Music::load("resources/mini1111.xm");
   music.looping = false;
   let mut pitch = 1.0;
@@ -159,10 +158,4 @@ fn main() {
       Text::new(&format!("SPEED: {}", pitch), 20).draw(40, 130, MAROON);
     });
   }
-
-  // UnloadMusicStream(music);
-
-  // CloseAudioDevice();
-
-  // CloseWindow();
 }
