@@ -239,5 +239,9 @@ path = "examples/shapes/lines_bezier.rs"
 name = "shapes_09_collision_area"
 path = "examples/shapes/collision_area.rs"
 
+[[example]]
+name = "shapes_10_following_eyes"
+path = "examples/shapes/following_eyes.rs"
+
 [profile.release]
 strip = true
