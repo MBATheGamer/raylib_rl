@@ -243,5 +243,9 @@ path = "examples/shapes/collision_area.rs"
 name = "shapes_10_following_eyes"
 path = "examples/shapes/following_eyes.rs"
 
+[[example]]
+name = "shapes_11_double_pendulum"
+path = "examples/shapes/double_pendulum.rs"
+
 [profile.release]
 strip = true
