@@ -13,7 +13,13 @@ unsafe extern "C" {
   pub fn DrawLineEx(start_pos: Vector2, end_pos: Vector2, thick: f32, color: Color);
   // pub fn DrawLineStrip(points: *const Vector2, point_count: i32, color: Color);
   pub fn DrawLineBezier(start_pos: Vector2, end_pos: Vector2, thick: f32, color: Color);
-  // pub fn DrawLineDashed(start_pos: Vector2<f32>, end_pos: Vector2<f32>, dash_size: i32, space_size: i32, color: Color);
+  pub fn DrawLineDashed(
+    start_pos: Vector2,
+    end_pos: Vector2,
+    dash_size: i32,
+    space_size: i32,
+    color: Color,
+  );
   // pub fn DrawCircle(center_x: i32, center_y: i32, radius: f32, color: Color);
   // pub fn DrawCircleSector(center: Vector2<f32>, radius: f32, start_angle: f32, end_angle: f32, segments: i32, color: Color);
   // pub fn DrawCircleSectorLines(center: Vector2, radius: f32, start_angle: f32, end_angle: f32, segments: i32, color: Color,);

@@ -21,4 +21,10 @@ impl Line {
   pub fn draw_bezier(&self, thick: f32, color: Color) {
     unsafe { DrawLineBezier(self.start_pos, self.end_pos, thick, color) }
   }
+
+  pub fn draw_dashed(&self, dash_size: i32, space_size: i32, color: Color) {
+    unsafe {
+      crate::ffi::DrawLineDashed(self.start_pos, self.end_pos, dash_size, space_size, color)
+    }
+  }
 }
