@@ -247,5 +247,9 @@ path = "examples/shapes/following_eyes.rs"
 name = "shapes_11_double_pendulum"
 path = "examples/shapes/double_pendulum.rs"
 
+[[example]]
+name = "shapes_12_dashed_line"
+path = "examples/shapes/dashed_line.rs"
+
 [profile.release]
 strip = true
