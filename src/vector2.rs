@@ -45,6 +45,13 @@ impl Vector2 {
     return (self.x * self.x + self.y * self.y).sqrt();
   }
 
+  pub fn angle(self, other: Vector2) -> f32 {
+    let dot = self.x * other.x + self.y * other.y;
+    let det = self.x * other.y - self.y * other.x;
+
+    return det.atan2(dot);
+  }
+
   pub fn normalize(self) -> Vector2 {
     let length = (self.x * self.x + self.y * self.y).sqrt();
 
