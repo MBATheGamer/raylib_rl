@@ -51,6 +51,10 @@ impl Vector2 {
 
     return det.atan2(dot);
   }
+  pub fn line_angle(self, end: Vector2) -> f32 {
+    // TODO(10/9/2023): Currently angles move clockwise, determine if this is wanted behavior
+    return -(end.y - self.y).atan2(end.x - self.x);
+  }
 
   pub fn normalize(self) -> Vector2 {
     let length = (self.x * self.x + self.y * self.y).sqrt();
