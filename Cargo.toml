@@ -251,5 +251,9 @@ path = "examples/shapes/double_pendulum.rs"
 name = "shapes_12_dashed_line"
 path = "examples/shapes/dashed_line.rs"
 
+[[example]]
+name = "shapes_13_vector_angle"
+path = "examples/shapes/vector_angle.rs"
+
 [profile.release]
 strip = true
