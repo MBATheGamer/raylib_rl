@@ -255,5 +255,9 @@ path = "examples/shapes/dashed_line.rs"
 name = "shapes_13_vector_angle"
 path = "examples/shapes/vector_angle.rs"
 
+[[example]]
+name = "shapes_14_mouse_trail"
+path = "examples/shapes/mouse_trail.rs"
+
 [profile.release]
 strip = true
