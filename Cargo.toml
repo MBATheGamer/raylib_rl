@@ -259,5 +259,9 @@ path = "examples/shapes/vector_angle.rs"
 name = "shapes_14_mouse_trail"
 path = "examples/shapes/mouse_trail.rs"
 
+[[example]]
+name = "shapes_15_simple_particles"
+path = "examples/shapes/simple_particles.rs"
+
 [profile.release]
 strip = true
