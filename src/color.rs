@@ -44,4 +44,28 @@ impl Color {
       alpha: (alpha * 255.0) as u8,
     };
   }
+
+  pub fn lerp(&self, color2: Color, factor: f32) -> Color {
+    let mut color = Color {
+      red: 0,
+      green: 0,
+      blue: 0,
+      alpha: 0,
+    };
+
+    let factor = if factor < 0.0 {
+      0.0
+    } else if factor > 1.0 {
+      1.0
+    } else {
+      factor
+    };
+
+    color.red = ((1.0 - factor) * self.red as f32 + factor * color2.red as f32) as u8;
+    color.green = ((1.0 - factor) * self.green as f32 + factor * color2.green as f32) as u8;
+    color.blue = ((1.0 - factor) * self.blue as f32 + factor * color2.blue as f32) as u8;
+    color.alpha = ((1.0 - factor) * self.alpha as f32 + factor * color2.alpha as f32) as u8;
+
+    return color;
+  }
 }
