@@ -263,5 +263,9 @@ path = "examples/shapes/mouse_trail.rs"
 name = "shapes_15_simple_particles"
 path = "examples/shapes/simple_particles.rs"
 
+[[example]]
+name = "shapes_16_starfield_effect"
+path = "examples/shapes/starfield_effect.rs"
+
 [profile.release]
 strip = true
