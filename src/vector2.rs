@@ -76,6 +76,11 @@ impl Vector2 {
       y: max.y.min(min.y.max(self.y)),
     };
   }
+
+  pub fn distance(self, other: Vector2) -> f32 {
+    return ((self.x - other.x) * (self.x - other.x) + (self.y - other.y) * (self.y - other.y))
+      .sqrt();
+  }
 }
 
 impl Add for Vector2 {
