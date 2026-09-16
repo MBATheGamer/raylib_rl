@@ -267,5 +267,9 @@ path = "examples/shapes/simple_particles.rs"
 name = "shapes_16_starfield_effect"
 path = "examples/shapes/starfield_effect.rs"
 
+[[example]]
+name = "shapes_17_lines_drawing"
+path = "examples/shapes/lines_drawing.rs"
+
 [profile.release]
 strip = true
