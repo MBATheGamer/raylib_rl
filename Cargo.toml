@@ -271,5 +271,9 @@ path = "examples/shapes/starfield_effect.rs"
 name = "shapes_17_lines_drawing"
 path = "examples/shapes/lines_drawing.rs"
 
+[[example]]
+name = "shapes_18_math_angle_rotation"
+path = "examples/shapes/math_angle_rotation.rs"
+
 [profile.release]
 strip = true
