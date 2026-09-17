@@ -25,4 +25,5 @@ pub const DARKBROWN: Color = Color::new(76, 63, 47, 255);
 pub const WHITE: Color = Color::new(255, 255, 255, 255);
 pub const BLACK: Color = Color::new(0, 0, 0, 255);
 pub const BLANK: Color = Color::new(0, 0, 0, 0);
+pub const MAGENTA: Color = Color::new(255, 0, 255, 255);
 pub const RAYWHITE: Color = Color::new(245, 245, 245, 255);
