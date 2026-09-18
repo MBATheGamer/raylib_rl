@@ -275,5 +275,9 @@ path = "examples/shapes/lines_drawing.rs"
 name = "shapes_18_math_angle_rotation"
 path = "examples/shapes/math_angle_rotation.rs"
 
+[[example]]
+name = "shapes_19_ball_physics"
+path = "examples/shapes/ball_physics.rs"
+
 [profile.release]
 strip = true
