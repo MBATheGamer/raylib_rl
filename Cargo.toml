@@ -279,5 +279,9 @@ path = "examples/shapes/math_angle_rotation.rs"
 name = "shapes_19_ball_physics"
 path = "examples/shapes/ball_physics.rs"
 
+[[example]]
+name = "shapes_20_penrose_tile"
+path = "examples/shapes/penrose_tile.rs"
+
 [profile.release]
 strip = true
