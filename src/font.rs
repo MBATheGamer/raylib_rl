@@ -1,3 +1,5 @@
+use std::ffi::CString;
+
 use crate::{glyph_info::GlyphInfo, rectangle::Rectangle, texture::Texture};
 
 #[repr(C)]
@@ -14,5 +16,13 @@ pub struct Font {
 impl Default for Font {
   fn default() -> Self {
     return unsafe { crate::ffi::GetFontDefault() };
+  }
+}
+
+impl Font {
+  pub fn load(file_name: &str) -> Font {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::LoadFont(file_name.as_ptr()) };
   }
 }
