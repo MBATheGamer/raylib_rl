@@ -11,7 +11,7 @@ unsafe extern "C" {
   // pub fn LoadFontData(file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32, font_type: i32, glyph_count: *mut i32) -> *mut GlyphInfo;
   // pub fn GenImageFontAtlas(glyphs: *const GlyphInfo, glyph_recs: *mut *mut Rectangle, glyph_count: i32, font_size: i32, padding: i32, pack_method: i32) -> Image;
   // pub fn UnloadFontData(glyphs: *mut GlyphInfo, glyph_count: i32);
-  // pub fn UnloadFont(font: Font);
+  pub fn UnloadFont(font: Font);
   // pub fn ExportFontAsCode(font: Font, file_name: *const i8) -> bool;
 
   // Text drawing functions

@@ -26,3 +26,9 @@ impl Font {
     return unsafe { crate::ffi::LoadFont(file_name.as_ptr()) };
   }
 }
+
+impl Drop for Font {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadFont(self.clone()) }
+  }
+}
