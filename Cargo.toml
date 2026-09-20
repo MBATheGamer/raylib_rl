@@ -287,5 +287,9 @@ path = "examples/shapes/penrose_tile.rs"
 name = "text_01_sprite_fonts"
 path = "examples/text/sprite_fonts.rs"
 
+[[example]]
+name = "text_02_font_spritefont"
+path = "examples/text/font_spritefont.rs"
+
 [profile.release]
 strip = true
