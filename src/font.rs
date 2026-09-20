@@ -5,7 +5,7 @@ use crate::{glyph_info::GlyphInfo, rectangle::Rectangle, texture::Texture};
 #[repr(C)]
 #[derive(Clone)]
 pub struct Font {
-  base_size: i32,         // Base size (default chars height)
+  pub base_size: i32,     // Base size (default chars height)
   glyph_count: i32,       // Number of glyph characters
   glyph_padding: i32,     // Padding around the glyph characters
   texture: Texture,       // Texture atlas containing the glyphs

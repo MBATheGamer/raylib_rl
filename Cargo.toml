@@ -283,5 +283,9 @@ path = "examples/shapes/ball_physics.rs"
 name = "shapes_20_penrose_tile"
 path = "examples/shapes/penrose_tile.rs"
 
+[[example]]
+name = "text_01_sprite_fonts"
+path = "examples/text/sprite_fonts.rs"
+
 [profile.release]
 strip = true
