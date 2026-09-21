@@ -25,6 +25,23 @@ impl Font {
 
     return unsafe { crate::ffi::LoadFont(file_name.as_ptr()) };
   }
+
+  pub fn load_ex(
+    file_name: &str,
+    font_size: i32,
+    codepoints: &[i32],
+    codepoint_count: i32,
+  ) -> Font {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    let ptr = if codepoints.len() == 0 {
+      std::ptr::null()
+    } else {
+      codepoints.as_ptr()
+    };
+
+    return unsafe { crate::ffi::LoadFontEx(file_name.as_ptr(), font_size, ptr, codepoint_count) };
+  }
 }
 
 impl Drop for Font {

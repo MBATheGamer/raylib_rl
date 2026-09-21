@@ -4,7 +4,12 @@ unsafe extern "C" {
   // Font loading/unloading functions
   pub fn GetFontDefault() -> Font;
   pub fn LoadFont(file_name: *const i8) -> Font;
-  // pub fn LoadFontEx(file_name: *const i8, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
+  pub fn LoadFontEx(
+    file_name: *const i8,
+    font_size: i32,
+    codepoints: *const i32,
+    codepoint_count: i32,
+  ) -> Font;
   // pub fn LoadFontFromImage(image: Image, key: Color, first_char: i32) -> Font;
   // pub fn LoadFontFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
   // pub fn IsFontValid(font: Font) -> bool;
