@@ -44,7 +44,7 @@ unsafe extern "C" {
   // pub fn DrawTextCodepoints(font: Font, codepoints: *const i32, codepoint_count: i32, position: Vector2, font_size: f32, spacing: f32, tint: Color);
 
   // Text font info functions
-  // pub fn SetTextLineSpacing(spacing: i32);
+  pub fn SetTextLineSpacing(spacing: i32);
   pub fn MeasureText(text: *const i8, font_size: i32) -> i32;
   pub fn MeasureTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32) -> Vector2;
   // pub fn MesureTextCodepoints(font: Font, codepoints: *const i32, length: i32, font_size: f32, spacing: f32);

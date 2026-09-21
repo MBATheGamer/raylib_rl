@@ -14,6 +14,10 @@ impl Text {
     return Self { content, font_size };
   }
 
+  pub fn set_line_spacing(spacing: i32) {
+    unsafe { crate::ffi::SetTextLineSpacing(spacing) }
+  }
+
   pub fn set_content(&mut self, content: &str) {
     self.content = CString::new(content).expect("[ERROR]: Expecting a valid string");
   }
