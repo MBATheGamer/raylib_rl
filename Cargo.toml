@@ -295,5 +295,9 @@ path = "examples/text/font_spritefont.rs"
 name = "text_03_font_filters"
 path = "examples/text/font_filters.rs"
 
+[[example]]
+name = "text_04_font_loading"
+path = "examples/text/font_loading.rs"
+
 [profile.release]
 strip = true
