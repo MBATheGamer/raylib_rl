@@ -3,7 +3,6 @@ use std::{ffi::CStr, ops::Index};
 #[repr(C)]
 #[derive(Clone)]
 pub struct FilePathList {
-  pub capacity: u32,
   pub count: u32,
   paths: *mut *mut i8,
 }

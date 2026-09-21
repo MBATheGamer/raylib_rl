@@ -46,6 +46,10 @@ impl Font {
   pub fn texture(&self) -> &Texture {
     return &self.texture;
   }
+
+  pub fn mut_texture(&mut self) -> &mut Texture {
+    return &mut self.texture;
+  }
 }
 
 impl Drop for Font {
