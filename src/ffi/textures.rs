@@ -106,7 +106,7 @@ unsafe extern "C" {
   // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 
   // Texture configuration functions
-  // pub fn GenTextureMipmaps(texture: *mut Texture);
+  pub fn GenTextureMipmaps(texture: *mut Texture);
   pub fn SetTextureFilter(texture: Texture, filter: TextureFilter);
   // pub fn SetTextureWrap(texture: Texture, wrap: i32);
 

@@ -29,6 +29,10 @@ impl Texture {
     unsafe { crate::ffi::UpdateTexture(self.clone(), pixels) }
   }
 
+  pub fn gen_mipmaps(&mut self) {
+    unsafe { crate::ffi::GenTextureMipmaps(self) };
+  }
+
   pub fn set_filter(&self, filter: TextureFilter) {
     unsafe { crate::ffi::SetTextureFilter(self.clone(), filter) }
   }
