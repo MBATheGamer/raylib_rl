@@ -42,6 +42,10 @@ impl Font {
 
     return unsafe { crate::ffi::LoadFontEx(file_name.as_ptr(), font_size, ptr, codepoint_count) };
   }
+
+  pub fn texture(&self) -> &Texture {
+    return &self.texture;
+  }
 }
 
 impl Drop for Font {
