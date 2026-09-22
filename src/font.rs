@@ -6,7 +6,7 @@ use crate::{font_type::FontType, glyph_info::GlyphInfo, rectangle::Rectangle, te
 #[derive(Clone)]
 pub struct Font {
   pub base_size: i32,     // Base size (default chars height)
-  glyph_count: i32,       // Number of glyph characters
+  pub glyph_count: i32,   // Number of glyph characters
   glyph_padding: i32,     // Padding around the glyph characters
   texture: Texture,       // Texture atlas containing the glyphs
   recs: *mut Rectangle,   // Rectangles in texture for the glyphs
@@ -87,6 +87,10 @@ impl Font {
 
   pub fn mut_texture(&mut self) -> &mut Texture {
     return &mut self.texture;
+  }
+
+  pub fn set_glyphs(&mut self, glyphs: *mut GlyphInfo) {
+    self.glyphs = glyphs;
   }
 }
 
