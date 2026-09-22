@@ -161,6 +161,15 @@ unsafe extern "C" {
   // pub fn TraceLog(log_level: TraceLogLevel, text: *const i8, ...);
   // pub fn SetTraceLogCallback(callback: extern "C" fn(log_level: TraceLogLevel, text: *const i8, ...));
 
+  // File system management functions
+  pub fn LoadFileData(file_name: *const i8, data_size: *mut i32) -> *const u8;
+  // pub fn UnloadFileData(data: *const u8);
+  // pub fn SaveFileData(file_name: *const i8, data: *const c_void, data_size: i32) -> bool;
+  // pub fn ExportDataAsCode(data: *const u8, data_size: i32, file_name: *const i8) -> bool;
+  // pub fn LoadFileText(file_name: *const i8) -> *const i8;
+  // pub fn UnloadFileText(text: *const i8);
+  // pub fn SaveFileText(file_name: *const i8, text: *const i8) -> bool;
+
   // File system functions
   // pub fn FileRename(file_name: *const i8, file_rename: *const i8) -> i32;
   // pub fn FileRemove(file_name: *const i8) -> i32;
