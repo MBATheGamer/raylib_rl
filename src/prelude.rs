@@ -52,6 +52,7 @@ pub use crate::vector4::Vector4;
 pub use crate::camera_mode::CameraMode;
 pub use crate::camera_projection::CameraProjection;
 pub use crate::config_flags::ConfigFlags;
+pub use crate::font_type::FontType;
 pub use crate::gamepad_axis::GamepadAxis;
 pub use crate::gamepad_button::GamepadButton;
 pub use crate::gesture::Gesture;

@@ -57,6 +57,7 @@ mod vector4;
 mod camera_mode;
 mod camera_projection;
 mod config_flags;
+mod font_type;
 mod gamepad_axis;
 mod gamepad_button;
 mod gesture;
