@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::{glyph_info::GlyphInfo, rectangle::Rectangle, texture::Texture};
+use crate::{font_type::FontType, glyph_info::GlyphInfo, rectangle::Rectangle, texture::Texture};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -52,6 +52,33 @@ impl Font {
     };
 
     return unsafe { crate::ffi::LoadFontEx(file_name.as_ptr(), font_size, ptr, codepoint_count) };
+  }
+
+  pub fn load_data(
+    file_data: &[u8],
+    font_size: i32,
+    codepoints: &[i32],
+    codepoint_count: i32,
+    font_type: FontType,
+    glyph_count: &mut i32,
+  ) -> *mut GlyphInfo {
+    let codepoints = if codepoints.len() == 0 {
+      std::ptr::null()
+    } else {
+      codepoints.as_ptr()
+    };
+
+    unsafe {
+      crate::ffi::LoadFontData(
+        file_data.as_ptr(),
+        file_data.len() as i32,
+        font_size,
+        codepoints,
+        codepoint_count,
+        font_type,
+        glyph_count,
+      )
+    }
   }
 
   pub fn texture(&self) -> &Texture {

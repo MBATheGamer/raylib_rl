@@ -1,4 +1,6 @@
-use crate::{color::Color, font::Font, vector2::Vector2};
+use crate::{
+  color::Color, font::Font, font_type::FontType, glyph_info::GlyphInfo, vector2::Vector2,
+};
 
 unsafe extern "C" {
   // Font loading/unloading functions
@@ -13,7 +15,15 @@ unsafe extern "C" {
   // pub fn LoadFontFromImage(image: Image, key: Color, first_char: i32) -> Font;
   // pub fn LoadFontFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
   // pub fn IsFontValid(font: Font) -> bool;
-  // pub fn LoadFontData(file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32, font_type: i32, glyph_count: *mut i32) -> *mut GlyphInfo;
+  pub fn LoadFontData(
+    file_data: *const u8,
+    data_size: i32,
+    font_size: i32,
+    codepoints: *const i32,
+    codepoint_count: i32,
+    font_type: FontType,
+    glyph_count: *mut i32,
+  ) -> *mut GlyphInfo;
   // pub fn GenImageFontAtlas(glyphs: *const GlyphInfo, glyph_recs: *mut *mut Rectangle, glyph_count: i32, font_size: i32, padding: i32, pack_method: i32) -> Image;
   // pub fn UnloadFontData(glyphs: *mut GlyphInfo, glyph_count: i32);
   pub fn UnloadFont(font: Font);
