@@ -104,6 +104,10 @@ impl Font {
     return &mut self.texture;
   }
 
+  pub fn set_texture(&mut self, texture: Texture) {
+    self.texture = texture;
+  }
+
   pub fn set_glyphs(&mut self, glyphs: *mut GlyphInfo) {
     self.glyphs = glyphs;
   }
