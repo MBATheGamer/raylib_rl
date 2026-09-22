@@ -20,6 +20,17 @@ impl Default for Font {
 }
 
 impl Font {
+  pub fn new(base_size: i32, glyph_count: i32) -> Self {
+    Self {
+      base_size,
+      glyph_count,
+      glyph_padding: 0,
+      texture: Texture::default(),
+      recs: std::ptr::null_mut(),
+      glyphs: std::ptr::null_mut(),
+    }
+  }
+
   pub fn load(file_name: &str) -> Font {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
