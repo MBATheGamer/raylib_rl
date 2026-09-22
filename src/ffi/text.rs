@@ -1,5 +1,6 @@
 use crate::{
-  color::Color, font::Font, font_type::FontType, glyph_info::GlyphInfo, vector2::Vector2,
+  color::Color, font::Font, font_type::FontType, glyph_info::GlyphInfo, image::Image,
+  rectangle::Rectangle, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -24,7 +25,14 @@ unsafe extern "C" {
     font_type: FontType,
     glyph_count: *mut i32,
   ) -> *mut GlyphInfo;
-  // pub fn GenImageFontAtlas(glyphs: *const GlyphInfo, glyph_recs: *mut *mut Rectangle, glyph_count: i32, font_size: i32, padding: i32, pack_method: i32) -> Image;
+  pub fn GenImageFontAtlas(
+    glyphs: *const GlyphInfo,
+    glyph_recs: *mut *mut Rectangle,
+    glyph_count: i32,
+    font_size: i32,
+    padding: i32,
+    pack_method: i32,
+  ) -> Image;
   // pub fn UnloadFontData(glyphs: *mut GlyphInfo, glyph_count: i32);
   pub fn UnloadFont(font: Font);
   // pub fn ExportFontAsCode(font: Font, file_name: *const i8) -> bool;

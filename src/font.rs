@@ -1,6 +1,8 @@
 use std::ffi::CString;
 
-use crate::{font_type::FontType, glyph_info::GlyphInfo, rectangle::Rectangle, texture::Texture};
+use crate::{
+  font_type::FontType, glyph_info::GlyphInfo, image::Image, rectangle::Rectangle, texture::Texture,
+};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -77,6 +79,19 @@ impl Font {
         codepoint_count,
         font_type,
         glyph_count,
+      )
+    }
+  }
+
+  pub fn gen_image_atlas(&mut self, padding: i32, pack_method: i32) -> Image {
+    unsafe {
+      crate::ffi::GenImageFontAtlas(
+        self.glyphs,
+        &mut self.recs,
+        self.glyph_count,
+        self.base_size,
+        padding,
+        pack_method,
       )
     }
   }
