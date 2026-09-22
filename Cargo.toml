@@ -303,5 +303,9 @@ path = "examples/text/font_loading.rs"
 name = "text_05_font_sdf"
 path = "examples/text/font_sdf.rs"
 
+[[example]]
+name = "text_06_format_text"
+path = "examples/text/format_text.rs"
+
 [profile.release]
 strip = true
