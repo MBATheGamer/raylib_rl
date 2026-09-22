@@ -17,6 +17,7 @@ mod circle;
 mod color;
 mod cube;
 mod ellipse;
+mod file;
 mod file_path_list;
 mod font;
 mod gamepad;
