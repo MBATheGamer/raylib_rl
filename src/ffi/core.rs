@@ -11,6 +11,7 @@ use crate::{
   file_path_list::FilePathList,
   gesture::Gesture,
   mouse_button::MouseButton,
+  mouse_cursor::MouseCursor,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
   render_texture::RenderTexture,
@@ -260,7 +261,7 @@ unsafe extern "C" {
   // pub fn SetMouseScale(scale_x: f32, scale_y: f32);
   pub fn GetMouseWheelMove() -> f32;
   // pub fn GetMouseWheelMoveV() -> Vector2;
-  // pub fn SetMouseCursor(cursor: i32);
+  pub fn SetMouseCursor(cursor: MouseCursor);
 
   // Input-related functions: touch
   // pub fn GetTouchX() -> i32;

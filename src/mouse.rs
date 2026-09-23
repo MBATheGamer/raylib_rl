@@ -1,4 +1,4 @@
-use crate::vector2::Vector2;
+use crate::{mouse_cursor::MouseCursor, vector2::Vector2};
 
 pub struct Mouse;
 
@@ -21,5 +21,9 @@ impl Mouse {
 
   pub fn get_y() -> i32 {
     return unsafe { crate::ffi::GetMouseY() };
+  }
+
+  pub fn set_cursor(cursor: MouseCursor) {
+    unsafe { crate::ffi::SetMouseCursor(cursor) }
   }
 }
