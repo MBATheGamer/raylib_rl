@@ -58,6 +58,7 @@ pub use crate::gamepad_button::GamepadButton;
 pub use crate::gesture::Gesture;
 pub use crate::keyboard_key::KeyboardKey;
 pub use crate::mouse_button::MouseButton;
+pub use crate::mouse_cursor::MouseCursor;
 pub use crate::pixel_format::PixelFormat;
 pub use crate::shader_uniform_data_type::ShaderUniformDataType;
 pub use crate::texture_filter::TextureFilter;

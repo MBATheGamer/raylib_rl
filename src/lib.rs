@@ -63,6 +63,7 @@ mod gamepad_button;
 mod gesture;
 mod keyboard_key;
 mod mouse_button;
+mod mouse_cursor;
 mod pixel_format;
 mod shader_uniform_data_type;
 mod texture_filter;
