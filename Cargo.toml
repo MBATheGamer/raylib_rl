@@ -311,5 +311,9 @@ path = "examples/text/format_text.rs"
 name = "text_07_input_box"
 path = "examples/text/input_box.rs"
 
+[[example]]
+name = "text_08_writing_anim"
+path = "examples/text/writing_anim.rs"
+
 [profile.release]
 strip = true
