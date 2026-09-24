@@ -17,6 +17,10 @@ impl Image {
     return unsafe { super::ffi::GenImageColor(width, height, color) };
   }
 
+  pub fn is_valid(&self) -> bool {
+    unsafe { crate::ffi::IsImageValid(self.clone()) }
+  }
+
   pub fn data(&self) -> *const c_void {
     return self.data;
   }
