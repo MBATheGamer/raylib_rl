@@ -37,6 +37,10 @@ impl Texture {
     unsafe { crate::ffi::SetTextureFilter(self.clone(), filter) }
   }
 
+  pub fn is_valid(&self) -> bool {
+    unsafe { crate::ffi::IsTextureValid(self.clone()) }
+  }
+
   pub fn draw(&self, x: i32, y: i32, tint: Color) {
     unsafe { crate::ffi::DrawTexture(self.clone(), x, y, tint) };
   }
