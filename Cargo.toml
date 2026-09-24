@@ -315,5 +315,9 @@ path = "examples/text/input_box.rs"
 name = "text_08_writing_anim"
 path = "examples/text/writing_anim.rs"
 
+[[example]]
+name = "textures_01_clipboard_image"
+path = "examples/textures/clipboard_image.rs"
+
 [profile.release]
 strip = true
