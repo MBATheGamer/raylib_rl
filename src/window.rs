@@ -1,7 +1,7 @@
 use std::ffi::{CStr, CString};
 
 use crate::{
-  file_path_list::FilePathList, keyboard_key::KeyboardKey, prelude::ConfigFlags,
+  file_path_list::FilePathList, image::Image, keyboard_key::KeyboardKey, prelude::ConfigFlags,
   trace_log_level::TraceLogLevel, vector2::Vector2,
 };
 
@@ -21,6 +21,10 @@ impl Window {
     };
 
     return Window;
+  }
+
+  pub fn get_clipboard(&self) -> Image {
+    unsafe { crate::ffi::GetClipboardImage() }
   }
 
   pub fn get_frame_time(&self) -> f32 {
