@@ -59,7 +59,14 @@ unsafe extern "C" {
   );
   pub fn DrawRectangleRec(rec: Rectangle, color: Color);
   pub fn DrawRectanglePro(rec: Rectangle, origin: Vector2, rotation: f32, color: Color);
-  // pub fn DrawRectangleGradientV(pos_x: i32, pos_y: i32, width: i32, height: i32, top: Color, bottom: Color);
+  pub fn DrawRectangleGradientV(
+    pos_x: i32,
+    pos_y: i32,
+    width: i32,
+    height: i32,
+    top: Color,
+    bottom: Color,
+  );
   pub fn DrawRectangleGradientH(
     pos_x: i32,
     pos_y: i32,

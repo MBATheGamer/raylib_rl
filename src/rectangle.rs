@@ -35,6 +35,19 @@ impl Rectangle {
     unsafe { crate::ffi::DrawRectangleRec(*self, color) };
   }
 
+  pub fn draw_gradient_v(&self, top: Color, bottom: Color) {
+    unsafe {
+      crate::ffi::DrawRectangleGradientV(
+        self.x as i32,
+        self.y as i32,
+        self.width as i32,
+        self.height as i32,
+        top,
+        bottom,
+      );
+    };
+  }
+
   pub fn draw_gradient_h(&self, left: Color, right: Color) {
     unsafe {
       crate::ffi::DrawRectangleGradientH(
