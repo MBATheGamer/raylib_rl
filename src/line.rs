@@ -15,6 +15,12 @@ impl Line {
     };
   }
 
+  pub fn contains(&self, point: Vector2, threshold: i32) -> bool {
+    return unsafe {
+      crate::ffi::CheckCollisionPointLine(point, self.points[0], self.points[1], threshold)
+    };
+  }
+
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawLineV(self.points[0], self.points[1], color) };
   }
