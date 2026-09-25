@@ -5,3 +5,12 @@ pub struct Spline {
   points: Vec<Vector2>,
   thick: f32,
 }
+
+impl Spline {
+  pub fn new(points: &[Vector2], thick: f32) -> Self {
+    Self {
+      points: points.to_vec(),
+      thick,
+    }
+  }
+}
