@@ -22,6 +22,10 @@ impl Spline {
     self.points.pop();
   }
 
+  pub fn get_point_linear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2 {
+    unsafe { crate::ffi::GetSplinePointLinear(start_pos, end_pos, t) }
+  }
+
   pub fn draw_linear(&self, color: Color) {
     if self.points.len() >= 2 {
       unsafe {
