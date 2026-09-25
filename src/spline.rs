@@ -1,4 +1,4 @@
-use crate::vector2::Vector2;
+use crate::{color::Color, vector2::Vector2};
 
 #[derive(Clone)]
 pub struct Spline {
@@ -20,5 +20,22 @@ impl Spline {
 
   pub fn pop(&mut self) {
     self.points.pop();
+  }
+
+  pub fn draw_linear(&self, color: Color) {
+    if self.points.len() > 2 {
+      unsafe {
+        crate::ffi::DrawSplineLinear(
+          self.points.as_ptr(),
+          self.points.len() as i32,
+          self.thick,
+          color,
+        );
+      }
+    } else if self.points.len() == 2 {
+      unsafe {
+        crate::ffi::DrawSplineSegmentLinear(self.points[0], self.points[1], self.thick, color)
+      }
+    }
   }
 }
