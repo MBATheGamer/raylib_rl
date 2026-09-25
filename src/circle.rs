@@ -1,5 +1,6 @@
 use crate::{color::Color, prelude::Vector2};
 
+#[derive(Clone, Copy)]
 pub struct Circle {
   pub center: Vector2,
   pub radius: f32,
@@ -45,5 +46,18 @@ impl Circle {
 
   pub fn draw_border(&self, color: Color) {
     unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
+  }
+
+  pub fn draw_sector_border(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {
+    unsafe {
+      crate::ffi::DrawCircleSectorLines(
+        self.center,
+        self.radius,
+        start_angle,
+        end_angle,
+        segments,
+        color,
+      );
+    }
   }
 }
