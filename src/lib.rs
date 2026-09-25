@@ -27,6 +27,7 @@ mod image;
 mod line;
 mod mouse;
 mod music;
+mod pixel;
 mod plane;
 mod poly;
 mod random;
