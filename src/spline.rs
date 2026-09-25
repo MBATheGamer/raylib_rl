@@ -13,4 +13,8 @@ impl Spline {
       thick,
     }
   }
+
+  pub fn push(&mut self, point: Vector2) {
+    self.points.push(point);
+  }
 }
