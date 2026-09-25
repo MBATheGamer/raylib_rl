@@ -124,7 +124,13 @@ unsafe extern "C" {
   pub fn GetSplinePointLinear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2;
   pub fn GetSplinePointBasis(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, t: f32)
     -> Vector2;
-  // pub fn GetSplinePointCatmullRom(p1: Vector2<f32>, p2: Vector2<f32>, p3: Vector2<f32>, p4: Vector2<f32>, t: f32) -> Vector2<f32>;
+  pub fn GetSplinePointCatmullRom(
+    p1: Vector2,
+    p2: Vector2,
+    p3: Vector2,
+    p4: Vector2,
+    t: f32,
+  ) -> Vector2;
   // pub fn GetSplinePointBezierQuad(p1: Vector2<f32>, c2: Vector2<f32>, p3: Vector2<f32>, t: f32) -> Vector2<f32>;
   // pub fn GetSplinePointBezierCubic(p1: Vector2<f32>, c2: Vector2<f32>, c3: Vector2<f32>, p4: Vector2<f32>, t: f32) -> Vector2<f32>;
 
