@@ -23,6 +23,10 @@ impl Line {
     unsafe { crate::ffi::DrawLineEx(self.points[0], self.points[1], thick, color) };
   }
 
+  pub fn push(&mut self, point: Vector2) {
+    self.points.push(point);
+  }
+
   pub fn draw_strip(&self, color: Color) {
     unsafe { DrawLineStrip(self.points.as_ptr(), self.points.len() as i32, color) }
   }

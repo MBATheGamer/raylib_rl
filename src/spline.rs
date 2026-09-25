@@ -18,8 +18,8 @@ impl Spline {
     self.points.push(point);
   }
 
-  pub fn pop(&mut self) {
-    self.points.pop();
+  pub fn pop(&mut self) -> Option<Vector2> {
+    self.points.pop()
   }
 
   pub fn get_point_linear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2 {
