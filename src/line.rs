@@ -27,6 +27,10 @@ impl Line {
     self.points.push(point);
   }
 
+  pub fn pop(&mut self) -> Option<Vector2> {
+    self.points.pop()
+  }
+
   pub fn draw_strip(&self, color: Color) {
     unsafe { DrawLineStrip(self.points.as_ptr(), self.points.len() as i32, color) }
   }
