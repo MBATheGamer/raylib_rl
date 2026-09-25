@@ -132,7 +132,13 @@ unsafe extern "C" {
     t: f32,
   ) -> Vector2;
   pub fn GetSplinePointBezierQuad(p1: Vector2, c2: Vector2, p3: Vector2, t: f32) -> Vector2;
-  // pub fn GetSplinePointBezierCubic(p1: Vector2<f32>, c2: Vector2<f32>, c3: Vector2<f32>, p4: Vector2<f32>, t: f32) -> Vector2<f32>;
+  pub fn GetSplinePointBezierCubic(
+    p1: Vector2,
+    c2: Vector2,
+    c3: Vector2,
+    p4: Vector2,
+    t: f32,
+  ) -> Vector2;
 
   // Basic shapes collision detection functions
   pub fn CheckCollisionRecs(rec1: Rectangle, rec2: Rectangle) -> bool;
