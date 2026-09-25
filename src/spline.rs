@@ -17,4 +17,8 @@ impl Spline {
   pub fn push(&mut self, point: Vector2) {
     self.points.push(point);
   }
+
+  pub fn pop(&mut self) {
+    self.points.pop();
+  }
 }
