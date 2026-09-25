@@ -40,6 +40,10 @@ impl Spline {
     unsafe { crate::ffi::GetSplinePointCatmullRom(p1, p2, p3, p4, t) }
   }
 
+  pub fn get_point_bezier_quadratic(p1: Vector2, p2: Vector2, p3: Vector2, t: f32) -> Vector2 {
+    unsafe { crate::ffi::GetSplinePointBezierQuad(p1, p2, p3, t) }
+  }
+
   pub fn draw_linear(&self, color: Color) {
     if self.points.len() >= 2 {
       unsafe {
