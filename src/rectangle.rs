@@ -99,6 +99,18 @@ impl Rectangle {
     unsafe { crate::ffi::DrawRectangleRoundedLines(*self, roundness, segments, color) };
   }
 
+  pub fn draw_rounded_border_ex(
+    &self,
+    roundness: f32,
+    segments: i32,
+    line_thick: f32,
+    color: Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawRectangleRoundedLinesEx(*self, roundness, segments, line_thick, color)
+    };
+  }
+
   pub fn draw_pro(&self, origin: Vector2, rotation: f32, color: Color) {
     unsafe { crate::ffi::DrawRectanglePro(*self, origin, rotation, color) }
   }
