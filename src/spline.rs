@@ -62,4 +62,28 @@ impl Spline {
       }
     }
   }
+
+  pub fn draw_catmull_rom(&self, color: Color) {
+    if self.points.len() > 4 {
+      unsafe {
+        crate::ffi::DrawSplineCatmullRom(
+          self.points.as_ptr(),
+          self.points.len() as i32,
+          self.thick,
+          color,
+        );
+      }
+    } else if self.points.len() == 4 {
+      unsafe {
+        crate::ffi::DrawSplineSegmentCatmullRom(
+          self.points[0],
+          self.points[1],
+          self.points[2],
+          self.points[3],
+          self.thick,
+          color,
+        )
+      }
+    }
+  }
 }
