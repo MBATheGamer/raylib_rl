@@ -110,12 +110,19 @@ unsafe extern "C" {
 
   // Splines drawing functions
   pub fn DrawSplineLinear(points: *const Vector2, point_count: i32, thick: f32, color: Color);
-  // pub fn DrawSplineBasis(points: *const Vector2<f32>, point_count: i32, thick: f32, color: Color);
+  pub fn DrawSplineBasis(points: *const Vector2, point_count: i32, thick: f32, color: Color);
   // pub fn DrawSplineCatmullRom(points: *const Vector2<f32>, point_count: i32, thick: f32, color: Color);
   // pub fn DrawSplineBezierQuadratic(points: *const Vector2<f32>, point_count: i32, thick: f32, color: Color);
   // pub fn DrawSplineBezierCubic(points: *const Vector2<f32>, point_count: i32, thick: f32, color: Color);
   pub fn DrawSplineSegmentLinear(p1: Vector2, p2: Vector2, thick: f32, color: Color);
-  // pub fn DrawSplineSegmentBasis(p1: Vector2<f32>, p2: Vector2<f32>, p3: Vector2<f32>, p4: Vector2<f32>, thick: f32, color: Color);
+  pub fn DrawSplineSegmentBasis(
+    p1: Vector2,
+    p2: Vector2,
+    p3: Vector2,
+    p4: Vector2,
+    thick: f32,
+    color: Color,
+  );
   // pub fn DrawSplineSegmentCatmullRom(p1: Vector2<f32>, p2: Vector2<f32>, p3: Vector2<f32>, p4: Vector2<f32>, thick: f32, color: Color);
   // pub fn DrawSplineSegmentBezierQuadratic(p1: Vector2<f32>, c2: Vector2<f32>, p3: Vector2<f32>, thick: f32, color: Color);
   // pub fn DrawSplineSegmentBezierCubic(p1: Vector2<f32>, c2: Vector2<f32>, c3: Vector2<f32>, p4: Vector2<f32>, thick: f32, color: Color);

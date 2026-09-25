@@ -38,4 +38,28 @@ impl Spline {
       }
     }
   }
+
+  pub fn draw_basis(&self, color: Color) {
+    if self.points.len() > 4 {
+      unsafe {
+        crate::ffi::DrawSplineBasis(
+          self.points.as_ptr(),
+          self.points.len() as i32,
+          self.thick,
+          color,
+        );
+      }
+    } else if self.points.len() == 4 {
+      unsafe {
+        crate::ffi::DrawSplineSegmentBasis(
+          self.points[0],
+          self.points[1],
+          self.points[2],
+          self.points[3],
+          self.thick,
+          color,
+        )
+      }
+    }
+  }
 }
