@@ -228,13 +228,15 @@ fn main() {
       } else {
         LIGHTGRAY
       });
-      Ring::with_all(
+      Ring::new(
         Vector2::new(
           last_gesture_position.x + 103.0,
           last_gesture_position.y + 16.0,
         ),
         6.0,
         11.0,
+      )
+      .draw(
         0.0,
         360.0,
         0,
@@ -243,8 +245,7 @@ fn main() {
         } else {
           LIGHTGRAY
         },
-      )
-      .draw();
+      );
       Circle::new(
         Vector2::new(
           last_gesture_position.x + 80.0,

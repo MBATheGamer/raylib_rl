@@ -32,9 +32,7 @@ impl Rectangle {
   }
 
   pub fn draw(&self, color: Color) {
-    unsafe {
-      crate::ffi::DrawRectangleRec(*self, color);
-    };
+    unsafe { crate::ffi::DrawRectangleRec(*self, color) };
   }
 
   pub fn draw_gradient_h(&self, left: Color, right: Color) {
