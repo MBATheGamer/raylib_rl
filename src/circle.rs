@@ -15,6 +15,17 @@ impl Circle {
     unsafe { crate::ffi::CheckCollisionPointCircle(point, self.center, self.radius) }
   }
 
+  pub fn intersects(&self, other_circle: Circle) -> bool {
+    unsafe {
+      crate::ffi::CheckCollisionCircles(
+        self.center,
+        self.radius,
+        other_circle.center,
+        other_circle.radius,
+      )
+    }
+  }
+
   pub fn draw(&self, color: Color) {
     unsafe { crate::ffi::DrawCircleV(self.center, self.radius, color) };
   }
