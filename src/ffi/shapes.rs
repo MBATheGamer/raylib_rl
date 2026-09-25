@@ -118,32 +118,7 @@ unsafe extern "C" {
     thick: f32,
     color: Color,
   );
-  // pub fn DrawSplineBezierCubic(points: *const Vector2<f32>, point_count: i32, thick: f32, color: Color);
-  pub fn DrawSplineSegmentLinear(p1: Vector2, p2: Vector2, thick: f32, color: Color);
-  pub fn DrawSplineSegmentBasis(
-    p1: Vector2,
-    p2: Vector2,
-    p3: Vector2,
-    p4: Vector2,
-    thick: f32,
-    color: Color,
-  );
-  pub fn DrawSplineSegmentCatmullRom(
-    p1: Vector2,
-    p2: Vector2,
-    p3: Vector2,
-    p4: Vector2,
-    thick: f32,
-    color: Color,
-  );
-  pub fn DrawSplineSegmentBezierQuadratic(
-    p1: Vector2,
-    c2: Vector2,
-    p3: Vector2,
-    thick: f32,
-    color: Color,
-  );
-  // pub fn DrawSplineSegmentBezierCubic(p1: Vector2<f32>, c2: Vector2<f32>, c3: Vector2<f32>, p4: Vector2<f32>, thick: f32, color: Color);
+  pub fn DrawSplineBezierCubic(points: *const Vector2, point_count: i32, thick: f32, color: Color);
 
   // Spline segment point evaluation functions, for a given t [0.0 .. 1.0]
   // pub fn GetSplinePointLinear(start_pos: Vector2<f32>, end_pos: Vector2<f32>, t: f32) -> Vector2<f32>;
