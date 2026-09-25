@@ -61,6 +61,18 @@ impl Rectangle {
     };
   }
 
+  pub fn draw_gradient_ex(
+    &self,
+    top_left: Color,
+    bottom_left: Color,
+    bottom_right: Color,
+    top_right: Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawRectangleGradientEx(*self, top_left, bottom_left, bottom_right, top_right)
+    };
+  }
+
   pub fn draw_border(&self, color: Color) {
     unsafe {
       crate::ffi::DrawRectangleLines(
