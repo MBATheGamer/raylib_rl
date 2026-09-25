@@ -86,4 +86,27 @@ impl Spline {
       }
     }
   }
+
+  pub fn draw_bezier_quadratic(&self, color: Color) {
+    if self.points.len() > 3 {
+      unsafe {
+        crate::ffi::DrawSplineBezierQuadratic(
+          self.points.as_ptr(),
+          self.points.len() as i32,
+          self.thick,
+          color,
+        );
+      }
+    } else if self.points.len() == 3 {
+      unsafe {
+        crate::ffi::DrawSplineSegmentBezierQuadratic(
+          self.points[0],
+          self.points[1],
+          self.points[2],
+          self.thick,
+          color,
+        )
+      }
+    }
+  }
 }
