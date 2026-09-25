@@ -35,6 +35,7 @@ pub use crate::scissor::Scissor;
 pub use crate::shader::Shader;
 pub use crate::sound::Sound;
 pub use crate::sphere::Sphere;
+pub use crate::spline::Spline;
 pub use crate::text::Text;
 pub use crate::texture::Texture;
 pub use crate::touch::Touch;

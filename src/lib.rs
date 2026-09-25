@@ -40,6 +40,7 @@ mod scissor;
 mod shader;
 mod sound;
 mod sphere;
+mod spline;
 mod text;
 mod texture;
 mod touch;
