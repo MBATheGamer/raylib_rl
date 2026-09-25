@@ -4,12 +4,14 @@ fn main() {
   const SCREEN_WIDTH: i32 = 800;
   const SCREEN_HEIGHT: i32 = 450;
 
+  Window::set_config_flags(&[ConfigFlags::WindowHighDPI, ConfigFlags::WindowResizable]);
+
   let window = Window::new(
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     "raylib [core] example - high dpi",
   );
-  window.set_config_flags(&[ConfigFlags::WindowHighDPI, ConfigFlags::WindowResizable]);
+
   window.set_min_size(450, 450);
 
   let logical_grid_desc_y = 120;

@@ -4,12 +4,13 @@ fn main() {
   const SCREEN_WIDTH: i32 = 800;
   const SCREEN_HEIGHT: i32 = 450;
 
+  Window::set_config_flags(&[ConfigFlags::MSAA4xHint]);
+
   let window = Window::new(
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     "raylib [shapes] example - lines bezier",
   );
-  window.set_config_flags(&[ConfigFlags::MSAA4xHint]);
 
   let mut start_point = Vector2::new(30.0, 30.0);
   let mut end_point = Vector2::new(SCREEN_WIDTH as f32 - 30.0, SCREEN_HEIGHT as f32 - 30.0);

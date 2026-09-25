@@ -7,12 +7,13 @@ fn main() {
   const SCREEN_WIDTH: i32 = 800;
   const SCREEN_HEIGHT: i32 = 450;
 
+  Window::set_config_flags(&[ConfigFlags::WindowHighDPI]);
+
   let window = Window::new(
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     "raylib [shapes] example - double pendulum",
   );
-  window.set_config_flags(&[ConfigFlags::WindowHighDPI]);
 
   let l1 = 15.0;
   let m1 = 0.2;

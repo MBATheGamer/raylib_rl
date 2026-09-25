@@ -9,12 +9,13 @@ fn main() {
   const SCREEN_WIDTH: i32 = 800;
   const SCREEN_HEIGHT: i32 = 450;
 
+  Window::set_config_flags(&[ConfigFlags::MSAA4xHint]);
+
   let window = Window::new(
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     "raylib [core] example - input gamepad",
   );
-  window.set_config_flags(&[ConfigFlags::MSAA4xHint]);
 
   let ps3_pad_texture = Texture::load("resources/ps3.png");
   let xbox_pad_texture = Texture::load("resources/xbox.png");

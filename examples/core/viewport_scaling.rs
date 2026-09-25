@@ -49,12 +49,13 @@ fn main() {
   ];
   let mut viewport_type = ViewportType::KeepAspectInteger;
 
+  Window::set_config_flags(&[ConfigFlags::WindowResizable]);
+
   let window = Window::new(
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     "raylib [core] example - viewport scaling",
   );
-  window.set_config_flags(&[ConfigFlags::WindowResizable]);
 
   let mut target = RenderTexture::default();
   let mut source_rect = Rectangle::default();

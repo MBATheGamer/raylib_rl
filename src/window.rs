@@ -23,6 +23,16 @@ impl Window {
     return Window;
   }
 
+  pub fn set_config_flags(flags: &[ConfigFlags]) {
+    let mut sum = 0u32;
+
+    for flag in flags {
+      sum = *flag | sum;
+    }
+
+    unsafe { crate::ffi::SetConfigFlags(sum) };
+  }
+
   pub fn get_clipboard(&self) -> Image {
     unsafe { crate::ffi::GetClipboardImage() }
   }
@@ -71,16 +81,6 @@ impl Window {
 
   pub fn disable_cursor(&self) {
     return unsafe { crate::ffi::DisableCursor() };
-  }
-
-  pub fn set_config_flags(&self, flags: &[ConfigFlags]) {
-    let mut sum = 0u32;
-
-    for flag in flags {
-      sum = *flag | sum;
-    }
-
-    unsafe { crate::ffi::SetConfigFlags(sum) };
   }
 
   pub fn get_screen_width(&self) -> i32 {

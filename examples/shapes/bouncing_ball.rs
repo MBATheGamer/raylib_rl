@@ -4,12 +4,13 @@ fn main() {
   const SCREEN_WIDTH: i32 = 800;
   const SCREEN_HEIGHT: i32 = 450;
 
+  Window::set_config_flags(&[ConfigFlags::MSAA4xHint]);
+
   let window = Window::new(
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     "raylib [shapes] example - bouncing ball",
   );
-  window.set_config_flags(&[ConfigFlags::MSAA4xHint]);
 
   let mut ball_position = Vector2::new(
     window.get_screen_width() as f32 / 2.0,
