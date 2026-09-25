@@ -1,4 +1,4 @@
-use crate::{color::Color, vector2::Vector2};
+use crate::{circle::Circle, color::Color, vector2::Vector2};
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -23,8 +23,12 @@ impl Rectangle {
     return unsafe { crate::ffi::CheckCollisionPointRec(point, *self) };
   }
 
-  pub fn intersects(&self, other_rect: Rectangle) -> bool {
-    unsafe { crate::ffi::CheckCollisionRecs(*self, other_rect) }
+  pub fn intersects(&self, other: Rectangle) -> bool {
+    unsafe { crate::ffi::CheckCollisionRecs(*self, other) }
+  }
+
+  pub fn intersects_with_circle(&self, other: Circle) -> bool {
+    unsafe { crate::ffi::CheckCollisionCircleRec(other.center, other.radius, *self) }
   }
 
   pub fn intersection(&self, other_rect: Rectangle) -> Rectangle {
