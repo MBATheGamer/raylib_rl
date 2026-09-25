@@ -148,7 +148,7 @@ unsafe extern "C" {
     center2: Vector2,
     radius2: f32,
   ) -> bool;
-  // pub fn CheckCollisionCircleRec(center: Vector2, radius: f32, rec: Rectangle) -> bool;
+  pub fn CheckCollisionCircleRec(center: Vector2, radius: f32, rec: Rectangle) -> bool;
   // pub fn CheckCollisionCircleLine(center: Vector2, radius: f32, p1: Vector2, p2: Vector2) -> bool;
   pub fn CheckCollisionPointRec(point: Vector2, rec: Rectangle) -> bool;
   pub fn CheckCollisionPointCircle(point: Vector2, center: Vector2, radius: f32) -> bool;

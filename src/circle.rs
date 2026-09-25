@@ -1,4 +1,4 @@
-use crate::{color::Color, prelude::Vector2};
+use crate::{color::Color, prelude::Vector2, rectangle::Rectangle};
 
 #[derive(Clone, Copy)]
 pub struct Circle {
@@ -15,15 +15,14 @@ impl Circle {
     unsafe { crate::ffi::CheckCollisionPointCircle(point, self.center, self.radius) }
   }
 
-  pub fn intersects(&self, other_circle: Circle) -> bool {
+  pub fn intersects(&self, other: Circle) -> bool {
     unsafe {
-      crate::ffi::CheckCollisionCircles(
-        self.center,
-        self.radius,
-        other_circle.center,
-        other_circle.radius,
-      )
+      crate::ffi::CheckCollisionCircles(self.center, self.radius, other.center, other.radius)
     }
+  }
+
+  pub fn intersects_with_rect(&self, other: Rectangle) -> bool {
+    unsafe { crate::ffi::CheckCollisionCircleRec(self.center, self.radius, other) }
   }
 
   pub fn draw(&self, color: Color) {
