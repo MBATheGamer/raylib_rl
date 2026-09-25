@@ -1,30 +1,39 @@
-use crate::{color::Color, ffi::DrawLineBezier, vector2::Vector2};
+use crate::{
+  color::Color,
+  ffi::{DrawLineBezier, DrawLineStrip},
+  vector2::Vector2,
+};
 
 pub struct Line {
-  start_pos: Vector2,
-  end_pos: Vector2,
+  points: Vec<Vector2>,
 }
 
 impl Line {
   pub fn new(start_pos: Vector2, end_pos: Vector2) -> Self {
-    return Self { start_pos, end_pos };
+    return Self {
+      points: vec![start_pos, end_pos],
+    };
   }
 
   pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawLineV(self.start_pos, self.end_pos, color) };
+    unsafe { crate::ffi::DrawLineV(self.points[0], self.points[1], color) };
   }
 
   pub fn draw_ex(&self, thick: f32, color: Color) {
-    unsafe { crate::ffi::DrawLineEx(self.start_pos, self.end_pos, thick, color) };
+    unsafe { crate::ffi::DrawLineEx(self.points[0], self.points[1], thick, color) };
+  }
+
+  pub fn draw_strip(&self, color: Color) {
+    unsafe { DrawLineStrip(self.points.as_ptr(), self.points.len() as i32, color) }
   }
 
   pub fn draw_bezier(&self, thick: f32, color: Color) {
-    unsafe { DrawLineBezier(self.start_pos, self.end_pos, thick, color) }
+    unsafe { DrawLineBezier(self.points[0], self.points[1], thick, color) }
   }
 
   pub fn draw_dashed(&self, dash_size: i32, space_size: i32, color: Color) {
     unsafe {
-      crate::ffi::DrawLineDashed(self.start_pos, self.end_pos, dash_size, space_size, color)
+      crate::ffi::DrawLineDashed(self.points[0], self.points[1], dash_size, space_size, color)
     }
   }
 }
