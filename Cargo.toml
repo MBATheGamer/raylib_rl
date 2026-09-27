@@ -319,5 +319,9 @@ path = "examples/text/writing_anim.rs"
 name = "textures_01_clipboard_image"
 path = "examples/textures/clipboard_image.rs"
 
+[[example]]
+name = "textures_03_logo_raylib"
+path = "examples/textures/logo_raylib.rs"
+
 [profile.release]
 strip = true
