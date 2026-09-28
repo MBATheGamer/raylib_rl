@@ -323,5 +323,9 @@ path = "examples/textures/clipboard_image.rs"
 name = "textures_03_logo_raylib"
 path = "examples/textures/logo_raylib.rs"
 
+[[example]]
+name = "textures_04_srcrec_dstrec"
+path = "examples/textures/srcrec_dstrec.rs"
+
 [profile.release]
 strip = true
