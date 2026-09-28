@@ -7,8 +7,8 @@ pub struct Circle {
 }
 
 impl Circle {
-  pub fn new(center: Vector2, radius: f32) -> Self {
-    Self { center, radius }
+  pub fn new(center: Vector2, radius: f32) -> Circle {
+    Circle { center, radius }
   }
 
   pub fn contains(&self, point: Vector2) -> bool {

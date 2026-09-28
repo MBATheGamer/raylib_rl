@@ -9,16 +9,14 @@ pub struct Line {
 }
 
 impl Line {
-  pub fn new(start_pos: Vector2, end_pos: Vector2) -> Self {
-    return Self {
+  pub fn new(start_pos: Vector2, end_pos: Vector2) -> Line {
+    Line {
       points: vec![start_pos, end_pos],
-    };
+    }
   }
 
   pub fn contains(&self, point: Vector2, threshold: i32) -> bool {
-    return unsafe {
-      crate::ffi::CheckCollisionPointLine(point, self.points[0], self.points[1], threshold)
-    };
+    unsafe { crate::ffi::CheckCollisionPointLine(point, self.points[0], self.points[1], threshold) }
   }
 
   pub fn draw(&self, color: Color) {

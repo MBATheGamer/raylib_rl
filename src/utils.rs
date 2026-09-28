@@ -2,7 +2,7 @@ pub struct Utils;
 
 impl Utils {
   pub fn lerp(start: f32, end: f32, amount: f32) -> f32 {
-    return start + amount * (end - start);
+    start + amount * (end - start)
   }
 
   pub fn remap(
@@ -12,7 +12,6 @@ impl Utils {
     output_start: f32,
     output_end: f32,
   ) -> f32 {
-    return (value - input_start) / (input_end - input_start) * (output_end - output_start)
-      + output_start;
+    (value - input_start) / (input_end - input_start) * (output_end - output_start) + output_start
   }
 }

@@ -55,8 +55,8 @@ pub enum ConfigFlags {
 impl BitOr for ConfigFlags {
   type Output = u32;
 
-  fn bitor(self, rhs: Self) -> u32 {
-    return self as u32 | rhs as u32;
+  fn bitor(self, rhs: ConfigFlags) -> u32 {
+    self as u32 | rhs as u32
   }
 }
 
@@ -64,6 +64,6 @@ impl BitOr<u32> for ConfigFlags {
   type Output = u32;
 
   fn bitor(self, rhs: u32) -> u32 {
-    return self as u32 | rhs;
+    self as u32 | rhs
   }
 }

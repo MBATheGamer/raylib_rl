@@ -4,10 +4,10 @@ pub struct Touch;
 
 impl Touch {
   pub fn get_point_count() -> i32 {
-    return unsafe { crate::ffi::GetTouchPointCount() };
+    unsafe { crate::ffi::GetTouchPointCount() }
   }
 
   pub fn get_position(index: i32) -> Vector2 {
-    return unsafe { crate::ffi::GetTouchPosition(index) };
+    unsafe { crate::ffi::GetTouchPosition(index) }
   }
 }

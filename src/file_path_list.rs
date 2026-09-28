@@ -24,7 +24,7 @@ impl FilePathList {
       }
     }
 
-    return out;
+    out
   }
 }
 

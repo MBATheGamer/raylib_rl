@@ -8,10 +8,10 @@ pub struct Text {
 }
 
 impl Text {
-  pub fn new(content: &str, font_size: i32) -> Self {
+  pub fn new(content: &str, font_size: i32) -> Text {
     let content = CString::new(content).expect("[ERROR]: Expecting a valid string");
 
-    return Self { content, font_size };
+    Text { content, font_size }
   }
 
   pub fn set_line_spacing(spacing: i32) {
@@ -23,7 +23,7 @@ impl Text {
   }
 
   pub fn measure(&self) -> i32 {
-    return unsafe { crate::ffi::MeasureText(self.content.as_ptr(), self.font_size) };
+    unsafe { crate::ffi::MeasureText(self.content.as_ptr(), self.font_size) }
   }
 
   pub fn measure_ex(&self, font: Font, spacing: f32) -> Vector2 {

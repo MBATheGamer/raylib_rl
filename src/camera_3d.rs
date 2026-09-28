@@ -20,14 +20,14 @@ impl Camera3D {
     up: Vector3,
     fovy: f32,
     projection: CameraProjection,
-  ) -> Self {
-    return Self {
+  ) -> Camera3D {
+    Camera3D {
       position,
       target,
       up,
       fovy,
       projection,
-    };
+    }
   }
 
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
@@ -41,11 +41,11 @@ impl Camera3D {
   }
 
   pub fn get_screen_to_world_ray(&self, position: Vector2) -> Ray {
-    return unsafe { crate::ffi::GetScreenToWorldRay(position, *self) };
+    unsafe { crate::ffi::GetScreenToWorldRay(position, *self) }
   }
 
   pub fn get_world_to_screen(&self, position: Vector3) -> Vector2 {
-    return unsafe { crate::ffi::GetWorldToScreen(position, *self) };
+    unsafe { crate::ffi::GetWorldToScreen(position, *self) }
   }
 
   pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {

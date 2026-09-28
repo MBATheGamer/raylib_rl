@@ -17,7 +17,7 @@ impl Wave {
   pub fn load(file_name: &str) -> Wave {
     let file_name = CString::new(file_name).expect("[ERROR] `Wave::load`: Expecting a valid path");
 
-    return unsafe { crate::ffi::LoadWave(file_name.as_ptr()) };
+    unsafe { crate::ffi::LoadWave(file_name.as_ptr()) }
   }
 
   pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {

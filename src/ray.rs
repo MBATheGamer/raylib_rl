@@ -10,15 +10,15 @@ pub struct Ray {
 }
 
 impl Ray {
-  pub fn new(position: Vector3, direction: Vector3) -> Self {
-    return Self {
+  pub fn new(position: Vector3, direction: Vector3) -> Ray {
+    Ray {
       position,
       direction,
-    };
+    }
   }
 
   pub fn get_collision_box(self, bounding_box: BoundingBox) -> RayCollision {
-    return unsafe { super::ffi::GetRayCollisionBox(self, bounding_box) };
+    unsafe { super::ffi::GetRayCollisionBox(self, bounding_box) }
   }
 
   pub fn draw(&self, color: Color) {

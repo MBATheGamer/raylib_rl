@@ -15,7 +15,7 @@ pub struct VrStereoConfig {
 
 impl VrStereoConfig {
   pub fn load(device: VrDeviceInfo) -> VrStereoConfig {
-    return unsafe { crate::ffi::LoadVrStereoConfig(device) };
+    unsafe { crate::ffi::LoadVrStereoConfig(device) }
   }
 
   pub fn vr_mode<Fn: FnOnce()>(&self, fun: Fn) {

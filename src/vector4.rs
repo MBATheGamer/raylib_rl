@@ -8,6 +8,6 @@ pub struct Vector4 {
 
 impl Vector4 {
   pub const fn new(x: f32, y: f32, z: f32, w: f32) -> Vector4 {
-    return Vector4 { x, y, z, w };
+    Vector4 { x, y, z, w }
   }
 }

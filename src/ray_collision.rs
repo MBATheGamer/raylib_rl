@@ -9,8 +9,8 @@ pub struct RayCollision {
 }
 
 impl Default for RayCollision {
-  fn default() -> Self {
-    Self {
+  fn default() -> RayCollision {
+    RayCollision {
       hit: false,
       distance: 0.0,
       point: Vector3::zero(),

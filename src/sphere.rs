@@ -6,8 +6,8 @@ pub struct Sphere {
 }
 
 impl Sphere {
-  pub const fn new(center_pos: Vector3, radius: f32) -> Self {
-    return Self { center_pos, radius };
+  pub const fn new(center_pos: Vector3, radius: f32) -> Sphere {
+    Sphere { center_pos, radius }
   }
 
   pub fn draw(&self, color: Color) {

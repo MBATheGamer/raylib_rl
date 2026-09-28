@@ -8,8 +8,8 @@ pub struct Poly {
 }
 
 impl Poly {
-  pub fn new(center: Vector2, sides: i32, radius: f32, rotation: f32) -> Self {
-    Self {
+  pub fn new(center: Vector2, sides: i32, radius: f32, rotation: f32) -> Poly {
+    Poly {
       center,
       sides,
       radius,

@@ -11,8 +11,8 @@ pub struct RenderTexture {
 }
 
 impl RenderTexture {
-  pub fn load(width: i32, height: i32) -> Self {
-    return unsafe { crate::ffi::LoadRenderTexture(width, height) };
+  pub fn load(width: i32, height: i32) -> RenderTexture {
+    unsafe { crate::ffi::LoadRenderTexture(width, height) }
   }
 
   pub fn texture_mode<Fn: FnOnce()>(&self, fun: Fn) {

@@ -6,8 +6,8 @@ pub struct Scissor {
 }
 
 impl Scissor {
-  pub fn new(x: i32, y: i32, width: i32, height: i32) -> Self {
-    Self {
+  pub fn new(x: i32, y: i32, width: i32, height: i32) -> Scissor {
+    Scissor {
       x,
       y,
       width,

@@ -7,27 +7,27 @@ pub struct Gamepad {
 }
 
 impl Gamepad {
-  pub const fn new(id: i32) -> Self {
-    return Self { id };
+  pub const fn new(id: i32) -> Gamepad {
+    Gamepad { id }
   }
 
   pub const fn get_axis(&self, index: i32) -> GamepadAxis {
-    return match index {
+    match index {
       1 => GamepadAxis::LeftY,
       2 => GamepadAxis::RightX,
       3 => GamepadAxis::RightY,
       4 => GamepadAxis::LeftTrigger,
       5 => GamepadAxis::RightTrigger,
       _ => GamepadAxis::LeftX,
-    };
+    }
   }
 
   pub fn is_available(&self) -> bool {
-    return unsafe { crate::ffi::IsGamepadAvailable(self.id) };
+    unsafe { crate::ffi::IsGamepadAvailable(self.id) }
   }
 
   pub fn get_axis_count(&self) -> i32 {
-    return unsafe { crate::ffi::GetGamepadAxisCount(self.id) };
+    unsafe { crate::ffi::GetGamepadAxisCount(self.id) }
   }
 
   pub fn set_vibration(&self, left_motor: f32, right_motor: f32, duration: f32) {
@@ -35,33 +35,33 @@ impl Gamepad {
   }
 
   pub fn id(&self) -> i32 {
-    return self.id;
+    self.id
   }
 
   pub fn get_name(&self) -> &'static str {
     let gamepad_name = unsafe { CStr::from_ptr(crate::ffi::GetGamepadName(self.id)) };
 
-    return gamepad_name
+    gamepad_name
       .to_str()
-      .expect("[ERROR] Expecting valid string");
+      .expect("[ERROR] Expecting valid string")
   }
 
   pub fn get_axis_movement(&self, axis: GamepadAxis) -> f32 {
-    return unsafe { crate::ffi::GetGamepadAxisMovement(self.id, axis) };
+    unsafe { crate::ffi::GetGamepadAxisMovement(self.id, axis) }
   }
 
   pub fn is_button_down(&self, button: GamepadButton) -> bool {
-    return unsafe { crate::ffi::IsGamepadButtonDown(self.id, button) };
+    unsafe { crate::ffi::IsGamepadButtonDown(self.id, button) }
   }
 
   pub fn is_button_pressed(&self, button: GamepadButton) -> bool {
-    return unsafe { crate::ffi::IsGamepadButtonPressed(self.id, button) };
+    unsafe { crate::ffi::IsGamepadButtonPressed(self.id, button) }
   }
 
   pub fn get_button_pressed(&self) -> GamepadButton {
     let button_id = unsafe { crate::ffi::GetGamepadButtonPressed() };
 
-    return match button_id {
+    match button_id {
       1 => GamepadButton::LeftFaceUp,
       2 => GamepadButton::LeftFaceRight,
       3 => GamepadButton::LeftFaceDown,
@@ -80,6 +80,6 @@ impl Gamepad {
       16 => GamepadButton::LeftThumb,
       17 => GamepadButton::RightThumb,
       _ => GamepadButton::Unknown,
-    };
+    }
   }
 }

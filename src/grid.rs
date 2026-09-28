@@ -4,8 +4,8 @@ pub struct Grid {
 }
 
 impl Grid {
-  pub const fn new(slices: i32, spacing: f32) -> Self {
-    return Self { slices, spacing };
+  pub const fn new(slices: i32, spacing: f32) -> Grid {
+    Grid { slices, spacing }
   }
 
   pub fn draw(&self) {

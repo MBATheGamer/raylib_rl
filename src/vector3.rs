@@ -9,40 +9,40 @@ pub struct Vector3 {
 }
 
 impl Vector3 {
-  pub const fn new(x: f32, y: f32, z: f32) -> Self {
-    return Self { x, y, z };
+  pub const fn new(x: f32, y: f32, z: f32) -> Vector3 {
+    Vector3 { x, y, z }
   }
 
-  pub const fn zero() -> Self {
-    return Self {
+  pub const fn zero() -> Vector3 {
+    Vector3 {
       x: 0.0,
       y: 0.0,
       z: 0.0,
-    };
+    }
   }
 
-  pub const fn one() -> Self {
-    return Self {
+  pub const fn one() -> Vector3 {
+    Vector3 {
       x: 1.0,
       y: 1.0,
       z: 1.0,
-    };
+    }
   }
 
   pub fn lerp(self, other: Vector3, amount: f32) -> Vector3 {
-    return Vector3 {
+    Vector3 {
       x: self.x + amount * (other.x - self.x),
       y: self.y + amount * (other.y - self.y),
       z: self.z + amount * (other.z - self.z),
-    };
+    }
   }
 
   pub fn length(self) -> f32 {
-    return (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
+    (self.x * self.x + self.y * self.y + self.z * self.z).sqrt()
   }
 
   pub fn dot_product(self, other: Vector3) -> f32 {
-    return self.x * other.x + self.y * other.y + self.z * other.z;
+    self.x * other.x + self.y * other.y + self.z * other.z
   }
 
   pub fn rotate_by_axis_angle(self, mut axis: Vector3, mut angle: f32) -> Vector3 {
@@ -103,7 +103,7 @@ impl Vector3 {
     result.y += w_wv.y;
     result.z += w_wv.z;
 
-    return result;
+    result
   }
 
   pub fn angle(self, other: Vector3) -> f32 {
@@ -115,15 +115,15 @@ impl Vector3 {
     let len = (cross.x * cross.x + cross.y * cross.y + cross.z * cross.z).sqrt();
     let dot = self.x * other.x + self.y * other.y + self.z * other.z;
 
-    return len.atan2(dot);
+    len.atan2(dot)
   }
 
   pub fn cross_product(self, other: Vector3) -> Vector3 {
-    return Vector3 {
+    Vector3 {
       x: self.y * other.z - self.z * other.y,
       y: self.z * other.x - self.x * other.z,
       z: self.x * other.y - self.y * other.x,
-    };
+    }
   }
 
   pub fn normalize(self) -> Vector3 {
@@ -132,51 +132,51 @@ impl Vector3 {
     if length != 0.0 {
       let length = 1.0 / length;
 
-      return Vector3 {
+      Vector3 {
         x: self.x * length,
         y: self.y * length,
         z: self.z * length,
-      };
+      }
+    } else {
+      self
     }
-
-    return self;
   }
 
   pub fn scale(self, scalar: f32) -> Vector3 {
-    return Vector3 {
+    Vector3 {
       x: self.x * scalar,
       y: self.y * scalar,
       z: self.z * scalar,
-    };
+    }
   }
 }
 
 impl Neg for Vector3 {
-  type Output = Self;
+  type Output = Vector3;
 
-  fn neg(self) -> Self {
-    return Self {
+  fn neg(self) -> Vector3 {
+    Vector3 {
       x: -self.x,
       y: -self.y,
       z: -self.z,
-    };
+    }
   }
 }
 
 impl Add for Vector3 {
-  type Output = Self;
+  type Output = Vector3;
 
-  fn add(self, rhs: Self) -> Self {
-    return Self {
+  fn add(self, rhs: Vector3) -> Vector3 {
+    Vector3 {
       x: self.x + rhs.x,
       y: self.y + rhs.y,
       z: self.z + rhs.z,
-    };
+    }
   }
 }
 
 impl AddAssign for Vector3 {
-  fn add_assign(&mut self, rhs: Self) {
+  fn add_assign(&mut self, rhs: Vector3) {
     self.x += rhs.x;
     self.y += rhs.y;
     self.z += rhs.z;
@@ -184,19 +184,19 @@ impl AddAssign for Vector3 {
 }
 
 impl Sub for Vector3 {
-  type Output = Self;
+  type Output = Vector3;
 
-  fn sub(self, rhs: Self) -> Self {
-    return Self {
+  fn sub(self, rhs: Vector3) -> Vector3 {
+    Vector3 {
       x: self.x - rhs.x,
       y: self.y - rhs.y,
       z: self.z - rhs.z,
-    };
+    }
   }
 }
 
 impl SubAssign for Vector3 {
-  fn sub_assign(&mut self, rhs: Self) {
+  fn sub_assign(&mut self, rhs: Vector3) {
     self.x -= rhs.x;
     self.y -= rhs.y;
     self.z -= rhs.z;
@@ -204,14 +204,14 @@ impl SubAssign for Vector3 {
 }
 
 impl Mul<f32> for Vector3 {
-  type Output = Self;
+  type Output = Vector3;
 
-  fn mul(self, rhs: f32) -> Self {
-    return Vector3 {
+  fn mul(self, rhs: f32) -> Vector3 {
+    Vector3 {
       x: self.x * rhs,
       y: self.y * rhs,
       z: self.z * rhs,
-    };
+    }
   }
 }
 

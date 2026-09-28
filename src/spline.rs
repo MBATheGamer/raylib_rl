@@ -7,8 +7,8 @@ pub struct Spline {
 }
 
 impl Spline {
-  pub fn new(points: &[Vector2], thick: f32) -> Self {
-    Self {
+  pub fn new(points: &[Vector2], thick: f32) -> Spline {
+    Spline {
       points: points.to_vec(),
       thick,
     }

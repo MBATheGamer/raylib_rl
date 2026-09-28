@@ -16,14 +16,14 @@ pub struct Font {
 }
 
 impl Default for Font {
-  fn default() -> Self {
-    return unsafe { crate::ffi::GetFontDefault() };
+  fn default() -> Font {
+    unsafe { crate::ffi::GetFontDefault() }
   }
 }
 
 impl Font {
-  pub fn new(base_size: i32, glyph_count: i32) -> Self {
-    Self {
+  pub fn new(base_size: i32, glyph_count: i32) -> Font {
+    Font {
       base_size,
       glyph_count,
       glyph_padding: 0,
@@ -36,7 +36,7 @@ impl Font {
   pub fn load(file_name: &str) -> Font {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
-    return unsafe { crate::ffi::LoadFont(file_name.as_ptr()) };
+    unsafe { crate::ffi::LoadFont(file_name.as_ptr()) }
   }
 
   pub fn load_ex(
@@ -47,13 +47,13 @@ impl Font {
   ) -> Font {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
-    let ptr = if codepoints.len() == 0 {
+    let ptr = if codepoints.is_empty() {
       std::ptr::null()
     } else {
       codepoints.as_ptr()
     };
 
-    return unsafe { crate::ffi::LoadFontEx(file_name.as_ptr(), font_size, ptr, codepoint_count) };
+    unsafe { crate::ffi::LoadFontEx(file_name.as_ptr(), font_size, ptr, codepoint_count) }
   }
 
   pub fn load_data(
@@ -64,7 +64,7 @@ impl Font {
     font_type: FontType,
     glyph_count: &mut i32,
   ) -> *mut GlyphInfo {
-    let codepoints = if codepoints.len() == 0 {
+    let codepoints = if codepoints.is_empty() {
       std::ptr::null()
     } else {
       codepoints.as_ptr()
@@ -97,11 +97,11 @@ impl Font {
   }
 
   pub fn texture(&self) -> &Texture {
-    return &self.texture;
+    &self.texture
   }
 
   pub fn mut_texture(&mut self) -> &mut Texture {
-    return &mut self.texture;
+    &mut self.texture
   }
 
   pub fn set_texture(&mut self, texture: Texture) {

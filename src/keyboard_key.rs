@@ -235,8 +235,8 @@ pub enum KeyboardKey {
 }
 
 impl KeyboardKey {
-  pub fn get(key: i32) -> Self {
-    return match key {
+  pub fn get(key: i32) -> KeyboardKey {
+    match key {
       // Alphanumeric keys
       39 => KeyboardKey::Apostrophe,
       44 => KeyboardKey::Comma,
@@ -355,19 +355,20 @@ impl KeyboardKey {
       25 => KeyboardKey::VolumeDown,
 
       _ => KeyboardKey::Null,
-    };
+    }
   }
 
   pub fn is_pressed(&self) -> bool {
-    return unsafe { crate::ffi::IsKeyPressed(*self) };
+    unsafe { crate::ffi::IsKeyPressed(*self) }
   }
 
   pub fn is_down(&self) -> bool {
-    return unsafe { crate::ffi::IsKeyDown(*self) };
+    unsafe { crate::ffi::IsKeyDown(*self) }
   }
 
   pub fn get_key_pressed() -> KeyboardKey {
     let key = unsafe { crate::ffi::GetKeyPressed() };
+
     KeyboardKey::get(key)
   }
 

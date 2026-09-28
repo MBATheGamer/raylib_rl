@@ -10,17 +10,17 @@ pub struct Rectangle {
 }
 
 impl Rectangle {
-  pub const fn new(x: f32, y: f32, width: f32, height: f32) -> Self {
-    return Self {
+  pub const fn new(x: f32, y: f32, width: f32, height: f32) -> Rectangle {
+    Rectangle {
       x,
       y,
       width,
       height,
-    };
+    }
   }
 
   pub fn contains(&self, point: Vector2) -> bool {
-    return unsafe { crate::ffi::CheckCollisionPointRec(point, *self) };
+    unsafe { crate::ffi::CheckCollisionPointRec(point, *self) }
   }
 
   pub fn intersects(&self, other: Rectangle) -> bool {

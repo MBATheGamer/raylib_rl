@@ -20,7 +20,7 @@ impl Window {
       crate::ffi::InitWindow(width, height, title.as_ptr());
     };
 
-    return Window;
+    Window
   }
 
   pub fn set_config_flags(flags: &[ConfigFlags]) {
@@ -38,11 +38,11 @@ impl Window {
   }
 
   pub fn get_frame_time(&self) -> f32 {
-    return unsafe { crate::ffi::GetFrameTime() };
+    unsafe { crate::ffi::GetFrameTime() }
   }
 
   pub fn get_fps(&self) -> i32 {
-    return unsafe { crate::ffi::GetFPS() };
+    unsafe { crate::ffi::GetFPS() }
   }
 
   pub fn set_target_fps(&self, fps: i32) {
@@ -50,7 +50,7 @@ impl Window {
   }
 
   pub fn should_close(&self) -> bool {
-    return unsafe { crate::ffi::WindowShouldClose() };
+    unsafe { crate::ffi::WindowShouldClose() }
   }
 
   pub fn draw<Fn: FnOnce()>(&self, fun: Fn) {
@@ -72,23 +72,23 @@ impl Window {
   }
 
   pub fn is_cursor_hidden(&self) -> bool {
-    return unsafe { crate::ffi::IsCursorHidden() };
+    unsafe { crate::ffi::IsCursorHidden() }
   }
 
   pub fn enable_cursor(&self) {
-    return unsafe { crate::ffi::EnableCursor() };
+    unsafe { crate::ffi::EnableCursor() };
   }
 
   pub fn disable_cursor(&self) {
-    return unsafe { crate::ffi::DisableCursor() };
+    unsafe { crate::ffi::DisableCursor() };
   }
 
   pub fn get_screen_width(&self) -> i32 {
-    return unsafe { crate::ffi::GetScreenWidth() };
+    unsafe { crate::ffi::GetScreenWidth() }
   }
 
   pub fn get_screen_height(&self) -> i32 {
-    return unsafe { crate::ffi::GetScreenHeight() };
+    unsafe { crate::ffi::GetScreenHeight() }
   }
 
   pub fn toggle_fullscreen(&self) {
@@ -96,7 +96,7 @@ impl Window {
   }
 
   pub fn is_state(&self, flag: ConfigFlags) -> bool {
-    return unsafe { crate::ffi::IsWindowState(flag) };
+    unsafe { crate::ffi::IsWindowState(flag) }
   }
 
   pub fn clear_state(&self, flag: ConfigFlags) {
@@ -132,15 +132,15 @@ impl Window {
   }
 
   pub fn get_current_monitor(&self) -> i32 {
-    return unsafe { crate::ffi::GetCurrentMonitor() };
+    unsafe { crate::ffi::GetCurrentMonitor() }
   }
 
   pub fn get_monitor_count(&self) -> i32 {
-    return unsafe { crate::ffi::GetMonitorCount() };
+    unsafe { crate::ffi::GetMonitorCount() }
   }
 
   pub fn get_monitor_position(&self, monitor: i32) -> Vector2 {
-    return unsafe { crate::ffi::GetMonitorPosition(monitor) };
+    unsafe { crate::ffi::GetMonitorPosition(monitor) }
   }
 
   pub fn get_monitor_name(&self, monitor: i32) -> &'static str {
@@ -148,33 +148,33 @@ impl Window {
       let monitor_name = super::ffi::GetMonitorName(monitor);
 
       if monitor_name.is_null() {
-        return "";
+        ""
+      } else {
+        CStr::from_ptr(monitor_name)
+          .to_str()
+          .expect("[ERROR] Expecting a valid monitor name")
       }
-
-      return CStr::from_ptr(monitor_name)
-        .to_str()
-        .expect("[ERROR] Expecting a valid monitor name");
-    };
+    }
   }
 
   pub fn get_monitor_width(&self, monitor: i32) -> i32 {
-    return unsafe { crate::ffi::GetMonitorWidth(monitor) };
+    unsafe { crate::ffi::GetMonitorWidth(monitor) }
   }
 
   pub fn get_monitor_height(&self, monitor: i32) -> i32 {
-    return unsafe { crate::ffi::GetMonitorHeight(monitor) };
+    unsafe { crate::ffi::GetMonitorHeight(monitor) }
   }
 
   pub fn get_monitor_physical_width(&self, monitor: i32) -> i32 {
-    return unsafe { crate::ffi::GetMonitorPhysicalWidth(monitor) };
+    unsafe { crate::ffi::GetMonitorPhysicalWidth(monitor) }
   }
 
   pub fn get_monitor_physical_height(&self, monitor: i32) -> i32 {
-    return unsafe { crate::ffi::GetMonitorPhysicalHeight(monitor) };
+    unsafe { crate::ffi::GetMonitorPhysicalHeight(monitor) }
   }
 
   pub fn get_monitor_refresh_rate(&self, monitor: i32) -> i32 {
-    return unsafe { crate::ffi::GetMonitorRefreshRate(monitor) };
+    unsafe { crate::ffi::GetMonitorRefreshRate(monitor) }
   }
 
   pub fn set_monitor(&self, monitor: i32) {
@@ -182,15 +182,15 @@ impl Window {
   }
 
   pub fn get_window_position(&self) -> Vector2 {
-    return unsafe { crate::ffi::GetWindowPosition() };
+    unsafe { crate::ffi::GetWindowPosition() }
   }
 
   pub fn is_file_dropped(&self) -> bool {
-    return unsafe { crate::ffi::IsFileDropped() };
+    unsafe { crate::ffi::IsFileDropped() }
   }
 
   pub fn load_dropped_files(&self) -> FilePathList {
-    return unsafe { crate::ffi::LoadDroppedFiles() };
+    unsafe { crate::ffi::LoadDroppedFiles() }
   }
 
   pub fn get_time(&self) -> f64 {

@@ -7,12 +7,12 @@ pub struct Ring {
 }
 
 impl Ring {
-  pub fn new(center: Vector2, inner_radius: f32, outer_radius: f32) -> Self {
-    return Self {
+  pub fn new(center: Vector2, inner_radius: f32, outer_radius: f32) -> Ring {
+    Ring {
       center,
       inner_radius,
       outer_radius,
-    };
+    }
   }
 
   pub fn draw(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {

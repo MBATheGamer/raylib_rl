@@ -1,9 +1,16 @@
 pub struct AudioDevice;
 
 impl AudioDevice {
-  pub fn new() -> Self {
+  pub fn new() -> AudioDevice {
     unsafe { crate::ffi::InitAudioDevice() }
-    Self
+    AudioDevice
+  }
+}
+
+impl Default for AudioDevice {
+  fn default() -> AudioDevice {
+    unsafe { crate::ffi::InitAudioDevice() }
+    AudioDevice
   }
 }
 

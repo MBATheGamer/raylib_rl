@@ -18,7 +18,7 @@ pub struct Sound {
 impl Sound {
   pub fn load(file_name: &str) -> Sound {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid file name");
-    Self {
+    Sound {
       sound: unsafe { crate::ffi::LoadSound(file_name.as_ptr()) },
       is_alias: false,
     }

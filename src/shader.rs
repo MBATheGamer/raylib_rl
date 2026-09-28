@@ -15,28 +15,28 @@ impl Shader {
     let fs_file_name = CString::new(fs_file_name).expect("[ERROR] Expecting a valid string");
 
     let vs_file_name = if vs_file_name.is_empty() {
-      0 as *const i8
+      std::ptr::null()
     } else {
       vs_file_name.as_ptr()
     };
 
     let fs_file_name = if fs_file_name.is_empty() {
-      0 as *const i8
+      std::ptr::null()
     } else {
       fs_file_name.as_ptr()
     };
 
-    return unsafe { crate::ffi::LoadShader(vs_file_name, fs_file_name) };
+    unsafe { crate::ffi::LoadShader(vs_file_name, fs_file_name) }
   }
 
   pub fn get_location(&self, uniform_name: &str) -> i32 {
     let uniform_name = CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
 
-    return unsafe { crate::ffi::GetShaderLocation(self.clone(), uniform_name.as_ptr()) };
+    unsafe { crate::ffi::GetShaderLocation(self.clone(), uniform_name.as_ptr()) }
   }
 
   pub fn set_value(&self, loc_index: i32, value: &[f32], uniform_type: ShaderUniformDataType) {
-    return unsafe {
+    unsafe {
       crate::ffi::SetShaderValue(
         self.clone(),
         loc_index,

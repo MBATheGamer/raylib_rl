@@ -6,8 +6,8 @@ pub struct Ellipse {
 }
 
 impl Ellipse {
-  pub fn new(center: Vector2, radius: Vector2) -> Self {
-    Self { center, radius }
+  pub fn new(center: Vector2, radius: Vector2) -> Ellipse {
+    Ellipse { center, radius }
   }
 
   pub fn draw(&self, color: Color) {

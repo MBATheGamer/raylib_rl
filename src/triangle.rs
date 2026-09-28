@@ -7,8 +7,8 @@ pub struct Triangle {
 }
 
 impl Triangle {
-  pub const fn new(a: Vector2, b: Vector2, c: Vector2) -> Self {
-    return Self { a, b, c };
+  pub const fn new(a: Vector2, b: Vector2, c: Vector2) -> Triangle {
+    Triangle { a, b, c }
   }
 
   pub fn draw(&self, color: Color) {

@@ -41,7 +41,7 @@ impl Gesture {
   pub fn get_detected() -> Gesture {
     let detected = unsafe { crate::ffi::GetGestureDetected() };
 
-    return match detected {
+    match detected {
       1 => Gesture::Tap,
       2 => Gesture::DoubleTap,
       4 => Gesture::Hold,
@@ -53,15 +53,15 @@ impl Gesture {
       256 => Gesture::PinchIn,
       512 => Gesture::PinchOut,
       _ => Gesture::None,
-    };
+    }
   }
 
   pub fn get_drag_angle() -> f32 {
-    return unsafe { crate::ffi::GetGestureDragAngle() };
+    unsafe { crate::ffi::GetGestureDragAngle() }
   }
 
   pub fn get_pinch_angle() -> f32 {
-    return unsafe { crate::ffi::GetGesturePinchAngle() };
+    unsafe { crate::ffi::GetGesturePinchAngle() }
   }
 
   pub fn is_detected(&self) -> bool {

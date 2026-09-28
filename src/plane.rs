@@ -6,8 +6,8 @@ pub struct Plane {
 }
 
 impl Plane {
-  pub const fn new(center_pos: Vector3, size: Vector2) -> Self {
-    return Self { center_pos, size };
+  pub const fn new(center_pos: Vector3, size: Vector2) -> Plane {
+    Plane { center_pos, size }
   }
 
   pub fn draw(&self, color: Color) {
