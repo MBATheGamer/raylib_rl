@@ -31,6 +31,10 @@ impl Image {
     self.data
   }
 
+  pub fn width(&self) -> i32 {
+    self.width
+  }
+
   pub fn crop(&mut self, crop: Rectangle) {
     unsafe { super::ffi::ImageCrop(self, crop) }
   }
