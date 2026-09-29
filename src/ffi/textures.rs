@@ -39,7 +39,7 @@ unsafe extern "C" {
   // pub fn ImageTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32, tint: Color) -> Image;
   // pub fn ImageFormat(image: *mut Image, newFormat: i32);
   // pub fn ImageToPOT(image: *mut Image, fill: Color);
-  // pub fn ImageCrop(image: *mut Image, crop: Rectangle);
+  pub fn ImageCrop(image: *mut Image, crop: Rectangle);
   // pub fn ImageAlphaCrop(image: *mut Image, threshold: f32);
   // pub fn ImageAlphaClear(image: *mut Image, color: Color, threshold: f32);
   // pub fn ImageAlphaMask(image: *mut Image, alphaMask: Image);

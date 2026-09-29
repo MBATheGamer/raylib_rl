@@ -1,6 +1,6 @@
 use std::ffi::{c_void, CString};
 
-use crate::{color::Color, pixel_format::PixelFormat};
+use crate::{color::Color, pixel_format::PixelFormat, rectangle::Rectangle};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -29,6 +29,10 @@ impl Image {
 
   pub fn data(&self) -> *const c_void {
     self.data
+  }
+
+  pub fn crop(&mut self, crop: Rectangle) {
+    unsafe { super::ffi::ImageCrop(self, crop) }
   }
 
   pub fn draw_pixel(&mut self, pos_x: i32, pos_y: i32, color: Color) {
