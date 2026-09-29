@@ -1,6 +1,6 @@
 use std::ffi::{c_void, CString};
 
-use crate::{color::Color, pixel_format::PixelFormat, rectangle::Rectangle};
+use crate::{color::Color, pixel_format::PixelFormat, rectangle::Rectangle, vector2::Vector2};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -57,6 +57,10 @@ impl Image {
 
   pub fn draw_pixel(&mut self, pos_x: i32, pos_y: i32, color: Color) {
     unsafe { crate::ffi::ImageDrawPixel(self, pos_x, pos_y, color) };
+  }
+
+  pub fn draw_circle_border(&mut self, center: Vector2, radius: i32, color: Color) {
+    unsafe { crate::ffi::ImageDrawCircleLinesV(self, center, radius, color) }
   }
 }
 

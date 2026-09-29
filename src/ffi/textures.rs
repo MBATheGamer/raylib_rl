@@ -78,8 +78,7 @@ unsafe extern "C" {
   // pub fn ImageDrawLineEx(dst: *mut Image, start: Vector2, end: Vector2, thick: i32, color: Color);
   // pub fn ImageDrawCircle(dst: *mut Image, center_x: i32, center_y: i32, radius: i32, color: Color);
   // pub fn ImageDrawCircleV(dst: *mut Image, center: Vector2, radius: i32, color: Color);
-  // pub fn ImageDrawCircleLines(dst: *mut Image, center_x: i32, center_y: i32, radius: i32, color: Color);
-  // pub fn ImageDrawCircleLinesV(dst: *mut Image, center: Vector2, radius: i32, color: Color);
+  pub fn ImageDrawCircleLinesV(dst: *mut Image, center: Vector2, radius: i32, color: Color);
   // pub fn ImageDrawRectangle(dst: *mut Image, pos_x: i32, pos_y: i32, width: i32, height: i32, color: Color);
   // pub fn ImageDrawRectangleV(dst: *mut Image, position: Vector2, size: Vector2, color: Color);
   // pub fn ImageDrawRectangleRec(dst: *mut Image, rec: Rectangle, color: Color);
