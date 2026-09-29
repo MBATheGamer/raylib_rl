@@ -35,6 +35,10 @@ impl Image {
     unsafe { super::ffi::ImageCrop(self, crop) }
   }
 
+  pub fn resize(&mut self, new_width: i32, new_height: i32) {
+    unsafe { super::ffi::ImageResize(self, new_width, new_height) }
+  }
+
   pub fn flip_horizontal(&mut self) {
     unsafe { super::ffi::ImageFlipHorizontal(self) }
   }
