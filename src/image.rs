@@ -62,6 +62,10 @@ impl Image {
   pub fn draw_circle_border(&mut self, center: Vector2, radius: i32, color: Color) {
     unsafe { crate::ffi::ImageDrawCircleLinesV(self, center, radius, color) }
   }
+
+  pub fn draw_rectangle(&mut self, rectangle: Rectangle, color: Color) {
+    unsafe { crate::ffi::ImageDrawRectangleRec(self, rectangle, color) }
+  }
 }
 
 impl Drop for Image {
