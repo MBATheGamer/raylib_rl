@@ -43,6 +43,10 @@ impl Image {
     unsafe { super::ffi::ImageFlipHorizontal(self) }
   }
 
+  pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {
+    unsafe { super::ffi::ImageDraw(self, src, src_rec, dst_rec, tint) }
+  }
+
   pub fn draw_pixel(&mut self, pos_x: i32, pos_y: i32, color: Color) {
     unsafe { crate::ffi::ImageDrawPixel(self, pos_x, pos_y, color) };
   }

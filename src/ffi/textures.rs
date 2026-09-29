@@ -89,7 +89,13 @@ unsafe extern "C" {
   // pub fn ImageDrawTriangleLines(dst: *mut Image, v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
   // pub fn ImageDrawTriangleFan(dst: *mut Image, points: *const Vector2, point_count: i32, color: Color);
   // pub fn ImageDrawTriangleStrip(dst: *mut Image, points: *const Vector2, point_count: i32, color: Color);
-  // pub fn ImageDraw(dst: *mut Image, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color);
+  pub fn ImageDraw(
+    dst: *mut Image,
+    src: Image,
+    src_rec: Rectangle,
+    dst_rec: Rectangle,
+    tint: Color,
+  );
   // pub fn ImageDrawText(dst: *mut Image, text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
   // pub fn ImageDrawTextEx(dst: *mut Image, font: Font, text: *const i8, position: Vector2, font_size: f32, spacing: f32, tint: Color);
 
