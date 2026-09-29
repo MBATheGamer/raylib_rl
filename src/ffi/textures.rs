@@ -1,7 +1,7 @@
 use std::ffi::c_void;
 
 use crate::{
-  color::Color, image::Image, rectangle::Rectangle, render_texture::RenderTexture,
+  color::Color, font::Font, image::Image, rectangle::Rectangle, render_texture::RenderTexture,
   texture::Texture, texture_filter::TextureFilter, vector2::Vector2,
 };
 
@@ -94,7 +94,15 @@ unsafe extern "C" {
     tint: Color,
   );
   // pub fn ImageDrawText(dst: *mut Image, text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
-  // pub fn ImageDrawTextEx(dst: *mut Image, font: Font, text: *const i8, position: Vector2, font_size: f32, spacing: f32, tint: Color);
+  pub fn ImageDrawTextEx(
+    dst: *mut Image,
+    font: Font,
+    text: *const i8,
+    position: Vector2,
+    font_size: f32,
+    spacing: f32,
+    tint: Color,
+  );
 
   // Texture loading functions
   pub fn LoadTexture(file_name: *const i8) -> Texture;

@@ -1,6 +1,8 @@
 use std::ffi::{c_void, CString};
 
-use crate::{color::Color, pixel_format::PixelFormat, rectangle::Rectangle, vector2::Vector2};
+use crate::{
+  color::Color, font::Font, pixel_format::PixelFormat, rectangle::Rectangle, vector2::Vector2,
+};
 
 #[repr(C)]
 #[derive(Clone)]
@@ -65,6 +67,30 @@ impl Image {
 
   pub fn draw_rectangle(&mut self, rectangle: Rectangle, color: Color) {
     unsafe { crate::ffi::ImageDrawRectangleRec(self, rectangle, color) }
+  }
+
+  pub fn draw_text_ex(
+    &mut self,
+    font: Font,
+    text: &str,
+    position: Vector2,
+    font_size: f32,
+    spacing: f32,
+    tint: Color,
+  ) {
+    let text = CString::new(text).expect("[ERROR] Expecting a valid string");
+
+    unsafe {
+      crate::ffi::ImageDrawTextEx(
+        self,
+        font,
+        text.as_ptr(),
+        position,
+        font_size,
+        spacing,
+        tint,
+      )
+    }
   }
 }
 
