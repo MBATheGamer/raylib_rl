@@ -7,7 +7,7 @@ use crate::{
 
 unsafe extern "C" {
   // Image loading functions
-  // pub fn LoadImage(file_name: *const i8) -> Image;
+  pub fn LoadImage(file_name: *const i8) -> Image;
   // pub fn LoadImageRaw(file_name: *const i8, width: i32, height: i32, format: i32, header_size: i32) -> Image;
   // pub fn LoadImageAnim(file_name: *const i8, frames: *mut i32) -> Image;
   // pub fn LoadImageAnimFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, frames: *mut i32) -> Image;

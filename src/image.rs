@@ -1,4 +1,4 @@
-use std::ffi::c_void;
+use std::ffi::{c_void, CString};
 
 use crate::{color::Color, pixel_format::PixelFormat};
 
@@ -13,6 +13,12 @@ pub struct Image {
 }
 
 impl Image {
+  pub fn load(file_name: &str) -> Image {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    unsafe { super::ffi::LoadImage(file_name.as_ptr()) }
+  }
+
   pub fn gen_color(width: i32, height: i32, color: Color) -> Image {
     unsafe { super::ffi::GenImageColor(width, height, color) }
   }
