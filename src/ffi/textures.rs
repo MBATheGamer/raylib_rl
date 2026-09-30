@@ -52,7 +52,13 @@ unsafe extern "C" {
     col_2: Color,
   ) -> Image;
   pub fn GenImageWhiteNoise(width: i32, height: i32, factor: f32) -> Image;
-  // pub fn GenImagePerlinNoise(width: i32, height: i32, offsetX: i32, offsetY: i32, scale: f32) -> Image;
+  pub fn GenImagePerlinNoise(
+    width: i32,
+    height: i32,
+    offset_x: i32,
+    offset_y: i32,
+    scale: f32,
+  ) -> Image;
   // pub fn GenImageCellular(width: i32, height: i32, tileSize: i32) -> Image;
   // pub fn GenImageText(width: i32, height: i32, text: *const i8) -> Image;
 

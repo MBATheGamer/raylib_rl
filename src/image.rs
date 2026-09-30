@@ -70,6 +70,16 @@ impl Image {
     unsafe { super::ffi::GenImageWhiteNoise(width, height, factor) }
   }
 
+  pub fn gen_perlin_noise(
+    width: i32,
+    height: i32,
+    offset_x: i32,
+    offset_y: i32,
+    scale: f32,
+  ) -> Image {
+    unsafe { super::ffi::GenImagePerlinNoise(width, height, offset_x, offset_y, scale) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
