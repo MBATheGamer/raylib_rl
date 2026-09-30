@@ -55,6 +55,17 @@ impl Image {
     unsafe { super::ffi::GenImageGradientSquare(width, height, density, inner, outer) }
   }
 
+  pub fn gen_checked(
+    width: i32,
+    height: i32,
+    checks_x: i32,
+    checks_y: i32,
+    col_1: Color,
+    col_2: Color,
+  ) -> Image {
+    unsafe { super::ffi::GenImageChecked(width, height, checks_x, checks_y, col_1, col_2) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
