@@ -59,7 +59,7 @@ unsafe extern "C" {
     offset_y: i32,
     scale: f32,
   ) -> Image;
-  // pub fn GenImageCellular(width: i32, height: i32, tileSize: i32) -> Image;
+  pub fn GenImageCellular(width: i32, height: i32, tile_size: i32) -> Image;
   // pub fn GenImageText(width: i32, height: i32, text: *const i8) -> Image;
 
   // Image manipulation functions

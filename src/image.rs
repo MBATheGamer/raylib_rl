@@ -80,6 +80,10 @@ impl Image {
     unsafe { super::ffi::GenImagePerlinNoise(width, height, offset_x, offset_y, scale) }
   }
 
+  pub fn gen_cellular(width: i32, height: i32, tile_size: i32) -> Image {
+    unsafe { super::ffi::GenImageCellular(width, height, tile_size) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
