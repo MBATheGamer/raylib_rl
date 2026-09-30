@@ -36,7 +36,13 @@ unsafe extern "C" {
     inner: Color,
     outer: Color,
   ) -> Image;
-  // pub fn GenImageGradientSquare(width: i32, height: i32, density: f32, inner: Color, outer: Color) -> Image;
+  pub fn GenImageGradientSquare(
+    width: i32,
+    height: i32,
+    density: f32,
+    inner: Color,
+    outer: Color,
+  ) -> Image;
   // pub fn GenImageChecked(width: i32, height: i32, checksX: i32, checksY: i32, col1: Color, col2: Color) -> Image;
   // pub fn GenImageWhiteNoise(width: i32, height: i32, factor: f32) -> Image;
   // pub fn GenImagePerlinNoise(width: i32, height: i32, offsetX: i32, offsetY: i32, scale: f32) -> Image;

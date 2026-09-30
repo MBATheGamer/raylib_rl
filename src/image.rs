@@ -45,6 +45,16 @@ impl Image {
     unsafe { super::ffi::GenImageGradientRadial(width, height, density, inner, outer) }
   }
 
+  pub fn gen_gradient_square(
+    width: i32,
+    height: i32,
+    density: f32,
+    inner: Color,
+    outer: Color,
+  ) -> Image {
+    unsafe { super::ffi::GenImageGradientSquare(width, height, density, inner, outer) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
