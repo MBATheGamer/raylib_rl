@@ -66,6 +66,10 @@ impl Image {
     unsafe { super::ffi::GenImageChecked(width, height, checks_x, checks_y, col_1, col_2) }
   }
 
+  pub fn gen_white_noise(width: i32, height: i32, factor: f32) -> Image {
+    unsafe { super::ffi::GenImageWhiteNoise(width, height, factor) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
