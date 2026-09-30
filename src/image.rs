@@ -25,6 +25,16 @@ impl Image {
     unsafe { super::ffi::GenImageColor(width, height, color) }
   }
 
+  pub fn gen_gradient_linear(
+    width: i32,
+    height: i32,
+    direction: i32,
+    start: Color,
+    end: Color,
+  ) -> Image {
+    unsafe { super::ffi::GenImageGradientLinear(width, height, direction, start, end) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
