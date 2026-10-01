@@ -115,6 +115,28 @@ impl Spline {
     return false;
   }
 
+  fn check_basis_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+    // The same curve written as a cubic Bezier
+    let b0 = Vector2::new(
+      (segment[0].x + 4.0 * segment[1].x + segment[2].x) / 6.0,
+      (segment[0].y + 4.0 * segment[1].y + segment[2].y) / 6.0,
+    );
+    let b1 = Vector2::new(
+      (4.0 * segment[1].x + 2.0 * segment[2].x) / 6.0,
+      (4.0 * segment[1].y + 2.0 * segment[2].y) / 6.0,
+    );
+    let b2 = Vector2::new(
+      (2.0 * segment[1].x + 4.0 * segment[2].x) / 6.0,
+      (2.0 * segment[1].y + 4.0 * segment[2].y) / 6.0,
+    );
+    let b3 = Vector2::new(
+      (segment[1].x + 4.0 * segment[2].x + segment[3].x) / 6.0,
+      (segment[1].y + 4.0 * segment[2].y + segment[3].y) / 6.0,
+    );
+
+    return Self::check_bezier_cubic_collision(point, &[b0, b1, b2, b3], thick);
+  }
+
   fn check_bezier_quadratic_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
     let r = thick * 0.5;
 
