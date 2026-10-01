@@ -56,6 +56,28 @@ impl Spline {
     unsafe { crate::ffi::GetSplinePointBezierCubic(p1, p2, p3, p4, t) }
   }
 
+  fn dist_sq_point_segment(p: Vector2, segment: &[Vector2]) -> f32 {
+    let (ab_x, ab_y, ap_x, ap_y) = (
+      segment[1].x - segment[0].x,
+      segment[1].y - segment[0].y,
+      p.x - segment[0].x,
+      p.y - segment[0].y,
+    );
+
+    let len_sq = ab_x * ab_x + ab_y * ab_y;
+    let mut t = if len_sq > 0.0 {
+      (ap_x * ab_x + ap_y * ab_y) / len_sq
+    } else {
+      0.0
+    };
+
+    t = t.clamp(0.0, 1.0); // clamp to the segment
+
+    let (dx, dy) = (ap_x - t * ab_x, ap_y - t * ab_y);
+
+    return dx * dx + dy * dy;
+  }
+
   pub fn draw(&self, color: Color) {
     match self.spline_type {
       SplineType::Linear => {
