@@ -257,6 +257,72 @@ impl Spline {
     return false;
   }
 
+  pub fn contains(&self, point: Vector2) -> bool {
+    match self.spline_type {
+      SplineType::Linear => {
+        if self.points.len() < 2 {
+          return false;
+        }
+
+        for i in 0..self.points.len() - 1 {
+          if Self::check_linear_collision(point, &self.points[i..i + 2], self.thick) {
+            return true;
+          }
+        }
+      }
+      SplineType::Basis => {
+        if self.points.len() < 4 {
+          return false;
+        }
+
+        // Every window of 4 consecutive points shapes one segment, so pointCount - 3 segments
+        for i in 0..(self.points.len() - 3) {
+          if Self::check_basis_collision(point, &self.points[i..i + 4], self.thick) {
+            return true;
+          }
+        }
+      }
+      SplineType::CatmullRom => {
+        if self.points.len() < 4 {
+          return false;
+        }
+
+        // Segment i goes from points[i + 1] to points[i + 2], so pointCount - 3 segments
+        for i in 0..(self.points.len() - 3) {
+          if Self::check_catmull_rom_collision(point, &self.points[i..i + 4], self.thick) {
+            return true;
+          }
+        }
+      }
+      SplineType::BezierQuadratic => {
+        if self.points.len() < 3 {
+          return false;
+        }
+
+        // [p1, c2, p3, c4, p5, ...] -> each segment uses 3 points and shares its end with the next one
+        for i in (0..(self.points.len() - 2)).step_by(2) {
+          if Self::check_bezier_quadratic_collision(point, &self.points[i..i + 3], self.thick) {
+            return true;
+          }
+        }
+      }
+      SplineType::BezierCubic => {
+        if self.points.len() < 4 {
+          return false;
+        }
+
+        // [p1, c2, c3, p4, c5, c6, p7, ...] -> each segment uses 4 points and shares its end with the next one
+        for i in (0..(self.points.len() - 3)).step_by(3) {
+          if Self::check_bezier_cubic_collision(point, &self.points[i..i + 4], self.thick) {
+            return true;
+          }
+        }
+      }
+    }
+
+    return false;
+  }
+
   pub fn draw(&self, color: Color) {
     match self.spline_type {
       SplineType::Linear => {
