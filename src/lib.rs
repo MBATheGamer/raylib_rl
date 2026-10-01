@@ -68,6 +68,7 @@ mod mouse_button;
 mod mouse_cursor;
 mod pixel_format;
 mod shader_uniform_data_type;
+mod spline_type;
 mod texture_filter;
 mod trace_log_level;
 
