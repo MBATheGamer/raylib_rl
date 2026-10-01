@@ -78,6 +78,41 @@ impl Spline {
     return dx * dx + dy * dy;
   }
 
+  fn check_linear_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+    let r_sq = (thick * 0.5) * (thick * 0.5);
+
+    let abx = segment[1].x - segment[0].x;
+    let aby = segment[1].y - segment[0].y;
+    let apx = point.x - segment[0].x;
+    let apy = point.y - segment[0].y;
+    let len_sq = abx * abx + aby * aby;
+
+    // The quad: the projection falls inside the segment and the distance to its line is <= thick/2.
+    // cross = distance*length, so comparing squares avoids both the sqrt and the division.
+    let dot = apx * abx + apy * aby;
+    if len_sq > 0.0 && dot >= 0.0 && dot <= len_sq {
+      let cross = apx * aby - apy * abx;
+      if cross * cross <= r_sq * len_sq {
+        return true;
+      }
+    }
+
+    // TODO
+    // if SPLINE_LINEAR_ROUND_JOINTS != 0 {
+    //   if apx * apx + apy * apy <= r_sq {
+    //     return true;
+    //   }
+
+    //   let bpx = point.x - segment[1].x;
+    //   let bpy = point.y - segment[1].y;
+    //   if bpx * bpx + bpy * bpy <= r_sq {
+    //     return true;
+    //   }
+    // }
+
+    return false;
+  }
+
   pub fn draw(&self, color: Color) {
     match self.spline_type {
       SplineType::Linear => {
