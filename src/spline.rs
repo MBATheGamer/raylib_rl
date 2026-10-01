@@ -150,6 +150,76 @@ impl Spline {
     return false;
   }
 
+  fn check_bezier_cubic_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+    let r = thick * 0.5;
+
+    // Cheap reject: a Bezier curve stays inside the bounding box of its control points
+    let min_x = segment[0]
+      .x
+      .min(segment[1].x)
+      .min(segment[2].x)
+      .min(segment[3].x)
+      - r;
+    let max_x = segment[0]
+      .x
+      .max(segment[1].x)
+      .max(segment[2].x)
+      .max(segment[3].x)
+      + r;
+    let min_y = segment[0]
+      .y
+      .min(segment[1].y)
+      .min(segment[2].y)
+      .min(segment[3].y)
+      - r;
+    let max_y = segment[0]
+      .y
+      .max(segment[1].y)
+      .max(segment[2].y)
+      .max(segment[3].y)
+      + r;
+    if point.x < min_x || point.x > max_x || point.y < min_y || point.y > max_y {
+      return false;
+    }
+
+    // B(t) = ((a*t + b)*t + c)*t + p0  (the Bernstein form expanded into a polynomial: fewer operations per step)
+    let a = Vector2::new(
+      -segment[0].x + 3.0 * (segment[1].x - segment[2].x) + segment[3].x,
+      -segment[0].y + 3.0 * (segment[1].y - segment[2].y) + segment[3].y,
+    );
+    let b = Vector2::new(
+      3.0 * (segment[0].x - 2.0 * segment[1].x + segment[2].x),
+      3.0 * (segment[0].y - 2.0 * segment[1].y + segment[2].y),
+    );
+    let c = Vector2::new(
+      3.0 * (segment[1].x - segment[0].x),
+      3.0 * (segment[1].y - segment[0].y),
+    );
+
+    let r_sq = r * r;
+    let mut prev = segment[0];
+
+    for i in 1..=SPLINE_SEGMENT_DIVISIONS {
+      // land exactly on the end point, no rounding drift
+      let current = if i < SPLINE_SEGMENT_DIVISIONS {
+        let t = i as f32 / SPLINE_SEGMENT_DIVISIONS as f32;
+
+        Vector2::new(
+          ((a.x * t + b.x) * t + c.x) * t + segment[0].x,
+          ((a.y * t + b.y) * t + c.y) * t + segment[0].y,
+        )
+      } else {
+        segment[3]
+      };
+
+      if Self::dist_sq_point_segment(point, &[prev, current]) <= r_sq {
+        return true;
+      }
+      prev = current;
+    }
+    return false;
+  }
+
   pub fn draw(&self, color: Color) {
     match self.spline_type {
       SplineType::Linear => {
