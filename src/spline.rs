@@ -137,6 +137,21 @@ impl Spline {
     return Self::check_bezier_cubic_collision(point, &[b0, b1, b2, b3], thick);
   }
 
+  fn check_catmull_rom_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+    // A uniform Catmull-Rom segment is exactly this cubic Bezier: start p1, end p2,
+    // and control points taken from the tangents (p2 - p0)/2 and (p3 - p1)/2 divided by 3.
+    let c1 = Vector2::new(
+      segment[1].x + (segment[2].x - segment[0].x) / 6.0,
+      segment[1].y + (segment[2].y - segment[0].y) / 6.0,
+    );
+    let c2 = Vector2::new(
+      segment[2].x - (segment[3].x - segment[1].x) / 6.0,
+      segment[2].y - (segment[3].y - segment[1].y) / 6.0,
+    );
+
+    return Self::check_bezier_cubic_collision(point, &[segment[1], c1, c2, segment[2]], thick);
+  }
+
   fn check_bezier_quadratic_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
     let r = thick * 0.5;
 
