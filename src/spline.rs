@@ -7,6 +7,8 @@ pub struct Spline {
   thick: f32,
 }
 
+const SPLINE_SEGMENT_DIVISIONS: usize = 24;
+
 impl Spline {
   pub fn new(spline_type: SplineType, points: &[Vector2], thick: f32) -> Spline {
     Spline {
@@ -109,6 +111,41 @@ impl Spline {
     //     return true;
     //   }
     // }
+
+    return false;
+  }
+
+  fn check_bezier_quadratic_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+    let r = thick * 0.5;
+
+    // Cheap reject: a Bezier curve stays inside the bounding box of its control points
+    let min_x = segment[1].x.min(segment[2].x).min(segment[0].x) - r;
+    let max_x = segment[1].x.max(segment[2].x).max(segment[0].x) + r;
+    let min_y = segment[1].y.min(segment[2].y).min(segment[0].y) - r;
+    let max_y = segment[1].y.max(segment[2].y).max(segment[0].y) + r;
+
+    if point.x < min_x || point.x > max_x || point.y < min_y || point.y > max_y {
+      return false;
+    }
+    let r_sq = r * r;
+    let mut prev = segment[0];
+
+    for i in 1..=SPLINE_SEGMENT_DIVISIONS {
+      let t = i as f32 / SPLINE_SEGMENT_DIVISIONS as f32;
+      let a = 1.0 - t;
+
+      // B(t) = (1-t)^2*p0 + 2(1-t)t*c1 + t^2*p2
+      let current = Vector2::new(
+        a * a * segment[0].x + 2.0 * a * t * segment[1].x + t * t * segment[2].x,
+        a * a * segment[0].y + 2.0 * a * t * segment[1].y + t * t * segment[2].y,
+      );
+
+      if Self::dist_sq_point_segment(point, &[prev, current]) <= r_sq {
+        return true;
+      }
+
+      prev = current;
+    }
 
     return false;
   }
