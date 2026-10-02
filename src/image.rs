@@ -116,6 +116,10 @@ impl Image {
     unsafe { super::ffi::ImageResize(self, new_width, new_height) }
   }
 
+  pub fn flip_vertical(&mut self) {
+    unsafe { super::ffi::ImageFlipVertical(self) }
+  }
+
   pub fn flip_horizontal(&mut self) {
     unsafe { super::ffi::ImageFlipHorizontal(self) }
   }

@@ -82,7 +82,7 @@ unsafe extern "C" {
   // pub fn ImageResizeCanvas(image: *mut Image, newWidth: i32, newHeight: i32, offsetX: i32, offsetY: i32, fill: Color);
   // pub fn ImageMipmaps(image: *mut Image);
   // pub fn ImageDither(image: *mut Image, rBpp: i32, gBpp: i32, bBpp: i32, aBpp: i32);
-  // pub fn ImageFlipVertical(image: *mut Image);
+  pub fn ImageFlipVertical(image: *mut Image);
   pub fn ImageFlipHorizontal(image: *mut Image);
   // pub fn ImageRotate(image: *mut Image, degrees: i32);
   // pub fn ImageRotateCW(image: *mut Image);
