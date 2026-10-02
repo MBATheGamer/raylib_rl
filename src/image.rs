@@ -144,6 +144,10 @@ impl Image {
     unsafe { crate::ffi::ImageColorBrightness(self, brightness) }
   }
 
+  pub fn to_colors(&self) -> *mut Color {
+    unsafe { crate::ffi::LoadImageColors(self.clone()) }
+  }
+
   pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {
     unsafe { super::ffi::ImageDraw(self, src, src_rec, dst_rec, tint) }
   }

@@ -93,7 +93,7 @@ unsafe extern "C" {
   pub fn ImageColorContrast(image: *mut Image, contrast: f32);
   pub fn ImageColorBrightness(image: *mut Image, brightness: i32);
   // pub fn ImageColorReplace(image: *mut Image, color: Color, replace: Color);
-  // pub fn LoadImageColors(image: Image) -> *mut Color;
+  pub fn LoadImageColors(image: Image) -> *mut Color;
   // pub fn LoadImagePalette(image: Image, maxPaletteSize: i32, colorCount: *mut i32) -> *mut Color;
   // pub fn UnloadImageColors(colors: *mut Color);
   // pub fn UnloadImagePalette(colors: *mut Color);
