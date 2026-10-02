@@ -63,7 +63,7 @@ unsafe extern "C" {
   // pub fn GenImageText(width: i32, height: i32, text: *const i8) -> Image;
 
   // Image manipulation functions
-  // pub fn ImageCopy(image: Image) -> Image;
+  pub fn ImageCopy(image: Image) -> Image;
   // pub fn ImageFromImage(image: Image, rec: Rectangle) -> Image;
   // pub fn ImageFromChannel(image: Image, selectedChannel: i32) -> Image;
   // pub fn ImageText(text: *const i8, font_size: i32, color: Color) -> Image;

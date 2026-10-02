@@ -100,6 +100,10 @@ impl Image {
     self.height
   }
 
+  pub fn copy(&self) -> Image {
+    unsafe { crate::ffi::ImageCopy(self.clone()) }
+  }
+
   pub fn format(&mut self, new_format: PixelFormat) {
     unsafe { crate::ffi::ImageFormat(self, new_format) }
   }
