@@ -339,5 +339,9 @@ path = "examples/textures/image_generation.rs"
 name = "textures_07_image_loading"
 path = "examples/textures/image_loading.rs"
 
+[[example]]
+name = "textures_08_image_processing"
+path = "examples/textures/image_processing.rs"
+
 [profile.release]
 strip = true
