@@ -75,7 +75,7 @@ unsafe extern "C" {
   // pub fn ImageAlphaClear(image: *mut Image, color: Color, threshold: f32);
   // pub fn ImageAlphaMask(image: *mut Image, alphaMask: Image);
   // pub fn ImageAlphaPremultiply(image: *mut Image);
-  // pub fn ImageBlurGaussian(image: *mut Image, blurSize: i32);
+  pub fn ImageBlurGaussian(image: *mut Image, blur_size: i32);
   // pub fn ImageKernelConvolution(image: *mut Image, kernel: *const f32, kernelSize: i32);
   pub fn ImageResize(image: *mut Image, new_width: i32, new_height: i32);
   // pub fn ImageResizeNN(image: *mut Image, newWidth: i32, newHeight: i32);

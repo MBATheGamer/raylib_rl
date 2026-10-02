@@ -108,6 +108,10 @@ impl Image {
     unsafe { super::ffi::ImageCrop(self, crop) }
   }
 
+  pub fn blur_gaussian(&mut self, blur_size: i32) {
+    unsafe { crate::ffi::ImageBlurGaussian(self, blur_size) }
+  }
+
   pub fn resize(&mut self, new_width: i32, new_height: i32) {
     unsafe { super::ffi::ImageResize(self, new_width, new_height) }
   }
