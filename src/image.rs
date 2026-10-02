@@ -116,6 +116,10 @@ impl Image {
     unsafe { super::ffi::ImageFlipHorizontal(self) }
   }
 
+  pub fn color_tint(&mut self, color: Color) {
+    unsafe { crate::ffi::ImageColorTint(self, color) }
+  }
+
   pub fn color_grayscale(&mut self) {
     unsafe { crate::ffi::ImageColorGrayscale(self) }
   }
