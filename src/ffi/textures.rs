@@ -1,8 +1,8 @@
 use std::ffi::c_void;
 
 use crate::{
-  color::Color, font::Font, image::Image, rectangle::Rectangle, render_texture::RenderTexture,
-  texture::Texture, texture_filter::TextureFilter, vector2::Vector2,
+  color::Color, font::Font, image::Image, pixel_format::PixelFormat, rectangle::Rectangle,
+  render_texture::RenderTexture, texture::Texture, texture_filter::TextureFilter, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -68,7 +68,7 @@ unsafe extern "C" {
   // pub fn ImageFromChannel(image: Image, selectedChannel: i32) -> Image;
   // pub fn ImageText(text: *const i8, font_size: i32, color: Color) -> Image;
   // pub fn ImageTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32, tint: Color) -> Image;
-  // pub fn ImageFormat(image: *mut Image, newFormat: i32);
+  pub fn ImageFormat(image: *mut Image, new_format: PixelFormat);
   // pub fn ImageToPOT(image: *mut Image, fill: Color);
   pub fn ImageCrop(image: *mut Image, crop: Rectangle);
   // pub fn ImageAlphaCrop(image: *mut Image, threshold: f32);

@@ -100,6 +100,10 @@ impl Image {
     self.height
   }
 
+  pub fn format(&mut self, new_format: PixelFormat) {
+    unsafe { crate::ffi::ImageFormat(self, new_format) }
+  }
+
   pub fn crop(&mut self, crop: Rectangle) {
     unsafe { super::ffi::ImageCrop(self, crop) }
   }
