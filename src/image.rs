@@ -120,6 +120,10 @@ impl Image {
     unsafe { crate::ffi::ImageColorTint(self, color) }
   }
 
+  pub fn color_invert(&mut self) {
+    unsafe { crate::ffi::ImageColorInvert(self) }
+  }
+
   pub fn color_grayscale(&mut self) {
     unsafe { crate::ffi::ImageColorGrayscale(self) }
   }
