@@ -132,6 +132,10 @@ impl Image {
     unsafe { crate::ffi::ImageColorContrast(self, contrast) }
   }
 
+  pub fn color_brightness(&mut self, brightness: i32) {
+    unsafe { crate::ffi::ImageColorBrightness(self, brightness) }
+  }
+
   pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {
     unsafe { super::ffi::ImageDraw(self, src, src_rec, dst_rec, tint) }
   }
