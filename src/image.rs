@@ -128,6 +128,10 @@ impl Image {
     unsafe { crate::ffi::ImageColorGrayscale(self) }
   }
 
+  pub fn color_contrast(&mut self, contrast: f32) {
+    unsafe { crate::ffi::ImageColorContrast(self, contrast) }
+  }
+
   pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {
     unsafe { super::ffi::ImageDraw(self, src, src_rec, dst_rec, tint) }
   }
