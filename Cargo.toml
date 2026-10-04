@@ -347,5 +347,9 @@ path = "examples/textures/image_processing.rs"
 name = "textures_09_image_text"
 path = "examples/textures/image_text.rs"
 
+[[example]]
+name = "textures_10_to_image"
+path = "examples/textures/to_image.rs"
+
 [profile.release]
 strip = true
