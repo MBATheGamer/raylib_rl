@@ -1,7 +1,8 @@
 use std::ffi::{c_void, CString};
 
 use crate::{
-  color::Color, font::Font, pixel_format::PixelFormat, rectangle::Rectangle, vector2::Vector2,
+  color::Color, font::Font, pixel_format::PixelFormat, rectangle::Rectangle, texture::Texture,
+  vector2::Vector2,
 };
 
 #[repr(C)]
@@ -19,6 +20,10 @@ impl Image {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
     unsafe { super::ffi::LoadImage(file_name.as_ptr()) }
+  }
+
+  pub fn load_from_texture(texture: Texture) -> Image {
+    unsafe { super::ffi::LoadImageFromTexture(texture) }
   }
 
   pub fn gen_color(width: i32, height: i32, color: Color) -> Image {
