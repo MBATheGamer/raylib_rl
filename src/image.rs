@@ -16,6 +16,16 @@ pub struct Image {
 }
 
 impl Image {
+  pub fn new<T>(data: &[T], width: i32, height: i32, mipmaps: i32, format: PixelFormat) -> Image {
+    Self {
+      data: data.as_ptr() as *mut c_void,
+      width,
+      height,
+      mipmaps,
+      format,
+    }
+  }
+
   pub fn load(file_name: &str) -> Image {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
