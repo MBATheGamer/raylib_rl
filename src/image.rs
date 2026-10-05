@@ -22,6 +22,18 @@ impl Image {
     unsafe { super::ffi::LoadImage(file_name.as_ptr()) }
   }
 
+  pub fn load_raw(
+    file_name: &str,
+    width: i32,
+    height: i32,
+    format: PixelFormat,
+    header_size: i32,
+  ) -> Image {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    unsafe { super::ffi::LoadImageRaw(file_name.as_ptr(), width, height, format, header_size) }
+  }
+
   pub fn load_from_texture(texture: Texture) -> Image {
     unsafe { super::ffi::LoadImageFromTexture(texture) }
   }
