@@ -26,3 +26,11 @@ pub enum BlendMode {
   /// Blend textures using custom rgb/alpha separate src/dst factors (use rlSetBlendFactorsSeparate())
   CustomSeparate,
 }
+
+impl BlendMode {
+  pub fn blend_mode<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginBlendMode(*self) }
+    fun();
+    unsafe { crate::ffi::EndBlendMode() }
+  }
+}

@@ -3,6 +3,7 @@ use std::ffi::c_void;
 use crate::{
   automation_event::AutomationEvent,
   automation_event_list::AutomationEventList,
+  blend_mode::BlendMode,
   camera_2d::Camera2D,
   camera_3d::Camera3D,
   camera_mode::CameraMode,
@@ -97,8 +98,8 @@ unsafe extern "C" {
   pub fn EndTextureMode();
   pub fn BeginShaderMode(shader: Shader);
   pub fn EndShaderMode();
-  // pub fn BeginBlendMode(mode: BlendMode);
-  // pub fn EndBlendMode();
+  pub fn BeginBlendMode(mode: BlendMode);
+  pub fn EndBlendMode();
   pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
   pub fn EndScissorMode();
   pub fn BeginVrStereoMode(config: VrStereoConfig);
