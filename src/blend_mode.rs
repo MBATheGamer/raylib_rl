@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// Color blending modes (pre-defined)
+#[derive(Clone, Copy, PartialEq)]
 pub enum BlendMode {
   /// Blend textures considering alpha (default)
   Alpha = 0,
