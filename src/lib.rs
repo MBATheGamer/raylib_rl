@@ -56,6 +56,7 @@ mod vector2;
 mod vector3;
 mod vector4;
 
+mod blend_mode;
 mod camera_mode;
 mod camera_projection;
 mod config_flags;
