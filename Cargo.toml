@@ -355,5 +355,9 @@ path = "examples/textures/to_image.rs"
 name = "textures_11_raw_data"
 path = "examples/textures/raw_data.rs"
 
+[[example]]
+name = "textures_12_particles_blending"
+path = "examples/textures/particles_blending.rs"
+
 [profile.release]
 strip = true
