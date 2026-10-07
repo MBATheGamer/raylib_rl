@@ -22,6 +22,7 @@ pub use crate::image::Image;
 pub use crate::line::Line;
 pub use crate::mouse::Mouse;
 pub use crate::music::Music;
+pub use crate::n_patch_info::NPatchInfo;
 pub use crate::pixel::Pixel;
 pub use crate::plane::Plane;
 pub use crate::poly::Poly;
