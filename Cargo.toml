@@ -359,5 +359,9 @@ path = "examples/textures/raw_data.rs"
 name = "textures_12_particles_blending"
 path = "examples/textures/particles_blending.rs"
 
+[[example]]
+name = "textures_13_npatch_drawing"
+path = "examples/textures/npatch_drawing.rs"
+
 [profile.release]
 strip = true
