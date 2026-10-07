@@ -59,6 +59,19 @@ impl Texture {
   ) {
     unsafe { crate::ffi::DrawTexturePro(self.clone(), source, dest, origin, rotation, tint) };
   }
+
+  pub fn draw_n_patch(
+    &self,
+    n_patch_info: crate::n_patch_info::NPatchInfo,
+    dest: Rectangle,
+    origin: Vector2,
+    rotation: f32,
+    tint: Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawTextureNPatch(self.clone(), n_patch_info, dest, origin, rotation, tint);
+    }
+  }
 }
 
 impl Drop for Texture {

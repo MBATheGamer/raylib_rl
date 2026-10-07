@@ -171,5 +171,12 @@ unsafe extern "C" {
     rotation: f32,
     tint: Color,
   );
-  // pub fn DrawTextureNPatch(texture: Texture, n_patch_info: NPatchInfo, dest: Rectangle, origin: Vector2, rotation: f32, tint: Color);
+  pub fn DrawTextureNPatch(
+    texture: Texture,
+    n_patch_info: crate::n_patch_info::NPatchInfo,
+    dest: Rectangle,
+    origin: Vector2,
+    rotation: f32,
+    tint: Color,
+  );
 }
