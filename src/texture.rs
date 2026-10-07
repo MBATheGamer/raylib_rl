@@ -25,8 +25,8 @@ impl Texture {
     unsafe { crate::ffi::LoadTextureFromImage(image) }
   }
 
-  pub fn update(&self, data: *const c_void) {
-    unsafe { crate::ffi::UpdateTexture(self.clone(), data) }
+  pub fn update<T>(&self, data: *const T) {
+    unsafe { crate::ffi::UpdateTexture(self.clone(), data as *const c_void) }
   }
 
   pub fn gen_mipmaps(&mut self) {

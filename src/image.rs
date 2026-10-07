@@ -175,8 +175,16 @@ impl Image {
     unsafe { crate::ffi::ImageColorBrightness(self, brightness) }
   }
 
-  pub fn to_colors(&self) -> *mut Color {
-    unsafe { crate::ffi::LoadImageColors(self.clone()) }
+  pub fn to_colors(&self) -> Vec<Color> {
+    let ptr = unsafe { crate::ffi::LoadImageColors(self.clone()) };
+
+    unsafe {
+      Vec::from_raw_parts(
+        ptr,
+        (self.width * self.height) as usize,
+        (self.width * self.height) as usize,
+      )
+    }
   }
 
   pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {

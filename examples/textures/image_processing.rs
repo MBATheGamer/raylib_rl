@@ -1,5 +1,3 @@
-use std::os::raw::c_void;
-
 use raylib_rl::prelude::*;
 
 const NUM_PROCESSES: usize = 9;
@@ -130,8 +128,7 @@ fn main() {
       }
 
       let pixels = im_copy.to_colors();
-      texture.update(pixels as *const c_void);
-      // UnloadImageColors(pixels);
+      texture.update(pixels.as_ptr());
 
       texture_reload = false;
     }
