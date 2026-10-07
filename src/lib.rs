@@ -68,6 +68,7 @@ mod gesture;
 mod keyboard_key;
 mod mouse_button;
 mod mouse_cursor;
+mod n_patch_layout;
 mod pixel_format;
 mod shader_uniform_data_type;
 mod spline_type;
