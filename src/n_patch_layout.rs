@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// N-patch layout
+#[derive(Clone, Copy)]
 pub enum NPatchLayout {
   /// Npatch layout: 3x3 tiles
   NinePatch = 0,

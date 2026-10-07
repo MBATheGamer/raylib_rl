@@ -1,4 +1,5 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
 pub struct NPatchInfo {
   source: crate::rectangle::Rectangle,
   left: i32,
