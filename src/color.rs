@@ -19,6 +19,15 @@ impl Color {
     }
   }
 
+  pub const fn get(hex_value: u32) -> Color {
+    Color {
+      red: (hex_value >> 24 & 0xff) as u8,
+      green: (hex_value >> 16 & 0xff) as u8,
+      blue: (hex_value >> 8 & 0xff) as u8,
+      alpha: (hex_value & 0xff) as u8,
+    }
+  }
+
   pub fn from_hsv(hue: f32, saturation: f32, value: f32) -> Color {
     let mut color = Color {
       red: 0,
