@@ -363,5 +363,9 @@ path = "examples/textures/particles_blending.rs"
 name = "textures_13_npatch_drawing"
 path = "examples/textures/npatch_drawing.rs"
 
+[[example]]
+name = "textures_14_background_scrolling"
+path = "examples/textures/background_scrolling.rs"
+
 [profile.release]
 strip = true
