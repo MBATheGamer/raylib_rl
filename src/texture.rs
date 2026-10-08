@@ -44,6 +44,9 @@ impl Texture {
   pub fn draw(&self, x: i32, y: i32, tint: Color) {
     unsafe { crate::ffi::DrawTexture(self.clone(), x, y, tint) };
   }
+  pub fn draw_ex(&self, position: Vector2, rotation: f32, scale: f32, tint: Color) {
+    unsafe { crate::ffi::DrawTextureEx(self.clone(), position, rotation, scale, tint) }
+  }
 
   pub fn draw_rec(&self, source: Rectangle, position: Vector2, tint: Color) {
     unsafe { crate::ffi::DrawTextureRec(self.clone(), source, position, tint) };
