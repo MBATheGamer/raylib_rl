@@ -367,5 +367,9 @@ path = "examples/textures/npatch_drawing.rs"
 name = "textures_14_background_scrolling"
 path = "examples/textures/background_scrolling.rs"
 
+[[example]]
+name = "textures_15_sprite_animation"
+path = "examples/textures/sprite_animation.rs"
+
 [profile.release]
 strip = true
