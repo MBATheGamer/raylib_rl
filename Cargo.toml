@@ -371,5 +371,9 @@ path = "examples/textures/background_scrolling.rs"
 name = "textures_15_sprite_animation"
 path = "examples/textures/sprite_animation.rs"
 
+[[example]]
+name = "textures_16_sprite_button"
+path = "examples/textures/sprite_button.rs"
+
 [profile.release]
 strip = true
