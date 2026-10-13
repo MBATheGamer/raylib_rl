@@ -379,5 +379,9 @@ path = "examples/textures/sprite_button.rs"
 name = "textures_17_sprite_explosion"
 path = "examples/textures/sprite_explosion.rs"
 
+[[example]]
+name = "textures_18_bunnymark"
+path = "examples/textures/bunnymark.rs"
+
 [profile.release]
 strip = true
