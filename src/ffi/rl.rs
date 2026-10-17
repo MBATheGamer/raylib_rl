@@ -22,7 +22,7 @@ unsafe extern "C" {
   // Set clip planes distances
   pub fn rlSetClipPlanes(near_plane: f64, far_plane: f64);
   // Get cull plane distance near
-  // pub fn rlGetCullDistanceNear() -> f64;
+  pub fn rlGetCullDistanceNear() -> f64;
   // Get cull plane distance far
   // pub fn rlGetCullDistanceFar() -> f64;
   //------------------------------------------------------------------------------------

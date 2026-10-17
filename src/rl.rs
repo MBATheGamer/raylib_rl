@@ -46,4 +46,8 @@ impl Rl {
   pub fn set_clip_planes(near_plane: f64, far_plane: f64) {
     unsafe { crate::ffi::rlSetClipPlanes(near_plane, far_plane) }
   }
+
+  pub fn get_cull_distance_near() -> f64 {
+    unsafe { crate::ffi::rlGetCullDistanceNear() }
+  }
 }
