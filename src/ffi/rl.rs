@@ -18,7 +18,7 @@ unsafe extern "C" {
   pub fn rlFrustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
   pub fn rlOrtho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
   // Set the viewport area
-  // pub fn rlViewport(x: i32, y: i32, width: i32, height: i32);
+  pub fn rlViewport(x: i32, y: i32, width: i32, height: i32);
   // Set clip planes distances
   // pub fn rlSetClipPlanes(nearPlane: f64, farPlane: f64);
   // Get cull plane distance near

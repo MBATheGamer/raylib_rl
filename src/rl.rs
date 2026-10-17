@@ -38,4 +38,8 @@ impl Rl {
   pub fn ortho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64) {
     unsafe { crate::ffi::rlOrtho(left, right, bottom, top, znear, zfar) }
   }
+
+  pub fn viewport(x: i32, y: i32, width: i32, height: i32) {
+    unsafe { crate::ffi::rlViewport(x, y, width, height) }
+  }
 }
