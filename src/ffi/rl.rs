@@ -20,7 +20,7 @@ unsafe extern "C" {
   // Set the viewport area
   pub fn rlViewport(x: i32, y: i32, width: i32, height: i32);
   // Set clip planes distances
-  // pub fn rlSetClipPlanes(nearPlane: f64, farPlane: f64);
+  pub fn rlSetClipPlanes(near_plane: f64, far_plane: f64);
   // Get cull plane distance near
   // pub fn rlGetCullDistanceNear() -> f64;
   // Get cull plane distance far

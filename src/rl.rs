@@ -42,4 +42,8 @@ impl Rl {
   pub fn viewport(x: i32, y: i32, width: i32, height: i32) {
     unsafe { crate::ffi::rlViewport(x, y, width, height) }
   }
+
+  pub fn set_clip_planes(near_plane: f64, far_plane: f64) {
+    unsafe { crate::ffi::rlSetClipPlanes(near_plane, far_plane) }
+  }
 }
