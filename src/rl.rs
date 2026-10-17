@@ -22,4 +22,8 @@ impl Rl {
   pub fn rotate(angle: f32, x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlRotatef(angle, x, y, z) };
   }
+
+  pub fn scale(x: f32, y: f32, z: f32) {
+    unsafe { crate::ffi::rlScalef(x, y, z) }
+  }
 }
