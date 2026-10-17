@@ -1,6 +1,10 @@
 pub struct Rl;
 
 impl Rl {
+  pub fn matrix_mode(mode: crate::matrix_mode::MatrixMode) {
+    unsafe { crate::ffi::rlMatrixMode(mode) }
+  }
+
   pub fn matrix<Fn: FnOnce()>(fun: Fn) {
     unsafe { crate::ffi::rlPushMatrix() };
     fun();

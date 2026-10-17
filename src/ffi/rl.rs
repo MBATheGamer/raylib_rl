@@ -1,6 +1,6 @@
 unsafe extern "C" {
   // Choose the current matrix to be transformed
-  // pub fn rlMatrixMode(mode :i32);
+  pub fn rlMatrixMode(mode: crate::matrix_mode::MatrixMode);
   // Push the current matrix to stack
   pub fn rlPushMatrix();
   // Pop latest inserted matrix from stack
