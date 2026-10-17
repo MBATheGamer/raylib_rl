@@ -66,6 +66,7 @@ mod gamepad_axis;
 mod gamepad_button;
 mod gesture;
 mod keyboard_key;
+mod matrix_mode;
 mod mouse_button;
 mod mouse_cursor;
 mod n_patch_layout;
