@@ -34,4 +34,8 @@ impl Rl {
   pub fn frustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64) {
     unsafe { crate::ffi::rlFrustum(left, right, bottom, top, znear, zfar) }
   }
+
+  pub fn ortho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64) {
+    unsafe { crate::ffi::rlOrtho(left, right, bottom, top, znear, zfar) }
+  }
 }
