@@ -11,6 +11,10 @@ impl Rl {
     unsafe { crate::ffi::rlPopMatrix() };
   }
 
+  pub fn load_identity() {
+    unsafe { crate::ffi::rlLoadIdentity() }
+  }
+
   pub fn translate(x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlTranslatef(x, y, z) };
   }

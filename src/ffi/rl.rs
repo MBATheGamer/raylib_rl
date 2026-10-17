@@ -6,7 +6,7 @@ unsafe extern "C" {
   // Pop latest inserted matrix from stack
   pub fn rlPopMatrix();
   // Reset current matrix to identity matrix
-  // pub fn rlLoadIdentity();
+  pub fn rlLoadIdentity();
   // Multiply the current matrix by a translation matrix
   pub fn rlTranslatef(x: f32, y: f32, z: f32);
   // Multiply the current matrix by a rotation matrix
