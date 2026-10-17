@@ -26,4 +26,8 @@ impl Rl {
   pub fn scale(x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlScalef(x, y, z) }
   }
+
+  pub fn multiply_matrix(matrix: &[f32]) {
+    unsafe { crate::ffi::rlMultMatrixf(matrix.as_ptr()) }
+  }
 }

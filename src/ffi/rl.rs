@@ -14,7 +14,7 @@ unsafe extern "C" {
   // Multiply the current matrix by a scaling matrix
   pub fn rlScalef(x: f32, y: f32, z: f32);
   // Multiply the current matrix by another matrix
-  // pub fn rlMultMatrixf(matf: *const f32);
+  pub fn rlMultMatrixf(matf: *const f32);
   // pub fn rlFrustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
   // pub fn rlOrtho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
   // Set the viewport area
