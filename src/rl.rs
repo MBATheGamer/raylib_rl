@@ -30,4 +30,8 @@ impl Rl {
   pub fn multiply_matrix(matrix: &[f32]) {
     unsafe { crate::ffi::rlMultMatrixf(matrix.as_ptr()) }
   }
+
+  pub fn frustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64) {
+    unsafe { crate::ffi::rlFrustum(left, right, bottom, top, znear, zfar) }
+  }
 }
