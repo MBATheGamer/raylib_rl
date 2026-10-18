@@ -96,4 +96,12 @@ impl Rl {
   pub fn color4(x: f32, y: f32, z: f32, w: f32) {
     unsafe { crate::ffi::rlColor4f(x, y, z, w) }
   }
+
+  // Functions Declaration - OpenGL style functions (common to 1.1, 3.3+, ES2)
+  // NOTE: This functions are used to completely abstract raylib code from OpenGL layer, some of them are direct wrappers over OpenGL calls, some others are custom
+
+  // Vertex buffers state
+  pub fn enable_vertex_array(vao_id: u32) -> bool {
+    unsafe { crate::ffi::rlEnableVertexArray(vao_id) }
+  }
 }
