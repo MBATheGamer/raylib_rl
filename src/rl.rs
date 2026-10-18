@@ -108,4 +108,8 @@ impl Rl {
   pub fn disable_vertex_array() {
     unsafe { crate::ffi::rlDisableVertexArray() }
   }
+
+  pub fn enable_vertex_buffer(id: u32) {
+    unsafe { crate::ffi::rlEnableVertexBuffer(id) }
+  }
 }

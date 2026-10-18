@@ -66,7 +66,7 @@ unsafe extern "C" {
   // Disable vertex array (VAO, if supported)
   pub fn rlDisableVertexArray();
   // Enable vertex buffer (VBO)
-  // pub fn rlEnableVertexBuffer(id: u32);
+  pub fn rlEnableVertexBuffer(id: u32);
   // Disable vertex buffer (VBO)
   // pub fn rlDisableVertexBuffer();
   // Enable vertex buffer element (VBO element)
