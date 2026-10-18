@@ -88,4 +88,8 @@ impl Rl {
   pub fn color4ub(red: u8, green: u8, blue: u8, alpha: u8) {
     unsafe { crate::ffi::rlColor4ub(red, green, blue, alpha) }
   }
+
+  pub fn color3(x: f32, y: f32, z: f32) {
+    unsafe { crate::ffi::rlColor3f(x, y, z) }
+  }
 }
