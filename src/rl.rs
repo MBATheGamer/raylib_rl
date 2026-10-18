@@ -140,4 +140,9 @@ impl Rl {
   pub fn disable_state_pointer(vertex_attrib_type: i32) {
     unsafe { crate::ffi::rlDisableStatePointer(vertex_attrib_type) }
   }
+
+  // Textures state
+  pub fn active_texture_slot(slot: i32) {
+    unsafe { crate::ffi::rlActiveTextureSlot(slot) }
+  }
 }

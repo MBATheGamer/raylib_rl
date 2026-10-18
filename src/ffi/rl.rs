@@ -85,7 +85,7 @@ unsafe extern "C" {
   // Textures state
 
   // Select and active a texture slot
-  // pub fn rlActiveTextureSlot(slot: i32);
+  pub fn rlActiveTextureSlot(slot: i32);
   // Enable texture
   // pub fn rlEnableTexture(id: u32);
   // Disable texture
