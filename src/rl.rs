@@ -145,4 +145,8 @@ impl Rl {
   pub fn active_texture_slot(slot: i32) {
     unsafe { crate::ffi::rlActiveTextureSlot(slot) }
   }
+
+  pub fn enable_texture(id: u32) {
+    unsafe { crate::ffi::rlEnableTexture(id) }
+  }
 }
