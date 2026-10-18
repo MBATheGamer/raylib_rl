@@ -48,7 +48,7 @@ unsafe extern "C" {
   // Define one vertex (color) - 3 float
   pub fn rlColor3f(x: f32, y: f32, z: f32);
   // Define one vertex (color) - 4 float
-  // pub fn rlColor4f(x: f32, y: f32, z: f32, w: f32);
+  pub fn rlColor4f(x: f32, y: f32, z: f32, w: f32);
 
   //------------------------------------------------------------------------------------
   // Functions Declaration - OpenGL style functions (common to 1.1, 3.3+, ES2)
