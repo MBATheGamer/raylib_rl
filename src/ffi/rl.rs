@@ -36,7 +36,7 @@ unsafe extern "C" {
   // Define one vertex (position) - 2 int
   pub fn rlVertex2i(x: i32, y: i32);
   // Define one vertex (position) - 2 float
-  // pub fn rlVertex2f(x: f32, y: f32);
+  pub fn rlVertex2f(x: f32, y: f32);
   // Define one vertex (position) - 3 float
   // pub fn rlVertex3f(x: f32, y: f32, z: f32);
   // Define one vertex (texture coordinate) - 2 float
