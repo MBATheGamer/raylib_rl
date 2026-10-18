@@ -40,7 +40,7 @@ unsafe extern "C" {
   // Define one vertex (position) - 3 float
   pub fn rlVertex3f(x: f32, y: f32, z: f32);
   // Define one vertex (texture coordinate) - 2 float
-  // pub fn rlTexCoord2f(x: f32, y: f32);
+  pub fn rlTexCoord2f(x: f32, y: f32);
   // Define one vertex (normal) - 3 float
   // pub fn rlNormal3f(x: f32, y: f32, z: f32);
   // Define one vertex (color) - 4 byte
