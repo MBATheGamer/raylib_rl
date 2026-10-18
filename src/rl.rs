@@ -136,4 +136,8 @@ impl Rl {
   pub fn enable_state_pointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void) {
     unsafe { crate::ffi::rlEnableStatePointer(vertex_attrib_type, buffer) }
   }
+
+  pub fn disable_state_pointer(vertex_attrib_type: i32) {
+    unsafe { crate::ffi::rlDisableStatePointer(vertex_attrib_type) }
+  }
 }

@@ -80,7 +80,7 @@ unsafe extern "C" {
   // Enable attribute state pointer
   pub fn rlEnableStatePointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void);
   // Disable attribute state pointer
-  // pub fn rlDisableStatePointer(vertexAttribType: i32);
+  pub fn rlDisableStatePointer(vertex_attrib_type: i32);
 
   // Textures state
 
