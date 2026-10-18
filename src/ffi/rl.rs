@@ -78,7 +78,7 @@ unsafe extern "C" {
   // Disable vertex attribute index
   pub fn rlDisableVertexAttribute(index: u32);
   // Enable attribute state pointer
-  // pub fn rlEnableStatePointer(vertexAttribType: i32, buffer: *mut c_void);
+  pub fn rlEnableStatePointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void);
   // Disable attribute state pointer
   // pub fn rlDisableStatePointer(vertexAttribType: i32);
 
