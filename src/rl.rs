@@ -169,4 +169,9 @@ impl Rl {
   pub fn cubemap_parameters(id: u32, param: i32, value: i32) {
     unsafe { crate::ffi::rlCubemapParameters(id, param, value) }
   }
+
+  // Shader state
+  pub fn enable_shader(id: u32) {
+    unsafe { crate::ffi::rlEnableShader(id) }
+  }
 }
