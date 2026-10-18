@@ -104,4 +104,8 @@ impl Rl {
   pub fn enable_vertex_array(vao_id: u32) -> bool {
     unsafe { crate::ffi::rlEnableVertexArray(vao_id) }
   }
+
+  pub fn disable_vertex_array() {
+    unsafe { crate::ffi::rlDisableVertexArray() }
+  }
 }
