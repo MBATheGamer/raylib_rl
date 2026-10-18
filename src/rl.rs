@@ -124,4 +124,8 @@ impl Rl {
   pub fn disable_vertex_buffer_element() {
     unsafe { crate::ffi::rlDisableVertexBufferElement() }
   }
+
+  pub fn enable_vertex_attribute(index: u32) {
+    unsafe { crate::ffi::rlEnableVertexAttribute(index) }
+  }
 }

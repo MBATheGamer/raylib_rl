@@ -74,7 +74,7 @@ unsafe extern "C" {
   // Disable vertex buffer element (VBO element)
   pub fn rlDisableVertexBufferElement();
   // Enable vertex attribute index
-  // pub fn rlEnableVertexAttribute(index: u32);
+  pub fn rlEnableVertexAttribute(index: u32);
   // Disable vertex attribute index
   // pub fn rlDisableVertexAttribute(index: u32);
   // Enable attribute state pointer
