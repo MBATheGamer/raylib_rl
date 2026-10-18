@@ -70,7 +70,7 @@ unsafe extern "C" {
   // Disable vertex buffer (VBO)
   pub fn rlDisableVertexBuffer();
   // Enable vertex buffer element (VBO element)
-  // pub fn rlEnableVertexBufferElement(id: u32);
+  pub fn rlEnableVertexBufferElement(id: u32);
   // Disable vertex buffer element (VBO element)
   // pub fn rlDisableVertexBufferElement();
   // Enable vertex attribute index
