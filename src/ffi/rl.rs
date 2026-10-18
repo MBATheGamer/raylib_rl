@@ -104,7 +104,7 @@ unsafe extern "C" {
   // Enable shader program
   pub fn rlEnableShader(id: u32);
   // Disable shader program
-  // pub fn rlDisableShader();
+  pub fn rlDisableShader();
 
   // Framebuffer state
 

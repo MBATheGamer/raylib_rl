@@ -174,4 +174,8 @@ impl Rl {
   pub fn enable_shader(id: u32) {
     unsafe { crate::ffi::rlEnableShader(id) }
   }
+
+  pub fn disable_shader() {
+    unsafe { crate::ffi::rlDisableShader() }
+  }
 }
