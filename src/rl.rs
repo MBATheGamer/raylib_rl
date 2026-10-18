@@ -72,4 +72,8 @@ impl Rl {
   pub fn vertex2f(x: f32, y: f32) {
     unsafe { crate::ffi::rlVertex2f(x, y) }
   }
+
+  pub fn vertex3(x: f32, y: f32, z: f32) {
+    unsafe { crate::ffi::rlVertex3f(x, y, z) }
+  }
 }
