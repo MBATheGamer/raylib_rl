@@ -80,4 +80,8 @@ impl Rl {
   pub fn tex_coord2(x: f32, y: f32) {
     unsafe { crate::ffi::rlTexCoord2f(x, y) }
   }
+
+  pub fn normal3(x: f32, y: f32, z: f32) {
+    unsafe { crate::ffi::rlNormal3f(x, y, z) }
+  }
 }
