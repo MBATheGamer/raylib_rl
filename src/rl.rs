@@ -50,4 +50,8 @@ impl Rl {
   pub fn get_cull_distance_near() -> f64 {
     unsafe { crate::ffi::rlGetCullDistanceNear() }
   }
+
+  pub fn get_cull_distance_far() -> f64 {
+    unsafe { crate::ffi::rlGetCullDistanceFar() }
+  }
 }

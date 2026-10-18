@@ -24,10 +24,10 @@ unsafe extern "C" {
   // Get cull plane distance near
   pub fn rlGetCullDistanceNear() -> f64;
   // Get cull plane distance far
-  // pub fn rlGetCullDistanceFar() -> f64;
+  pub fn rlGetCullDistanceFar() -> f64;
+
   //------------------------------------------------------------------------------------
   // Functions Declaration - Vertex level operations
-
   //------------------------------------------------------------------------------------
   // Initialize drawing mode (how to organize vertex)
   // pub fn rlBegin(mode: i32);
