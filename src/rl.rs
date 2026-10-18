@@ -112,4 +112,8 @@ impl Rl {
   pub fn enable_vertex_buffer(id: u32) {
     unsafe { crate::ffi::rlEnableVertexBuffer(id) }
   }
+
+  pub fn disable_vertex_buffer() {
+    unsafe { crate::ffi::rlDisableVertexBuffer() }
+  }
 }
