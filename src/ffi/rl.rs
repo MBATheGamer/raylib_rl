@@ -34,7 +34,7 @@ unsafe extern "C" {
   // Finish vertex providing
   pub fn rlEnd();
   // Define one vertex (position) - 2 int
-  // pub fn rlVertex2i(x: i32, y: i32);
+  pub fn rlVertex2i(x: i32, y: i32);
   // Define one vertex (position) - 2 float
   // pub fn rlVertex2f(x: f32, y: f32);
   // Define one vertex (position) - 3 float

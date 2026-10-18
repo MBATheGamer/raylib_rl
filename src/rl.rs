@@ -64,4 +64,8 @@ impl Rl {
   pub fn end() {
     unsafe { crate::ffi::rlEnd() }
   }
+
+  pub fn vertex2i(x: i32, y: i32) {
+    unsafe { crate::ffi::rlVertex2i(x, y) }
+  }
 }
