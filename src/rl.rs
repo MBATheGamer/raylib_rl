@@ -128,4 +128,8 @@ impl Rl {
   pub fn enable_vertex_attribute(index: u32) {
     unsafe { crate::ffi::rlEnableVertexAttribute(index) }
   }
+
+  pub fn disable_vertex_attribute(index: u32) {
+    unsafe { crate::ffi::rlDisableVertexAttribute(index) }
+  }
 }

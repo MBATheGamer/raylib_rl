@@ -76,7 +76,7 @@ unsafe extern "C" {
   // Enable vertex attribute index
   pub fn rlEnableVertexAttribute(index: u32);
   // Disable vertex attribute index
-  // pub fn rlDisableVertexAttribute(index: u32);
+  pub fn rlDisableVertexAttribute(index: u32);
   // Enable attribute state pointer
   // pub fn rlEnableStatePointer(vertexAttribType: i32, buffer: *mut c_void);
   // Disable attribute state pointer
