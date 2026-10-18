@@ -30,7 +30,7 @@ unsafe extern "C" {
   // Functions Declaration - Vertex level operations
   //------------------------------------------------------------------------------------
   // Initialize drawing mode (how to organize vertex)
-  // pub fn rlBegin(mode: i32);
+  pub fn rlBegin(mode: crate::draw_mode::DrawMode);
   // Finish vertex providing
   // pub fn rlEnd();
   // Define one vertex (position) - 2 int

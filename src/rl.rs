@@ -1,6 +1,7 @@
 pub struct Rl;
 
 impl Rl {
+  // Functions Declaration - Matrix operations
   pub fn matrix_mode(mode: crate::matrix_mode::MatrixMode) {
     unsafe { crate::ffi::rlMatrixMode(mode) }
   }
@@ -53,5 +54,10 @@ impl Rl {
 
   pub fn get_cull_distance_far() -> f64 {
     unsafe { crate::ffi::rlGetCullDistanceFar() }
+  }
+
+  // Functions Declaration - Vertex level operations
+  pub fn begin(mode: crate::draw_mode::DrawMode) {
+    unsafe { crate::ffi::rlBegin(mode) }
   }
 }
