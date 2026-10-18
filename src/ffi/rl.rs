@@ -44,7 +44,7 @@ unsafe extern "C" {
   // Define one vertex (normal) - 3 float
   pub fn rlNormal3f(x: f32, y: f32, z: f32);
   // Define one vertex (color) - 4 byte
-  // pub fn rlColor4ub(red: u8, green: u8, blue: u8, alpha: u8);
+  pub fn rlColor4ub(red: u8, green: u8, blue: u8, alpha: u8);
   // Define one vertex (color) - 3 float
   // pub fn rlColor3f(x: f32, y: f32, z: f32);
   // Define one vertex (color) - 4 float

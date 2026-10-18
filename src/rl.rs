@@ -84,4 +84,8 @@ impl Rl {
   pub fn normal3(x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlNormal3f(x, y, z) }
   }
+
+  pub fn color4ub(red: u8, green: u8, blue: u8, alpha: u8) {
+    unsafe { crate::ffi::rlColor4ub(red, green, blue, alpha) }
+  }
 }
