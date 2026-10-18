@@ -165,4 +165,8 @@ impl Rl {
   pub fn texture_parameters(id: u32, param: i32, value: i32) {
     unsafe { crate::ffi::rlTextureParameters(id, param, value) }
   }
+
+  pub fn cubemap_parameters(id: u32, param: i32, value: i32) {
+    unsafe { crate::ffi::rlCubemapParameters(id, param, value) }
+  }
 }

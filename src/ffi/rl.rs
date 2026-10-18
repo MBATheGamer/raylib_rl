@@ -97,7 +97,7 @@ unsafe extern "C" {
   // Set texture parameters (filter, wrap)
   pub fn rlTextureParameters(id: u32, param: i32, value: i32);
   // Set cubemap parameters (filter, wrap)
-  // pub fn rlCubemapParameters(id: u32, param: i32, value: i32);
+  pub fn rlCubemapParameters(id: u32, param: i32, value: i32);
 
   // Shader state
 
