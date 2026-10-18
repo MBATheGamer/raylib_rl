@@ -91,7 +91,7 @@ unsafe extern "C" {
   // Disable texture
   pub fn rlDisableTexture();
   // Enable texture cubemap
-  // pub fn rlEnableTextureCubemap(id: u32);
+  pub fn rlEnableTextureCubemap(id: u32);
   // Disable texture cubemap
   // pub fn rlDisableTextureCubemap();
   // Set texture parameters (filter, wrap)
