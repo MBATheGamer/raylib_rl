@@ -60,4 +60,8 @@ impl Rl {
   pub fn begin(mode: crate::draw_mode::DrawMode) {
     unsafe { crate::ffi::rlBegin(mode) }
   }
+
+  pub fn end() {
+    unsafe { crate::ffi::rlEnd() }
+  }
 }

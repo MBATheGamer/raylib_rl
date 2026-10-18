@@ -32,7 +32,7 @@ unsafe extern "C" {
   // Initialize drawing mode (how to organize vertex)
   pub fn rlBegin(mode: crate::draw_mode::DrawMode);
   // Finish vertex providing
-  // pub fn rlEnd();
+  pub fn rlEnd();
   // Define one vertex (position) - 2 int
   // pub fn rlVertex2i(x: i32, y: i32);
   // Define one vertex (position) - 2 float
