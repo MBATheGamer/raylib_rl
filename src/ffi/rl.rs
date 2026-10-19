@@ -88,8 +88,7 @@ unsafe extern "C" {
   pub fn rlDisableDepthMask();
   pub fn rlEnableBackfaceCulling();
   pub fn rlDisableBackfaceCulling();
-  // Color mask control
-  // pub fn rlColorMask(red: bool, green: bool, blue: bool, alpha: bool);
+  pub fn rlColorMask(red: bool, green: bool, blue: bool, alpha: bool);
   // Set face culling mode
   // pub fn rlSetCullFace(mode: i32);
   // Enable scissor test

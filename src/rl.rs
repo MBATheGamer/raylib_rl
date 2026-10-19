@@ -321,4 +321,9 @@ impl Rl {
   pub fn disable_backface_culling() {
     unsafe { crate::ffi::rlDisableBackfaceCulling() }
   }
+
+  // Color mask control
+  pub fn color_mask(red: bool, green: bool, blue: bool, alpha: bool) {
+    unsafe { crate::ffi::rlColorMask(red, green, blue, alpha) }
+  }
 }
