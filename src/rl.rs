@@ -331,4 +331,9 @@ impl Rl {
   pub fn set_cull_face(mode: crate::cull_mode::CullMode) {
     unsafe { crate::ffi::rlSetCullFace(mode) }
   }
+
+  // Enable scissor test
+  pub fn enable_scissor_test() {
+    unsafe { crate::ffi::rlEnableScissorTest() }
+  }
 }
