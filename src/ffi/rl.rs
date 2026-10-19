@@ -115,7 +115,7 @@ unsafe extern "C" {
   // Get the currently active render texture (fbo), 0 for default framebuffer
   pub fn rlGetActiveFramebuffer() -> u32;
   // Activate multiple draw color buffers
-  // pub fn rlActiveDrawBuffers(count: i32);
+  pub fn rlActiveDrawBuffers(count: i32);
   // Blit active framebuffer to main framebuffer
   // pub fn rlBlitFramebuffer(srcX: i32, srcY: i32, srcWidth: i32, srcHeight: i32, dstX: i32, dstY: i32, dstWidth: i32, dstHeight: i32, bufferMask: i32);
   // Bind framebuffer (FBO)

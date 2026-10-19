@@ -191,4 +191,8 @@ impl Rl {
   pub fn get_active_framebuffer() -> u32 {
     unsafe { crate::ffi::rlGetActiveFramebuffer() }
   }
+
+  pub fn active_draw_buffers(count: i32) {
+    unsafe { crate::ffi::rlActiveDrawBuffers(count) }
+  }
 }
