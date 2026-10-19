@@ -105,8 +105,7 @@ unsafe extern "C" {
   pub fn rlEnableSmoothLines();
   pub fn rlDisableSmoothLines();
   pub fn rlEnableStereoRender();
-  // Disable stereo rendering
-  // pub fn rlDisableStereoRender();
+  pub fn rlDisableStereoRender();
   // Check if stereo render is enabled
   // pub fn rlIsStereoRenderEnabled() -> bool;
 
