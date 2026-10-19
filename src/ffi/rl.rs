@@ -103,8 +103,7 @@ unsafe extern "C" {
   pub fn rlSetLineWidth(width: f32);
   pub fn rlGetLineWidth() -> f32;
   pub fn rlEnableSmoothLines();
-  // Disable line aliasing
-  // pub fn rlDisableSmoothLines();
+  pub fn rlDisableSmoothLines();
   // Enable stereo rendering
   // pub fn rlEnableStereoRender();
   // Disable stereo rendering

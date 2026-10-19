@@ -391,4 +391,9 @@ impl Rl {
   pub fn enable_smooth_lines() {
     unsafe { crate::ffi::rlEnableSmoothLines() }
   }
+
+  // Disable line aliasing
+  pub fn disable_smooth_lines() {
+    unsafe { crate::ffi::rlDisableSmoothLines() }
+  }
 }
