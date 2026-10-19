@@ -1,4 +1,7 @@
 unsafe extern "C" {
+  //------------------------------------------------------------------------------------
+  // Functions Declaration - Matrix operations
+  //------------------------------------------------------------------------------------
   pub fn rlMatrixMode(mode: crate::matrix_mode::MatrixMode);
   pub fn rlPushMatrix();
   pub fn rlPopMatrix();
@@ -60,7 +63,6 @@ unsafe extern "C" {
   pub fn rlDisableShader();
 
   // Framebuffer state
-
   pub fn rlEnableFramebuffer(id: u32);
   pub fn rlDisableFramebuffer();
   pub fn rlGetActiveFramebuffer() -> u32;
@@ -79,7 +81,6 @@ unsafe extern "C" {
   pub fn rlBindFramebuffer(target: u32, framebuffer: u32);
 
   // General render state
-
   pub fn rlEnableColorBlend();
   pub fn rlDisableColorBlend();
   pub fn rlEnableDepthTest();
@@ -98,8 +99,7 @@ unsafe extern "C" {
   pub fn rlSetPointSize(size: f32);
   pub fn rlGetPointSize() -> f32;
   pub fn rlEnableWireMode();
-  // Disable wire mode
-  // pub fn rlDisableWireMode();
+  pub fn rlDisableWireMode();
   // Set the line drawing width
   // pub fn rlSetLineWidth(width: f32);
   // Get the line drawing width

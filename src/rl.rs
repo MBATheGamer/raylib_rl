@@ -371,4 +371,9 @@ impl Rl {
   pub fn enable_wire_mode() {
     unsafe { crate::ffi::rlEnableWireMode() }
   }
+
+  // Disable wire mode
+  pub fn disable_wire_mode() {
+    unsafe { crate::ffi::rlDisableWireMode() }
+  }
 }
