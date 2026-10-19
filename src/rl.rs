@@ -426,4 +426,9 @@ impl Rl {
   pub fn check_errors() {
     unsafe { crate::ffi::rlCheckErrors() }
   }
+
+  // Set blending mode
+  pub fn set_blend_mode(mode: crate::blend_mode::BlendMode) {
+    unsafe { crate::ffi::rlSetBlendMode(mode) }
+  }
 }
