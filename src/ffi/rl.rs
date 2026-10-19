@@ -87,8 +87,7 @@ unsafe extern "C" {
   pub fn rlEnableDepthMask();
   pub fn rlDisableDepthMask();
   pub fn rlEnableBackfaceCulling();
-  // Disable backface culling
-  // pub fn rlDisableBackfaceCulling();
+  pub fn rlDisableBackfaceCulling();
   // Color mask control
   // pub fn rlColorMask(red: bool, green: bool, blue: bool, alpha: bool);
   // Set face culling mode

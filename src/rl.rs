@@ -316,4 +316,9 @@ impl Rl {
   pub fn enable_backface_culling() {
     unsafe { crate::ffi::rlEnableBackfaceCulling() }
   }
+
+  // Disable backface culling
+  pub fn disable_backface_culling() {
+    unsafe { crate::ffi::rlDisableBackfaceCulling() }
+  }
 }
