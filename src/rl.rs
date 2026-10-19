@@ -416,4 +416,9 @@ impl Rl {
   pub fn clear_color(red: u8, green: u8, blue: u8, alpha: u8) {
     unsafe { crate::ffi::rlClearColor(red, green, blue, alpha) }
   }
+
+  // Clear used screen buffers (color and depth)
+  pub fn clear_screen_buffers() {
+    unsafe { crate::ffi::rlClearScreenBuffers() }
+  }
 }
