@@ -129,7 +129,7 @@ unsafe extern "C" {
     buffer_mask: i32,
   );
   // Bind framebuffer (FBO)
-  // pub fn rlBindFramebuffer(target: u32, framebuffer: u32);
+  pub fn rlBindFramebuffer(target: u32, framebuffer: u32);
 
   // General render state
 
