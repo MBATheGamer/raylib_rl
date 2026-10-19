@@ -106,8 +106,7 @@ unsafe extern "C" {
   pub fn rlDisableSmoothLines();
   pub fn rlEnableStereoRender();
   pub fn rlDisableStereoRender();
-  // Check if stereo render is enabled
-  // pub fn rlIsStereoRenderEnabled() -> bool;
+  pub fn rlIsStereoRenderEnabled() -> bool;
 
   // Clear color buffer with color
   // pub fn rlClearColor(red: u8, green: u8, blue: u8, alpha: u8);

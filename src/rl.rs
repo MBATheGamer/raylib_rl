@@ -406,4 +406,9 @@ impl Rl {
   pub fn disable_stereo_render() {
     unsafe { crate::ffi::rlDisableStereoRender() }
   }
+
+  // Check if stereo render is enabled
+  pub fn is_stereo_render_enabled() -> bool {
+    unsafe { crate::ffi::rlIsStereoRenderEnabled() }
+  }
 }
