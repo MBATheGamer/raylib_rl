@@ -421,4 +421,9 @@ impl Rl {
   pub fn clear_screen_buffers() {
     unsafe { crate::ffi::rlClearScreenBuffers() }
   }
+
+  // Check and log OpenGL error codes
+  pub fn check_errors() {
+    unsafe { crate::ffi::rlCheckErrors() }
+  }
 }

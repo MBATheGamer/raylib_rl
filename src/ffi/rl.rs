@@ -110,8 +110,7 @@ unsafe extern "C" {
 
   pub fn rlClearColor(red: u8, green: u8, blue: u8, alpha: u8);
   pub fn rlClearScreenBuffers();
-  // Check and log OpenGL error codes
-  // pub fn rlCheckErrors();
+  pub fn rlCheckErrors();
   // Set blending mode
   // pub fn rlSetBlendMode(mode: i32);
   // Set blending mode factor and equation (using OpenGL factors)
