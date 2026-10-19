@@ -104,8 +104,7 @@ unsafe extern "C" {
   pub fn rlGetLineWidth() -> f32;
   pub fn rlEnableSmoothLines();
   pub fn rlDisableSmoothLines();
-  // Enable stereo rendering
-  // pub fn rlEnableStereoRender();
+  pub fn rlEnableStereoRender();
   // Disable stereo rendering
   // pub fn rlDisableStereoRender();
   // Check if stereo render is enabled

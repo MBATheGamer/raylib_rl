@@ -396,4 +396,9 @@ impl Rl {
   pub fn disable_smooth_lines() {
     unsafe { crate::ffi::rlDisableSmoothLines() }
   }
+
+  // Enable stereo rendering
+  pub fn enable_stereo_render() {
+    unsafe { crate::ffi::rlEnableStereoRender() }
+  }
 }
