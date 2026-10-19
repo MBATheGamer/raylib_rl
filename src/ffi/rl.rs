@@ -82,8 +82,7 @@ unsafe extern "C" {
 
   pub fn rlEnableColorBlend();
   pub fn rlDisableColorBlend();
-  // Enable depth test
-  // pub fn rlEnableDepthTest();
+  pub fn rlEnableDepthTest();
   // Disable depth test
   // pub fn rlDisableDepthTest();
   // Enable depth write

@@ -291,4 +291,9 @@ impl Rl {
   pub fn disable_color_blend() {
     unsafe { crate::ffi::rlDisableColorBlend() }
   }
+
+  // Enable depth test
+  pub fn enable_depth_test() {
+    unsafe { crate::ffi::rlEnableDepthTest() }
+  }
 }
