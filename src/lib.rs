@@ -61,6 +61,7 @@ mod blend_mode;
 mod camera_mode;
 mod camera_projection;
 mod config_flags;
+mod cull_mode;
 mod draw_mode;
 mod font_type;
 mod gamepad_axis;
