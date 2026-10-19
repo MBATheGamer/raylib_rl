@@ -91,8 +91,7 @@ unsafe extern "C" {
   pub fn rlColorMask(red: bool, green: bool, blue: bool, alpha: bool);
   pub fn rlSetCullFace(mode: crate::cull_mode::CullMode);
   pub fn rlEnableScissorTest();
-  // Disable scissor test
-  // pub fn rlDisableScissorTest();
+  pub fn rlDisableScissorTest();
   // Scissor test
   // pub fn rlScissor(x: i32, y: i32, width: i32, height: i32);
   // Enable point mode

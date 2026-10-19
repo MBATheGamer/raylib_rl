@@ -336,4 +336,9 @@ impl Rl {
   pub fn enable_scissor_test() {
     unsafe { crate::ffi::rlEnableScissorTest() }
   }
+
+  // Disable scissor test
+  pub fn disable_scissor_test() {
+    unsafe { crate::ffi::rlDisableScissorTest() }
+  }
 }
