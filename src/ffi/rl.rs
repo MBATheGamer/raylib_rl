@@ -109,7 +109,7 @@ unsafe extern "C" {
   // Framebuffer state
 
   // Enable render texture (fbo)
-  // pub fn rlEnableFramebuffer(id: u32);
+  pub fn rlEnableFramebuffer(id: u32);
   // Disable render texture (fbo), return to default framebuffer
   // pub fn rlDisableFramebuffer();
   // Get the currently active render texture (fbo), 0 for default framebuffer

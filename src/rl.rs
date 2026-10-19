@@ -178,4 +178,9 @@ impl Rl {
   pub fn disable_shader() {
     unsafe { crate::ffi::rlDisableShader() }
   }
+
+  // Framebuffer state
+  pub fn enable_framebuffer(id: u32) {
+    unsafe { crate::ffi::rlEnableFramebuffer(id) }
+  }
 }
