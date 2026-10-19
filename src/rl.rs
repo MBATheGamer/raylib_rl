@@ -286,4 +286,9 @@ impl Rl {
   pub fn enable_color_blend() {
     unsafe { crate::ffi::rlEnableColorBlend() }
   }
+
+  // Disable color blending
+  pub fn disable_color_blend() {
+    unsafe { crate::ffi::rlDisableColorBlend() }
+  }
 }
