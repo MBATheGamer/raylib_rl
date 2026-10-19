@@ -356,4 +356,9 @@ impl Rl {
   pub fn disable_point_mode() {
     unsafe { crate::ffi::rlDisablePointMode() }
   }
+
+  // Set the point drawing size
+  pub fn set_point_size(size: f32) {
+    unsafe { crate::ffi::rlSetPointSize(size) }
+  }
 }

@@ -95,8 +95,7 @@ unsafe extern "C" {
   pub fn rlScissor(x: i32, y: i32, width: i32, height: i32);
   pub fn rlEnablePointMode();
   pub fn rlDisablePointMode();
-  // Set the point drawing size
-  // pub fn rlSetPointSize(size: f32);
+  pub fn rlSetPointSize(size: f32);
   // Get the point drawing size
   // pub fn rlGetPointSize() -> f32;
   // Enable wire mode
