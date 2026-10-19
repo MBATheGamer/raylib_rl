@@ -351,4 +351,9 @@ impl Rl {
   pub fn enable_point_mode() {
     unsafe { crate::ffi::rlEnablePointMode() }
   }
+
+  // Disable point mode
+  pub fn disable_point_mode() {
+    unsafe { crate::ffi::rlDisablePointMode() }
+  }
 }
