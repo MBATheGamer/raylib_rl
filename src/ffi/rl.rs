@@ -1,122 +1,70 @@
 unsafe extern "C" {
-  // Choose the current matrix to be transformed
   pub fn rlMatrixMode(mode: crate::matrix_mode::MatrixMode);
-  // Push the current matrix to stack
   pub fn rlPushMatrix();
-  // Pop latest inserted matrix from stack
   pub fn rlPopMatrix();
-  // Reset current matrix to identity matrix
   pub fn rlLoadIdentity();
-  // Multiply the current matrix by a translation matrix
   pub fn rlTranslatef(x: f32, y: f32, z: f32);
-  // Multiply the current matrix by a rotation matrix
   pub fn rlRotatef(angle: f32, x: f32, y: f32, z: f32);
-  // Multiply the current matrix by a scaling matrix
   pub fn rlScalef(x: f32, y: f32, z: f32);
-  // Multiply the current matrix by another matrix
   pub fn rlMultMatrixf(matf: *const f32);
   pub fn rlFrustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
   pub fn rlOrtho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
-  // Set the viewport area
   pub fn rlViewport(x: i32, y: i32, width: i32, height: i32);
-  // Set clip planes distances
   pub fn rlSetClipPlanes(near_plane: f64, far_plane: f64);
-  // Get cull plane distance near
   pub fn rlGetCullDistanceNear() -> f64;
-  // Get cull plane distance far
   pub fn rlGetCullDistanceFar() -> f64;
 
   //------------------------------------------------------------------------------------
   // Functions Declaration - Vertex level operations
   //------------------------------------------------------------------------------------
-  // Initialize drawing mode (how to organize vertex)
   pub fn rlBegin(mode: crate::draw_mode::DrawMode);
-  // Finish vertex providing
   pub fn rlEnd();
-  // Define one vertex (position) - 2 int
   pub fn rlVertex2i(x: i32, y: i32);
-  // Define one vertex (position) - 2 float
   pub fn rlVertex2f(x: f32, y: f32);
-  // Define one vertex (position) - 3 float
   pub fn rlVertex3f(x: f32, y: f32, z: f32);
-  // Define one vertex (texture coordinate) - 2 float
   pub fn rlTexCoord2f(x: f32, y: f32);
-  // Define one vertex (normal) - 3 float
   pub fn rlNormal3f(x: f32, y: f32, z: f32);
-  // Define one vertex (color) - 4 byte
   pub fn rlColor4ub(red: u8, green: u8, blue: u8, alpha: u8);
-  // Define one vertex (color) - 3 float
   pub fn rlColor3f(x: f32, y: f32, z: f32);
-  // Define one vertex (color) - 4 float
   pub fn rlColor4f(x: f32, y: f32, z: f32, w: f32);
 
   //------------------------------------------------------------------------------------
   // Functions Declaration - OpenGL style functions (common to 1.1, 3.3+, ES2)
-
   // NOTE: This functions are used to completely abstract raylib code from OpenGL layer,
-
   // some of them are direct wrappers over OpenGL calls, some others are custom
-
   //------------------------------------------------------------------------------------
 
   // Vertex buffers state
-
-  // Enable vertex array (VAO, if supported)
   pub fn rlEnableVertexArray(vao_id: u32) -> bool;
-  // Disable vertex array (VAO, if supported)
   pub fn rlDisableVertexArray();
-  // Enable vertex buffer (VBO)
   pub fn rlEnableVertexBuffer(id: u32);
-  // Disable vertex buffer (VBO)
   pub fn rlDisableVertexBuffer();
-  // Enable vertex buffer element (VBO element)
   pub fn rlEnableVertexBufferElement(id: u32);
-  // Disable vertex buffer element (VBO element)
   pub fn rlDisableVertexBufferElement();
-  // Enable vertex attribute index
   pub fn rlEnableVertexAttribute(index: u32);
-  // Disable vertex attribute index
   pub fn rlDisableVertexAttribute(index: u32);
-  // Enable attribute state pointer
   pub fn rlEnableStatePointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void);
-  // Disable attribute state pointer
   pub fn rlDisableStatePointer(vertex_attrib_type: i32);
 
   // Textures state
-
-  // Select and active a texture slot
   pub fn rlActiveTextureSlot(slot: i32);
-  // Enable texture
   pub fn rlEnableTexture(id: u32);
-  // Disable texture
   pub fn rlDisableTexture();
-  // Enable texture cubemap
   pub fn rlEnableTextureCubemap(id: u32);
-  // Disable texture cubemap
   pub fn rlDisableTextureCubemap();
-  // Set texture parameters (filter, wrap)
   pub fn rlTextureParameters(id: u32, param: i32, value: i32);
-  // Set cubemap parameters (filter, wrap)
   pub fn rlCubemapParameters(id: u32, param: i32, value: i32);
 
   // Shader state
-
-  // Enable shader program
   pub fn rlEnableShader(id: u32);
-  // Disable shader program
   pub fn rlDisableShader();
 
   // Framebuffer state
 
-  // Enable render texture (fbo)
   pub fn rlEnableFramebuffer(id: u32);
-  // Disable render texture (fbo), return to default framebuffer
   pub fn rlDisableFramebuffer();
-  // Get the currently active render texture (fbo), 0 for default framebuffer
   pub fn rlGetActiveFramebuffer() -> u32;
-  // Activate multiple draw color buffers
   pub fn rlActiveDrawBuffers(count: i32);
-  // Blit active framebuffer to main framebuffer
   pub fn rlBlitFramebuffer(
     src_x: i32,
     src_y: i32,
@@ -128,7 +76,6 @@ unsafe extern "C" {
     dst_height: i32,
     buffer_mask: i32,
   );
-  // Bind framebuffer (FBO)
   pub fn rlBindFramebuffer(target: u32, framebuffer: u32);
 
   // General render state

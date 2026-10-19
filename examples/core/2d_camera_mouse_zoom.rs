@@ -64,11 +64,11 @@ fn main() {
       window.clear_background(RAYWHITE);
 
       camera.draw_mode(|| {
-        Rl::matrix(|| {
-          Rl::translate(0.0, 25.0 * 50.0, 0.0);
-          Rl::rotate(90.0, 1.0, 0.0, 0.0);
-          Grid::new(100, 50.0).draw();
-        });
+        Rl::push_matrix();
+        Rl::translate(0.0, 25.0 * 50.0, 0.0);
+        Rl::rotate(90.0, 1.0, 0.0, 0.0);
+        Grid::new(100, 50.0).draw();
+        Rl::pop_matrix();
 
         Circle::new(
           Vector2::new(
