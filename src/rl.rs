@@ -376,4 +376,9 @@ impl Rl {
   pub fn disable_wire_mode() {
     unsafe { crate::ffi::rlDisableWireMode() }
   }
+
+  // Set the line drawing width
+  pub fn set_line_width(width: f32) {
+    unsafe { crate::ffi::rlSetLineWidth(width) }
+  }
 }
