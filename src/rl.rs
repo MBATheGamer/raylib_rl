@@ -411,4 +411,9 @@ impl Rl {
   pub fn is_stereo_render_enabled() -> bool {
     unsafe { crate::ffi::rlIsStereoRenderEnabled() }
   }
+
+  // Clear color buffer with color
+  pub fn clear_color(red: u8, green: u8, blue: u8, alpha: u8) {
+    unsafe { crate::ffi::rlClearColor(red, green, blue, alpha) }
+  }
 }

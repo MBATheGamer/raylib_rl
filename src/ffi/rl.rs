@@ -108,8 +108,7 @@ unsafe extern "C" {
   pub fn rlDisableStereoRender();
   pub fn rlIsStereoRenderEnabled() -> bool;
 
-  // Clear color buffer with color
-  // pub fn rlClearColor(red: u8, green: u8, blue: u8, alpha: u8);
+  pub fn rlClearColor(red: u8, green: u8, blue: u8, alpha: u8);
   // Clear used screen buffers (color and depth)
   // pub fn rlClearScreenBuffers();
   // Check and log OpenGL error codes
