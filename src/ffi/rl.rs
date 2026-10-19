@@ -101,8 +101,7 @@ unsafe extern "C" {
   pub fn rlEnableWireMode();
   pub fn rlDisableWireMode();
   pub fn rlSetLineWidth(width: f32);
-  // Get the line drawing width
-  // pub fn rlGetLineWidth() -> f32;
+  pub fn rlGetLineWidth() -> f32;
   // Enable line aliasing
   // pub fn rlEnableSmoothLines();
   // Disable line aliasing

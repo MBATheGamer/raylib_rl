@@ -381,4 +381,9 @@ impl Rl {
   pub fn set_line_width(width: f32) {
     unsafe { crate::ffi::rlSetLineWidth(width) }
   }
+
+  // Get the line drawing width
+  pub fn get_line_width() -> f32 {
+    unsafe { crate::ffi::rlGetLineWidth() }
+  }
 }
