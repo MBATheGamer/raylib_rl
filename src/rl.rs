@@ -326,4 +326,9 @@ impl Rl {
   pub fn color_mask(red: bool, green: bool, blue: bool, alpha: bool) {
     unsafe { crate::ffi::rlColorMask(red, green, blue, alpha) }
   }
+
+  // Set face culling mode
+  pub fn set_cull_face(mode: crate::cull_mode::CullMode) {
+    unsafe { crate::ffi::rlSetCullFace(mode) }
+  }
 }
