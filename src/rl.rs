@@ -280,4 +280,10 @@ impl Rl {
   pub fn bind_framebuffer(target: u32, framebuffer: u32) {
     unsafe { crate::ffi::rlBindFramebuffer(target, framebuffer) }
   }
+
+  // General render state
+  // Enable color blending
+  pub fn enable_color_blend() {
+    unsafe { crate::ffi::rlEnableColorBlend() }
+  }
 }

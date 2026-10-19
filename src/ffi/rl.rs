@@ -80,8 +80,7 @@ unsafe extern "C" {
 
   // General render state
 
-  // Enable color blending
-  // pub fn rlEnableColorBlend();
+  pub fn rlEnableColorBlend();
   // Disable color blending
   // pub fn rlDisableColorBlend();
   // Enable depth test
