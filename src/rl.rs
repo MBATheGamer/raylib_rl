@@ -366,4 +366,9 @@ impl Rl {
   pub fn get_point_size() -> f32 {
     unsafe { crate::ffi::rlGetPointSize() }
   }
+
+  // Enable wire mode
+  pub fn enable_wire_mode() {
+    unsafe { crate::ffi::rlEnableWireMode() }
+  }
 }
