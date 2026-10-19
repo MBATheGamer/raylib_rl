@@ -296,4 +296,9 @@ impl Rl {
   pub fn enable_depth_test() {
     unsafe { crate::ffi::rlEnableDepthTest() }
   }
+
+  // Disable depth test
+  pub fn disable_depth_test() {
+    unsafe { crate::ffi::rlDisableDepthTest() }
+  }
 }
