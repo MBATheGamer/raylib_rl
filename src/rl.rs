@@ -431,4 +431,9 @@ impl Rl {
   pub fn set_blend_mode(mode: crate::blend_mode::BlendMode) {
     unsafe { crate::ffi::rlSetBlendMode(mode) }
   }
+
+  // Set blending mode factor and equation (using OpenGL factors)
+  pub fn set_blend_factors(gl_src_factor: i32, gl_dst_factor: i32, gl_equation: i32) {
+    unsafe { crate::ffi::rlSetBlendFactors(gl_src_factor, gl_dst_factor, gl_equation) }
+  }
 }

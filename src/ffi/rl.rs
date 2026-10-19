@@ -112,8 +112,7 @@ unsafe extern "C" {
   pub fn rlClearScreenBuffers();
   pub fn rlCheckErrors();
   pub fn rlSetBlendMode(mode: crate::blend_mode::BlendMode);
-  // Set blending mode factor and equation (using OpenGL factors)
-  // pub fn rlSetBlendFactors(glSrcFactor: i32, glDstFactor: i32, glEquation: i32);
+  pub fn rlSetBlendFactors(glSrcFactor: i32, glDstFactor: i32, glEquation: i32);
   // Set blending mode factors and equations separately (using OpenGL factors)
   // pub fn rlSetBlendFactorsSeparate(glSrcRGB: i32, glDstRGB: i32, glSrcAlpha: i32, glDstAlpha: i32, glEqRGB: i32, glEqAlpha: i32);
 
