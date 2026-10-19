@@ -386,4 +386,9 @@ impl Rl {
   pub fn get_line_width() -> f32 {
     unsafe { crate::ffi::rlGetLineWidth() }
   }
+
+  // Enable line aliasing
+  pub fn enable_smooth_lines() {
+    unsafe { crate::ffi::rlEnableSmoothLines() }
+  }
 }
