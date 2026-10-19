@@ -183,4 +183,8 @@ impl Rl {
   pub fn enable_framebuffer(id: u32) {
     unsafe { crate::ffi::rlEnableFramebuffer(id) }
   }
+
+  pub fn disable_framebuffer() {
+    unsafe { crate::ffi::rlDisableFramebuffer() }
+  }
 }

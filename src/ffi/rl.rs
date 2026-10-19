@@ -111,7 +111,7 @@ unsafe extern "C" {
   // Enable render texture (fbo)
   pub fn rlEnableFramebuffer(id: u32);
   // Disable render texture (fbo), return to default framebuffer
-  // pub fn rlDisableFramebuffer();
+  pub fn rlDisableFramebuffer();
   // Get the currently active render texture (fbo), 0 for default framebuffer
   // pub fn rlGetActiveFramebuffer() -> u32;
   // Activate multiple draw color buffers
