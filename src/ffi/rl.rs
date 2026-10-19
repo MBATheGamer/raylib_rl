@@ -117,7 +117,17 @@ unsafe extern "C" {
   // Activate multiple draw color buffers
   pub fn rlActiveDrawBuffers(count: i32);
   // Blit active framebuffer to main framebuffer
-  // pub fn rlBlitFramebuffer(srcX: i32, srcY: i32, srcWidth: i32, srcHeight: i32, dstX: i32, dstY: i32, dstWidth: i32, dstHeight: i32, bufferMask: i32);
+  pub fn rlBlitFramebuffer(
+    src_x: i32,
+    src_y: i32,
+    src_width: i32,
+    src_height: i32,
+    dst_x: i32,
+    dst_y: i32,
+    dst_width: i32,
+    dst_height: i32,
+    buffer_mask: i32,
+  );
   // Bind framebuffer (FBO)
   // pub fn rlBindFramebuffer(target: u32, framebuffer: u32);
 

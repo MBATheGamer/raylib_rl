@@ -195,4 +195,30 @@ impl Rl {
   pub fn active_draw_buffers(count: i32) {
     unsafe { crate::ffi::rlActiveDrawBuffers(count) }
   }
+
+  pub fn blit_framebuffer(
+    src_x: i32,
+    src_y: i32,
+    src_width: i32,
+    src_height: i32,
+    dst_x: i32,
+    dst_y: i32,
+    dst_width: i32,
+    dst_height: i32,
+    buffer_mask: i32,
+  ) {
+    unsafe {
+      crate::ffi::rlBlitFramebuffer(
+        src_x,
+        src_y,
+        src_width,
+        src_height,
+        dst_x,
+        dst_y,
+        dst_width,
+        dst_height,
+        buffer_mask,
+      )
+    }
+  }
 }
