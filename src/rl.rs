@@ -301,4 +301,9 @@ impl Rl {
   pub fn disable_depth_test() {
     unsafe { crate::ffi::rlDisableDepthTest() }
   }
+
+  // Enable depth write
+  pub fn enable_depth_mask() {
+    unsafe { crate::ffi::rlEnableDepthMask() }
+  }
 }
