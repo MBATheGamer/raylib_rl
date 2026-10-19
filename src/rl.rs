@@ -311,4 +311,9 @@ impl Rl {
   pub fn disable_depth_mask() {
     unsafe { crate::ffi::rlDisableDepthMask() }
   }
+
+  // Enable backface culling
+  pub fn enable_backface_culling() {
+    unsafe { crate::ffi::rlEnableBackfaceCulling() }
+  }
 }
