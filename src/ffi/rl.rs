@@ -113,12 +113,17 @@ unsafe extern "C" {
   pub fn rlCheckErrors();
   pub fn rlSetBlendMode(mode: crate::blend_mode::BlendMode);
   pub fn rlSetBlendFactors(glSrcFactor: i32, glDstFactor: i32, glEquation: i32);
-  // Set blending mode factors and equations separately (using OpenGL factors)
-  // pub fn rlSetBlendFactorsSeparate(glSrcRGB: i32, glDstRGB: i32, glSrcAlpha: i32, glDstAlpha: i32, glEqRGB: i32, glEqAlpha: i32);
+  pub fn rlSetBlendFactorsSeparate(
+    gl_src_rgb: i32,
+    gl_dst_rgb: i32,
+    gl_src_alpha: i32,
+    gl_dst_alpha: i32,
+    gl_eq_rgb: i32,
+    gl_eq_alpha: i32,
+  );
 
   //------------------------------------------------------------------------------------
   // Functions Declaration - rlgl functionality
-
   //------------------------------------------------------------------------------------
   // rlgl initialization functions
 
@@ -149,9 +154,7 @@ unsafe extern "C" {
   // pub fn rlGetShaderLocsDefault() -> *mut i32;
 
   // Render batch management
-
   // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode
-
   // but this render batch API is exposed in case of custom batches are required
 
   // Load a render batch system
@@ -169,8 +172,6 @@ unsafe extern "C" {
 
   // Set current texture for render batch and check buffers limits
   // pub fn rlSetTexture(id: u32);
-
-  //------------------------------------------------------------------------------------------------------------------------
 
   // Vertex buffers management
 

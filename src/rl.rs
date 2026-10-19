@@ -1,3 +1,5 @@
+use crate::ffi::rlSetBlendFactorsSeparate;
+
 pub struct Rl;
 
 impl Rl {
@@ -435,5 +437,26 @@ impl Rl {
   // Set blending mode factor and equation (using OpenGL factors)
   pub fn set_blend_factors(gl_src_factor: i32, gl_dst_factor: i32, gl_equation: i32) {
     unsafe { crate::ffi::rlSetBlendFactors(gl_src_factor, gl_dst_factor, gl_equation) }
+  }
+
+  // Set blending mode factors and equations separately (using OpenGL factors)
+  pub fn set_blend_factors_separate(
+    gl_src_rgb: i32,
+    gl_dst_rgb: i32,
+    gl_src_alpha: i32,
+    gl_dst_alpha: i32,
+    gl_eq_rgb: i32,
+    gl_eq_alpha: i32,
+  ) {
+    unsafe {
+      rlSetBlendFactorsSeparate(
+        gl_src_rgb,
+        gl_dst_rgb,
+        gl_src_alpha,
+        gl_dst_alpha,
+        gl_eq_rgb,
+        gl_eq_alpha,
+      )
+    }
   }
 }
