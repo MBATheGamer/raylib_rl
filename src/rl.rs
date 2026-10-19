@@ -361,4 +361,9 @@ impl Rl {
   pub fn set_point_size(size: f32) {
     unsafe { crate::ffi::rlSetPointSize(size) }
   }
+
+  // Get the point drawing size
+  pub fn get_point_size() -> f32 {
+    unsafe { crate::ffi::rlGetPointSize() }
+  }
 }

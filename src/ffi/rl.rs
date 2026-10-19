@@ -96,8 +96,7 @@ unsafe extern "C" {
   pub fn rlEnablePointMode();
   pub fn rlDisablePointMode();
   pub fn rlSetPointSize(size: f32);
-  // Get the point drawing size
-  // pub fn rlGetPointSize() -> f32;
+  pub fn rlGetPointSize() -> f32;
   // Enable wire mode
   // pub fn rlEnableWireMode();
   // Disable wire mode
