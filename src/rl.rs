@@ -346,4 +346,9 @@ impl Rl {
   pub fn scissor(x: i32, y: i32, width: i32, height: i32) {
     unsafe { crate::ffi::rlScissor(x, y, width, height) }
   }
+
+  // Enable point mode
+  pub fn enable_point_mode() {
+    unsafe { crate::ffi::rlEnablePointMode() }
+  }
 }

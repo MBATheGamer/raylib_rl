@@ -93,8 +93,7 @@ unsafe extern "C" {
   pub fn rlEnableScissorTest();
   pub fn rlDisableScissorTest();
   pub fn rlScissor(x: i32, y: i32, width: i32, height: i32);
-  // Enable point mode
-  // pub fn rlEnablePointMode();
+  pub fn rlEnablePointMode();
   // Disable point mode
   // pub fn rlDisablePointMode();
   // Set the point drawing size
