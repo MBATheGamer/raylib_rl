@@ -135,8 +135,7 @@ unsafe extern "C" {
   pub fn rlSetFramebufferWidth(width: i32);
   pub fn rlGetFramebufferWidth() -> i32;
   pub fn rlSetFramebufferHeight(height: i32);
-  // Get default framebuffer height
-  // pub fn rlGetFramebufferHeight() -> i32;
+  pub fn rlGetFramebufferHeight() -> i32;
 
   // Get default texture id
   // pub fn rlGetTextureIdDefault() -> u32;

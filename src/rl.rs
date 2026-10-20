@@ -505,4 +505,9 @@ impl Rl {
   pub fn set_framebuffer_height(height: i32) {
     unsafe { crate::ffi::rlSetFramebufferHeight(height) }
   }
+
+  // Get default framebuffer height
+  pub fn get_framebuffer_height() -> i32 {
+    unsafe { crate::ffi::rlGetFramebufferHeight() }
+  }
 }
