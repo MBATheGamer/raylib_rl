@@ -485,4 +485,9 @@ impl Rl {
 
     unsafe { crate::ffi::rlGetProcAddress(proc_name.as_ptr()) }
   }
+
+  // Get current OpenGL version
+  pub fn get_version() -> i32 {
+    unsafe { crate::ffi::rlGetVersion() }
+  }
 }
