@@ -129,10 +129,9 @@ unsafe extern "C" {
 
   pub fn rlglInit(width: i32, height: i32);
   pub fn rlglClose();
-  // Load OpenGL extensions (loader function required)
-  // pub fn rlLoadExtensions(loader: *mut c_void);
+  pub fn rlLoadExtensions(loader: *mut std::ffi::c_void);
   // Get OpenGL procedure address
-  // pub fn rlGetProcAddress(proc_name: *const i8) -> *mut c_void;
+  // pub fn rlGetProcAddress(proc_name: *const i8) -> *mut std::ffi::c_void;
   // Get current OpenGL version
   // pub fn rlGetVersion() -> i32;
   // Set current framebuffer width
@@ -176,13 +175,13 @@ unsafe extern "C" {
   // Load vertex array (vao) if supported
   // pub fn rlLoadVertexArray() -> u32;
   // Load a vertex buffer object
-  // pub fn rlLoadVertexBuffer(buffer: *const c_void, size: i32, dynamic: bool) -> u32;
+  // pub fn rlLoadVertexBuffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
   // Load vertex buffer elements object
-  // pub fn rlLoadVertexBufferElement(buffer: *const c_void, size: i32, dynamic: bool) -> u32;
+  // pub fn rlLoadVertexBufferElement(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
   // Update vertex buffer object data on GPU buffer
-  // pub fn rlUpdateVertexBuffer(bufferId: u32, data: *const c_void, dataSize: i32, offset: i32);
+  // pub fn rlUpdateVertexBuffer(bufferId: u32, data: *const std::ffi::c_void, dataSize: i32, offset: i32);
   // Update vertex buffer elements data on GPU buffer
-  // pub fn rlUpdateVertexBufferElements(id: u32, data: *const c_void, dataSize: i32, offset: i32);
+  // pub fn rlUpdateVertexBufferElements(id: u32, data: *const std::ffi::c_void, dataSize: i32, offset: i32);
   // Unload vertex array (vao)
   // pub fn rlUnloadVertexArray(vaoId: u32);
   // Unload vertex buffer object
@@ -192,26 +191,26 @@ unsafe extern "C" {
   // Set vertex attribute data divisor
   // pub fn rlSetVertexAttributeDivisor(index: u32, divisor: i32);
   // Set vertex attribute default value, when attribute to provided
-  // pub fn rlSetVertexAttributeDefault(locIndex: i32, value: *const c_void, attribType: i32, count: i32);
+  // pub fn rlSetVertexAttributeDefault(locIndex: i32, value: *const std::ffi::c_void, attribType: i32, count: i32);
   // Draw vertex array (currently active vao)
   // pub fn rlDrawVertexArray(offset: i32, count: i32);
   // Draw vertex array elements
-  // pub fn rlDrawVertexArrayElements(offset: i32, count: i32, buffer: *const c_void);
+  // pub fn rlDrawVertexArrayElements(offset: i32, count: i32, buffer: *const std::ffi::c_void);
   // Draw vertex array (currently active vao) with instancing
   // pub fn rlDrawVertexArrayInstanced(offset: i32, count: i32, instances: i32);
   // Draw vertex array elements with instancing
-  // pub fn rlDrawVertexArrayElementsInstanced(offset: i32, count: i32, buffer: *const c_void, instances: i32);
+  // pub fn rlDrawVertexArrayElementsInstanced(offset: i32, count: i32, buffer: *const std::ffi::c_void, instances: i32);
 
   // Textures management
 
   // Load texture data
-  // pub fn rlLoadTexture(data: *const c_void, width: i32, height: i32, format: i32, mipmapCount: i32) -> u32;
+  // pub fn rlLoadTexture(data: *const std::ffi::c_void, width: i32, height: i32, format: i32, mipmapCount: i32) -> u32;
   // Load depth texture/renderbuffer (to be attached to fbo)
   // pub fn rlLoadTextureDepth(width: i32, height: i32, useRenderBuffer: bool) -> u32;
   // Load texture cubemap data
-  // pub fn rlLoadTextureCubemap(data: *const c_void, size: i32, format: i32, mipmapCount: i32) -> u32;
+  // pub fn rlLoadTextureCubemap(data: *const std::ffi::c_void, size: i32, format: i32, mipmapCount: i32) -> u32;
   // Update texture with new data on GPU
-  // pub fn rlUpdateTexture(id: u32, offsetX: i32, offsetY: i32, width: i32, height: i32, format: i32, data: *const c_void);
+  // pub fn rlUpdateTexture(id: u32, offsetX: i32, offsetY: i32, width: i32, height: i32, format: i32, data: *const std::ffi::c_void);
   // Get OpenGL internal formats
   // pub fn rlGetGlTextureFormats(format: i32, glInternalFormat: *mut u32, glFormat: *mut u32, glType: *mut u32);
   // Get name string for pixel format
@@ -221,7 +220,7 @@ unsafe extern "C" {
   // Generate mipmap data for selected texture
   // pub fn rlGenTextureMipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: *mut i32);
   // Read texture pixel data
-  // pub fn rlReadTexturePixels(id: u32, width: i32, height: i32, format: i32) -> *mut c_void;
+  // pub fn rlReadTexturePixels(id: u32, width: i32, height: i32, format: i32) -> *mut std::ffi::c_void;
   // Read screen pixel data (color buffer)
   // pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
 
@@ -238,7 +237,7 @@ unsafe extern "C" {
   // WARNING: Copy and resize framebuffer functionality only defined for software backend
 
   // Copy framebuffer pixel data to internal buffer
-  // pub fn rlCopyFramebuffer(x: i32, y: i32, width: i32, height: i32, format: i32, pixels: *mut c_void);
+  // pub fn rlCopyFramebuffer(x: i32, y: i32, width: i32, height: i32, format: i32, pixels: *mut std::ffi::c_void);
   // Resize internal framebuffer
   // pub fn rlResizeFramebuffer(width: i32, height: i32);
 
@@ -261,7 +260,7 @@ unsafe extern "C" {
   // Get shader location attribute, requires shader program id
   // pub fn rlGetLocationAttrib(id: u32, attribName: *const i8) -> i32;
   // Set shader value uniform
-  // pub fn rlSetUniform(locIndex: i32, value: *const c_void, uniformType: i32, count: i32);
+  // pub fn rlSetUniform(locIndex: i32, value: *const std::ffi::c_void, uniformType: i32, count: i32);
   // Set shader value matrix
   // pub fn rlSetUniformMatrix(locIndex: i32, mat: Matrix);
   // Set shader value matrices
@@ -279,15 +278,15 @@ unsafe extern "C" {
   // Shader buffer storage object management (ssbo)
 
   // Load shader storage buffer object (SSBO)
-  // pub fn rlLoadShaderBuffer(size: u32, data: *const c_void, usageHint: i32) -> u32;
+  // pub fn rlLoadShaderBuffer(size: u32, data: *const std::ffi::c_void, usageHint: i32) -> u32;
   // Unload shader storage buffer object (SSBO)
   // pub fn rlUnloadShaderBuffer(ssboId: u32);
   // Update SSBO buffer data
-  // pub fn rlUpdateShaderBuffer(id: u32, data: *const c_void, dataSize: u32, offset: u32);
+  // pub fn rlUpdateShaderBuffer(id: u32, data: *const std::ffi::c_void, dataSize: u32, offset: u32);
   // Bind SSBO buffer
   // pub fn rlBindShaderBuffer(id: u32, index: u32);
   // Read SSBO buffer data (GPU->CPU)
-  // pub fn rlReadShaderBuffer(id: u32, dest: *mut c_void, count: u32, offset: u32);
+  // pub fn rlReadShaderBuffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32);
   // Copy SSBO data between buffers
   // pub fn rlCopyShaderBuffer(destId: u32, srcId: u32, destOffset: u32, srcOffset: u32, count: u32);
   // Get SSBO buffer size

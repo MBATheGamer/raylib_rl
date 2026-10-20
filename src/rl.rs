@@ -473,4 +473,9 @@ impl Rl {
   pub fn close() {
     unsafe { crate::ffi::rlglClose() }
   }
+
+  // Load OpenGL extensions (loader function required)
+  pub fn load_extensions(loader: *mut std::ffi::c_void) {
+    unsafe { crate::ffi::rlLoadExtensions(loader) }
+  }
 }
