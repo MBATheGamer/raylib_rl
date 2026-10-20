@@ -134,8 +134,7 @@ unsafe extern "C" {
   pub fn rlGetVersion() -> i32;
   pub fn rlSetFramebufferWidth(width: i32);
   pub fn rlGetFramebufferWidth() -> i32;
-  // Set current framebuffer height
-  // pub fn rlSetFramebufferHeight(height: i32);
+  pub fn rlSetFramebufferHeight(height: i32);
   // Get default framebuffer height
   // pub fn rlGetFramebufferHeight() -> i32;
 
