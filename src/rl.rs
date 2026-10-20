@@ -510,4 +510,9 @@ impl Rl {
   pub fn get_framebuffer_height() -> i32 {
     unsafe { crate::ffi::rlGetFramebufferHeight() }
   }
+
+  // Get default texture id
+  pub fn get_texture_id_default() -> u32 {
+    unsafe { crate::ffi::rlGetTextureIdDefault() }
+  }
 }
