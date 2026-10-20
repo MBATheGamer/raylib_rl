@@ -490,4 +490,9 @@ impl Rl {
   pub fn get_version() -> i32 {
     unsafe { crate::ffi::rlGetVersion() }
   }
+
+  // Set current framebuffer width
+  pub fn set_framebuffer_width(width: i32) {
+    unsafe { crate::ffi::rlSetFramebufferWidth(width) }
+  }
 }
