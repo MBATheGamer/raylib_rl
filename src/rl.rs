@@ -515,4 +515,9 @@ impl Rl {
   pub fn get_texture_id_default() -> u32 {
     unsafe { crate::ffi::rlGetTextureIdDefault() }
   }
+
+  // Get default shader id
+  pub fn get_shader_id_default() -> u32 {
+    unsafe { crate::ffi::rlGetShaderIdDefault() }
+  }
 }
