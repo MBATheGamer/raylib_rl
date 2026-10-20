@@ -459,4 +459,13 @@ impl Rl {
       )
     }
   }
+
+  // Functions Declaration - rlgl functionality
+
+  // rlgl initialization functions
+
+  // Initialize rlgl (buffers, shaders, textures, states)
+  pub fn init(width: i32, height: i32) {
+    unsafe { crate::ffi::rlglInit(width, height) }
+  }
 }

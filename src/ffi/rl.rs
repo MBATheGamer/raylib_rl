@@ -127,8 +127,7 @@ unsafe extern "C" {
   //------------------------------------------------------------------------------------
   // rlgl initialization functions
 
-  // Initialize rlgl (buffers, shaders, textures, states)
-  // pub fn rlglInit(width: i32, height: i32);
+  pub fn rlglInit(width: i32, height: i32);
   // De-initialize rlgl (buffers, shaders, textures)
   // pub fn rlglClose();
   // Load OpenGL extensions (loader function required)
