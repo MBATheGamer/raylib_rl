@@ -468,4 +468,9 @@ impl Rl {
   pub fn init(width: i32, height: i32) {
     unsafe { crate::ffi::rlglInit(width, height) }
   }
+
+  // De-initialize rlgl (buffers, shaders, textures)
+  pub fn close() {
+    unsafe { crate::ffi::rlglClose() }
+  }
 }
