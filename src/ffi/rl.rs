@@ -133,8 +133,7 @@ unsafe extern "C" {
   pub fn rlGetProcAddress(proc_name: *const i8) -> *mut std::ffi::c_void;
   pub fn rlGetVersion() -> i32;
   pub fn rlSetFramebufferWidth(width: i32);
-  // Get default framebuffer width
-  // pub fn rlGetFramebufferWidth() -> i32;
+  pub fn rlGetFramebufferWidth() -> i32;
   // Set current framebuffer height
   // pub fn rlSetFramebufferHeight(height: i32);
   // Get default framebuffer height

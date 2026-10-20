@@ -495,4 +495,9 @@ impl Rl {
   pub fn set_framebuffer_width(width: i32) {
     unsafe { crate::ffi::rlSetFramebufferWidth(width) }
   }
+
+  // Get default framebuffer width
+  pub fn get_framebuffer_width() -> i32 {
+    unsafe { crate::ffi::rlGetFramebufferWidth() }
+  }
 }
