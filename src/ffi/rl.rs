@@ -139,8 +139,7 @@ unsafe extern "C" {
 
   pub fn rlGetTextureIdDefault() -> u32;
   pub fn rlGetShaderIdDefault() -> u32;
-  // Get default shader locations
-  // pub fn rlGetShaderLocsDefault() -> *mut i32;
+  pub fn rlGetShaderLocsDefault() -> *mut i32;
 
   // Render batch management
   // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode

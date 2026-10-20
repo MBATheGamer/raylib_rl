@@ -520,4 +520,9 @@ impl Rl {
   pub fn get_shader_id_default() -> u32 {
     unsafe { crate::ffi::rlGetShaderIdDefault() }
   }
+
+  // Get default shader locations
+  pub fn get_shader_locs_default() -> *mut i32 {
+    unsafe { crate::ffi::rlGetShaderLocsDefault() }
+  }
 }
