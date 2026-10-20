@@ -130,8 +130,7 @@ unsafe extern "C" {
   pub fn rlglInit(width: i32, height: i32);
   pub fn rlglClose();
   pub fn rlLoadExtensions(loader: *mut std::ffi::c_void);
-  // Get OpenGL procedure address
-  // pub fn rlGetProcAddress(proc_name: *const i8) -> *mut std::ffi::c_void;
+  pub fn rlGetProcAddress(proc_name: *const i8) -> *mut std::ffi::c_void;
   // Get current OpenGL version
   // pub fn rlGetVersion() -> i32;
   // Set current framebuffer width

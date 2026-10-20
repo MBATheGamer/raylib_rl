@@ -478,4 +478,11 @@ impl Rl {
   pub fn load_extensions(loader: *mut std::ffi::c_void) {
     unsafe { crate::ffi::rlLoadExtensions(loader) }
   }
+
+  // Get OpenGL procedure address
+  pub fn get_proc_address(proc_name: &str) -> *mut std::ffi::c_void {
+    let proc_name = std::ffi::CString::new(proc_name).expect("[ERROR] Expecting a valid C string");
+
+    unsafe { crate::ffi::rlGetProcAddress(proc_name.as_ptr()) }
+  }
 }
