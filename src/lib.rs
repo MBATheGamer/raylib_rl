@@ -1,3 +1,6 @@
+#[cfg(all(feature = "desktop", feature = "mobile"))]
+compile_error!("You can't use `desktop` and `mobile` features together");
+
 pub mod prelude;
 
 mod ffi;
@@ -47,6 +50,7 @@ mod texture;
 mod touch;
 mod triangle;
 mod utils;
+mod vertex_buffer;
 mod vr_device_info;
 mod vr_stereo_config;
 mod wave;
