@@ -549,4 +549,9 @@ impl Rl {
   pub fn set_render_batch_active(batch: *mut crate::render_batch::RenderBatch) {
     unsafe { crate::ffi::rlSetRenderBatchActive(batch) }
   }
+
+  // Update and draw internal render batch
+  pub fn draw_render_batch_active() {
+    unsafe { crate::ffi::rlDrawRenderBatchActive() }
+  }
 }

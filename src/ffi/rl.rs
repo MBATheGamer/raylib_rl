@@ -152,8 +152,7 @@ unsafe extern "C" {
   pub fn rlUnloadRenderBatch(batch: crate::render_batch::RenderBatch);
   pub fn rlDrawRenderBatch(batch: *mut crate::render_batch::RenderBatch);
   pub fn rlSetRenderBatchActive(batch: *mut crate::render_batch::RenderBatch);
-  // Update and draw internal render batch
-  // pub fn rlDrawRenderBatchActive();
+  pub fn rlDrawRenderBatchActive();
   // Check internal buffer overflow for a given number of vertex
   // pub fn rlCheckRenderBatchLimit(vCount: i32) -> bool;
 
