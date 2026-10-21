@@ -39,6 +39,7 @@ mod random;
 mod ray;
 mod ray_collision;
 mod rectangle;
+mod render_batch;
 mod render_texture;
 mod ring;
 mod scissor;
