@@ -554,4 +554,9 @@ impl Rl {
   pub fn draw_render_batch_active() {
     unsafe { crate::ffi::rlDrawRenderBatchActive() }
   }
+
+  // Check internal buffer overflow for a given number of vertex
+  pub fn check_render_batch_limit(v_count: i32) -> bool {
+    unsafe { crate::ffi::rlCheckRenderBatchLimit(v_count) }
+  }
 }
