@@ -19,6 +19,7 @@ mod camera_3d;
 mod circle;
 mod color;
 mod cube;
+mod draw_call;
 mod ellipse;
 mod file;
 mod file_path_list;
