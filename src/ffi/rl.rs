@@ -155,8 +155,7 @@ unsafe extern "C" {
   pub fn rlDrawRenderBatchActive();
   pub fn rlCheckRenderBatchLimit(v_count: i32) -> bool;
 
-  // Set current texture for render batch and check buffers limits
-  // pub fn rlSetTexture(id: u32);
+  pub fn rlSetTexture(id: u32);
 
   // Vertex buffers management
 

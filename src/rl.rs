@@ -559,4 +559,9 @@ impl Rl {
   pub fn check_render_batch_limit(v_count: i32) -> bool {
     unsafe { crate::ffi::rlCheckRenderBatchLimit(v_count) }
   }
+
+  // Set current texture for render batch and check buffers limits
+  pub fn set_texture(id: u32) {
+    unsafe { crate::ffi::rlSetTexture(id) }
+  }
 }
