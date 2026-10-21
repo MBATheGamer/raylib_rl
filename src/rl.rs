@@ -525,4 +525,15 @@ impl Rl {
   pub fn get_shader_locs_default() -> *mut i32 {
     unsafe { crate::ffi::rlGetShaderLocsDefault() }
   }
+
+  // Render batch management
+  // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode but this render batch API is exposed in case of custom batches are required
+
+  // Load a render batch system
+  pub fn load_render_batch(
+    num_buffers: i32,
+    buffer_elements: i32,
+  ) -> crate::render_batch::RenderBatch {
+    unsafe { crate::ffi::rlLoadRenderBatch(num_buffers, buffer_elements) }
+  }
 }

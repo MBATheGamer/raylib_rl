@@ -145,8 +145,10 @@ unsafe extern "C" {
   // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode
   // but this render batch API is exposed in case of custom batches are required
 
-  // Load a render batch system
-  // pub fn rlLoadRenderBatch(numBuffers: i32, bufferElements: i32) -> rlRenderBatch;
+  pub fn rlLoadRenderBatch(
+    num_buffers: i32,
+    buffer_elements: i32,
+  ) -> crate::render_batch::RenderBatch;
   // Unload render batch system
   // pub fn rlUnloadRenderBatch(batch: rlRenderBatch);
   // Draw render batch data (Update->Draw->Reset)
