@@ -536,4 +536,9 @@ impl Rl {
   ) -> crate::render_batch::RenderBatch {
     unsafe { crate::ffi::rlLoadRenderBatch(num_buffers, buffer_elements) }
   }
+
+  // Unload render batch system
+  pub fn unload_render_batch(batch: crate::render_batch::RenderBatch) {
+    unsafe { crate::ffi::rlUnloadRenderBatch(batch) }
+  }
 }
