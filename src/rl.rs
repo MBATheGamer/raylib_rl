@@ -1,5 +1,3 @@
-use crate::ffi::rlSetBlendFactorsSeparate;
-
 pub struct Rl;
 
 impl Rl {
@@ -449,7 +447,7 @@ impl Rl {
     gl_eq_alpha: i32,
   ) {
     unsafe {
-      rlSetBlendFactorsSeparate(
+      crate::ffi::rlSetBlendFactorsSeparate(
         gl_src_rgb,
         gl_dst_rgb,
         gl_src_alpha,
@@ -540,5 +538,10 @@ impl Rl {
   // Unload render batch system
   pub fn unload_render_batch(batch: crate::render_batch::RenderBatch) {
     unsafe { crate::ffi::rlUnloadRenderBatch(batch) }
+  }
+
+  // Draw render batch data (Update->Draw->Reset)
+  pub fn draw_render_batch(batch: *mut crate::render_batch::RenderBatch) {
+    unsafe { crate::ffi::rlDrawRenderBatch(batch) }
   }
 }

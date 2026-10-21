@@ -150,8 +150,7 @@ unsafe extern "C" {
     buffer_elements: i32,
   ) -> crate::render_batch::RenderBatch;
   pub fn rlUnloadRenderBatch(batch: crate::render_batch::RenderBatch);
-  // Draw render batch data (Update->Draw->Reset)
-  // pub fn rlDrawRenderBatch(batch: *mut rlRenderBatch);
+  pub fn rlDrawRenderBatch(batch: *mut crate::render_batch::RenderBatch);
   // Set the active render batch for rlgl (NULL for default internal)
   // pub fn rlSetRenderBatchActive(batch: *mut rlRenderBatch);
   // Update and draw internal render batch
