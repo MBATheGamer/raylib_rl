@@ -544,4 +544,9 @@ impl Rl {
   pub fn draw_render_batch(batch: *mut crate::render_batch::RenderBatch) {
     unsafe { crate::ffi::rlDrawRenderBatch(batch) }
   }
+
+  // Set the active render batch for rlgl (NULL for default internal)
+  pub fn set_render_batch_active(batch: *mut crate::render_batch::RenderBatch) {
+    unsafe { crate::ffi::rlSetRenderBatchActive(batch) }
+  }
 }
