@@ -759,4 +759,11 @@ impl Rl {
       Vec::from_raw_parts(ptr, length, length)
     }
   }
+
+  // Framebuffer management (fbo)
+
+  // Load an empty framebuffer
+  pub fn load_framebuffer() -> u32 {
+    unsafe { crate::ffi::rlLoadFramebuffer() }
+  }
 }

@@ -204,7 +204,6 @@ unsafe extern "C" {
   );
 
   // Textures management
-
   pub fn rlLoadTexture(
     data: *const std::ffi::c_void,
     width: i32,
@@ -246,9 +245,7 @@ unsafe extern "C" {
   pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
 
   // Framebuffer management (fbo)
-
-  // Load an empty framebuffer
-  // pub fn rlLoadFramebuffer() -> u32;
+  pub fn rlLoadFramebuffer() -> u32;
   // Attach texture/renderbuffer to a framebuffer
   // pub fn rlFramebufferAttach(id: u32, texId: u32, attachType: i32, texType: i32, mipLevel: i32);
   // Verify framebuffer is complete
