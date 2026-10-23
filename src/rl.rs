@@ -1,5 +1,3 @@
-use crate::ffi::rlLoadTextureDepth;
-
 pub struct Rl;
 
 impl Rl {
@@ -685,7 +683,7 @@ impl Rl {
 
   // Load depth texture/renderbuffer (to be attached to fbo)
   pub fn load_texture_depth(width: i32, height: i32, use_render_buffer: bool) -> u32 {
-    unsafe { rlLoadTextureDepth(width, height, use_render_buffer) }
+    unsafe { crate::ffi::rlLoadTextureDepth(width, height, use_render_buffer) }
   }
 
   // Load texture cubemap data
@@ -709,5 +707,15 @@ impl Rl {
     data: *const std::ffi::c_void,
   ) {
     unsafe { crate::ffi::rlUpdateTexture(id, offset_x, offset_y, width, height, format, data) }
+  }
+
+  // Get OpenGL internal formats
+  pub fn get_gl_texture_formats(
+    format: i32,
+    gl_internal_format: *mut u32,
+    gl_format: *mut u32,
+    gl_type: *mut u32,
+  ) {
+    unsafe { crate::ffi::rlGetGlTextureFormats(format, gl_internal_format, gl_format, gl_type) }
   }
 }

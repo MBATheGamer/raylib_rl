@@ -228,8 +228,12 @@ unsafe extern "C" {
     format: i32,
     data: *const std::ffi::c_void,
   );
-  // Get OpenGL internal formats
-  // pub fn rlGetGlTextureFormats(format: i32, glInternalFormat: *mut u32, glFormat: *mut u32, glType: *mut u32);
+  pub fn rlGetGlTextureFormats(
+    format: i32,
+    gl_internal_format: *mut u32,
+    gl_format: *mut u32,
+    gl_type: *mut u32,
+  );
   // Get name string for pixel format
   // pub fn rlGetPixelFormatName(format: u32) -> *const i8;
   // Unload texture from GPU memory
