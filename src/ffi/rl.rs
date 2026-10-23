@@ -237,8 +237,12 @@ unsafe extern "C" {
   pub fn rlGetPixelFormatName(format: crate::pixel_format::PixelFormat) -> *const i8;
   pub fn rlUnloadTexture(id: u32);
   pub fn rlGenTextureMipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: *mut i32);
-  // Read texture pixel data
-  // pub fn rlReadTexturePixels(id: u32, width: i32, height: i32, format: i32) -> *mut std::ffi::c_void;
+  pub fn rlReadTexturePixels(
+    id: u32,
+    width: i32,
+    height: i32,
+    format: i32,
+  ) -> *mut std::ffi::c_void;
   // Read screen pixel data (color buffer)
   // pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
 

@@ -739,4 +739,14 @@ impl Rl {
   pub fn gen_texture_mipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: *mut i32) {
     unsafe { crate::ffi::rlGenTextureMipmaps(id, width, height, format, mipmaps) }
   }
+
+  // Read texture pixel data
+  pub fn read_texture_pixels(
+    id: u32,
+    width: i32,
+    height: i32,
+    format: i32,
+  ) -> *mut std::ffi::c_void {
+    unsafe { crate::ffi::rlReadTexturePixels(id, width, height, format) }
+  }
 }
