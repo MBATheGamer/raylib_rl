@@ -649,4 +649,9 @@ impl Rl {
   pub fn draw_vertex_array(offset: i32, count: i32) {
     unsafe { crate::ffi::rlDrawVertexArray(offset, count) }
   }
+
+  // Draw vertex array elements
+  pub fn draw_vertex_array_elements(offset: i32, count: i32, buffer: *const std::ffi::c_void) {
+    unsafe { crate::ffi::rlDrawVertexArrayElements(offset, count, buffer) }
+  }
 }
