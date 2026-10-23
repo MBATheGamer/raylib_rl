@@ -573,4 +573,9 @@ impl Rl {
   pub fn load_vertex_array() -> u32 {
     unsafe { crate::ffi::rlLoadVertexArray() }
   }
+
+  // Load a vertex buffer object
+  pub fn load_vertex_buffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32 {
+    unsafe { crate::ffi::rlLoadVertexBuffer(buffer, size, dynamic) }
+  }
 }

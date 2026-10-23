@@ -160,8 +160,7 @@ unsafe extern "C" {
   // Vertex buffers management
 
   pub fn rlLoadVertexArray() -> u32;
-  // Load a vertex buffer object
-  // pub fn rlLoadVertexBuffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
+  pub fn rlLoadVertexBuffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
   // Load vertex buffer elements object
   // pub fn rlLoadVertexBufferElement(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
   // Update vertex buffer object data on GPU buffer
