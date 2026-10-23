@@ -248,8 +248,7 @@ unsafe extern "C" {
   pub fn rlLoadFramebuffer() -> u32;
   pub fn rlFramebufferAttach(id: u32, tex_id: u32, attach_type: i32, tex_type: i32, mip_level: i32);
   pub fn rlFramebufferComplete(id: u32) -> bool;
-  // Delete framebuffer from GPU
-  // pub fn rlUnloadFramebuffer(id: u32);
+  pub fn rlUnloadFramebuffer(id: u32);
   // WARNING: Copy and resize framebuffer functionality only defined for software backend
 
   // Copy framebuffer pixel data to internal buffer

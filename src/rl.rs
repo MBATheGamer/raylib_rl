@@ -776,4 +776,9 @@ impl Rl {
   pub fn framebuffer_complete(id: u32) -> bool {
     unsafe { crate::ffi::rlFramebufferComplete(id) }
   }
+
+  // Delete framebuffer from GPU
+  pub fn unload_framebuffer(id: u32) {
+    unsafe { crate::ffi::rlUnloadFramebuffer(id) }
+  }
 }
