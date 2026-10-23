@@ -697,4 +697,17 @@ impl Rl {
   ) -> u32 {
     unsafe { crate::ffi::rlLoadTextureCubemap(data, size, format, mipmap_count) }
   }
+
+  // Update texture with new data on GPU
+  pub fn update_texture(
+    id: u32,
+    offset_x: i32,
+    offset_y: i32,
+    width: i32,
+    height: i32,
+    format: i32,
+    data: *const std::ffi::c_void,
+  ) {
+    unsafe { crate::ffi::rlUpdateTexture(id, offset_x, offset_y, width, height, format, data) }
+  }
 }

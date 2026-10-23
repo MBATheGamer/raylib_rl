@@ -219,8 +219,15 @@ unsafe extern "C" {
     format: i32,
     mipmap_count: i32,
   ) -> u32;
-  // Update texture with new data on GPU
-  // pub fn rlUpdateTexture(id: u32, offsetX: i32, offsetY: i32, width: i32, height: i32, format: i32, data: *const std::ffi::c_void);
+  pub fn rlUpdateTexture(
+    id: u32,
+    offset_x: i32,
+    offset_y: i32,
+    width: i32,
+    height: i32,
+    format: i32,
+    data: *const std::ffi::c_void,
+  );
   // Get OpenGL internal formats
   // pub fn rlGetGlTextureFormats(format: i32, glInternalFormat: *mut u32, glFormat: *mut u32, glType: *mut u32);
   // Get name string for pixel format
