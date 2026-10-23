@@ -179,8 +179,7 @@ unsafe extern "C" {
     offset: i32,
   );
   pub fn rlUnloadVertexArray(vao_id: u32);
-  // Unload vertex buffer object
-  // pub fn rlUnloadVertexBuffer(vboId: u32);
+  pub fn rlUnloadVertexBuffer(vbo_id: u32);
   // Set vertex attribute data configuration
   // pub fn rlSetVertexAttribute(index: u32, compSize: i32, typ: i32, normalized: bool, stride: i32, offset: i32);
   // Set vertex attribute data divisor

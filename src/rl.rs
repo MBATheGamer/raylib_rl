@@ -612,4 +612,9 @@ impl Rl {
   pub fn unload_vertex_array(vao_id: u32) {
     unsafe { crate::ffi::rlUnloadVertexArray(vao_id) }
   }
+
+  // Unload vertex buffer object
+  pub fn unload_vertex_buffer(vbo_id: u32) {
+    unsafe { crate::ffi::rlUnloadVertexBuffer(vbo_id) }
+  }
 }
