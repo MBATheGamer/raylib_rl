@@ -195,8 +195,7 @@ unsafe extern "C" {
     attrib_type: i32,
     count: i32,
   );
-  // Draw vertex array (currently active vao)
-  // pub fn rlDrawVertexArray(offset: i32, count: i32);
+  pub fn rlDrawVertexArray(offset: i32, count: i32);
   // Draw vertex array elements
   // pub fn rlDrawVertexArrayElements(offset: i32, count: i32, buffer: *const std::ffi::c_void);
   // Draw vertex array (currently active vao) with instancing

@@ -644,4 +644,9 @@ impl Rl {
   ) {
     unsafe { crate::ffi::rlSetVertexAttributeDefault(loc_index, value, attrib_type, count) }
   }
+
+  // Draw vertex array (currently active vao)
+  pub fn draw_vertex_array(offset: i32, count: i32) {
+    unsafe { crate::ffi::rlDrawVertexArray(offset, count) }
+  }
 }
