@@ -781,4 +781,18 @@ impl Rl {
   pub fn unload_framebuffer(id: u32) {
     unsafe { crate::ffi::rlUnloadFramebuffer(id) }
   }
+
+  // WARNING: Copy and resize framebuffer functionality only defined for software backend
+
+  // Copy framebuffer pixel data to internal buffer
+  pub fn copy_framebuffer(
+    x: i32,
+    y: i32,
+    width: i32,
+    height: i32,
+    format: i32,
+    pixels: *mut std::ffi::c_void,
+  ) {
+    unsafe { crate::ffi::rlCopyFramebuffer(x, y, width, height, format, pixels) }
+  }
 }

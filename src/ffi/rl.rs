@@ -250,9 +250,14 @@ unsafe extern "C" {
   pub fn rlFramebufferComplete(id: u32) -> bool;
   pub fn rlUnloadFramebuffer(id: u32);
   // WARNING: Copy and resize framebuffer functionality only defined for software backend
-
-  // Copy framebuffer pixel data to internal buffer
-  // pub fn rlCopyFramebuffer(x: i32, y: i32, width: i32, height: i32, format: i32, pixels: *mut std::ffi::c_void);
+  pub fn rlCopyFramebuffer(
+    x: i32,
+    y: i32,
+    width: i32,
+    height: i32,
+    format: i32,
+    pixels: *mut std::ffi::c_void,
+  );
   // Resize internal framebuffer
   // pub fn rlResizeFramebuffer(width: i32, height: i32);
 
