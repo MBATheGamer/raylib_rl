@@ -734,4 +734,9 @@ impl Rl {
   pub fn unload_texture(id: u32) {
     unsafe { crate::ffi::rlUnloadTexture(id) }
   }
+
+  // Generate mipmap data for selected texture
+  pub fn gen_texture_mipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: *mut i32) {
+    unsafe { crate::ffi::rlGenTextureMipmaps(id, width, height, format, mipmaps) }
+  }
 }
