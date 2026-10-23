@@ -178,8 +178,7 @@ unsafe extern "C" {
     data_size: i32,
     offset: i32,
   );
-  // Unload vertex array (vao)
-  // pub fn rlUnloadVertexArray(vaoId: u32);
+  pub fn rlUnloadVertexArray(vao_id: u32);
   // Unload vertex buffer object
   // pub fn rlUnloadVertexBuffer(vboId: u32);
   // Set vertex attribute data configuration

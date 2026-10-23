@@ -607,4 +607,9 @@ impl Rl {
   ) {
     unsafe { crate::ffi::rlUpdateVertexBufferElements(id, data, data_size, offset) }
   }
+
+  // Unload vertex array (vao)
+  pub fn unload_vertex_array(vao_id: u32) {
+    unsafe { crate::ffi::rlUnloadVertexArray(vao_id) }
+  }
 }
