@@ -159,8 +159,7 @@ unsafe extern "C" {
 
   // Vertex buffers management
 
-  // Load vertex array (vao) if supported
-  // pub fn rlLoadVertexArray() -> u32;
+  pub fn rlLoadVertexArray() -> u32;
   // Load a vertex buffer object
   // pub fn rlLoadVertexBuffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
   // Load vertex buffer elements object

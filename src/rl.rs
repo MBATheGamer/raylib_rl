@@ -564,4 +564,13 @@ impl Rl {
   pub fn set_texture(id: u32) {
     unsafe { crate::ffi::rlSetTexture(id) }
   }
+
+  // Vertex buffers management
+
+  // Vertex buffers management
+
+  // Load vertex array (vao) if supported
+  pub fn load_vertex_array() -> u32 {
+    unsafe { crate::ffi::rlLoadVertexArray() }
+  }
 }
