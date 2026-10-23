@@ -718,4 +718,15 @@ impl Rl {
   ) {
     unsafe { crate::ffi::rlGetGlTextureFormats(format, gl_internal_format, gl_format, gl_type) }
   }
+
+  // Get name string for pixel format
+  pub fn get_pixel_format_name(format: crate::pixel_format::PixelFormat) -> &'static str {
+    unsafe {
+      let ptr = crate::ffi::rlGetPixelFormatName(format);
+
+      std::ffi::CStr::from_ptr(ptr)
+        .to_str()
+        .expect("[ERROR] Expecting a valid string")
+    }
+  }
 }

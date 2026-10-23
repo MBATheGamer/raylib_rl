@@ -234,8 +234,7 @@ unsafe extern "C" {
     gl_format: *mut u32,
     gl_type: *mut u32,
   );
-  // Get name string for pixel format
-  // pub fn rlGetPixelFormatName(format: u32) -> *const i8;
+  pub fn rlGetPixelFormatName(format: crate::pixel_format::PixelFormat) -> *const i8;
   // Unload texture from GPU memory
   // pub fn rlUnloadTexture(id: u32);
   // Generate mipmap data for selected texture
