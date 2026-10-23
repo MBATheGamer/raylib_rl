@@ -1,3 +1,5 @@
+use crate::ffi::rlLoadTextureDepth;
+
 pub struct Rl;
 
 impl Rl {
@@ -679,5 +681,10 @@ impl Rl {
     mipmap_count: i32,
   ) -> u32 {
     unsafe { crate::ffi::rlLoadTexture(data, width, height, format, mipmap_count) }
+  }
+
+  // Load depth texture/renderbuffer (to be attached to fbo)
+  pub fn load_texture_depth(width: i32, height: i32, use_render_buffer: bool) -> u32 {
+    unsafe { rlLoadTextureDepth(width, height, use_render_buffer) }
   }
 }

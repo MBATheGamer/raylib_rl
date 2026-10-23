@@ -212,8 +212,7 @@ unsafe extern "C" {
     format: i32,
     mipmap_count: i32,
   ) -> u32;
-  // Load depth texture/renderbuffer (to be attached to fbo)
-  // pub fn rlLoadTextureDepth(width: i32, height: i32, useRenderBuffer: bool) -> u32;
+  pub fn rlLoadTextureDepth(width: i32, height: i32, use_render_buffer: bool) -> u32;
   // Load texture cubemap data
   // pub fn rlLoadTextureCubemap(data: *const std::ffi::c_void, size: i32, format: i32, mipmapCount: i32) -> u32;
   // Update texture with new data on GPU
