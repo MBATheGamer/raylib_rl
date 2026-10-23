@@ -125,8 +125,8 @@ unsafe extern "C" {
   //------------------------------------------------------------------------------------
   // Functions Declaration - rlgl functionality
   //------------------------------------------------------------------------------------
-  // rlgl initialization functions
 
+  // rlgl initialization functions
   pub fn rlglInit(width: i32, height: i32);
   pub fn rlglClose();
   pub fn rlLoadExtensions(loader: *mut std::ffi::c_void);
@@ -144,7 +144,6 @@ unsafe extern "C" {
   // Render batch management
   // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode
   // but this render batch API is exposed in case of custom batches are required
-
   pub fn rlLoadRenderBatch(
     num_buffers: i32,
     buffer_elements: i32,
@@ -158,7 +157,6 @@ unsafe extern "C" {
   pub fn rlSetTexture(id: u32);
 
   // Vertex buffers management
-
   pub fn rlLoadVertexArray() -> u32;
   pub fn rlLoadVertexBuffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
   pub fn rlLoadVertexBufferElement(
@@ -207,8 +205,13 @@ unsafe extern "C" {
 
   // Textures management
 
-  // Load texture data
-  // pub fn rlLoadTexture(data: *const std::ffi::c_void, width: i32, height: i32, format: i32, mipmapCount: i32) -> u32;
+  pub fn rlLoadTexture(
+    data: *const std::ffi::c_void,
+    width: i32,
+    height: i32,
+    format: i32,
+    mipmap_count: i32,
+  ) -> u32;
   // Load depth texture/renderbuffer (to be attached to fbo)
   // pub fn rlLoadTextureDepth(width: i32, height: i32, useRenderBuffer: bool) -> u32;
   // Load texture cubemap data

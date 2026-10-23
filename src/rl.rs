@@ -567,8 +567,6 @@ impl Rl {
 
   // Vertex buffers management
 
-  // Vertex buffers management
-
   // Load vertex array (vao) if supported
   pub fn load_vertex_array() -> u32 {
     unsafe { crate::ffi::rlLoadVertexArray() }
@@ -668,5 +666,18 @@ impl Rl {
     instances: i32,
   ) {
     unsafe { crate::ffi::rlDrawVertexArrayElementsInstanced(offset, count, buffer, instances) }
+  }
+
+  // Textures management
+
+  // Load texture data
+  pub fn load_texture(
+    data: *const std::ffi::c_void,
+    width: i32,
+    height: i32,
+    format: i32,
+    mipmap_count: i32,
+  ) -> u32 {
+    unsafe { crate::ffi::rlLoadTexture(data, width, height, format, mipmap_count) }
   }
 }
