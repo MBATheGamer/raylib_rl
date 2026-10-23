@@ -629,4 +629,9 @@ impl Rl {
   ) {
     unsafe { crate::ffi::rlSetVertexAttribute(index, comp_size, typ, normalized, stride, offset) }
   }
+
+  // Set vertex attribute data divisor
+  pub fn set_vertex_attribute_divisor(index: u32, divisor: i32) {
+    unsafe { crate::ffi::rlSetVertexAttributeDivisor(index, divisor) }
+  }
 }

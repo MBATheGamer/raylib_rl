@@ -188,8 +188,7 @@ unsafe extern "C" {
     stride: i32,
     offset: i32,
   );
-  // Set vertex attribute data divisor
-  // pub fn rlSetVertexAttributeDivisor(index: u32, divisor: i32);
+  pub fn rlSetVertexAttributeDivisor(index: u32, divisor: i32);
   // Set vertex attribute default value, when attribute to provided
   // pub fn rlSetVertexAttributeDefault(locIndex: i32, value: *const std::ffi::c_void, attribType: i32, count: i32);
   // Draw vertex array (currently active vao)
