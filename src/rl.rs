@@ -617,4 +617,16 @@ impl Rl {
   pub fn unload_vertex_buffer(vbo_id: u32) {
     unsafe { crate::ffi::rlUnloadVertexBuffer(vbo_id) }
   }
+
+  // Set vertex attribute data configuration
+  pub fn set_vertex_attribute(
+    index: u32,
+    comp_size: i32,
+    typ: i32,
+    normalized: bool,
+    stride: i32,
+    offset: i32,
+  ) {
+    unsafe { crate::ffi::rlSetVertexAttribute(index, comp_size, typ, normalized, stride, offset) }
+  }
 }
