@@ -587,4 +587,14 @@ impl Rl {
   ) -> u32 {
     unsafe { crate::ffi::rlLoadVertexBufferElement(buffer, size, dynamic) }
   }
+
+  // Update vertex buffer object data on GPU buffer
+  pub fn update_vertex_buffer(
+    buffer_id: u32,
+    data: *const std::ffi::c_void,
+    data_size: i32,
+    offset: i32,
+  ) {
+    unsafe { crate::ffi::rlUpdateVertexBuffer(buffer_id, data, data_size, offset) }
+  }
 }

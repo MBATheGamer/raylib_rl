@@ -166,8 +166,12 @@ unsafe extern "C" {
     size: i32,
     dynamic: bool,
   ) -> u32;
-  // Update vertex buffer object data on GPU buffer
-  // pub fn rlUpdateVertexBuffer(bufferId: u32, data: *const std::ffi::c_void, dataSize: i32, offset: i32);
+  pub fn rlUpdateVertexBuffer(
+    buffer_id: u32,
+    data: *const std::ffi::c_void,
+    data_size: i32,
+    offset: i32,
+  );
   // Update vertex buffer elements data on GPU buffer
   // pub fn rlUpdateVertexBufferElements(id: u32, data: *const std::ffi::c_void, dataSize: i32, offset: i32);
   // Unload vertex array (vao)
