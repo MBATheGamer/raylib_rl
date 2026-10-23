@@ -729,4 +729,9 @@ impl Rl {
         .expect("[ERROR] Expecting a valid string")
     }
   }
+
+  // Unload texture from GPU memory
+  pub fn unload_texture(id: u32) {
+    unsafe { crate::ffi::rlUnloadTexture(id) }
+  }
 }
