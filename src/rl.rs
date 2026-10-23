@@ -749,4 +749,14 @@ impl Rl {
   ) -> *mut std::ffi::c_void {
     unsafe { crate::ffi::rlReadTexturePixels(id, width, height, format) }
   }
+
+  // Read screen pixel data (color buffer)
+  pub fn read_screen_pixels(width: i32, height: i32) -> Vec<u8> {
+    unsafe {
+      let ptr = crate::ffi::rlReadScreenPixels(width, height);
+      let length = (width * height) as usize;
+
+      Vec::from_raw_parts(ptr, length, length)
+    }
+  }
 }

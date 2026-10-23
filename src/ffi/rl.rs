@@ -243,8 +243,7 @@ unsafe extern "C" {
     height: i32,
     format: i32,
   ) -> *mut std::ffi::c_void;
-  // Read screen pixel data (color buffer)
-  // pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
+  pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
 
   // Framebuffer management (fbo)
 
