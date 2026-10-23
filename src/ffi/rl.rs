@@ -189,8 +189,12 @@ unsafe extern "C" {
     offset: i32,
   );
   pub fn rlSetVertexAttributeDivisor(index: u32, divisor: i32);
-  // Set vertex attribute default value, when attribute to provided
-  // pub fn rlSetVertexAttributeDefault(locIndex: i32, value: *const std::ffi::c_void, attribType: i32, count: i32);
+  pub fn rlSetVertexAttributeDefault(
+    loc_index: i32,
+    value: *const std::ffi::c_void,
+    attrib_type: i32,
+    count: i32,
+  );
   // Draw vertex array (currently active vao)
   // pub fn rlDrawVertexArray(offset: i32, count: i32);
   // Draw vertex array elements

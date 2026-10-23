@@ -634,4 +634,14 @@ impl Rl {
   pub fn set_vertex_attribute_divisor(index: u32, divisor: i32) {
     unsafe { crate::ffi::rlSetVertexAttributeDivisor(index, divisor) }
   }
+
+  // Set vertex attribute default value, when attribute to provided
+  pub fn set_vertex_attribute_default(
+    loc_index: i32,
+    value: *const std::ffi::c_void,
+    attrib_type: i32,
+    count: i32,
+  ) {
+    unsafe { crate::ffi::rlSetVertexAttributeDefault(loc_index, value, attrib_type, count) }
+  }
 }
