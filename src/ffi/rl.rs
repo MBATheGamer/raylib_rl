@@ -213,8 +213,12 @@ unsafe extern "C" {
     mipmap_count: i32,
   ) -> u32;
   pub fn rlLoadTextureDepth(width: i32, height: i32, use_render_buffer: bool) -> u32;
-  // Load texture cubemap data
-  // pub fn rlLoadTextureCubemap(data: *const std::ffi::c_void, size: i32, format: i32, mipmapCount: i32) -> u32;
+  pub fn rlLoadTextureCubemap(
+    data: *const std::ffi::c_void,
+    size: i32,
+    format: i32,
+    mipmap_count: i32,
+  ) -> u32;
   // Update texture with new data on GPU
   // pub fn rlUpdateTexture(id: u32, offsetX: i32, offsetY: i32, width: i32, height: i32, format: i32, data: *const std::ffi::c_void);
   // Get OpenGL internal formats

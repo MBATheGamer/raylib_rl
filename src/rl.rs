@@ -687,4 +687,14 @@ impl Rl {
   pub fn load_texture_depth(width: i32, height: i32, use_render_buffer: bool) -> u32 {
     unsafe { rlLoadTextureDepth(width, height, use_render_buffer) }
   }
+
+  // Load texture cubemap data
+  pub fn load_texture_cubemap(
+    data: *const std::ffi::c_void,
+    size: i32,
+    format: i32,
+    mipmap_count: i32,
+  ) -> u32 {
+    unsafe { crate::ffi::rlLoadTextureCubemap(data, size, format, mipmap_count) }
+  }
 }
