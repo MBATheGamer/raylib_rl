@@ -657,6 +657,16 @@ impl Rl {
 
   // Draw vertex array (currently active vao) with instancing
   pub fn draw_vertex_array_instanced(offset: i32, count: i32, instances: i32) {
-    unsafe {crate::ffi::rlDrawVertexArrayInstanced(offset, count, instances)}
+    unsafe { crate::ffi::rlDrawVertexArrayInstanced(offset, count, instances) }
+  }
+
+  // Draw vertex array elements with instancing
+  pub fn draw_vertex_array_elements_instanced(
+    offset: i32,
+    count: i32,
+    buffer: *const std::ffi::c_void,
+    instances: i32,
+  ) {
+    unsafe { crate::ffi::rlDrawVertexArrayElementsInstanced(offset, count, buffer, instances) }
   }
 }

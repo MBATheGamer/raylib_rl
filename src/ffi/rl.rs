@@ -198,8 +198,12 @@ unsafe extern "C" {
   pub fn rlDrawVertexArray(offset: i32, count: i32);
   pub fn rlDrawVertexArrayElements(offset: i32, count: i32, buffer: *const std::ffi::c_void);
   pub fn rlDrawVertexArrayInstanced(offset: i32, count: i32, instances: i32);
-  // Draw vertex array elements with instancing
-  // pub fn rlDrawVertexArrayElementsInstanced(offset: i32, count: i32, buffer: *const std::ffi::c_void, instances: i32);
+  pub fn rlDrawVertexArrayElementsInstanced(
+    offset: i32,
+    count: i32,
+    buffer: *const std::ffi::c_void,
+    instances: i32,
+  );
 
   // Textures management
 
