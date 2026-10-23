@@ -795,4 +795,9 @@ impl Rl {
   ) {
     unsafe { crate::ffi::rlCopyFramebuffer(x, y, width, height, format, pixels) }
   }
+
+  // Resize internal framebuffer
+  pub fn resize_framebuffer(width: i32, height: i32) {
+    unsafe { crate::ffi::rlResizeFramebuffer(width, height) }
+  }
 }

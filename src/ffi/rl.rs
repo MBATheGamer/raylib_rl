@@ -258,8 +258,7 @@ unsafe extern "C" {
     format: i32,
     pixels: *mut std::ffi::c_void,
   );
-  // Resize internal framebuffer
-  // pub fn rlResizeFramebuffer(width: i32, height: i32);
+  pub fn rlResizeFramebuffer(width: i32, height: i32);
 
   // Shaders management
 
