@@ -766,4 +766,9 @@ impl Rl {
   pub fn load_framebuffer() -> u32 {
     unsafe { crate::ffi::rlLoadFramebuffer() }
   }
+
+  // Attach texture/renderbuffer to a framebuffer
+  pub fn framebuffer_attach(id: u32, tex_id: u32, attach_type: i32, tex_type: i32, mip_level: i32) {
+    unsafe { crate::ffi::rlFramebufferAttach(id, tex_id, attach_type, tex_type, mip_level) }
+  }
 }

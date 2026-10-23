@@ -246,8 +246,7 @@ unsafe extern "C" {
 
   // Framebuffer management (fbo)
   pub fn rlLoadFramebuffer() -> u32;
-  // Attach texture/renderbuffer to a framebuffer
-  // pub fn rlFramebufferAttach(id: u32, texId: u32, attachType: i32, texType: i32, mipLevel: i32);
+  pub fn rlFramebufferAttach(id: u32, tex_id: u32, attach_type: i32, tex_type: i32, mip_level: i32);
   // Verify framebuffer is complete
   // pub fn rlFramebufferComplete(id: u32) -> bool;
   // Delete framebuffer from GPU
