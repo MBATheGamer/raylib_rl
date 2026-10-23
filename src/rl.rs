@@ -578,4 +578,13 @@ impl Rl {
   pub fn load_vertex_buffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32 {
     unsafe { crate::ffi::rlLoadVertexBuffer(buffer, size, dynamic) }
   }
+
+  // Load vertex buffer elements object
+  pub fn load_vertex_buffer_element(
+    buffer: *const std::ffi::c_void,
+    size: i32,
+    dynamic: bool,
+  ) -> u32 {
+    unsafe { crate::ffi::rlLoadVertexBufferElement(buffer, size, dynamic) }
+  }
 }
