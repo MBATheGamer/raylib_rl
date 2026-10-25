@@ -809,4 +809,12 @@ impl Rl {
 
     unsafe { crate::ffi::rlLoadShader(code.as_ptr(), typ) }
   }
+
+  // Load shader from code strings
+  pub fn load_shader_program(vs_code: &str, fs_code: &str) -> u32 {
+    let vs_code = std::ffi::CString::new(vs_code).expect("[ERROR] Expecting a valid string");
+    let fs_code = std::ffi::CString::new(fs_code).expect("[ERROR] Expecting a valid string");
+
+    unsafe { crate::ffi::rlLoadShaderProgram(vs_code.as_ptr(), fs_code.as_ptr()) }
+  }
 }

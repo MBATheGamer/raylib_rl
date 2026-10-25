@@ -262,8 +262,7 @@ unsafe extern "C" {
 
   // Shaders management
   pub fn rlLoadShader(code: *const i8, typ: crate::gl_shader::GlShader) -> u32;
-  // Load shader from code strings
-  // pub fn rlLoadShaderProgram(vsCode: *const i8, fsCode: *const i8) -> u32;
+  pub fn rlLoadShaderProgram(vs_code: *const i8, fs_code: *const i8) -> u32;
   // Load shader program, using already loaded shader ids
   // pub fn rlLoadShaderProgramEx(vsId: u32, fsId: u32) -> u32;
   // Load compute shader program
