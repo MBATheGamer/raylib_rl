@@ -244,6 +244,9 @@ unsafe extern "C" {
   ) -> *mut std::ffi::c_void;
   pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
 
+  // Buffer management
+  pub fn rlBindImageTexture(id: u32, index: u32, format: i32, readonly: bool);
+
   // Framebuffer management (fbo)
   pub fn rlLoadFramebuffer() -> u32;
   pub fn rlFramebufferAttach(id: u32, tex_id: u32, attach_type: i32, tex_type: i32, mip_level: i32);
@@ -299,11 +302,6 @@ unsafe extern "C" {
   // pub fn rlCopyShaderBuffer(destId: u32, srcId: u32, destOffset: u32, srcOffset: u32, count: u32);
   // Get SSBO buffer size
   // pub fn rlGetShaderBufferSize(id: u32) -> u32;
-
-  // Buffer management
-
-  // Bind image texture
-  // pub fn rlBindImageTexture(id: u32, index: u32, format: i32, readonly: bool);
 
   // Matrix state management
 

@@ -760,6 +760,13 @@ impl Rl {
     }
   }
 
+  // Buffer management
+
+  // Bind image texture
+  pub fn bind_image_texture(id: u32, index: u32, format: i32, readonly: bool) {
+    unsafe { crate::ffi::rlBindImageTexture(id, index, format, readonly) }
+  }
+
   // Framebuffer management (fbo)
 
   // Load an empty framebuffer
