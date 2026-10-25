@@ -827,4 +827,9 @@ impl Rl {
   pub fn load_shader_program_compute(cs_id: u32) -> u32 {
     unsafe { crate::ffi::rlLoadShaderProgramCompute(cs_id) }
   }
+
+  // Unload shader, loaded with Rl::load_shader()
+  pub fn unload_shader(id: u32) {
+    unsafe { crate::ffi::rlUnloadShader(id) }
+  }
 }

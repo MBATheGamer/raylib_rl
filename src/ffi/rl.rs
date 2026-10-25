@@ -265,8 +265,7 @@ unsafe extern "C" {
   pub fn rlLoadShaderProgram(vs_code: *const i8, fs_code: *const i8) -> u32;
   pub fn rlLoadShaderProgramEx(vs_id: u32, fs_id: u32) -> u32;
   pub fn rlLoadShaderProgramCompute(cs_id: u32) -> u32;
-  // Unload shader, loaded with rlLoadShader()
-  // pub fn rlUnloadShader(id: u32);
+  pub fn rlUnloadShader(id: u32);
   // Unload shader program
   // pub fn rlUnloadShaderProgram(id: u32);
   // Get shader location uniform, requires shader program id
