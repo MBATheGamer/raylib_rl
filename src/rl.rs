@@ -822,4 +822,9 @@ impl Rl {
   pub fn load_shader_program_ex(vs_id: u32, fs_id: u32) -> u32 {
     unsafe { crate::ffi::rlLoadShaderProgramEx(vs_id, fs_id) }
   }
+
+  // Load compute shader program
+  pub fn load_shader_program_compute(cs_id: u32) -> u32 {
+    unsafe { crate::ffi::rlLoadShaderProgramCompute(cs_id) }
+  }
 }
