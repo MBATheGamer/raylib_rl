@@ -921,4 +921,9 @@ impl Rl {
   pub fn bind_shader_buffer(id: u32, index: u32) {
     unsafe { crate::ffi::rlBindShaderBuffer(id, index) }
   }
+
+  // Read SSBO buffer data (GPU->CPU)
+  pub fn read_shader_buffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32) {
+    unsafe { crate::ffi::rlReadShaderBuffer(id, dest, count, offset) }
+  }
 }

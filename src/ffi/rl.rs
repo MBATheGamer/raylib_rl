@@ -291,8 +291,7 @@ unsafe extern "C" {
   pub fn rlUnloadShaderBuffer(ssboId: u32);
   pub fn rlUpdateShaderBuffer(id: u32, data: *const std::ffi::c_void, data_size: u32, offset: u32);
   pub fn rlBindShaderBuffer(id: u32, index: u32);
-  // Read SSBO buffer data (GPU->CPU)
-  // pub fn rlReadShaderBuffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32);
+  pub fn rlReadShaderBuffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32);
   // Copy SSBO data between buffers
   // pub fn rlCopyShaderBuffer(destId: u32, srcId: u32, destOffset: u32, srcOffset: u32, count: u32);
   // Get SSBO buffer size
