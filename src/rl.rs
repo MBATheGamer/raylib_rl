@@ -800,4 +800,13 @@ impl Rl {
   pub fn resize_framebuffer(width: i32, height: i32) {
     unsafe { crate::ffi::rlResizeFramebuffer(width, height) }
   }
+
+  // Shaders management
+
+  // Load (compile) shader and return shader id
+  pub fn load_shader(code: &str, typ: crate::gl_shader::GlShader) -> u32 {
+    let code = std::ffi::CString::new(code).expect("[ERROR] Expecting a valid string");
+
+    unsafe { crate::ffi::rlLoadShader(code.as_ptr(), typ) }
+  }
 }

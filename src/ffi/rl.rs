@@ -261,9 +261,7 @@ unsafe extern "C" {
   pub fn rlResizeFramebuffer(width: i32, height: i32);
 
   // Shaders management
-
-  // Load (compile) shader and return shader id (type: RL_VERTEX_SHADER, RL_FRAGMENT_SHADER, RL_COMPUTE_SHADER)
-  // pub fn rlLoadShader(code: *const i8, typ: i32) -> u32;
+  pub fn rlLoadShader(code: *const i8, typ: crate::gl_shader::GlShader) -> u32;
   // Load shader from code strings
   // pub fn rlLoadShaderProgram(vsCode: *const i8, fsCode: *const i8) -> u32;
   // Load shader program, using already loaded shader ids
