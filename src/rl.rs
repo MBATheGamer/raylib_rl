@@ -875,4 +875,9 @@ impl Rl {
   pub fn set_uniform_matrices(loc_index: i32, mat: &[crate::matrix::Matrix]) {
     unsafe { crate::ffi::rlSetUniformMatrices(loc_index, mat.as_ptr(), mat.len() as i32) }
   }
+
+  // Set shader value sampler
+  pub fn set_uniform_sampler(loc_index: i32, texture_id: u32) {
+    unsafe { crate::ffi::rlSetUniformSampler(loc_index, texture_id) }
+  }
 }

@@ -277,8 +277,7 @@ unsafe extern "C" {
   );
   pub fn rlSetUniformMatrix(loc_index: i32, mat: crate::matrix::Matrix);
   pub fn rlSetUniformMatrices(loc_index: i32, mat: *const crate::matrix::Matrix, count: i32);
-  // Set shader value sampler
-  // pub fn rlSetUniformSampler(locIndex: i32, textureId: u32);
+  pub fn rlSetUniformSampler(loc_index: i32, texture_id: u32);
   // Set shader currently active (id and locations)
   // pub fn rlSetShader(id: u32, locs: *mut i32);
 
