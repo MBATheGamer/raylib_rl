@@ -937,4 +937,9 @@ impl Rl {
   ) {
     unsafe { crate::ffi::rlCopyShaderBuffer(dest_id, src_id, dest_offset, src_offset, count) }
   }
+
+  // Get SSBO buffer size
+  pub fn get_shader_buffer_size(id: u32) -> u32 {
+    unsafe { crate::ffi::rlGetShaderBufferSize(id) }
+  }
 }

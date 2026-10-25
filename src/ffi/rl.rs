@@ -299,8 +299,7 @@ unsafe extern "C" {
     src_offset: u32,
     count: u32,
   );
-  // Get SSBO buffer size
-  // pub fn rlGetShaderBufferSize(id: u32) -> u32;
+  pub fn rlGetShaderBufferSize(id: u32) -> u32;
 
   // Matrix state management
 
