@@ -926,4 +926,15 @@ impl Rl {
   pub fn read_shader_buffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32) {
     unsafe { crate::ffi::rlReadShaderBuffer(id, dest, count, offset) }
   }
+
+  // Copy SSBO data between buffers
+  pub fn copy_shader_buffer(
+    dest_id: u32,
+    src_id: u32,
+    dest_offset: u32,
+    src_offset: u32,
+    count: u32,
+  ) {
+    unsafe { crate::ffi::rlCopyShaderBuffer(dest_id, src_id, dest_offset, src_offset, count) }
+  }
 }
