@@ -880,4 +880,9 @@ impl Rl {
   pub fn set_uniform_sampler(loc_index: i32, texture_id: u32) {
     unsafe { crate::ffi::rlSetUniformSampler(loc_index, texture_id) }
   }
+
+  // Set shader currently active (id and locations)
+  pub fn set_shader(id: u32, locs: &[i32]) {
+    unsafe { crate::ffi::rlSetShader(id, locs.as_ptr()) }
+  }
 }
