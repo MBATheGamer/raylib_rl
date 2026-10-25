@@ -275,8 +275,7 @@ unsafe extern "C" {
     uniform_type: i32,
     count: i32,
   );
-  // Set shader value matrix
-  // pub fn rlSetUniformMatrix(locIndex: i32, mat: Matrix);
+  pub fn rlSetUniformMatrix(loc_index: i32, mat: crate::matrix::Matrix);
   // Set shader value matrices
   // pub fn rlSetUniformMatrices(locIndex: i32, mat: *const Matrix, count: i32);
   // Set shader value sampler

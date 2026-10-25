@@ -865,4 +865,9 @@ impl Rl {
       crate::ffi::rlSetUniform(loc_index, value, uniform_type, count);
     }
   }
+
+  // Set shader value matrix
+  pub fn set_uniform_matrix(loc_index: i32, mat: crate::matrix::Matrix) {
+    unsafe { crate::ffi::rlSetUniformMatrix(loc_index, mat) }
+  }
 }
