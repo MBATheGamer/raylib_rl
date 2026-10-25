@@ -287,9 +287,7 @@ unsafe extern "C" {
   pub fn rlComputeShaderDispatch(group_x: u32, group_y: u32, group_z: u32);
 
   // Shader buffer storage object management (ssbo)
-
-  // Load shader storage buffer object (SSBO)
-  // pub fn rlLoadShaderBuffer(size: u32, data: *const std::ffi::c_void, usageHint: i32) -> u32;
+  pub fn rlLoadShaderBuffer(size: u32, data: *const std::ffi::c_void, usage_hint: i32) -> u32;
   // Unload shader storage buffer object (SSBO)
   // pub fn rlUnloadShaderBuffer(ssboId: u32);
   // Update SSBO buffer data

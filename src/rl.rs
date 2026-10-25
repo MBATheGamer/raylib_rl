@@ -899,4 +899,11 @@ impl Rl {
   pub fn compute_shader_dispatch(group_x: u32, group_y: u32, group_z: u32) {
     unsafe { crate::ffi::rlComputeShaderDispatch(group_x, group_y, group_z) }
   }
+
+  // Shader buffer storage object management (ssbo)
+
+  // Load shader storage buffer object (SSBO)
+  pub fn load_shader_buffer(size: u32, data: *const std::ffi::c_void, usage_hint: i32) -> u32 {
+    unsafe { crate::ffi::rlLoadShaderBuffer(size, data, usage_hint) }
+  }
 }
