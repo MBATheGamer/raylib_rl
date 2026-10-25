@@ -832,4 +832,9 @@ impl Rl {
   pub fn unload_shader(id: u32) {
     unsafe { crate::ffi::rlUnloadShader(id) }
   }
+
+  // Unload shader program
+  pub fn unload_shader_program(id: u32) {
+    unsafe { crate::ffi::rlUnloadShaderProgram(id) }
+  }
 }
