@@ -916,4 +916,9 @@ impl Rl {
   pub fn update_shader_buffer(id: u32, data: *const std::ffi::c_void, data_size: u32, offset: u32) {
     unsafe { crate::ffi::rlUpdateShaderBuffer(id, data, data_size, offset) }
   }
+
+  // Bind SSBO buffer
+  pub fn bind_shader_buffer(id: u32, index: u32) {
+    unsafe { crate::ffi::rlBindShaderBuffer(id, index) }
+  }
 }
