@@ -268,8 +268,7 @@ unsafe extern "C" {
   pub fn rlUnloadShader(id: u32);
   pub fn rlUnloadShaderProgram(id: u32);
   pub fn rlGetLocationUniform(id: u32, uniform_name: *const i8) -> i32;
-  // Get shader location attribute, requires shader program id
-  // pub fn rlGetLocationAttrib(id: u32, attribName: *const i8) -> i32;
+  pub fn rlGetLocationAttrib(id: u32, attrib_name: *const i8) -> i32;
   // Set shader value uniform
   // pub fn rlSetUniform(locIndex: i32, value: *const std::ffi::c_void, uniformType: i32, count: i32);
   // Set shader value matrix

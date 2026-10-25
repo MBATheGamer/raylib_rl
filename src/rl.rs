@@ -845,4 +845,12 @@ impl Rl {
 
     unsafe { crate::ffi::rlGetLocationUniform(id, uniform_name.as_ptr()) }
   }
+
+  // Get shader location attribute, requires shader program id
+  pub fn get_location_attrib(id: u32, attrib_name: &str) -> i32 {
+    let attrib_name =
+      std::ffi::CString::new(attrib_name).expect("[ERROR] Expecting a valid string");
+
+    unsafe { crate::ffi::rlGetLocationAttrib(id, attrib_name.as_ptr()) }
+  }
 }
