@@ -853,4 +853,16 @@ impl Rl {
 
     unsafe { crate::ffi::rlGetLocationAttrib(id, attrib_name.as_ptr()) }
   }
+
+  // Set shader value uniform
+  pub fn set_uniform(
+    loc_index: i32,
+    value: *const std::ffi::c_void,
+    uniform_type: i32,
+    count: i32,
+  ) {
+    unsafe {
+      crate::ffi::rlSetUniform(loc_index, value, uniform_type, count);
+    }
+  }
 }
