@@ -837,4 +837,12 @@ impl Rl {
   pub fn unload_shader_program(id: u32) {
     unsafe { crate::ffi::rlUnloadShaderProgram(id) }
   }
+
+  // Get shader location uniform, requires shader program id
+  pub fn get_location_uniform(id: u32, uniform_name: &str) -> i32 {
+    let uniform_name =
+      std::ffi::CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
+
+    unsafe { crate::ffi::rlGetLocationUniform(id, uniform_name.as_ptr()) }
+  }
 }
