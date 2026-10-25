@@ -281,9 +281,7 @@ unsafe extern "C" {
   pub fn rlSetShader(id: u32, locs: *const i32);
 
   // Compute shader management
-
-  // Dispatch compute shader (equivalent to *draw* for graphics pipeline)
-  // pub fn rlComputeShaderDispatch(groupX: u32, groupY: u32, groupZ: u32);
+  pub fn rlComputeShaderDispatch(group_x: u32, group_y: u32, group_z: u32);
 
   // Shader buffer storage object management (ssbo)
 

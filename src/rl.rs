@@ -885,4 +885,11 @@ impl Rl {
   pub fn set_shader(id: u32, locs: &[i32]) {
     unsafe { crate::ffi::rlSetShader(id, locs.as_ptr()) }
   }
+
+  // Compute shader management
+
+  // Dispatch compute shader (equivalent to *draw* for graphics pipeline)
+  pub fn compute_shader_dispatch(group_x: u32, group_y: u32, group_z: u32) {
+    unsafe { crate::ffi::rlComputeShaderDispatch(group_x, group_y, group_z) }
+  }
 }
