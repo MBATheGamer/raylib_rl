@@ -906,4 +906,9 @@ impl Rl {
   pub fn load_shader_buffer(size: u32, data: *const std::ffi::c_void, usage_hint: i32) -> u32 {
     unsafe { crate::ffi::rlLoadShaderBuffer(size, data, usage_hint) }
   }
+
+  // Unload shader storage buffer object (SSBO)
+  pub fn unload_shader_buffer(ssbo_id: u32) {
+    unsafe { crate::ffi::rlUnloadShaderBuffer(ssbo_id) }
+  }
 }
