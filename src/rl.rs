@@ -959,4 +959,9 @@ impl Rl {
   pub fn get_matrix_transform() -> crate::matrix::Matrix {
     unsafe { crate::ffi::rlGetMatrixTransform() }
   }
+
+  // Get internal projection matrix for stereo render (selected eye)
+  pub fn get_matrix_projection_stereo(eye: i32) -> crate::matrix::Matrix {
+    unsafe { crate::ffi::rlGetMatrixProjectionStereo(eye) }
+  }
 }
