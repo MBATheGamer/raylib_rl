@@ -949,4 +949,9 @@ impl Rl {
   pub fn get_matrix_modelview() -> crate::matrix::Matrix {
     unsafe { crate::ffi::rlGetMatrixModelview() }
   }
+
+  // Get internal projection matrix
+  pub fn get_matrix_projection() -> crate::matrix::Matrix {
+    unsafe { crate::ffi::rlGetMatrixProjection() }
+  }
 }

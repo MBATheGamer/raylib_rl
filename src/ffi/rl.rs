@@ -303,8 +303,7 @@ unsafe extern "C" {
 
   // Matrix state management
   pub fn rlGetMatrixModelview() -> crate::matrix::Matrix;
-  // Get internal projection matrix
-  // pub fn rlGetMatrixProjection() -> Matrix;
+  pub fn rlGetMatrixProjection() -> crate::matrix::Matrix;
   // Get internal accumulated transform matrix
   // pub fn rlGetMatrixTransform() -> Matrix;
   // Get internal projection matrix for stereo render (selected eye)
