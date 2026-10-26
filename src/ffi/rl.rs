@@ -302,9 +302,7 @@ unsafe extern "C" {
   pub fn rlGetShaderBufferSize(id: u32) -> u32;
 
   // Matrix state management
-
-  // Get internal modelview matrix
-  // pub fn rlGetMatrixModelview() -> Matrix;
+  pub fn rlGetMatrixModelview() -> crate::matrix::Matrix;
   // Get internal projection matrix
   // pub fn rlGetMatrixProjection() -> Matrix;
   // Get internal accumulated transform matrix

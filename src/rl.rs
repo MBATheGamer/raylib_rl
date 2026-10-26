@@ -942,4 +942,11 @@ impl Rl {
   pub fn get_shader_buffer_size(id: u32) -> u32 {
     unsafe { crate::ffi::rlGetShaderBufferSize(id) }
   }
+
+  // Matrix state management
+
+  // Get internal modelview matrix
+  pub fn get_matrix_modelview() -> crate::matrix::Matrix {
+    unsafe { crate::ffi::rlGetMatrixModelview() }
+  }
 }
