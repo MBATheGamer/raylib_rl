@@ -984,4 +984,9 @@ impl Rl {
   pub fn set_matrix_projection_stereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix) {
     unsafe { crate::ffi::rlSetMatrixProjectionStereo(right, left) }
   }
+
+  // Set eyes view offsets matrices for stereo rendering
+  pub fn set_matrix_view_offset_stereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix) {
+    unsafe { crate::ffi::rlSetMatrixViewOffsetStereo(right, left) }
+  }
 }

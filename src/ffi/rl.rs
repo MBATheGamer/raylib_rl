@@ -310,8 +310,7 @@ unsafe extern "C" {
   pub fn rlSetMatrixProjection(proj: crate::matrix::Matrix);
   pub fn rlSetMatrixModelview(view: crate::matrix::Matrix);
   pub fn rlSetMatrixProjectionStereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix);
-  // Set eyes view offsets matrices for stereo rendering
-  // pub fn rlSetMatrixViewOffsetStereo(right: Matrix, left: Matrix);
+  pub fn rlSetMatrixViewOffsetStereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix);
 
   // Quick and dirty cube/quad buffers load->draw->unload
 
