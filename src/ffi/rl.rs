@@ -307,8 +307,7 @@ unsafe extern "C" {
   pub fn rlGetMatrixTransform() -> crate::matrix::Matrix;
   pub fn rlGetMatrixProjectionStereo(eye: i32) -> crate::matrix::Matrix;
   pub fn rlGetMatrixViewOffsetStereo(eye: i32) -> crate::matrix::Matrix;
-  // Set a custom projection matrix (replaces internal projection matrix)
-  // pub fn rlSetMatrixProjection(proj: Matrix);
+  pub fn rlSetMatrixProjection(proj: crate::matrix::Matrix);
   // Set a custom modelview matrix (replaces internal modelview matrix)
   // pub fn rlSetMatrixModelview(view: Matrix);
   // Set eyes projection matrices for stereo rendering

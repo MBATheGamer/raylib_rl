@@ -969,4 +969,9 @@ impl Rl {
   pub fn get_matrix_view_offset_stereo(eye: i32) -> crate::matrix::Matrix {
     unsafe { crate::ffi::rlGetMatrixViewOffsetStereo(eye) }
   }
+
+  // Set a custom projection matrix (replaces internal projection matrix)
+  pub fn set_matrix_projection(proj: crate::matrix::Matrix) {
+    unsafe { crate::ffi::rlSetMatrixProjection(proj) }
+  }
 }
