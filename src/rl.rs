@@ -954,4 +954,9 @@ impl Rl {
   pub fn get_matrix_projection() -> crate::matrix::Matrix {
     unsafe { crate::ffi::rlGetMatrixProjection() }
   }
+
+  // Get internal accumulated transform matrix
+  pub fn get_matrix_transform() -> crate::matrix::Matrix {
+    unsafe { crate::ffi::rlGetMatrixTransform() }
+  }
 }
