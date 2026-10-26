@@ -974,4 +974,9 @@ impl Rl {
   pub fn set_matrix_projection(proj: crate::matrix::Matrix) {
     unsafe { crate::ffi::rlSetMatrixProjection(proj) }
   }
+
+  // Set a custom modelview matrix (replaces internal modelview matrix)
+  pub fn set_matrix_modelview(view: crate::matrix::Matrix) {
+    unsafe { crate::ffi::rlSetMatrixModelview(view) }
+  }
 }
