@@ -27,13 +27,31 @@ impl Rectangle {
   }
 
   pub fn intersects(&self, other: Rectangle) -> bool {
-    // unsafe { crate::ffi::CheckCollisionRecs(*self, other) }
     return (self.x < (other.x + other.width) && (self.x + self.width) > other.x)
       && (self.y < (other.y + other.height) && (self.y + self.height) > other.y);
   }
 
   pub fn intersects_with_circle(&self, other: Circle) -> bool {
-    unsafe { crate::ffi::CheckCollisionCircleRec(other.center, other.radius, *self) }
+    let rec_center_x = self.x + self.width / 2.0;
+    let rec_center_y = self.y + self.height / 2.0;
+
+    let dx = (other.center.x - rec_center_x).abs();
+    let dy = (other.center.y - rec_center_y).abs();
+
+    if (dx <= (self.width / 2.0 + other.radius)) && (dy <= (self.height / 2.0 + other.radius)) {
+      if dx <= (self.width / 2.0) {
+        return true;
+      } else if dy <= (self.height / 2.0) {
+        return true;
+      } else {
+        let corner_distance_sq = (dx - self.width / 2.0) * (dx - self.width / 2.0)
+          + (dy - self.height / 2.0) * (dy - self.height / 2.0);
+
+        return corner_distance_sq <= (other.radius * other.radius);
+      }
+    }
+
+    return false;
   }
 
   pub fn intersection(&self, other_rect: Rectangle) -> Rectangle {
