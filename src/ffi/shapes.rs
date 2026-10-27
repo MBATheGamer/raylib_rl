@@ -124,12 +124,6 @@ unsafe extern "C" {
 
   // Basic shapes collision detection functions
   pub fn CheckCollisionRecs(rec1: Rectangle, rec2: Rectangle) -> bool;
-  pub fn CheckCollisionCircles(
-    center1: Vector2,
-    radius1: f32,
-    center2: Vector2,
-    radius2: f32,
-  ) -> bool;
   pub fn CheckCollisionCircleRec(center: Vector2, radius: f32, rec: Rectangle) -> bool;
   // pub fn CheckCollisionCircleLine(center: Vector2, radius: f32, p1: Vector2, p2: Vector2) -> bool;
   pub fn CheckCollisionPointRec(point: Vector2, rec: Rectangle) -> bool;

@@ -23,9 +23,13 @@ impl Circle {
   }
 
   pub fn intersects(&self, other: Circle) -> bool {
-    unsafe {
-      crate::ffi::CheckCollisionCircles(self.center, self.radius, other.center, other.radius)
-    }
+    let dx = other.center.x - self.center.x; // X distance between centers
+    let dy = other.center.y - self.center.y; // Y distance between centers
+
+    let distance_squared = dx * dx + dy * dy; // Distance between centers squared
+    let radius_sum = self.radius + other.radius;
+
+    return distance_squared <= (radius_sum * radius_sum);
   }
 
   pub fn intersects_with_rect(&self, other: Rectangle) -> bool {
