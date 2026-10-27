@@ -6,7 +6,7 @@ unsafe extern "C" {
   // pub fn GetShapesTextureRectangle() -> Rectangle;
 
   // Basic shapes drawing functions
-  pub fn DrawPixel(pos_x: i32, pos_y: i32, color: Color);
+  pub fn DrawPixelV(position: Vector2, color: Color);
   pub fn DrawLineV(start_pos: Vector2, end_pos: Vector2, color: Color);
   pub fn DrawLineEx(start_pos: Vector2, end_pos: Vector2, thick: f32, color: Color);
   pub fn DrawLineStrip(points: *const Vector2, point_count: i32, color: Color);

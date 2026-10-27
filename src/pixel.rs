@@ -1,17 +1,18 @@
-use crate::color::Color;
+use crate::{color::Color, vector2::Vector2};
 
 #[derive(Clone, Copy)]
 pub struct Pixel {
-  x: i32,
-  y: i32,
+  position: Vector2,
 }
 
 impl Pixel {
-  pub fn new(x: i32, y: i32) -> Pixel {
-    Pixel { x, y }
+  pub fn new(x: f32, y: f32) -> Pixel {
+    Pixel {
+      position: Vector2::new(x, y),
+    }
   }
 
   pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawPixel(self.x, self.y, color) }
+    unsafe { crate::ffi::DrawPixelV(self.position, color) }
   }
 }
