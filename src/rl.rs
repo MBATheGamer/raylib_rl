@@ -171,9 +171,12 @@ impl Rl {
     unsafe { crate::ffi::rlDisableVertexAttribute(index) }
   }
 
-  // Enable attribute state pointer
-  pub fn enable_state_pointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void) {
-    unsafe { crate::ffi::rlEnableStatePointer(vertex_attrib_type, buffer) }
+  /// Enable attribute state pointer
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn enable_state_pointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void) {
+    crate::ffi::rlEnableStatePointer(vertex_attrib_type, buffer)
   }
 
   // Disable attribute state pointer
@@ -251,26 +254,20 @@ impl Rl {
 
   // Blit active framebuffer to main framebuffer
   pub fn blit_framebuffer(
-    src_x: i32,
-    src_y: i32,
-    src_width: i32,
-    src_height: i32,
-    dst_x: i32,
-    dst_y: i32,
-    dst_width: i32,
-    dst_height: i32,
+    src: crate::rectangle::Rectangle,
+    dst: crate::rectangle::Rectangle,
     buffer_mask: i32,
   ) {
     unsafe {
       crate::ffi::rlBlitFramebuffer(
-        src_x,
-        src_y,
-        src_width,
-        src_height,
-        dst_x,
-        dst_y,
-        dst_width,
-        dst_height,
+        src.x as i32,
+        src.y as i32,
+        src.width as i32,
+        src.height as i32,
+        dst.x as i32,
+        dst.y as i32,
+        dst.width as i32,
+        dst.height as i32,
         buffer_mask,
       )
     }
@@ -472,16 +469,22 @@ impl Rl {
     unsafe { crate::ffi::rlglClose() }
   }
 
-  // Load OpenGL extensions (loader function required)
-  pub fn load_extensions(loader: *mut std::ffi::c_void) {
-    unsafe { crate::ffi::rlLoadExtensions(loader) }
+  /// Load OpenGL extensions (loader function required)
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn load_extensions(loader: *mut std::ffi::c_void) {
+    crate::ffi::rlLoadExtensions(loader)
   }
 
-  // Get OpenGL procedure address
-  pub fn get_proc_address(proc_name: &str) -> *mut std::ffi::c_void {
+  /// Get OpenGL procedure address
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn get_proc_address(proc_name: &str) -> *mut std::ffi::c_void {
     let proc_name = std::ffi::CString::new(proc_name).expect("[ERROR] Expecting a valid C string");
 
-    unsafe { crate::ffi::rlGetProcAddress(proc_name.as_ptr()) }
+    crate::ffi::rlGetProcAddress(proc_name.as_ptr())
   }
 
   // Get current OpenGL version
@@ -541,12 +544,12 @@ impl Rl {
   }
 
   // Draw render batch data (Update->Draw->Reset)
-  pub fn draw_render_batch(batch: *mut crate::render_batch::RenderBatch) {
+  pub fn draw_render_batch(batch: &mut crate::render_batch::RenderBatch) {
     unsafe { crate::ffi::rlDrawRenderBatch(batch) }
   }
 
   // Set the active render batch for rlgl (NULL for default internal)
-  pub fn set_render_batch_active(batch: *mut crate::render_batch::RenderBatch) {
+  pub fn set_render_batch_active(batch: &mut crate::render_batch::RenderBatch) {
     unsafe { crate::ffi::rlSetRenderBatchActive(batch) }
   }
 
@@ -572,38 +575,54 @@ impl Rl {
     unsafe { crate::ffi::rlLoadVertexArray() }
   }
 
-  // Load a vertex buffer object
-  pub fn load_vertex_buffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32 {
-    unsafe { crate::ffi::rlLoadVertexBuffer(buffer, size, dynamic) }
-  }
-
-  // Load vertex buffer elements object
-  pub fn load_vertex_buffer_element(
+  /// Load a vertex buffer object
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn load_vertex_buffer(
     buffer: *const std::ffi::c_void,
     size: i32,
     dynamic: bool,
   ) -> u32 {
-    unsafe { crate::ffi::rlLoadVertexBufferElement(buffer, size, dynamic) }
+    crate::ffi::rlLoadVertexBuffer(buffer, size, dynamic)
   }
 
-  // Update vertex buffer object data on GPU buffer
-  pub fn update_vertex_buffer(
+  /// Load vertex buffer elements object
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn load_vertex_buffer_element(
+    buffer: *const std::ffi::c_void,
+    size: i32,
+    dynamic: bool,
+  ) -> u32 {
+    crate::ffi::rlLoadVertexBufferElement(buffer, size, dynamic)
+  }
+
+  /// Update vertex buffer object data on GPU buffer
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn update_vertex_buffer(
     buffer_id: u32,
     data: *const std::ffi::c_void,
     data_size: i32,
     offset: i32,
   ) {
-    unsafe { crate::ffi::rlUpdateVertexBuffer(buffer_id, data, data_size, offset) }
+    crate::ffi::rlUpdateVertexBuffer(buffer_id, data, data_size, offset)
   }
 
-  // Update vertex buffer elements data on GPU buffer
-  pub fn update_vertex_buffer_elements(
+  /// Update vertex buffer elements data on GPU buffer
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn update_vertex_buffer_elements(
     id: u32,
     data: *const std::ffi::c_void,
     data_size: i32,
     offset: i32,
   ) {
-    unsafe { crate::ffi::rlUpdateVertexBufferElements(id, data, data_size, offset) }
+    crate::ffi::rlUpdateVertexBufferElements(id, data, data_size, offset)
   }
 
   // Unload vertex array (vao)
@@ -633,14 +652,17 @@ impl Rl {
     unsafe { crate::ffi::rlSetVertexAttributeDivisor(index, divisor) }
   }
 
-  // Set vertex attribute default value, when attribute to provided
-  pub fn set_vertex_attribute_default(
+  /// Set vertex attribute default value, when attribute to provided
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn set_vertex_attribute_default(
     loc_index: i32,
     value: *const std::ffi::c_void,
     attrib_type: i32,
     count: i32,
   ) {
-    unsafe { crate::ffi::rlSetVertexAttributeDefault(loc_index, value, attrib_type, count) }
+    crate::ffi::rlSetVertexAttributeDefault(loc_index, value, attrib_type, count)
   }
 
   // Draw vertex array (currently active vao)
@@ -648,9 +670,16 @@ impl Rl {
     unsafe { crate::ffi::rlDrawVertexArray(offset, count) }
   }
 
-  // Draw vertex array elements
-  pub fn draw_vertex_array_elements(offset: i32, count: i32, buffer: *const std::ffi::c_void) {
-    unsafe { crate::ffi::rlDrawVertexArrayElements(offset, count, buffer) }
+  /// Draw vertex array elements
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn draw_vertex_array_elements(
+    offset: i32,
+    count: i32,
+    buffer: *const std::ffi::c_void,
+  ) {
+    crate::ffi::rlDrawVertexArrayElements(offset, count, buffer)
   }
 
   // Draw vertex array (currently active vao) with instancing
@@ -658,27 +687,33 @@ impl Rl {
     unsafe { crate::ffi::rlDrawVertexArrayInstanced(offset, count, instances) }
   }
 
-  // Draw vertex array elements with instancing
-  pub fn draw_vertex_array_elements_instanced(
+  /// Draw vertex array elements with instancing
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn draw_vertex_array_elements_instanced(
     offset: i32,
     count: i32,
     buffer: *const std::ffi::c_void,
     instances: i32,
   ) {
-    unsafe { crate::ffi::rlDrawVertexArrayElementsInstanced(offset, count, buffer, instances) }
+    crate::ffi::rlDrawVertexArrayElementsInstanced(offset, count, buffer, instances)
   }
 
   // Textures management
 
-  // Load texture data
-  pub fn load_texture(
+  /// Load texture data
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn load_texture(
     data: *const std::ffi::c_void,
     width: i32,
     height: i32,
     format: i32,
     mipmap_count: i32,
   ) -> u32 {
-    unsafe { crate::ffi::rlLoadTexture(data, width, height, format, mipmap_count) }
+    crate::ffi::rlLoadTexture(data, width, height, format, mipmap_count)
   }
 
   // Load depth texture/renderbuffer (to be attached to fbo)
@@ -686,18 +721,24 @@ impl Rl {
     unsafe { crate::ffi::rlLoadTextureDepth(width, height, use_render_buffer) }
   }
 
-  // Load texture cubemap data
-  pub fn load_texture_cubemap(
+  /// Load texture cubemap data
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn load_texture_cubemap(
     data: *const std::ffi::c_void,
     size: i32,
     format: i32,
     mipmap_count: i32,
   ) -> u32 {
-    unsafe { crate::ffi::rlLoadTextureCubemap(data, size, format, mipmap_count) }
+    crate::ffi::rlLoadTextureCubemap(data, size, format, mipmap_count)
   }
 
-  // Update texture with new data on GPU
-  pub fn update_texture(
+  /// Update texture with new data on GPU
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn update_texture(
     id: u32,
     offset_x: i32,
     offset_y: i32,
@@ -706,17 +747,20 @@ impl Rl {
     format: i32,
     data: *const std::ffi::c_void,
   ) {
-    unsafe { crate::ffi::rlUpdateTexture(id, offset_x, offset_y, width, height, format, data) }
+    crate::ffi::rlUpdateTexture(id, offset_x, offset_y, width, height, format, data)
   }
 
-  // Get OpenGL internal formats
-  pub fn get_gl_texture_formats(
+  /// Get OpenGL internal formats
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn get_gl_texture_formats(
     format: i32,
-    gl_internal_format: *mut u32,
-    gl_format: *mut u32,
-    gl_type: *mut u32,
+    gl_internal_format: &mut u32,
+    gl_format: &mut u32,
+    gl_type: &mut u32,
   ) {
-    unsafe { crate::ffi::rlGetGlTextureFormats(format, gl_internal_format, gl_format, gl_type) }
+    crate::ffi::rlGetGlTextureFormats(format, gl_internal_format, gl_format, gl_type)
   }
 
   // Get name string for pixel format
@@ -736,8 +780,8 @@ impl Rl {
   }
 
   // Generate mipmap data for selected texture
-  pub fn gen_texture_mipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: *mut i32) {
-    unsafe { crate::ffi::rlGenTextureMipmaps(id, width, height, format, mipmaps) }
+  pub fn gen_texture_mipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: &mut [i32]) {
+    unsafe { crate::ffi::rlGenTextureMipmaps(id, width, height, format, mipmaps.as_mut_ptr()) }
   }
 
   // Read texture pixel data
@@ -791,8 +835,11 @@ impl Rl {
 
   // WARNING: Copy and resize framebuffer functionality only defined for software backend
 
-  // Copy framebuffer pixel data to internal buffer
-  pub fn copy_framebuffer(
+  /// Copy framebuffer pixel data to internal buffer
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn copy_framebuffer(
     x: i32,
     y: i32,
     width: i32,
@@ -800,7 +847,7 @@ impl Rl {
     format: i32,
     pixels: *mut std::ffi::c_void,
   ) {
-    unsafe { crate::ffi::rlCopyFramebuffer(x, y, width, height, format, pixels) }
+    crate::ffi::rlCopyFramebuffer(x, y, width, height, format, pixels)
   }
 
   // Resize internal framebuffer
@@ -861,16 +908,17 @@ impl Rl {
     unsafe { crate::ffi::rlGetLocationAttrib(id, attrib_name.as_ptr()) }
   }
 
-  // Set shader value uniform
-  pub fn set_uniform(
+  /// Set shader value uniform
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn set_uniform(
     loc_index: i32,
     value: *const std::ffi::c_void,
     uniform_type: i32,
     count: i32,
   ) {
-    unsafe {
-      crate::ffi::rlSetUniform(loc_index, value, uniform_type, count);
-    }
+    crate::ffi::rlSetUniform(loc_index, value, uniform_type, count)
   }
 
   // Set shader value matrix
@@ -902,9 +950,16 @@ impl Rl {
 
   // Shader buffer storage object management (ssbo)
 
-  // Load shader storage buffer object (SSBO)
-  pub fn load_shader_buffer(size: u32, data: *const std::ffi::c_void, usage_hint: i32) -> u32 {
-    unsafe { crate::ffi::rlLoadShaderBuffer(size, data, usage_hint) }
+  /// Load shader storage buffer object (SSBO)
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn load_shader_buffer(
+    size: u32,
+    data: *const std::ffi::c_void,
+    usage_hint: i32,
+  ) -> u32 {
+    crate::ffi::rlLoadShaderBuffer(size, data, usage_hint)
   }
 
   // Unload shader storage buffer object (SSBO)
@@ -912,9 +967,17 @@ impl Rl {
     unsafe { crate::ffi::rlUnloadShaderBuffer(ssbo_id) }
   }
 
-  // Update SSBO buffer data
-  pub fn update_shader_buffer(id: u32, data: *const std::ffi::c_void, data_size: u32, offset: u32) {
-    unsafe { crate::ffi::rlUpdateShaderBuffer(id, data, data_size, offset) }
+  /// Update SSBO buffer data
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn update_shader_buffer(
+    id: u32,
+    data: *const std::ffi::c_void,
+    data_size: u32,
+    offset: u32,
+  ) {
+    crate::ffi::rlUpdateShaderBuffer(id, data, data_size, offset)
   }
 
   // Bind SSBO buffer
@@ -922,9 +985,12 @@ impl Rl {
     unsafe { crate::ffi::rlBindShaderBuffer(id, index) }
   }
 
-  // Read SSBO buffer data (GPU->CPU)
-  pub fn read_shader_buffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32) {
-    unsafe { crate::ffi::rlReadShaderBuffer(id, dest, count, offset) }
+  /// Read SSBO buffer data (GPU->CPU)
+  ///
+  /// # Safety
+  /// TODO
+  pub unsafe fn read_shader_buffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32) {
+    crate::ffi::rlReadShaderBuffer(id, dest, count, offset)
   }
 
   // Copy SSBO data between buffers

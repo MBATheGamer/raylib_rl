@@ -1,3 +1,5 @@
+#![allow(clippy::needless_return)]
+
 #[cfg(all(feature = "desktop", feature = "mobile"))]
 compile_error!("You can't use `desktop` and `mobile` features together");
 

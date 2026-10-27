@@ -254,6 +254,7 @@ impl Spline {
       }
       prev = current;
     }
+
     return false;
   }
 
