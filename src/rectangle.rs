@@ -27,7 +27,9 @@ impl Rectangle {
   }
 
   pub fn intersects(&self, other: Rectangle) -> bool {
-    unsafe { crate::ffi::CheckCollisionRecs(*self, other) }
+    // unsafe { crate::ffi::CheckCollisionRecs(*self, other) }
+    return (self.x < (other.x + other.width) && (self.x + self.width) > other.x)
+      && (self.y < (other.y + other.height) && (self.y + self.height) > other.y);
   }
 
   pub fn intersects_with_circle(&self, other: Circle) -> bool {
