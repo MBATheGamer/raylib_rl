@@ -20,7 +20,10 @@ impl Rectangle {
   }
 
   pub fn contains(&self, point: Vector2) -> bool {
-    unsafe { crate::ffi::CheckCollisionPointRec(point, *self) }
+    return (point.x >= self.x)
+      && (point.x < (self.x + self.width))
+      && (point.y >= self.y)
+      && (point.y < (self.y + self.height));
   }
 
   pub fn intersects(&self, other: Rectangle) -> bool {
