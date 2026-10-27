@@ -26,7 +26,7 @@ impl Circle {
   }
 
   pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawCircleV(self.center, self.radius, color) };
+    unsafe { crate::ffi::DrawCircleSector(self.center, self.radius, 0.0, 360.0, 36, color) }
   }
 
   pub fn draw_sector(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {
@@ -38,20 +38,12 @@ impl Circle {
         end_angle,
         segments,
         color,
-      );
+      )
     }
   }
 
   pub fn draw_gradient(&self, inner: Color, outer: Color) {
-    unsafe {
-      crate::ffi::DrawCircleGradient(
-        self.center.x as i32,
-        self.center.y as i32,
-        self.radius,
-        inner,
-        outer,
-      )
-    };
+    unsafe { crate::ffi::DrawCircleGradient(self.center, self.radius, inner, outer) };
   }
 
   pub fn draw_border(&self, color: Color) {
