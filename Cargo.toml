@@ -7,6 +7,11 @@ build = "build.rs"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+default = ["desktop"]
+desktop = []
+mobile = []
+
 [[example]]
 name = "core_01_basic_window"
 path = "examples/core/basic_window.rs"
@@ -382,6 +387,10 @@ path = "examples/textures/sprite_explosion.rs"
 [[example]]
 name = "textures_18_bunnymark"
 path = "examples/textures/bunnymark.rs"
+
+[[example]]
+name = "textures_19_mouse_painting"
+path = "examples/textures/mouse_painting.rs"
 
 [profile.release]
 strip = true
