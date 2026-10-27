@@ -16,7 +16,29 @@ impl Line {
   }
 
   pub fn contains(&self, point: Vector2, threshold: i32) -> bool {
-    unsafe { crate::ffi::CheckCollisionPointLine(point, self.points[0], self.points[1], threshold) }
+    let dxc = point.x - self.points[0].x;
+    let dyc = point.y - self.points[0].y;
+    let dxl = self.points[1].x - self.points[0].x;
+    let dyl = self.points[1].y - self.points[0].y;
+    let cross = dxc * dyl - dyc * dxl;
+
+    if cross.abs() < (threshold as f32 * dxl.abs().max(dyl.abs())) {
+      if dxl.abs() >= dyl.abs() {
+        return if dxl > 0.0 {
+          (self.points[0].x <= point.x) && (point.x <= self.points[1].x)
+        } else {
+          (self.points[1].x <= point.x) && (point.x <= self.points[0].x)
+        };
+      } else {
+        return if dyl > 0.0 {
+          (self.points[0].y <= point.y) && (point.y <= self.points[1].y)
+        } else {
+          (self.points[1].y <= point.y) && (point.y <= self.points[0].y)
+        };
+      }
+    }
+
+    return false;
   }
 
   pub fn draw(&self, color: Color) {
