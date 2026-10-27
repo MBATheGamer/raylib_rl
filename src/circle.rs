@@ -12,7 +12,14 @@ impl Circle {
   }
 
   pub fn contains(&self, point: Vector2) -> bool {
-    unsafe { crate::ffi::CheckCollisionPointCircle(point, self.center, self.radius) }
+    let distance_squared = (point.x - self.center.x) * (point.x - self.center.x)
+      + (point.y - self.center.y) * (point.y - self.center.y);
+
+    if distance_squared <= self.radius * self.radius {
+      return true;
+    }
+
+    return false;
   }
 
   pub fn intersects(&self, other: Circle) -> bool {
