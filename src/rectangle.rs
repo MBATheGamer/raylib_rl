@@ -54,8 +54,26 @@ impl Rectangle {
     return false;
   }
 
-  pub fn intersection(&self, other_rect: Rectangle) -> Rectangle {
-    unsafe { crate::ffi::GetCollisionRec(*self, other_rect) }
+  pub fn intersection(&self, other: Rectangle) -> Rectangle {
+    let mut overlap = Rectangle::default();
+
+    let left = if self.x > other.x { self.x } else { other.x };
+    let right1 = self.x + self.width;
+    let right2 = other.x + other.width;
+    let right = if right1 < right2 { right1 } else { right2 };
+    let top = if self.y > other.y { self.y } else { other.y };
+    let bottom1 = self.y + self.height;
+    let bottom2 = other.y + other.height;
+    let bottom = if bottom1 < bottom2 { bottom1 } else { bottom2 };
+
+    if (left < right) && (top < bottom) {
+      overlap.x = left;
+      overlap.y = top;
+      overlap.width = right - left;
+      overlap.height = bottom - top;
+    }
+
+    return overlap;
   }
 
   pub fn draw(&self, color: Color) {

@@ -128,5 +128,4 @@ unsafe extern "C" {
   pub fn CheckCollisionPointLine(point: Vector2, p1: Vector2, p2: Vector2, threshold: i32) -> bool;
   // pub fn CheckCollisionPointPoly(point: Vector2<f32>, points: *const Vector2<f32>, point_count: i32) -> bool;
   // pub fn CheckCollisionLines(start_pos1: Vector2<f32>, end_pos1: Vector2<f32>, start_pos2: Vector2<f32>, end_pos2: Vector2<f32>, collision_point: *mut Vector2<f32>) -> bool;
-  pub fn GetCollisionRec(rec1: Rectangle, rec2: Rectangle) -> Rectangle;
 }
