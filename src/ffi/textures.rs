@@ -22,7 +22,7 @@ unsafe extern "C" {
   // pub fn LoadImageFromScreen() -> Image;
   pub fn IsImageValid(image: Image) -> bool;
   pub fn UnloadImage(image: Image);
-  // pub fn ExportImage(image: Image, file_name: *const i8) -> bool;
+  pub fn ExportImage(image: Image, file_name: *const i8) -> bool;
   // pub fn ExportImageToMemory(image: Image, file_type: *const i8, file_size: *mut i32) -> *mut u8;
   // pub fn ExportImageAsCode(image: Image, file_name: *const i8) -> bool;
 

@@ -187,6 +187,12 @@ impl Image {
     }
   }
 
+  pub fn export(&self, file_name: &str) -> bool {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    unsafe { crate::ffi::ExportImage(self.clone(), file_name.as_ptr()) }
+  }
+
   pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {
     unsafe { super::ffi::ImageDraw(self, src, src_rec, dst_rec, tint) }
   }
