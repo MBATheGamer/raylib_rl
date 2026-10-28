@@ -40,9 +40,7 @@ impl Circle {
     let dy = (self.center.y - rec_center_y).abs();
 
     if (dx <= (other.width / 2.0 + self.radius)) && (dy <= (other.height / 2.0 + self.radius)) {
-      if dx <= (other.width / 2.0) {
-        return true;
-      } else if dy <= (other.height / 2.0) {
+      if dx <= (other.width / 2.0) || dy <= (other.height / 2.0) {
         return true;
       } else {
         let corner_distance_sq = (dx - other.width / 2.0) * (dx - other.width / 2.0)

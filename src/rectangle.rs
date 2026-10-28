@@ -39,9 +39,7 @@ impl Rectangle {
     let dy = (other.center.y - rec_center_y).abs();
 
     if (dx <= (self.width / 2.0 + other.radius)) && (dy <= (self.height / 2.0 + other.radius)) {
-      if dx <= (self.width / 2.0) {
-        return true;
-      } else if dy <= (self.height / 2.0) {
+      if dx <= (self.width / 2.0) || dy <= (self.height / 2.0) {
         return true;
       } else {
         let corner_distance_sq = (dx - self.width / 2.0) * (dx - self.width / 2.0)
