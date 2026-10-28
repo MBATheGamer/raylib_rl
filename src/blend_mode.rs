@@ -33,4 +33,17 @@ impl BlendMode {
     fun();
     unsafe { crate::ffi::EndBlendMode() }
   }
+
+  pub fn next(self) -> Self {
+    match self {
+      BlendMode::Alpha => BlendMode::Additive,
+      BlendMode::Additive => BlendMode::Multiplied,
+      BlendMode::Multiplied => BlendMode::AddColors,
+      BlendMode::AddColors => BlendMode::SubtractColors,
+      BlendMode::SubtractColors => BlendMode::AlphaPremultiply,
+      BlendMode::AlphaPremultiply => BlendMode::Custom,
+      BlendMode::Custom => BlendMode::CustomSeparate,
+      BlendMode::CustomSeparate => BlendMode::Alpha,
+    }
+  }
 }
