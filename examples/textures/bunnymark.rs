@@ -57,8 +57,8 @@ fn main() {
         bunny.position.x += bunny.speed.x * window.get_frame_time();
         bunny.position.y += bunny.speed.y * window.get_frame_time();
 
-        if (bunny.position.x + tex_bunny.width as f32 / 2.0) > window.get_screen_width() as f32
-          || (bunny.position.x + tex_bunny.width as f32 / 2.0) < 0.0
+        if (bunny.position.x + tex_bunny.width() as f32 / 2.0) > window.get_screen_width() as f32
+          || (bunny.position.x + tex_bunny.width() as f32 / 2.0) < 0.0
         {
           bunny.speed.x *= -1.0;
         }

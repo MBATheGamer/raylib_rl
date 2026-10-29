@@ -8,7 +8,7 @@ use crate::{
 #[derive(Clone, Default)]
 pub struct Texture {
   id: u32,
-  pub width: i32,
+  width: i32,
   pub height: i32,
   mipmaps: i32,
   format: i32,
@@ -27,6 +27,10 @@ impl Texture {
 
   pub fn id(&self) -> u32 {
     return self.id;
+  }
+
+  pub fn width(&self) -> i32 {
+    return self.width;
   }
 
   pub fn update<T>(&self, data: *const T) {

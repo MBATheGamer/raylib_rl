@@ -100,15 +100,15 @@ fn main() {
         for i in 0..MAX_PARTICLES {
           if mouse_tail[i].active {
             smoke.draw_pro(
-              Rectangle::new(0.0, 0.0, smoke.width as f32, smoke.height as f32),
+              Rectangle::new(0.0, 0.0, smoke.width() as f32, smoke.height as f32),
               Rectangle::new(
                 mouse_tail[i].position.x,
                 mouse_tail[i].position.y,
-                smoke.width as f32 * mouse_tail[i].size,
+                smoke.width() as f32 * mouse_tail[i].size,
                 smoke.height as f32 * mouse_tail[i].size,
               ),
               Vector2::new(
-                smoke.width as f32 * mouse_tail[i].size / 2.0,
+                smoke.width() as f32 * mouse_tail[i].size / 2.0,
                 smoke.height as f32 * mouse_tail[i].size / 2.0,
               ),
               mouse_tail[i].rotation,

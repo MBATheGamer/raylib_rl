@@ -100,7 +100,7 @@ fn main() {
         Rectangle::new(
           0.0,
           0.0,
-          target.texture.width as f32,
+          target.texture.width() as f32,
           -target.texture.height as f32,
         ),
         Rectangle::new(

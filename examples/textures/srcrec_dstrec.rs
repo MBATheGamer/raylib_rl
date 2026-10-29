@@ -12,7 +12,7 @@ fn main() {
 
   let scarfy = Texture::load("resources/scarfy.png");
 
-  let frame_width = scarfy.width / 6;
+  let frame_width = scarfy.width() / 6;
   let frame_height = scarfy.height;
 
   let source_rec = Rectangle::new(0.0, 0.0, frame_width as f32, frame_height as f32);

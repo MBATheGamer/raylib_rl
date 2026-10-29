@@ -51,17 +51,17 @@ fn main() {
             Rectangle::new(
               0.0,
               0.0,
-              texture.texture.width as f32,
+              texture.texture.width() as f32,
               texture.texture.height as f32,
             ),
             Rectangle::new(
               texture.position.x,
               texture.position.y,
-              texture.texture.width as f32,
+              texture.texture.width() as f32,
               texture.texture.height as f32,
             ),
             Vector2::new(
-              texture.texture.width as f32 * 0.5,
+              texture.texture.width() as f32 * 0.5,
               texture.texture.height as f32 * 0.5,
             ),
             0.0,

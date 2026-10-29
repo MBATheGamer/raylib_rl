@@ -33,7 +33,7 @@ fn main() {
   let split_screen_rect = Rectangle {
     x: 0.0,
     y: 0.0,
-    width: screen_player1.texture.width as f32,
+    width: screen_player1.texture.width() as f32,
     height: -screen_player1.texture.height as f32,
   };
 

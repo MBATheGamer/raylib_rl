@@ -56,17 +56,17 @@ fn main() {
         Rectangle::new(
           0.0,
           0.0,
-          target.texture.width as f32,
+          target.texture.width() as f32,
           -target.texture.height as f32,
         ),
         Rectangle::new(
           SCREEN_WIDTH as f32 / 2.0,
           SCREEN_HEIGHT as f32 / 2.0,
-          target.texture.width as f32,
+          target.texture.width() as f32,
           target.texture.height as f32,
         ),
         Vector2::new(
-          target.texture.width as f32 / 2.0,
+          target.texture.width() as f32 / 2.0,
           target.texture.height as f32 / 2.0,
         ),
         rotation,

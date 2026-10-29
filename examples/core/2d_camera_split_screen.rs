@@ -35,7 +35,7 @@ fn main() {
   let split_screen_rect = Rectangle::new(
     0.0,
     0.0,
-    screen_camera1.texture.width as f32,
+    screen_camera1.texture.width() as f32,
     -screen_camera1.texture.height as f32,
   );
 

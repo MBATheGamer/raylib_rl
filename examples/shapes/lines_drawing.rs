@@ -73,7 +73,7 @@ fn main() {
         Rectangle::new(
           0.0,
           0.0,
-          canvas.texture.width as f32,
+          canvas.texture.width() as f32,
           -canvas.texture.height as f32,
         ),
         Vector2::zero(),

@@ -54,7 +54,7 @@ fn main() {
       window.clear_background(RAYWHITE);
 
       checked.draw(
-        SCREEN_WIDTH / 2 - checked.width / 2,
+        SCREEN_WIDTH / 2 - checked.width() / 2,
         SCREEN_HEIGHT / 2 - checked.height / 2,
         WHITE.fade(0.5),
       );

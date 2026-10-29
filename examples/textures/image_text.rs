@@ -27,7 +27,7 @@ fn main() {
   // UnloadImage(parrots);
 
   let position = Vector2::new(
-    SCREEN_WIDTH as f32 / 2.0 - texture.width as f32 / 2.0,
+    SCREEN_WIDTH as f32 / 2.0 - texture.width() as f32 / 2.0,
     SCREEN_HEIGHT as f32 / 2.0 - texture.height as f32 / 2.0 - 20.0,
   );
 
@@ -51,7 +51,7 @@ fn main() {
       } else {
         font
           .texture()
-          .draw(SCREEN_WIDTH / 2 - font.texture().width / 2, 50, BLACK);
+          .draw(SCREEN_WIDTH / 2 - font.texture().width() / 2, 50, BLACK);
       }
 
       Text::new("PRESS SPACE to SHOW FONT ATLAS USED", 10).draw(290, 420, DARKGRAY);

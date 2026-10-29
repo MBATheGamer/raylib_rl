@@ -25,13 +25,13 @@ fn main() {
     scrolling_mid -= 0.5;
     scrolling_fore -= 1.0;
 
-    if scrolling_back as i32 <= -background.width * 2 {
+    if scrolling_back as i32 <= -background.width() * 2 {
       scrolling_back = 0.0;
     }
-    if scrolling_mid as i32 <= -midground.width * 2 {
+    if scrolling_mid as i32 <= -midground.width() * 2 {
       scrolling_mid = 0.0;
     }
-    if scrolling_fore as i32 <= -foreground.width * 2 {
+    if scrolling_fore as i32 <= -foreground.width() * 2 {
       scrolling_fore = 0.0;
     }
 
@@ -41,7 +41,7 @@ fn main() {
       background.draw_ex(Vector2::new(scrolling_back, 20.0), 0.0, 2.0, WHITE);
 
       background.draw_ex(
-        Vector2::new(background.width as f32 * 2.0 + scrolling_back, 20.0),
+        Vector2::new(background.width() as f32 * 2.0 + scrolling_back, 20.0),
         0.0,
         2.0,
         WHITE,
@@ -50,7 +50,7 @@ fn main() {
       midground.draw_ex(Vector2::new(scrolling_mid, 20.0), 0.0, 2.0, WHITE);
 
       midground.draw_ex(
-        Vector2::new(midground.width as f32 * 2.0 + scrolling_mid, 20.0),
+        Vector2::new(midground.width() as f32 * 2.0 + scrolling_mid, 20.0),
         0.0,
         2.0,
         WHITE,
@@ -59,7 +59,7 @@ fn main() {
       foreground.draw_ex(Vector2::new(scrolling_fore, 70.0), 0.0, 2.0, WHITE);
 
       foreground.draw_ex(
-        Vector2::new(foreground.width as f32 * 2.0 + scrolling_fore, 70.0),
+        Vector2::new(foreground.width() as f32 * 2.0 + scrolling_fore, 70.0),
         0.0,
         2.0,
         WHITE,
