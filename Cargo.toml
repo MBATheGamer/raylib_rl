@@ -393,8 +393,8 @@ name = "textures_19_mouse_painting"
 path = "examples/textures/mouse_painting.rs"
 
 [[example]]
-name = "textures_20_blend_modes"
-path = "examples/textures/blend_modes.rs"
+name = "textures_21_tiled_drawing"
+path = "examples/textures/tiled_drawing.rs"
 
 [profile.release]
 strip = true
