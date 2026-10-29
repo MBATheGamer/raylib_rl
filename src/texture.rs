@@ -25,6 +25,10 @@ impl Texture {
     unsafe { crate::ffi::LoadTextureFromImage(image) }
   }
 
+  pub fn id(&self) -> u32 {
+    return self.id;
+  }
+
   pub fn update<T>(&self, data: *const T) {
     unsafe { crate::ffi::UpdateTexture(self.clone(), data as *const c_void) }
   }
