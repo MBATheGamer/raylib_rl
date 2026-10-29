@@ -93,7 +93,7 @@ fn main() {
           0.0,
           0.0,
           target.texture.width() as f32,
-          -target.texture.height as f32,
+          -target.texture.height() as f32,
         ),
         Vector2::zero(),
         WHITE,

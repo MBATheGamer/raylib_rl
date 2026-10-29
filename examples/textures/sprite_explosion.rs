@@ -20,7 +20,7 @@ fn main() {
   let explosion = Texture::load("resources/explosion.png");
 
   let frame_width = explosion.width() as f32 / NUM_FRAMES_PER_LINE as f32;
-  let frame_height = explosion.height as f32 / NUM_LINES as f32;
+  let frame_height = explosion.height() as f32 / NUM_LINES as f32;
   let mut current_frame = 0;
   let mut current_line = 0;
 

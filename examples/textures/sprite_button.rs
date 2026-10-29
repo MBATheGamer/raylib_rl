@@ -17,12 +17,12 @@ fn main() {
   let fx_button = Sound::load("resources/buttonfx.wav");
   let button = Texture::load("resources/button.png");
 
-  let frame_height = button.height as f32 / NUM_FRAMES as f32;
+  let frame_height = button.height() as f32 / NUM_FRAMES as f32;
   let mut source_rec = Rectangle::new(0.0, 0.0, button.width() as f32, frame_height);
 
   let btn_bounds = Rectangle::new(
     SCREEN_WIDTH as f32 / 2.0 - button.width() as f32 / 2.0,
-    SCREEN_HEIGHT as f32 / 2.0 - button.height as f32 / NUM_FRAMES as f32 / 2.0,
+    SCREEN_HEIGHT as f32 / 2.0 - button.height() as f32 / NUM_FRAMES as f32 / 2.0,
     button.width() as f32,
     frame_height,
   );

@@ -28,7 +28,7 @@ fn main() {
 
   let position = Vector2::new(
     SCREEN_WIDTH as f32 / 2.0 - texture.width() as f32 / 2.0,
-    SCREEN_HEIGHT as f32 / 2.0 - texture.height as f32 / 2.0 - 20.0,
+    SCREEN_HEIGHT as f32 / 2.0 - texture.height() as f32 / 2.0 - 20.0,
   );
 
   window.set_target_fps(60);

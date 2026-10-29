@@ -20,7 +20,7 @@ fn main() {
 
       texture.draw(
         SCREEN_WIDTH / 2 - texture.width() / 2,
-        SCREEN_HEIGHT / 2 - texture.height / 2,
+        SCREEN_HEIGHT / 2 - texture.height() / 2,
         WHITE,
       );
 

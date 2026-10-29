@@ -101,7 +101,7 @@ fn main() {
           0.0,
           0.0,
           target.texture.width() as f32,
-          -target.texture.height as f32,
+          -target.texture.height() as f32,
         ),
         Rectangle::new(
           (window.get_screen_width() as f32 - game_screen_width as f32 * scale) as f32 * 0.5,

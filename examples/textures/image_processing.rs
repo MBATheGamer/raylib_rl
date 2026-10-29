@@ -167,14 +167,14 @@ fn main() {
 
       texture.draw(
         SCREEN_WIDTH - texture.width() - 60,
-        SCREEN_HEIGHT / 2 - texture.height / 2,
+        SCREEN_HEIGHT / 2 - texture.height() / 2,
         WHITE,
       );
       Rectangle::new(
         (SCREEN_WIDTH - texture.width() - 60) as f32,
-        (SCREEN_HEIGHT / 2 - texture.height / 2) as f32,
+        (SCREEN_HEIGHT / 2 - texture.height() / 2) as f32,
         texture.width() as f32,
-        texture.height as f32,
+        texture.height() as f32,
       )
       .draw_border(BLACK);
     });

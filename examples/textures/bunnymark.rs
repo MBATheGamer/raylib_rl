@@ -62,8 +62,8 @@ fn main() {
         {
           bunny.speed.x *= -1.0;
         }
-        if (bunny.position.y + tex_bunny.height as f32 / 2.0) > window.get_screen_height() as f32
-          || (bunny.position.y + tex_bunny.height as f32 / 2.0 - 40.0) < 0.0
+        if (bunny.position.y + tex_bunny.height() as f32 / 2.0) > window.get_screen_height() as f32
+          || (bunny.position.y + tex_bunny.height() as f32 / 2.0 - 40.0) < 0.0
         {
           bunny.speed.y *= -1.0;
         }

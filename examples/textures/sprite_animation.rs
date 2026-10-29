@@ -16,7 +16,12 @@ fn main() {
   let scarfy = Texture::load("resources/scarfy.png");
 
   let position = Vector2::new(350.0, 280.0);
-  let mut frame_rec = Rectangle::new(0.0, 0.0, scarfy.width() as f32 / 6.0, scarfy.height as f32);
+  let mut frame_rec = Rectangle::new(
+    0.0,
+    0.0,
+    scarfy.width() as f32 / 6.0,
+    scarfy.height() as f32,
+  );
   let mut current_frame = 0;
 
   let mut frames_counter = 0;
@@ -54,7 +59,7 @@ fn main() {
       window.clear_background(RAYWHITE);
 
       scarfy.draw(15, 40, WHITE);
-      Rectangle::new(15.0, 40.0, scarfy.width() as f32, scarfy.height as f32).draw_border(LIME);
+      Rectangle::new(15.0, 40.0, scarfy.width() as f32, scarfy.height() as f32).draw_border(LIME);
       Rectangle::new(
         15.0 + frame_rec.x.trunc(),
         40.0 + frame_rec.y.trunc(),

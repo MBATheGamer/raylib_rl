@@ -36,7 +36,7 @@ fn main() {
     0.0,
     0.0,
     screen_camera1.texture.width() as f32,
-    -screen_camera1.texture.height as f32,
+    -screen_camera1.texture.height() as f32,
   );
 
   window.set_target_fps(60);

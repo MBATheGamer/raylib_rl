@@ -9,7 +9,7 @@ use crate::{
 pub struct Texture {
   id: u32,
   width: i32,
-  pub height: i32,
+  height: i32,
   mipmaps: i32,
   format: i32,
 }
@@ -30,6 +30,10 @@ impl Texture {
   }
 
   pub fn width(&self) -> i32 {
+    return self.width;
+  }
+
+  pub fn height(&self) -> i32 {
     return self.width;
   }
 
