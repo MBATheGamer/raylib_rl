@@ -33,15 +33,15 @@ fn main() {
       window.clear_background(RAYWHITE);
 
       bg_texture.draw(
-        SCREEN_WIDTH / 2 - bg_texture.width / 2,
-        SCREEN_HEIGHT / 2 - bg_texture.height / 2,
+        SCREEN_WIDTH / 2 - bg_texture.width() / 2,
+        SCREEN_HEIGHT / 2 - bg_texture.height() / 2,
         WHITE,
       );
 
       blend_mode.blend_mode(|| {
         fg_texture.draw(
-          SCREEN_WIDTH / 2 - fg_texture.width / 2,
-          SCREEN_HEIGHT / 2 - fg_texture.height / 2,
+          SCREEN_WIDTH / 2 - fg_texture.width() / 2,
+          SCREEN_HEIGHT / 2 - fg_texture.height() / 2,
           WHITE,
         );
       });
