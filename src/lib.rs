@@ -85,6 +85,7 @@ mod pixel_format;
 mod shader_uniform_data_type;
 mod spline_type;
 mod texture_filter;
+mod texture_wrap;
 mod trace_log_level;
 
 mod colors;
