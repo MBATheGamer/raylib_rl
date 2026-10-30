@@ -2,7 +2,8 @@ use std::ffi::c_void;
 
 use crate::{
   color::Color, font::Font, image::Image, pixel_format::PixelFormat, rectangle::Rectangle,
-  render_texture::RenderTexture, texture::Texture, texture_filter::TextureFilter, vector2::Vector2,
+  render_texture::RenderTexture, texture::Texture, texture_filter::TextureFilter,
+  texture_wrap::TextureWrap, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -156,7 +157,7 @@ unsafe extern "C" {
   // Texture configuration functions
   pub fn GenTextureMipmaps(texture: *mut Texture);
   pub fn SetTextureFilter(texture: Texture, filter: TextureFilter);
-  // pub fn SetTextureWrap(texture: Texture, wrap: i32);
+  pub fn SetTextureWrap(texture: Texture, wrap: TextureWrap);
 
   // Texture drawing functions
   pub fn DrawTexture(texture: Texture, pos_x: i32, pos_y: i32, tint: Color);

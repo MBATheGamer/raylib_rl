@@ -1,7 +1,8 @@
 use std::ffi::{c_void, CString};
 
 use crate::{
-  color::Color, image::Image, rectangle::Rectangle, texture_filter::TextureFilter, vector2::Vector2,
+  color::Color, image::Image, rectangle::Rectangle, texture_filter::TextureFilter,
+  texture_wrap::TextureWrap, vector2::Vector2,
 };
 
 #[repr(C)]
@@ -47,6 +48,10 @@ impl Texture {
 
   pub fn set_filter(&self, filter: TextureFilter) {
     unsafe { crate::ffi::SetTextureFilter(self.clone(), filter) }
+  }
+
+  pub fn set_wrap(&self, wrap: TextureWrap) {
+    unsafe { crate::ffi::SetTextureWrap(self.clone(), wrap) }
   }
 
   pub fn is_valid(&self) -> bool {
