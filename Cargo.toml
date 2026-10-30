@@ -400,5 +400,9 @@ path = "examples/textures/blend_modes.rs"
 name = "textures_21_tiled_drawing"
 path = "examples/textures/tiled_drawing.rs"
 
+[[example]]
+name = "textures_23_fog_of_war"
+path = "examples/textures/fog_of_war.rs"
+
 [profile.release]
 strip = true
