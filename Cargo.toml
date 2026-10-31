@@ -404,5 +404,9 @@ path = "examples/textures/tiled_drawing.rs"
 name = "textures_23_fog_of_war"
 path = "examples/textures/fog_of_war.rs"
 
+[[example]]
+name = "textures_24_gif_player"
+path = "examples/textures/gif_player.rs"
+
 [profile.release]
 strip = true
