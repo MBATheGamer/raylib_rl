@@ -48,6 +48,15 @@ impl Image {
     unsafe { super::ffi::LoadImageFromTexture(texture) }
   }
 
+  pub fn load_anim(file_name: &str) -> (Image, i32) {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+    let mut frames = 0;
+
+    let image = unsafe { crate::ffi::LoadImageAnim(file_name.as_ptr(), &mut frames) };
+
+    return (image, frames);
+  }
+
   pub fn gen_color(width: i32, height: i32, color: Color) -> Image {
     unsafe { super::ffi::GenImageColor(width, height, color) }
   }

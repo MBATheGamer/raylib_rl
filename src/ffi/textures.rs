@@ -16,7 +16,7 @@ unsafe extern "C" {
     format: PixelFormat,
     header_size: i32,
   ) -> Image;
-  // pub fn LoadImageAnim(file_name: *const i8, frames: *mut i32) -> Image;
+  pub fn LoadImageAnim(file_name: *const i8, frames: *mut i32) -> Image;
   // pub fn LoadImageAnimFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, frames: *mut i32) -> Image;
   // pub fn LoadImageFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Image;
   pub fn LoadImageFromTexture(texture: Texture) -> Image;
