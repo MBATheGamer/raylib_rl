@@ -139,7 +139,7 @@ fn main() {
 
     fft.capture(&audio_samples, &window);
     fft.render(&mut fft_image);
-    fft_texture.update(fft_image.data());
+    fft_texture.update(fft_image.data(0));
 
     window.draw(|| {
       window.clear_background(RAYWHITE);

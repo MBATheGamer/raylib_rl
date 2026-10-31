@@ -124,8 +124,8 @@ impl Image {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
 
-  pub fn data(&self) -> *const c_void {
-    self.data
+  pub fn data(&self, count: usize) -> *const c_void {
+    return unsafe { self.data.add(count) };
   }
 
   pub fn width(&self) -> i32 {
