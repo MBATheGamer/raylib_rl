@@ -120,6 +120,10 @@ impl Image {
     unsafe { super::ffi::GenImageCellular(width, height, tile_size) }
   }
 
+  pub fn kernel_convolution(&mut self, kernel: &[f32]) {
+    unsafe { crate::ffi::ImageKernelConvolution(self, kernel.as_ptr(), kernel.len() as i32) }
+  }
+
   pub fn is_valid(&self) -> bool {
     unsafe { crate::ffi::IsImageValid(self.clone()) }
   }
