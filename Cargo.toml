@@ -408,5 +408,9 @@ path = "examples/textures/fog_of_war.rs"
 name = "textures_24_gif_player"
 path = "examples/textures/gif_player.rs"
 
+[[example]]
+name = "textures_25_image_kernel"
+path = "examples/textures/image_kernel.rs"
+
 [profile.release]
 strip = true
