@@ -57,6 +57,10 @@ impl Image {
     return (image, frames);
   }
 
+  pub fn from_channel(image: Image, selected_channel: i32) -> Image {
+    return unsafe { crate::ffi::ImageFromChannel(image, selected_channel) };
+  }
+
   pub fn gen_color(width: i32, height: i32, color: Color) -> Image {
     unsafe { super::ffi::GenImageColor(width, height, color) }
   }
