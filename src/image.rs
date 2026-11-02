@@ -124,6 +124,10 @@ impl Image {
     unsafe { super::ffi::GenImageCellular(width, height, tile_size) }
   }
 
+  pub fn alpha_mask(&mut self, alpha_mask: Image) {
+    unsafe { crate::ffi::ImageAlphaMask(self, alpha_mask.clone()) };
+  }
+
   pub fn kernel_convolution(&mut self, kernel: &[f32]) {
     unsafe { crate::ffi::ImageKernelConvolution(self, kernel.as_ptr(), kernel.len() as i32) }
   }

@@ -80,7 +80,7 @@ unsafe extern "C" {
   pub fn ImageCrop(image: *mut Image, crop: Rectangle);
   // pub fn ImageAlphaCrop(image: *mut Image, threshold: f32);
   // pub fn ImageAlphaClear(image: *mut Image, color: Color, threshold: f32);
-  // pub fn ImageAlphaMask(image: *mut Image, alphaMask: Image);
+  pub fn ImageAlphaMask(image: *mut Image, alpha_mask: Image);
   // pub fn ImageAlphaPremultiply(image: *mut Image);
   pub fn ImageBlurGaussian(image: *mut Image, blur_size: i32);
   pub fn ImageKernelConvolution(image: *mut Image, kernel: *const f32, kernelSize: i32);
