@@ -202,6 +202,10 @@ impl Image {
     unsafe { super::ffi::ImageFlipHorizontal(&mut self.raw) }
   }
 
+  pub fn rotate(&mut self, degrees: i32) {
+    unsafe { crate::ffi::ImageRotate(&mut self.raw, degrees) };
+  }
+
   pub fn color_tint(&mut self, color: Color) {
     unsafe { crate::ffi::ImageColorTint(&mut self.raw, color) }
   }
