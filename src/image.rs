@@ -46,12 +46,6 @@ impl Image {
     return Self { raw };
   }
 
-  pub fn load_from_texture(texture: Texture) -> Image {
-    let raw = unsafe { super::ffi::LoadImageFromTexture(texture) };
-
-    return Self { raw };
-  }
-
   pub fn load_anim(file_name: &str) -> (Image, i32) {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
     let mut frames = 0;

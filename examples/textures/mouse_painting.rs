@@ -122,7 +122,7 @@ fn main() {
 
     if (btn_save_mouse_hover && MouseButton::Left.is_released()) || KeyboardKey::S.is_pressed() {
       let texture = ManuallyDrop::into_inner(target.texture.clone());
-      let mut image = Image::load_from_texture(texture);
+      let mut image = texture.to_image();
 
       image.flip_vertical();
       image.export("my_amazing_texture_painting.png");

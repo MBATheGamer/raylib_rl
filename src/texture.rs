@@ -1,8 +1,8 @@
 use std::ffi::{c_void, CString};
 
 use crate::{
-  color::Color, rectangle::Rectangle, texture_filter::TextureFilter, texture_wrap::TextureWrap,
-  vector2::Vector2,
+  color::Color, image::Image, rectangle::Rectangle, texture_filter::TextureFilter,
+  texture_wrap::TextureWrap, vector2::Vector2,
 };
 
 #[repr(C)]
@@ -20,6 +20,12 @@ impl Texture {
     let file_name = CString::new(file_name).expect("[ERROR]: Expecting a valid path");
 
     unsafe { crate::ffi::LoadTexture(file_name.as_ptr()) }
+  }
+
+  pub fn to_image(&self) -> Image {
+    let raw = unsafe { super::ffi::LoadImageFromTexture(self.clone()) };
+
+    return Image { raw };
   }
 
   pub fn id(&self) -> u32 {

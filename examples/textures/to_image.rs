@@ -13,7 +13,7 @@ fn main() {
   let mut image = Image::load("resources/raylib_logo.png");
   let mut texture = image.to_texture();
 
-  image = Image::load_from_texture(texture);
+  image = texture.to_image();
 
   texture = image.to_texture();
 
