@@ -23,7 +23,7 @@ impl Texture {
   }
 
   pub fn load_from_image(image: Image) -> Texture {
-    unsafe { crate::ffi::LoadTextureFromImage(image) }
+    unsafe { crate::ffi::LoadTextureFromImage(image.raw) }
   }
 
   pub fn id(&self) -> u32 {

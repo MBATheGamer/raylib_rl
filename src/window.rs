@@ -34,7 +34,9 @@ impl Window {
   }
 
   pub fn get_clipboard(&self) -> Image {
-    unsafe { crate::ffi::GetClipboardImage() }
+    let raw = unsafe { crate::ffi::GetClipboardImage() };
+
+    return Image { raw };
   }
 
   pub fn get_frame_time(&self) -> f32 {

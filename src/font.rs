@@ -84,7 +84,7 @@ impl Font {
   }
 
   pub fn gen_image_atlas(&mut self, padding: i32, pack_method: i32) -> Image {
-    unsafe {
+    let raw = unsafe {
       crate::ffi::GenImageFontAtlas(
         self.glyphs,
         &mut self.recs,
@@ -93,7 +93,9 @@ impl Font {
         padding,
         pack_method,
       )
-    }
+    };
+
+    return Image { raw };
   }
 
   pub fn texture(&self) -> &Texture {

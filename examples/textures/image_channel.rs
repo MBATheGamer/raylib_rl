@@ -12,17 +12,17 @@ fn main() {
 
   let fudesumi_image = Image::load("resources/fudesumi.png");
 
-  let mut image_alpha = Image::from_channel(fudesumi_image.clone(), 3);
-  image_alpha.alpha_mask(image_alpha.copy());
+  let mut image_alpha = fudesumi_image.channel(3);
+  image_alpha.alpha_mask(&image_alpha.clone());
 
-  let mut image_red = Image::from_channel(fudesumi_image.clone(), 0);
-  image_red.alpha_mask(image_alpha.copy());
+  let mut image_red = fudesumi_image.channel(0);
+  image_red.alpha_mask(&image_alpha);
 
-  let mut image_green = Image::from_channel(fudesumi_image.clone(), 1);
-  image_green.alpha_mask(image_alpha.copy());
+  let mut image_green = fudesumi_image.channel(1);
+  image_green.alpha_mask(&image_alpha);
 
-  let mut image_blue = Image::from_channel(fudesumi_image.clone(), 2);
-  image_blue.alpha_mask(image_alpha.copy());
+  let mut image_blue = fudesumi_image.channel(2);
+  image_blue.alpha_mask(&image_alpha);
 
   let background_image = Image::gen_checked(
     SCREEN_WIDTH,

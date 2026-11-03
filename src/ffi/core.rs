@@ -11,7 +11,6 @@ use crate::{
   config_flags::ConfigFlags,
   file_path_list::FilePathList,
   gesture::Gesture,
-  image::Image,
   mouse_button::MouseButton,
   mouse_cursor::MouseCursor,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
@@ -74,7 +73,7 @@ unsafe extern "C" {
   pub fn GetMonitorName(monitor: i32) -> *const i8;
   // pub fn SetClipboardText(text: *const i8);
   // pub fn GetClipboardText() -> *const i8;
-  pub fn GetClipboardImage() -> Image;
+  pub fn GetClipboardImage() -> super::Image;
   // pub fn EnableEventWaiting();
   // pub fn DisableEventWaiting();
 
