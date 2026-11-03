@@ -24,15 +24,15 @@ fn main() {
 
   let mut textures = vec![Texture::default(); NUM_TEXTURES];
 
-  textures[0] = Texture::load_from_image(vertical_gradient);
-  textures[1] = Texture::load_from_image(horizontal_gradient);
-  textures[2] = Texture::load_from_image(diagonal_gradient);
-  textures[3] = Texture::load_from_image(radial_gradient);
-  textures[4] = Texture::load_from_image(square_gradient);
-  textures[5] = Texture::load_from_image(checked);
-  textures[6] = Texture::load_from_image(white_noise);
-  textures[7] = Texture::load_from_image(perlin_noise);
-  textures[8] = Texture::load_from_image(cellular);
+  textures[0] = vertical_gradient.to_texture();
+  textures[1] = horizontal_gradient.to_texture();
+  textures[2] = diagonal_gradient.to_texture();
+  textures[3] = radial_gradient.to_texture();
+  textures[4] = square_gradient.to_texture();
+  textures[5] = checked.to_texture();
+  textures[6] = white_noise.to_texture();
+  textures[7] = perlin_noise.to_texture();
+  textures[8] = cellular.to_texture();
 
   // UnloadImage(vertical_gradient);
   // UnloadImage(horizontal_gradient);

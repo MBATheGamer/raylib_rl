@@ -55,7 +55,7 @@ fn main() {
   );
 
   let mut fft_image = Image::gen_color(BUFFER_SIZE as i32, TEXTURE_HEIGHT, WHITE);
-  let fft_texture = Texture::load_from_image(fft_image.clone());
+  let fft_texture = fft_image.to_texture();
   let buffer_a = RenderTexture::load(SCREEN_WIDTH, SCREEN_HEIGHT);
   let i_resolution = Vector2::new(SCREEN_WIDTH as f32, SCREEN_HEIGHT as f32);
 

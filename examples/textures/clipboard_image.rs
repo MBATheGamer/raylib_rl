@@ -34,7 +34,7 @@ fn main() {
 
       if image.is_valid() {
         collection.push(TextureCollection {
-          texture: Texture::load_from_image(image),
+          texture: image.to_texture(),
           position: Mouse::get_position(),
         });
       } else {

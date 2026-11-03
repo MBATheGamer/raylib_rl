@@ -30,7 +30,7 @@ fn main() {
   font_default.set_glyphs(glyphs);
 
   let mut atlas = font_default.gen_image_atlas(4, 0);
-  font_default.set_texture(Texture::load_from_image(atlas));
+  font_default.set_texture(atlas.to_texture());
 
   let mut font_sdf = Font::new(16, 95);
   let glyphs = Font::load_data(
@@ -45,7 +45,7 @@ fn main() {
   font_sdf.set_glyphs(glyphs);
 
   atlas = font_sdf.gen_image_atlas(0, 1);
-  font_sdf.set_texture(Texture::load_from_image(atlas));
+  font_sdf.set_texture(atlas.to_texture());
 
   let shader = Shader::load(
     "",

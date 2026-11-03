@@ -17,7 +17,7 @@ fn main() {
     PixelFormat::UncompressedR8G8B8A8,
     0,
   );
-  let fudesumi = Texture::load_from_image(fudesumi_raw);
+  let fudesumi = fudesumi_raw.to_texture();
   // UnloadImage(fudesumiRaw);
 
   let im_width = 960;
@@ -44,7 +44,7 @@ fn main() {
     PixelFormat::UncompressedR8G8B8A8,
   );
 
-  let checked = Texture::load_from_image(checked_im);
+  let checked = checked_im.to_texture();
   // UnloadImage(checked_im);
 
   window.set_target_fps(60);

@@ -39,10 +39,10 @@ fn main() {
   cat_sobel.crop(Rectangle::new(0.0, 0.0, 200.0, 450.0));
   cat_sharpend.crop(Rectangle::new(0.0, 0.0, 200.0, 450.0));
 
-  let texture = Texture::load_from_image(image);
-  let cat_sharpend_texture = Texture::load_from_image(cat_sharpend);
-  let cat_sobel_texture = Texture::load_from_image(cat_sobel);
-  let cat_gaussian_texture = Texture::load_from_image(cat_gaussian);
+  let texture = image.to_texture();
+  let cat_sharpend_texture = cat_sharpend.to_texture();
+  let cat_sobel_texture = cat_sobel.to_texture();
+  let cat_gaussian_texture = cat_gaussian.to_texture();
 
   window.set_target_fps(60);
 

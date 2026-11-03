@@ -11,7 +11,7 @@ fn main() {
   );
 
   let image = Image::load("resources/raylib_logo.png");
-  let texture = Texture::load_from_image(image);
+  let texture = image.to_texture();
 
   window.set_target_fps(60);
 

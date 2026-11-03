@@ -73,7 +73,7 @@ fn main() {
 
   let mut im_origin = Image::load("resources/parrots.png");
   im_origin.format(PixelFormat::UncompressedR8G8B8A8);
-  let texture = Texture::load_from_image(im_origin.clone());
+  let texture = im_origin.to_texture();
 
   // let mut im_copy = im_origin.copy();
 

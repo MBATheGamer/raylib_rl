@@ -15,7 +15,7 @@ fn main() {
 
   let (im_scarfy_anim, anim_frames) = Image::load_anim("resources/scarfy_run.gif");
 
-  let tex_scarfy_anim = Texture::load_from_image(im_scarfy_anim.clone());
+  let tex_scarfy_anim = im_scarfy_anim.to_texture();
 
   let mut next_frame_data_offset = 0;
 

@@ -54,7 +54,7 @@ fn main() {
 
   // UnloadFont(font);
 
-  let texture = Texture::load_from_image(parrots);
+  let texture = parrots.to_texture();
   // UnloadImage(parrots);
 
   window.set_target_fps(60);

@@ -11,11 +11,11 @@ fn main() {
   );
 
   let mut image = Image::load("resources/raylib_logo.png");
-  let mut texture = Texture::load_from_image(image);
+  let mut texture = image.to_texture();
 
   image = Image::load_from_texture(texture);
 
-  texture = Texture::load_from_image(image);
+  texture = image.to_texture();
 
   window.set_target_fps(60);
 

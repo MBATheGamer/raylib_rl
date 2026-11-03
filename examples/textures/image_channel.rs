@@ -33,12 +33,12 @@ fn main() {
     YELLOW,
   );
 
-  let fudesumi_texture = Texture::load_from_image(fudesumi_image.clone());
-  let texture_alpha = Texture::load_from_image(image_alpha);
-  let texture_red = Texture::load_from_image(image_red);
-  let texture_green = Texture::load_from_image(image_green);
-  let texture_blue = Texture::load_from_image(image_blue);
-  let background_texture = Texture::load_from_image(background_image);
+  let fudesumi_texture = fudesumi_image.to_texture();
+  let texture_alpha = image_alpha.to_texture();
+  let texture_red = image_red.to_texture();
+  let texture_green = image_green.to_texture();
+  let texture_blue = image_blue.to_texture();
+  let background_texture = background_image.to_texture();
 
   // UnloadImage(fudesumiImage);
   // UnloadImage(imageAlpha);

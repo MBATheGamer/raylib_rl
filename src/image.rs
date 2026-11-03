@@ -62,6 +62,10 @@ impl Image {
     return (image, frames);
   }
 
+  pub fn to_texture(&self) -> Texture {
+    unsafe { crate::ffi::LoadTextureFromImage(self.raw) }
+  }
+
   pub fn channel(&self, selected_channel: i32) -> Image {
     let raw = unsafe { crate::ffi::ImageFromChannel(self.raw, selected_channel) };
 

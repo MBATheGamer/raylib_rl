@@ -11,10 +11,10 @@ fn main() {
   );
 
   let bg_image = Image::load("resources/cyberpunk_street_background.png");
-  let bg_texture = Texture::load_from_image(bg_image);
+  let bg_texture = bg_image.to_texture();
 
   let fg_image = Image::load("resources/cyberpunk_street_foreground.png");
-  let fg_texture = Texture::load_from_image(fg_image);
+  let fg_texture = fg_image.to_texture();
 
   let mut blend_mode = BlendMode::Alpha;
 

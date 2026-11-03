@@ -23,7 +23,7 @@ fn main() {
     RED,
   );
 
-  let texture = Texture::load_from_image(parrots);
+  let texture = parrots.to_texture();
   // UnloadImage(parrots);
 
   let position = Vector2::new(
