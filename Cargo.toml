@@ -416,5 +416,9 @@ path = "examples/textures/image_kernel.rs"
 name = "textures_26_image_channel"
 path = "examples/textures/image_channel.rs"
 
+[[example]]
+name = "textures_27_image_rotate"
+path = "examples/textures/image_rotate.rs"
+
 [profile.release]
 strip = true
