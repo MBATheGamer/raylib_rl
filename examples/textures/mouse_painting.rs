@@ -1,5 +1,3 @@
-use std::mem::ManuallyDrop;
-
 use raylib_rl::prelude::*;
 
 const MAX_COLORS_COUNT: usize = 23;
@@ -121,8 +119,7 @@ fn main() {
     let btn_save_mouse_hover = btn_save_rec.contains(mouse_pos);
 
     if (btn_save_mouse_hover && MouseButton::Left.is_released()) || KeyboardKey::S.is_pressed() {
-      let texture = ManuallyDrop::into_inner(target.texture.clone());
-      let mut image = texture.to_image();
+      let mut image = target.texture.to_image();
 
       image.flip_vertical();
       image.export("my_amazing_texture_painting.png");

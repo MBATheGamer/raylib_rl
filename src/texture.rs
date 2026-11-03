@@ -37,7 +37,7 @@ impl Texture {
   }
 
   pub fn height(&self) -> i32 {
-    return self.width;
+    return self.height;
   }
 
   pub fn update<T>(&self, data: *const T) {
