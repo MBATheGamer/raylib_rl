@@ -420,5 +420,9 @@ path = "examples/textures/image_channel.rs"
 name = "textures_27_image_rotate"
 path = "examples/textures/image_rotate.rs"
 
+[[example]]
+name = "textures_28_screen_buffer"
+path = "examples/textures/screen_buffer.rs"
+
 [profile.release]
 strip = true
