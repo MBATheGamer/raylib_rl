@@ -421,8 +421,8 @@ name = "textures_27_image_rotate"
 path = "examples/textures/image_rotate.rs"
 
 [[example]]
-name = "textures_28_screen_buffer"
-path = "examples/textures/screen_buffer.rs"
+name = "textures_30_sprite_stacking"
+path = "examples/textures/sprite_stacking.rs"
 
 [profile.release]
 strip = true
