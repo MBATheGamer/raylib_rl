@@ -424,5 +424,9 @@ path = "examples/textures/image_rotate.rs"
 name = "textures_30_sprite_stacking"
 path = "examples/textures/sprite_stacking.rs"
 
+[[example]]
+name = "textures_31_cellular_automata"
+path = "examples/textures/cellular_automata.rs"
+
 [profile.release]
 strip = true
