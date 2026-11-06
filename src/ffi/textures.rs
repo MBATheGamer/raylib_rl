@@ -105,7 +105,7 @@ unsafe extern "C" {
   // pub fn UnloadImageColors(colors: *mut Color);
   // pub fn UnloadImagePalette(colors: *mut Color);
   // pub fn GetImageAlphaBorder(image: Image, threshold: f32) -> Rectangle;
-  // pub fn GetImageColor(image: Image, x: i32, y: i32) -> Color;
+  pub fn GetImageColor(image: super::Image, x: i32, y: i32) -> Color;
 
   // Image drawing functions
   // pub fn ImageClearBackground(dst: *mut Image, color: Color);

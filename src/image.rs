@@ -238,6 +238,10 @@ impl Image {
     }
   }
 
+  pub fn get_color(&self, x: i32, y: i32) -> Color {
+    return unsafe { crate::ffi::GetImageColor(self.raw, x, y) };
+  }
+
   pub fn export(&self, file_name: &str) -> bool {
     let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
