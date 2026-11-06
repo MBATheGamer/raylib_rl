@@ -248,6 +248,10 @@ impl Image {
     unsafe { crate::ffi::ExportImage(self.raw, file_name.as_ptr()) }
   }
 
+  pub fn clear_background(&mut self, color: Color) {
+    unsafe { crate::ffi::ImageClearBackground(&mut self.raw, color) }
+  }
+
   pub fn draw(&mut self, src: Image, src_rec: Rectangle, dst_rec: Rectangle, tint: Color) {
     unsafe { super::ffi::ImageDraw(&mut self.raw, src.raw, src_rec, dst_rec, tint) }
   }
