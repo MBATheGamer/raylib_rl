@@ -11,6 +11,7 @@ use crate::{
   config_flags::ConfigFlags,
   file_path_list::FilePathList,
   gesture::Gesture,
+  matrix::Matrix,
   mouse_button::MouseButton,
   mouse_cursor::MouseCursor,
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
@@ -133,7 +134,7 @@ unsafe extern "C" {
   // pub fn GetWorldToScreenEx(position: Vector3, camera: Camera3D, width: i32, height: i32) -> Vector2;
   pub fn GetWorldToScreen2D(position: Vector2, camera: Camera2D) -> Vector2;
   pub fn GetScreenToWorld2D(position: Vector2, camera: Camera2D) -> Vector2;
-  // pub fn GetCameraMatrix(camera: Camera3D) -> Matrix;
+  pub fn GetCameraMatrix(camera: Camera3D) -> Matrix;
   // pub fn GetCameraMatrix2D(camera: Camera2D) -> Matrix;
 
   // Timing-related functions

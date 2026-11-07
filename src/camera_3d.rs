@@ -1,6 +1,6 @@
 use crate::{
-  camera_mode::CameraMode, camera_projection::CameraProjection, ray::Ray, vector2::Vector2,
-  vector3::Vector3,
+  camera_mode::CameraMode, camera_projection::CameraProjection, matrix::Matrix, ray::Ray,
+  vector2::Vector2, vector3::Vector3,
 };
 
 #[repr(C)]
@@ -46,6 +46,10 @@ impl Camera3D {
 
   pub fn get_world_to_screen(&self, position: Vector3) -> Vector2 {
     unsafe { crate::ffi::GetWorldToScreen(position, *self) }
+  }
+
+  pub fn get_matrix(&self) -> Matrix {
+    return unsafe { crate::ffi::GetCameraMatrix(*self) };
   }
 
   pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {
