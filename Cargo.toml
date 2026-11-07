@@ -428,5 +428,9 @@ path = "examples/textures/sprite_stacking.rs"
 name = "textures_31_cellular_automata"
 path = "examples/textures/cellular_automata.rs"
 
+[[example]]
+name = "textures_32_framebuffer_rendering"
+path = "examples/textures/framebuffer_rendering.rs"
+
 [profile.release]
 strip = true
