@@ -5,7 +5,7 @@ use crate::{
 
 unsafe extern "C" {
   // Basic geometric 3D shapes drawing functions
-  // pub fn DrawLine3D(start_pos: Vector3, end_pos: Vector3, color: Color);
+  pub fn DrawLine3D(start_pos: Vector3, end_pos: Vector3, color: Color);
   // pub fn DrawPoint3D(position: Vector3, color: Color);
   // pub fn DrawCircle3D(center: Vector3, radius: f32, rotation_axis: Vector3, rotation_angle: f32, color: Color);
   // pub fn DrawTriangle3D(v1: Vector3, v2: Vector3, v3: Vector3, color: Color);
