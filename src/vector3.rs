@@ -45,6 +45,14 @@ impl Vector3 {
     self.x * other.x + self.y * other.y + self.z * other.z
   }
 
+  pub fn distance(self, other: Vector3) -> f32 {
+    let dx = other.x - self.x;
+    let dy = other.y - self.y;
+    let dz = other.z - self.z;
+
+    return (dx * dx + dy * dy + dz * dz).sqrt();
+  }
+
   pub fn rotate_by_axis_angle(self, mut axis: Vector3, mut angle: f32) -> Vector3 {
     // Using Euler-Rodrigues Formula
     // Ref.: https://en.wikipedia.org/w/index.php?title=Euler%E2%80%93Rodrigues_formula
