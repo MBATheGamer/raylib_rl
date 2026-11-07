@@ -31,6 +31,7 @@ mod glyph_info;
 mod grid;
 mod image;
 mod line;
+mod line_3d;
 mod mouse;
 mod music;
 mod n_patch_info;
