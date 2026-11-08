@@ -28,4 +28,8 @@ impl ModelAnimation {
 
     return unsafe { Vec::from_raw_parts(ptr, anim_count as usize, anim_count as usize) };
   }
+
+  pub fn frame_count(&self) -> i32 {
+    return self.frame_count;
+  }
 }
