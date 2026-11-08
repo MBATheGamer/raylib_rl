@@ -89,7 +89,11 @@ unsafe extern "C" {
     file_name: *const i8,
     anim_count: *mut i32,
   ) -> *mut crate::model_animation::ModelAnimation;
-  // pub fn UpdateModelAnimation(model: Model, anim: ModelAnimation, frame: i32);
+  pub fn UpdateModelAnimation(
+    model: crate::model::Model,
+    anim: crate::model_animation::ModelAnimation,
+    frame: i32,
+  );
   // pub fn UpdateModelAnimationEx(model: Model, anim_a: ModelAnimation, frame_a: i32, anim_b: ModelAnimation, frame_b: i32, blend: f32);
   // pub fn UnloadModelAnimations(animations: *const ModelAnimation, anim_count: i32);
   // pub fn IsModelAnimationValid(model: Model, anim: ModelAnimation) -> bool;

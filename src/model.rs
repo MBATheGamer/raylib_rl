@@ -1,7 +1,10 @@
 use std::ffi::CString;
 
+use crate::model_animation::ModelAnimation;
+
 #[repr(C)]
 /// Model, meshes, materials and animation data
+#[derive(Clone)]
 pub struct Model {
   /// Local transform matrix
   transform: crate::matrix::Matrix,
@@ -46,5 +49,9 @@ impl Model {
 
   pub fn mut_material(&mut self, index: usize) -> &mut crate::material::Material {
     return unsafe { &mut *self.materials.add(index) };
+  }
+
+  pub fn update_animation(&self, anim: ModelAnimation, frame: i32) {
+    unsafe { crate::ffi::UpdateModelAnimation(self.clone(), anim, frame) };
   }
 }
