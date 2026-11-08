@@ -15,6 +15,7 @@ mod audio_device;
 mod audio_stream;
 mod automation_event;
 mod automation_event_list;
+mod bone_info;
 mod bounding_box;
 mod camera_2d;
 mod camera_3d;
