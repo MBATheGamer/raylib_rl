@@ -39,4 +39,8 @@ impl Model {
 
     return unsafe { crate::ffi::LoadModel(file_name.as_ptr()) };
   }
+
+  pub fn material(&self, index: usize) -> &crate::material::Material {
+    return unsafe { &*self.materials.add(index) };
+  }
 }
