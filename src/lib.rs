@@ -32,6 +32,7 @@ mod grid;
 mod image;
 mod line;
 mod line_3d;
+mod mesh;
 mod mouse;
 mod music;
 mod n_patch_info;
