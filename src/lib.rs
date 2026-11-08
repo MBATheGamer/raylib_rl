@@ -33,6 +33,7 @@ mod grid;
 mod image;
 mod line;
 mod line_3d;
+mod material_map;
 mod mesh;
 mod mouse;
 mod music;
