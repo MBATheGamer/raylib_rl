@@ -75,7 +75,11 @@ unsafe extern "C" {
   // pub fn LoadMaterialDefault() -> Material;
   // pub fn IsMaterialValid(material: Material) -> bool;
   // pub fn UnloadMaterial(material: Material);
-  // pub fn SetMaterialTexture(material: *mut Material, map_type: i32, texture: Texture);
+  pub fn SetMaterialTexture(
+    material: *mut crate::material::Material,
+    map_type: crate::material_map_index::MaterialMapIndex,
+    texture: crate::texture::Texture,
+  );
   // pub fn SetModelMeshMaterial(model: *mut Model, mesh_id: i32, material_id: i32);
 
   // Model animations loading/unloading functions
