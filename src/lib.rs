@@ -36,6 +36,7 @@ mod line_3d;
 mod material;
 mod material_map;
 mod mesh;
+mod model;
 mod mouse;
 mod music;
 mod n_patch_info;
