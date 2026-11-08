@@ -28,7 +28,7 @@ unsafe extern "C" {
   pub fn DrawGrid(slices: i32, spacing: f32);
 
   // Model management functions
-  // pub fn LoadModel(file_name: *const i8) -> Model;
+  pub fn LoadModel(file_name: *const i8) -> crate::model::Model;
   // pub fn LoadModelFromMesh(mesh: Mesh) -> Model;
   // pub fn IsModelValid(model: Model) -> bool;
   // pub fn UnloadModel(model: Model);

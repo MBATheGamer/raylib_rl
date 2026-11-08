@@ -1,3 +1,5 @@
+use std::ffi::CString;
+
 #[repr(C)]
 /// Model, meshes, materials and animation data
 pub struct Model {
@@ -29,4 +31,12 @@ pub struct Model {
 
   /// Bones base transformation (pose)
   bind_pose: *mut crate::transform::Transform,
+}
+
+impl Model {
+  pub fn load(file_name: &str) -> Model {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::LoadModel(file_name.as_ptr()) };
+  }
 }
