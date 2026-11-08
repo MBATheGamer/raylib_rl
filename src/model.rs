@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::model_animation::ModelAnimation;
+use crate::{color::Color, model_animation::ModelAnimation, vector3::Vector3};
 
 #[repr(C)]
 /// Model, meshes, materials and animation data
@@ -53,5 +53,25 @@ impl Model {
 
   pub fn update_animation(&self, anim: ModelAnimation, frame: i32) {
     unsafe { crate::ffi::UpdateModelAnimation(self.clone(), anim, frame) };
+  }
+
+  pub fn draw_ex(
+    &self,
+    position: Vector3,
+    rotation_axis: Vector3,
+    rotation_angle: f32,
+    scale: Vector3,
+    tint: Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawModelEx(
+        self.clone(),
+        position,
+        rotation_axis,
+        rotation_angle,
+        scale,
+        tint,
+      );
+    }
   }
 }

@@ -38,7 +38,14 @@ unsafe extern "C" {
   //// pub fn DrawModelPoints(model: Model, position: Vector3, scale: f32, tint: Color);
   //// pub fn DrawModelPointsEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
   // pub fn DrawModel(model: Model, position: Vector3, scale: f32, tint: Color);
-  // pub fn DrawModelEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
+  pub fn DrawModelEx(
+    model: crate::model::Model,
+    position: Vector3,
+    rotation_axis: Vector3,
+    rotation_angle: f32,
+    scale: Vector3,
+    tint: Color,
+  );
   // pub fn DrawModelWires(model: Model, position: Vector3, scale: f32, tint: Color);
   // pub fn DrawModelWiresEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
   // pub fn DrawBoundingBox(bounding_box: BoundingBox, color: Color);
