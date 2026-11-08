@@ -75,3 +75,9 @@ impl Model {
     }
   }
 }
+
+impl Drop for Model {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadModel(self.clone()) }
+  }
+}

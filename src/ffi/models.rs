@@ -31,7 +31,7 @@ unsafe extern "C" {
   pub fn LoadModel(file_name: *const i8) -> crate::model::Model;
   // pub fn LoadModelFromMesh(mesh: Mesh) -> Model;
   // pub fn IsModelValid(model: Model) -> bool;
-  // pub fn UnloadModel(model: Model);
+  pub fn UnloadModel(model: crate::model::Model);
   // pub fn GetModelBoundingBox(model: Model) -> BoundingBox;
 
   // Model drawing functions
