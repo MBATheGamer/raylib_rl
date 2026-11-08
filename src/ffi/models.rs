@@ -28,10 +28,10 @@ unsafe extern "C" {
   pub fn DrawGrid(slices: i32, spacing: f32);
 
   // Model management functions
-  pub fn LoadModel(file_name: *const i8) -> crate::model::Model;
+  pub fn LoadModel(file_name: *const i8) -> super::Model;
   // pub fn LoadModelFromMesh(mesh: Mesh) -> Model;
   // pub fn IsModelValid(model: Model) -> bool;
-  pub fn UnloadModel(model: crate::model::Model);
+  pub fn UnloadModel(model: super::Model);
   // pub fn GetModelBoundingBox(model: Model) -> BoundingBox;
 
   // Model drawing functions
@@ -39,7 +39,7 @@ unsafe extern "C" {
   //// pub fn DrawModelPointsEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
   // pub fn DrawModel(model: Model, position: Vector3, scale: f32, tint: Color);
   pub fn DrawModelEx(
-    model: crate::model::Model,
+    model: super::Model,
     position: Vector3,
     rotation_axis: Vector3,
     rotation_angle: f32,
@@ -83,7 +83,7 @@ unsafe extern "C" {
   // pub fn IsMaterialValid(material: Material) -> bool;
   // pub fn UnloadMaterial(material: Material);
   pub fn SetMaterialTexture(
-    material: *mut crate::material::Material,
+    material: *mut super::Material,
     map_type: crate::material_map_index::MaterialMapIndex,
     texture: crate::texture::Texture,
   );
@@ -91,13 +91,13 @@ unsafe extern "C" {
 
   // Model animations loading/unloading functions
   //// pub fn UpdateModelAnimationBones(model: Model, anim: ModelAnimation, frame: i32);
-  //// pub fn UnloadModelAnimation(anim: ModelAnimation);
+  // pub fn UnloadModelAnimation(anim: crate::model_animation::ModelAnimation);
   pub fn LoadModelAnimations(
     file_name: *const i8,
     anim_count: *mut i32,
   ) -> *mut crate::model_animation::ModelAnimation;
   pub fn UpdateModelAnimation(
-    model: crate::model::Model,
+    model: super::Model,
     anim: crate::model_animation::ModelAnimation,
     frame: i32,
   );
