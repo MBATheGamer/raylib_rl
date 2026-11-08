@@ -63,6 +63,7 @@ pub use crate::gamepad_axis::GamepadAxis;
 pub use crate::gamepad_button::GamepadButton;
 pub use crate::gesture::Gesture;
 pub use crate::keyboard_key::KeyboardKey;
+pub use crate::material_map_index::MaterialMapIndex;
 pub use crate::matrix_mode::MatrixMode;
 pub use crate::mouse_button::MouseButton;
 pub use crate::mouse_cursor::MouseCursor;
