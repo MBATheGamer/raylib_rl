@@ -1,6 +1,6 @@
 use std::ffi::CString;
 
-use crate::{color::Color, model_animation::ModelAnimation, vector3::Vector3};
+use crate::{color::Color, vector3::Vector3};
 
 pub struct Model {
   raw: crate::ffi::Model,
@@ -23,8 +23,8 @@ impl Model {
     return unsafe { &mut *self.raw.materials.add(index) };
   }
 
-  pub fn update_animation(&self, anim: ModelAnimation, frame: i32) {
-    unsafe { crate::ffi::UpdateModelAnimation(self.raw, anim, frame) };
+  pub fn update_animation(&self, anim: crate::model_animation::ModelAnimation, frame: i32) {
+    unsafe { crate::ffi::UpdateModelAnimation(self.raw, anim.raw, frame) };
   }
 
   pub fn draw_ex(
