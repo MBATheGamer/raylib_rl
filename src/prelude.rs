@@ -23,6 +23,7 @@ pub use crate::line::Line;
 pub use crate::line_3d::Line3D;
 pub use crate::model::Model;
 pub use crate::model_animation::ModelAnimation;
+pub use crate::model_animations::ModelAnimations;
 pub use crate::mouse::Mouse;
 pub use crate::music::Music;
 pub use crate::n_patch_info::NPatchInfo;
