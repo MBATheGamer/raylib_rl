@@ -43,4 +43,8 @@ impl Model {
   pub fn material(&self, index: usize) -> &crate::material::Material {
     return unsafe { &*self.materials.add(index) };
   }
+
+  pub fn mut_material(&mut self, index: usize) -> &mut crate::material::Material {
+    return unsafe { &mut *self.materials.add(index) };
+  }
 }
