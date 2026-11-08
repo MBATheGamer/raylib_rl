@@ -85,7 +85,10 @@ unsafe extern "C" {
   // Model animations loading/unloading functions
   //// pub fn UpdateModelAnimationBones(model: Model, anim: ModelAnimation, frame: i32);
   //// pub fn UnloadModelAnimation(anim: ModelAnimation);
-  // pub fn LoadModelAnimations(file_name: *const i8, anim_count: *mut i32) -> *mut ModelAnimation;
+  pub fn LoadModelAnimations(
+    file_name: *const i8,
+    anim_count: *mut i32,
+  ) -> *mut crate::model_animation::ModelAnimation;
   // pub fn UpdateModelAnimation(model: Model, anim: ModelAnimation, frame: i32);
   // pub fn UpdateModelAnimationEx(model: Model, anim_a: ModelAnimation, frame_a: i32, anim_b: ModelAnimation, frame_b: i32, blend: f32);
   // pub fn UnloadModelAnimations(animations: *const ModelAnimation, anim_count: i32);
