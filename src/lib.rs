@@ -64,6 +64,7 @@ mod wave;
 mod window;
 
 mod matrix;
+mod quaternion;
 mod vector2;
 mod vector3;
 mod vector4;
