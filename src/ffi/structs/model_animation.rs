@@ -1,5 +1,6 @@
 #[repr(C)]
 /// ModelAnimation
+#[derive(Clone, Copy)]
 pub struct ModelAnimation {
   /// Number of bones
   pub(crate) bone_count: i32,

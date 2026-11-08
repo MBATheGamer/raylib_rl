@@ -1,8 +1,12 @@
+// TODO: Need a re-check
+
 use std::ffi::CString;
+
+use crate::model_animation::ModelAnimation;
 
 pub struct ModelAnimations {
   ptr: *mut crate::ffi::ModelAnimation,
-  len: usize,
+  _len: usize,
 }
 
 impl ModelAnimations {
@@ -14,7 +18,14 @@ impl ModelAnimations {
 
     ModelAnimations {
       ptr,
-      len: anim_count as usize,
+      _len: anim_count as usize,
     }
+  }
+
+  pub fn get(&self, index: usize) -> ModelAnimation {
+    println!("{}", self.ptr.is_null());
+    let raw = unsafe { *self.ptr.add(index) };
+
+    return ModelAnimation { raw };
   }
 }
