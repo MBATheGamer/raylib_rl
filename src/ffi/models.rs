@@ -1,20 +1,31 @@
-use crate::{
-  bounding_box::BoundingBox, color::Color, ray::Ray, ray_collision::RayCollision, vector2::Vector2,
-  vector3::Vector3,
-};
-
 unsafe extern "C" {
   // Basic geometric 3D shapes drawing functions
-  pub fn DrawLine3D(start_pos: Vector3, end_pos: Vector3, color: Color);
+  pub fn DrawLine3D(
+    start_pos: crate::vector3::Vector3,
+    end_pos: crate::vector3::Vector3,
+    color: crate::color::Color,
+  );
   // pub fn DrawPoint3D(position: Vector3, color: Color);
   // pub fn DrawCircle3D(center: Vector3, radius: f32, rotation_axis: Vector3, rotation_angle: f32, color: Color);
   // pub fn DrawTriangle3D(v1: Vector3, v2: Vector3, v3: Vector3, color: Color);
   // pub fn DrawTriangleStrip3D(points: *const Vector3, point_count: i32, color: Color);
-  pub fn DrawCube(position: Vector3, width: f32, height: f32, length: f32, color: Color);
+  pub fn DrawCube(
+    position: crate::vector3::Vector3,
+    width: f32,
+    height: f32,
+    length: f32,
+    color: crate::color::Color,
+  );
   // pub fn DrawCubeV(position: Vector3, size: Vector3, color: Color);
-  pub fn DrawCubeWires(position: Vector3, width: f32, height: f32, length: f32, color: Color);
+  pub fn DrawCubeWires(
+    position: crate::vector3::Vector3,
+    width: f32,
+    height: f32,
+    length: f32,
+    color: crate::color::Color,
+  );
   // pub fn DrawCubeWiresV(position: Vector3, size: Vector3, color: Color);
-  pub fn DrawSphere(center_pos: Vector3, radius: f32, color: Color);
+  pub fn DrawSphere(center_pos: crate::vector3::Vector3, radius: f32, color: crate::color::Color);
   // pub fn DrawSphereEx(center_pos: Vector3, radius: f32, rings: i32, slices: i32, color: Color);
   // pub fn DrawSphereWires(center_pos: Vector3, radius: f32, rings: i32, slices: i32, color: Color);
   // pub fn DrawCylinder(position: Vector3, radius_top: f32, radius_bottom: f32, height: f32, slices: i32, color: Color);
@@ -23,8 +34,12 @@ unsafe extern "C" {
   // pub fn DrawCylinderWiresEx(start_pos: Vector3, end_pos: Vector3, start_radius: f32, end_radius: f32, sides: i32, color: Color);
   // pub fn DrawCapsule(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
   // pub fn DrawCapsuleWires(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
-  pub fn DrawPlane(center_pos: Vector3, size: Vector2, color: Color);
-  pub fn DrawRay(ray: Ray, color: Color);
+  pub fn DrawPlane(
+    center_pos: crate::vector3::Vector3,
+    size: crate::vector2::Vector2,
+    color: crate::color::Color,
+  );
+  pub fn DrawRay(ray: crate::ray::Ray, color: crate::color::Color);
   pub fn DrawGrid(slices: i32, spacing: f32);
 
   // Model management functions
@@ -40,11 +55,11 @@ unsafe extern "C" {
   // pub fn DrawModel(model: Model, position: Vector3, scale: f32, tint: Color);
   pub fn DrawModelEx(
     model: super::Model,
-    position: Vector3,
-    rotation_axis: Vector3,
+    position: crate::vector3::Vector3,
+    rotation_axis: crate::vector3::Vector3,
     rotation_angle: f32,
-    scale: Vector3,
-    tint: Color,
+    scale: crate::vector3::Vector3,
+    tint: crate::color::Color,
   );
   // pub fn DrawModelWires(model: Model, position: Vector3, scale: f32, tint: Color);
   // pub fn DrawModelWiresEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
@@ -52,12 +67,22 @@ unsafe extern "C" {
   pub fn DrawBillboard(
     camera: crate::camera_3d::Camera3D,
     texture: crate::texture::Texture,
-    position: Vector3,
+    position: crate::vector3::Vector3,
     scale: f32,
-    tint: Color,
+    tint: crate::color::Color,
   );
   // pub fn DrawBillboardRec(camera: Camera3D, texture: Texture, source: Rectangle, position: Vector3, size: Vector2, tint: Color);
-  // pub fn DrawBillboardPro(camera: Camera3D, texture: Texture, source: Rectangle, position: Vector3, up: Vector3, size: Vector2, origin: Vector2, rotation: f32, tint: Color);
+  pub fn DrawBillboardPro(
+    camera: crate::camera_3d::Camera3D,
+    texture: crate::texture::Texture,
+    source: crate::rectangle::Rectangle,
+    position: crate::vector3::Vector3,
+    up: crate::vector3::Vector3,
+    size: crate::vector2::Vector2,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    tint: crate::color::Color,
+  );
 
   // Mesh management functions
   // pub fn UploadMesh(mesh: *mut Mesh, dynamic: bool);
@@ -112,7 +137,10 @@ unsafe extern "C" {
   // pub fn CheckCollisionBoxes(box1: BoundingBox, box2: BoundingBox) -> bool;
   // pub fn CheckCollisionBoxSphere(bounding_box: BoundingBox, center: Vector3, radius: f32) -> bool;
   // pub fn GetRayCollisionSphere(ray: Ray, center: Vector3, radius: f32) -> RayCollision;
-  pub fn GetRayCollisionBox(ray: Ray, bounding_box: BoundingBox) -> RayCollision;
+  pub fn GetRayCollisionBox(
+    ray: crate::ray::Ray,
+    bounding_box: crate::bounding_box::BoundingBox,
+  ) -> crate::ray_collision::RayCollision;
   // pub fn GetRayCollisionMesh(ray: Ray, mesh: Mesh, transform: Matrix) -> RayCollision;
   // pub fn GetRayCollisionTriangle(ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3) -> RayCollision;
   // pub fn GetRayCollisionQuad(ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3, p4: Vector3) -> RayCollision;
