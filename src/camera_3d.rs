@@ -1,6 +1,6 @@
 use crate::{
-  camera_mode::CameraMode, camera_projection::CameraProjection, matrix::Matrix, ray::Ray,
-  vector2::Vector2, vector3::Vector3,
+  camera_mode::CameraMode, camera_projection::CameraProjection, color::Color, matrix::Matrix,
+  ray::Ray, texture::Texture, vector2::Vector2, vector3::Vector3,
 };
 
 #[repr(C)]
@@ -64,5 +64,9 @@ impl Camera3D {
     rotate_up: bool,
   ) {
     unsafe { crate::ffi::CameraPitch(self, angle, lock_view, rotate_around_target, rotate_up) };
+  }
+
+  pub fn draw_billboard(&self, texture: Texture, position: Vector3, scale: f32, tint: Color) {
+    unsafe { crate::ffi::DrawBillboard(*self, texture, position, scale, tint) }
   }
 }
