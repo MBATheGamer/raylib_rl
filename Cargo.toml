@@ -432,5 +432,9 @@ path = "examples/textures/cellular_automata.rs"
 name = "textures_32_framebuffer_rendering"
 path = "examples/textures/framebuffer_rendering.rs"
 
+[[example]]
+name = "models_02_billboard_rendering"
+path = "examples/models/billboard_rendering.rs"
+
 [profile.release]
 strip = true

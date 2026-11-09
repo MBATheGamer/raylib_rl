@@ -64,14 +64,6 @@ unsafe extern "C" {
   // pub fn DrawModelWires(model: Model, position: Vector3, scale: f32, tint: Color);
   // pub fn DrawModelWiresEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
   // pub fn DrawBoundingBox(bounding_box: BoundingBox, color: Color);
-  pub fn DrawBillboard(
-    camera: crate::camera_3d::Camera3D,
-    texture: crate::texture::Texture,
-    position: crate::vector3::Vector3,
-    scale: f32,
-    tint: crate::color::Color,
-  );
-  // pub fn DrawBillboardRec(camera: Camera3D, texture: Texture, source: Rectangle, position: Vector3, size: Vector2, tint: Color);
   pub fn DrawBillboardPro(
     camera: crate::camera_3d::Camera3D,
     texture: crate::texture::Texture,

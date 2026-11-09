@@ -67,7 +67,23 @@ impl Camera3D {
   }
 
   pub fn draw_billboard(&self, texture: Texture, position: Vector3, scale: f32, tint: Color) {
-    unsafe { crate::ffi::DrawBillboard(*self, texture, position, scale, tint) }
+    let rec = Rectangle::new(0.0, 0.0, texture.width() as f32, texture.height() as f32);
+    let size = Vector2::new(scale * (rec.width / rec.height).abs(), scale);
+    let up = Vector3::new(0.0, 1.0, 0.0);
+
+    unsafe {
+      crate::ffi::DrawBillboardPro(
+        *self,
+        texture,
+        rec,
+        position,
+        up,
+        size,
+        size * 0.5,
+        0.0,
+        tint,
+      )
+    };
   }
 
   pub fn draw_billboard_pro(
