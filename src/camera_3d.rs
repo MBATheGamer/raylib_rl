@@ -74,7 +74,7 @@ impl Camera3D {
     unsafe {
       crate::ffi::DrawBillboardPro(
         *self,
-        texture,
+        texture.raw,
         rec,
         position,
         up,
@@ -99,7 +99,15 @@ impl Camera3D {
   ) {
     unsafe {
       crate::ffi::DrawBillboardPro(
-        *self, texture, source, position, up, size, origin, rotation, tint,
+        *self,
+        texture.raw,
+        source,
+        position,
+        up,
+        size,
+        origin,
+        rotation,
+        tint,
       )
     };
   }

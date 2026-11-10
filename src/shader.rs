@@ -47,9 +47,7 @@ impl Shader {
   }
 
   pub fn set_value_texture(&self, loc_index: i32, texture: Texture) {
-    unsafe {
-      crate::ffi::SetShaderValueTexture(self.clone(), loc_index, texture);
-    }
+    unsafe { crate::ffi::SetShaderValueTexture(self.clone(), loc_index, texture.raw) }
   }
 
   pub fn shader_mode<Fn: FnOnce()>(&self, fun: Fn) {

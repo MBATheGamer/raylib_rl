@@ -57,7 +57,9 @@ impl Image {
   }
 
   pub fn to_texture(&self) -> Texture {
-    unsafe { crate::ffi::LoadTextureFromImage(self.raw) }
+    let raw = unsafe { crate::ffi::LoadTextureFromImage(self.raw) };
+
+    return Texture { raw };
   }
 
   pub fn channel(&self, selected_channel: i32) -> Image {

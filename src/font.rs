@@ -7,12 +7,12 @@ use crate::{
 #[repr(C)]
 #[derive(Clone)]
 pub struct Font {
-  pub base_size: i32,     // Base size (default chars height)
-  pub glyph_count: i32,   // Number of glyph characters
-  glyph_padding: i32,     // Padding around the glyph characters
-  texture: Texture,       // Texture atlas containing the glyphs
-  recs: *mut Rectangle,   // Rectangles in texture for the glyphs
-  glyphs: *mut GlyphInfo, // Glyphs info data
+  pub base_size: i32,           // Base size (default chars height)
+  pub glyph_count: i32,         // Number of glyph characters
+  glyph_padding: i32,           // Padding around the glyph characters
+  texture: crate::ffi::Texture, // Texture atlas containing the glyphs
+  recs: *mut Rectangle,         // Rectangles in texture for the glyphs
+  glyphs: *mut GlyphInfo,       // Glyphs info data
 }
 
 impl Default for Font {
@@ -27,7 +27,7 @@ impl Font {
       base_size,
       glyph_count,
       glyph_padding: 0,
-      texture: Texture::default(),
+      texture: crate::ffi::Texture::default(),
       recs: std::ptr::null_mut(),
       glyphs: std::ptr::null_mut(),
     }
@@ -98,16 +98,16 @@ impl Font {
     return Image { raw };
   }
 
-  pub fn texture(&self) -> &Texture {
-    &self.texture
+  pub fn texture(&self) -> &crate::ffi::Texture {
+    return &self.texture;
   }
 
-  pub fn mut_texture(&mut self) -> &mut Texture {
-    &mut self.texture
+  pub fn mut_texture(&mut self) -> &mut crate::ffi::Texture {
+    return &mut self.texture;
   }
 
   pub fn set_texture(&mut self, texture: Texture) {
-    self.texture = texture;
+    self.texture = texture.raw;
   }
 
   pub fn set_glyphs(&mut self, glyphs: *mut GlyphInfo) {

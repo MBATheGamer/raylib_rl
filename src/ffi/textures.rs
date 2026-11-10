@@ -2,8 +2,8 @@ use std::ffi::c_void;
 
 use crate::{
   color::Color, font::Font, pixel_format::PixelFormat, rectangle::Rectangle,
-  render_texture::RenderTexture, texture::Texture, texture_filter::TextureFilter,
-  texture_wrap::TextureWrap, vector2::Vector2,
+  render_texture::RenderTexture, texture_filter::TextureFilter, texture_wrap::TextureWrap,
+  vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -19,7 +19,7 @@ unsafe extern "C" {
   pub fn LoadImageAnim(file_name: *const i8, frames: *mut i32) -> super::Image;
   // pub fn LoadImageAnimFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, frames: *mut i32) -> Image;
   // pub fn LoadImageFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Image;
-  pub fn LoadImageFromTexture(texture: Texture) -> super::Image;
+  pub fn LoadImageFromTexture(texture: super::Texture) -> super::Image;
   // pub fn LoadImageFromScreen() -> Image;
   pub fn IsImageValid(image: super::Image) -> bool;
   pub fn UnloadImage(image: super::Image);
@@ -143,29 +143,35 @@ unsafe extern "C" {
   );
 
   // Texture loading functions
-  pub fn LoadTexture(file_name: *const i8) -> Texture;
-  pub fn LoadTextureFromImage(image: super::Image) -> Texture;
+  pub fn LoadTexture(file_name: *const i8) -> super::Texture;
+  pub fn LoadTextureFromImage(image: super::Image) -> super::Texture;
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
   pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
-  pub fn IsTextureValid(texture: Texture) -> bool;
-  pub fn UnloadTexture(texture: Texture);
+  pub fn IsTextureValid(texture: super::Texture) -> bool;
+  pub fn UnloadTexture(texture: super::Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
   pub fn UnloadRenderTexture(target: RenderTexture);
-  pub fn UpdateTexture(texture: Texture, pixels: *const c_void);
+  pub fn UpdateTexture(texture: super::Texture, pixels: *const c_void);
   // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 
   // Texture configuration functions
-  pub fn GenTextureMipmaps(texture: *mut Texture);
-  pub fn SetTextureFilter(texture: Texture, filter: TextureFilter);
-  pub fn SetTextureWrap(texture: Texture, wrap: TextureWrap);
+  pub fn GenTextureMipmaps(texture: *mut super::Texture);
+  pub fn SetTextureFilter(texture: super::Texture, filter: TextureFilter);
+  pub fn SetTextureWrap(texture: super::Texture, wrap: TextureWrap);
 
   // Texture drawing functions
-  pub fn DrawTexture(texture: Texture, pos_x: i32, pos_y: i32, tint: Color);
+  pub fn DrawTexture(texture: super::Texture, pos_x: i32, pos_y: i32, tint: Color);
   // pub fn DrawTextureV(texture: Texture, position: Vector2, tint: Color);
-  pub fn DrawTextureEx(texture: Texture, position: Vector2, rotation: f32, scale: f32, tint: Color);
-  pub fn DrawTextureRec(texture: Texture, source: Rectangle, position: Vector2, tint: Color);
+  pub fn DrawTextureEx(
+    texture: super::Texture,
+    position: Vector2,
+    rotation: f32,
+    scale: f32,
+    tint: Color,
+  );
+  pub fn DrawTextureRec(texture: super::Texture, source: Rectangle, position: Vector2, tint: Color);
   pub fn DrawTexturePro(
-    texture: Texture,
+    texture: super::Texture,
     source: Rectangle,
     dest: Rectangle,
     origin: Vector2,
@@ -173,7 +179,7 @@ unsafe extern "C" {
     tint: Color,
   );
   pub fn DrawTextureNPatch(
-    texture: Texture,
+    texture: super::Texture,
     n_patch_info: crate::n_patch_info::NPatchInfo,
     dest: Rectangle,
     origin: Vector2,

@@ -66,7 +66,7 @@ unsafe extern "C" {
   // pub fn DrawBoundingBox(bounding_box: BoundingBox, color: Color);
   pub fn DrawBillboardPro(
     camera: crate::camera_3d::Camera3D,
-    texture: crate::texture::Texture,
+    texture: super::Texture,
     source: crate::rectangle::Rectangle,
     position: crate::vector3::Vector3,
     up: crate::vector3::Vector3,
@@ -108,7 +108,7 @@ unsafe extern "C" {
   pub fn SetMaterialTexture(
     material: *mut super::Material,
     map_type: crate::material_map_index::MaterialMapIndex,
-    texture: crate::texture::Texture,
+    texture: super::Texture,
   );
   // pub fn SetModelMeshMaterial(model: *mut Model, mesh_id: i32, material_id: i32);
 

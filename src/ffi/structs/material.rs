@@ -17,6 +17,6 @@ impl Material {
     map_type: crate::prelude::MaterialMapIndex,
     texture: crate::prelude::Texture,
   ) {
-    unsafe { crate::ffi::SetMaterialTexture(self, map_type, texture) }
+    unsafe { crate::ffi::SetMaterialTexture(self, map_type, texture.raw) }
   }
 }
