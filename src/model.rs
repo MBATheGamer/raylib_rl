@@ -25,8 +25,8 @@ impl Model {
     return unsafe { &mut *self.raw.materials.add(index) };
   }
 
-  pub fn update_animation(&self, anim: crate::model_animation::ModelAnimation, frame: i32) {
-    unsafe { crate::ffi::UpdateModelAnimation(self.raw, anim.raw, frame) };
+  pub fn update_animation(&self, anim: crate::ffi::ModelAnimation, frame: i32) {
+    unsafe { crate::ffi::UpdateModelAnimation(self.raw, anim, frame) };
   }
 
   pub fn draw_ex(

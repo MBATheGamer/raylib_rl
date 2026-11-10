@@ -36,7 +36,6 @@ mod material;
 mod material_map;
 mod mesh;
 mod model;
-mod model_animation;
 mod model_animations;
 mod mouse;
 mod music;
