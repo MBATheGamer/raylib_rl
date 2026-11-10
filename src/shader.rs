@@ -1,12 +1,10 @@
-use std::{ffi::CString, os::raw::c_void};
+use std::{
+  ffi::CString,
+  ops::{Deref, DerefMut},
+};
 
-use crate::{shader_uniform_data_type::ShaderUniformDataType, texture::Texture};
-
-#[repr(C)]
-#[derive(Clone)]
 pub struct Shader {
-  pub id: u32,
-  pub locs: *mut i32,
+  pub(crate) raw: crate::ffi::Shader,
 }
 
 impl Shader {
@@ -26,39 +24,28 @@ impl Shader {
       fs_file_name.as_ptr()
     };
 
-    unsafe { crate::ffi::LoadShader(vs_file_name, fs_file_name) }
-  }
+    let raw = unsafe { crate::ffi::LoadShader(vs_file_name, fs_file_name) };
 
-  pub fn get_location(&self, uniform_name: &str) -> i32 {
-    let uniform_name = CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
-
-    unsafe { crate::ffi::GetShaderLocation(self.clone(), uniform_name.as_ptr()) }
-  }
-
-  pub fn set_value(&self, loc_index: i32, value: &[f32], uniform_type: ShaderUniformDataType) {
-    unsafe {
-      crate::ffi::SetShaderValue(
-        self.clone(),
-        loc_index,
-        value.as_ptr() as *const c_void,
-        uniform_type,
-      )
-    };
-  }
-
-  pub fn set_value_texture(&self, loc_index: i32, texture: Texture) {
-    unsafe { crate::ffi::SetShaderValueTexture(self.clone(), loc_index, texture.raw) }
-  }
-
-  pub fn shader_mode<Fn: FnOnce()>(&self, fun: Fn) {
-    unsafe { crate::ffi::BeginShaderMode(self.clone()) };
-    fun();
-    unsafe { crate::ffi::EndShaderMode() };
+    return Shader { raw };
   }
 }
 
 impl Drop for Shader {
   fn drop(&mut self) {
-    unsafe { crate::ffi::UnloadShader(self.clone()) };
+    unsafe { crate::ffi::UnloadShader(self.raw) };
+  }
+}
+
+impl Deref for Shader {
+  type Target = crate::ffi::Shader;
+
+  fn deref(&self) -> &crate::ffi::Shader {
+    return &self.raw;
+  }
+}
+
+impl DerefMut for Shader {
+  fn deref_mut(&mut self) -> &mut crate::ffi::Shader {
+    return &mut self.raw;
   }
 }

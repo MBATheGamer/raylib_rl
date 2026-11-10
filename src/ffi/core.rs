@@ -17,7 +17,6 @@ use crate::{
   prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
   ray::Ray,
   render_texture::RenderTexture,
-  shader::Shader,
   shader_uniform_data_type::ShaderUniformDataType,
   trace_log_level::TraceLogLevel,
   vector3::Vector3,
@@ -95,7 +94,7 @@ unsafe extern "C" {
   pub fn EndMode3D();
   pub fn BeginTextureMode(target: RenderTexture);
   pub fn EndTextureMode();
-  pub fn BeginShaderMode(shader: Shader);
+  pub fn BeginShaderMode(shader: super::Shader);
   pub fn EndShaderMode();
   pub fn BeginBlendMode(mode: BlendMode);
   pub fn EndBlendMode();
@@ -110,21 +109,21 @@ unsafe extern "C" {
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1
-  pub fn LoadShader(vs_file_name: *const i8, fs_file_name: *const i8) -> Shader;
+  pub fn LoadShader(vs_file_name: *const i8, fs_file_name: *const i8) -> super::Shader;
   // pub fn LoadShaderFromMemory(vs_code: *const i8, fs_code: *const i8) -> Shader;
   // pub fn IsShaderValid(shader: Shader) -> bool;
-  pub fn GetShaderLocation(shader: Shader, uniform_name: *const i8) -> i32;
+  pub fn GetShaderLocation(shader: super::Shader, uniform_name: *const i8) -> i32;
   // pub fn GetShaderLocationAttrib(shader: Shader, attrib_name: *const i8) -> i32;
   pub fn SetShaderValue(
-    shader: Shader,
+    shader: super::Shader,
     loc_index: i32,
     value: *const c_void,
     uniform_type: ShaderUniformDataType,
   );
   // pub fn SetShaderValueV(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32, count: i32);
   // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
-  pub fn SetShaderValueTexture(shader: Shader, loc_index: i32, texture: super::Texture);
-  pub fn UnloadShader(shader: Shader);
+  pub fn SetShaderValueTexture(shader: super::Shader, loc_index: i32, texture: super::Texture);
+  pub fn UnloadShader(shader: super::Shader);
 
   // Screen-space-related functions
   pub fn GetScreenToWorldRay(position: Vector2, camera: Camera3D) -> Ray;

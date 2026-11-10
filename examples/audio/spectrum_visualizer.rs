@@ -71,7 +71,7 @@ fn main() {
     &[i_resolution.x, i_resolution.y],
     ShaderUniformDataType::Vec2,
   );
-  shader.set_value_texture(i_channel0_location, fft_texture.clone());
+  shader.set_value_texture(i_channel0_location, &fft_texture);
 
   let _audio_device = AudioDevice::new();
   AudioStream::set_buffer_default_size(AUDIO_STREAM_RING_BUFFER_SIZE as i32);
@@ -145,7 +145,7 @@ fn main() {
       window.clear_background(RAYWHITE);
 
       shader.shader_mode(|| {
-        shader.set_value_texture(i_channel0_location, fft_texture.clone());
+        shader.set_value_texture(i_channel0_location, &fft_texture);
         buffer_a.texture.draw_rec(
           Rectangle::new(0.0, 0.0, SCREEN_WIDTH as f32, -SCREEN_HEIGHT as f32),
           Vector2::new(0.0, 0.0),
