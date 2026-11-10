@@ -1,36 +1,38 @@
-use std::ffi::{c_void, CString};
+use std::{
+  ffi::CString,
+  ops::{Deref, DerefMut},
+};
 
-#[repr(C)]
 pub struct Wave {
-  pub frame_count: u32,
-
-  pub sample_rate: u32,
-
-  pub sample_size: u32,
-
-  pub channels: u32,
-
-  data: *mut c_void,
+  pub(crate) raw: crate::ffi::Wave,
 }
 
 impl Wave {
   pub fn load(file_name: &str) -> Wave {
     let file_name = CString::new(file_name).expect("[ERROR] `Wave::load`: Expecting a valid path");
 
-    unsafe { crate::ffi::LoadWave(file_name.as_ptr()) }
-  }
+    let raw = unsafe { crate::ffi::LoadWave(file_name.as_ptr()) };
 
-  pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
-    unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
+    return Wave { raw };
   }
+}
 
-  pub fn data<T>(&self) -> Vec<T> {
-    unsafe {
-      Vec::from_raw_parts(
-        self.data as *mut T,
-        self.frame_count as usize,
-        self.frame_count as usize,
-      )
-    }
+impl Drop for Wave {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadWave(self.raw) };
+  }
+}
+
+impl Deref for Wave {
+  type Target = crate::ffi::Wave;
+
+  fn deref(&self) -> &crate::ffi::Wave {
+    return &self.raw;
+  }
+}
+
+impl DerefMut for Wave {
+  fn deref_mut(&mut self) -> &mut crate::ffi::Wave {
+    return &mut self.raw;
   }
 }

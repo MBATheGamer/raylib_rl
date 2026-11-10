@@ -11,6 +11,7 @@ mod shader;
 mod sound;
 mod texture;
 mod transform;
+mod wave;
 
 pub use audio_stream::AudioStream;
 pub use bone_info::BoneInfo;
@@ -25,3 +26,4 @@ pub use shader::Shader;
 pub use sound::Sound;
 pub use texture::Texture;
 pub use transform::Transform;
+pub use wave::Wave;

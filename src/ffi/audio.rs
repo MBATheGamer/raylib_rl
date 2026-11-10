@@ -1,7 +1,5 @@
 use std::ffi::c_void;
 
-use crate::wave::Wave;
-
 unsafe extern "C" {
   // Audio device management functions
   pub fn InitAudioDevice();
@@ -11,7 +9,7 @@ unsafe extern "C" {
   // pub fn GetMasterVolume() -> f32;
 
   // Wave/Sound loading/unloading functions
-  pub fn LoadWave(file_name: *const i8) -> Wave;
+  pub fn LoadWave(file_name: *const i8) -> super::Wave;
   // pub fn LoadWaveFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Wave;
   // pub fn IsWaveValid(wave: Wave) -> bool;
   pub fn LoadSound(file_name: *const i8) -> super::Sound;
@@ -19,7 +17,7 @@ unsafe extern "C" {
   pub fn LoadSoundAlias(source: super::Sound) -> super::Sound;
   // pub fn IsSoundValid(sound: Sound) -> bool;
   // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);
-  // pub fn UnloadWave(wave: Wave);
+  pub fn UnloadWave(wave: super::Wave);
   pub fn UnloadSound(sound: super::Sound);
   pub fn UnloadSoundAlias(alias: super::Sound);
   // pub fn ExportWave(wave: Wave, file_name: *const i8) -> bool;
@@ -36,7 +34,7 @@ unsafe extern "C" {
   pub fn SetSoundPan(sound: super::Sound, pan: f32);
   // pub fn WaveCopy(wave: Wave) -> Wave;
   // pub fn WaveCrop(wave: *mut Wave, init_frame: i32, final_frame: i32);
-  pub fn WaveFormat(wave: *mut Wave, sample_rate: i32, sample_size: i32, channels: i32);
+  pub fn WaveFormat(wave: *mut super::Wave, sample_rate: i32, sample_size: i32, channels: i32);
   // pub fn LoadWaveSamples(wave: Wave) -> *mut f32;
   // pub fn UnloadWaveSamples(samples: *mut f32);
 

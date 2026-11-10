@@ -110,12 +110,12 @@ fn main() {
   while !window.should_close() {
     while audio_stream.is_processed() {
       for i in 0..AUDIO_STREAM_RING_BUFFER_SIZE as usize {
-        let left = if wav.channels == 2 {
+        let left = if wav.channels() == 2 {
           wav_pcm16[(wav_cursor * 2 + 0) as usize]
         } else {
           wav_pcm16[wav_cursor as usize]
         };
-        let right = if wav.channels == 2 {
+        let right = if wav.channels() == 2 {
           wav_pcm16[(wav_cursor * 2 + 1) as usize]
         } else {
           left
@@ -124,7 +124,7 @@ fn main() {
         chunk_samples[i] = left / 2 + right / 2;
 
         wav_cursor += 1;
-        if wav_cursor >= wav.frame_count {
+        if wav_cursor >= wav.frame_count() {
           wav_cursor = 0;
         }
       }
