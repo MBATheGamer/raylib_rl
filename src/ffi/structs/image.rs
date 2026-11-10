@@ -1,11 +1,21 @@
 #[repr(C)]
 #[derive(Copy)]
+/// Image, pixel data stored in CPU memory (RAM)
 pub struct Image {
-  pub data: *mut std::ffi::c_void,
-  pub width: i32,
-  pub height: i32,
-  pub mipmaps: i32,
-  pub format: crate::pixel_format::PixelFormat,
+  /// Image raw data
+  pub(crate) data: *mut std::ffi::c_void,
+
+  /// Image base width
+  pub(crate) width: i32,
+
+  /// Image base height
+  pub(crate) height: i32,
+
+  /// Mipmap levels, 1 by default
+  pub(crate) mipmaps: i32,
+
+  /// Data format (PixelFormat type)
+  pub(crate) format: crate::pixel_format::PixelFormat,
 }
 
 impl Clone for Image {
