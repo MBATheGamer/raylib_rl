@@ -29,6 +29,10 @@ impl ModelAnimations {
 
     return Some(raw);
   }
+
+  pub fn len(&self) -> usize {
+    return self.len;
+  }
 }
 
 impl Drop for ModelAnimations {
