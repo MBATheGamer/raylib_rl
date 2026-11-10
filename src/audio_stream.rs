@@ -1,24 +1,7 @@
-use std::ffi::c_void;
+use std::ops::{Deref, DerefMut};
 
-#[repr(C)]
-struct AudioBuffer {
-  _private: [u8; 0],
-}
-
-#[repr(C)]
-struct AudioProcessor {
-  _private: [u8; 0],
-}
-
-#[repr(C)]
-#[derive(Clone)]
 pub struct AudioStream {
-  buffer: *mut AudioBuffer,
-  processor: *mut AudioProcessor,
-
-  sample_rate: u32,
-  sample_size: u32,
-  channels: u32,
+  pub(crate) raw: crate::ffi::AudioStream,
 }
 
 impl AudioStream {
@@ -27,30 +10,28 @@ impl AudioStream {
   }
 
   pub fn load(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream {
-    unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) }
-  }
+    let raw = unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) };
 
-  pub fn is_processed(&self) -> bool {
-    unsafe { crate::ffi::IsAudioStreamProcessed(self.clone()) }
-  }
-
-  pub fn play(&self) {
-    unsafe { crate::ffi::PlayAudioStream(self.clone()) }
-  }
-
-  pub fn update<T>(&self, data: &[T], frame_count: i32) {
-    unsafe {
-      crate::ffi::UpdateAudioStream(self.clone(), data.as_ptr() as *const c_void, frame_count)
-    }
-  }
-
-  pub fn set_pan(&self, pan: f32) {
-    unsafe { crate::ffi::SetAudioStreamPan(self.clone(), pan) }
+    return AudioStream { raw };
   }
 }
 
 impl Drop for AudioStream {
   fn drop(&mut self) {
-    unsafe { crate::ffi::UnloadAudioStream(self.clone()) }
+    unsafe { crate::ffi::UnloadAudioStream(self.raw) };
+  }
+}
+
+impl Deref for AudioStream {
+  type Target = crate::ffi::AudioStream;
+
+  fn deref(&self) -> &crate::ffi::AudioStream {
+    return &self.raw;
+  }
+}
+
+impl DerefMut for AudioStream {
+  fn deref_mut(&mut self) -> &mut crate::ffi::AudioStream {
+    return &mut self.raw;
   }
 }

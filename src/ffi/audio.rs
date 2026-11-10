@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use crate::{audio_stream::AudioStream, music::Music, sound::SoundRaw, wave::Wave};
+use crate::{music::Music, sound::SoundRaw, wave::Wave};
 
 unsafe extern "C" {
   // Audio device management functions
@@ -59,19 +59,19 @@ unsafe extern "C" {
   pub fn GetMusicTimePlayed(music: Music) -> f32;
 
   // AudioStream management functions
-  pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream;
+  pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> super::AudioStream;
   // pub fn IsAudioStreamValid(stream: AudioStream) -> bool;
-  pub fn UnloadAudioStream(stream: AudioStream);
-  pub fn UpdateAudioStream(stream: AudioStream, data: *const c_void, frame_count: i32);
-  pub fn IsAudioStreamProcessed(stream: AudioStream) -> bool;
-  pub fn PlayAudioStream(stream: AudioStream);
+  pub fn UnloadAudioStream(stream: super::AudioStream);
+  pub fn UpdateAudioStream(stream: super::AudioStream, data: *const c_void, frame_count: i32);
+  pub fn IsAudioStreamProcessed(stream: super::AudioStream) -> bool;
+  pub fn PlayAudioStream(stream: super::AudioStream);
   // pub fn PauseAudioStream(stream: AudioStream);
   // pub fn ResumeAudioStream(stream: AudioStream);
   // pub fn IsAudioStreamPlaying(stream: AudioStream) -> bool;
   // pub fn StopAudioStream(stream: AudioStream);
   // pub fn SetAudioStreamVolume(stream: AudioStream, volume: f32);
   // pub fn SetAudioStreamPitch(stream: AudioStream, pitch: f32);
-  pub fn SetAudioStreamPan(stream: AudioStream, pan: f32);
+  pub fn SetAudioStreamPan(stream: super::AudioStream, pan: f32);
   pub fn SetAudioStreamBufferSizeDefault(size: i32);
   // pub fn SetAudioStreamCallback(stream: AudioStream, callback: super::AudioCallback);
 

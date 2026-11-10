@@ -1,3 +1,4 @@
+mod audio_stream;
 mod bone_info;
 mod image;
 mod material;
@@ -9,6 +10,7 @@ mod shader;
 mod texture;
 mod transform;
 
+pub use audio_stream::AudioStream;
 pub use bone_info::BoneInfo;
 pub use image::Image;
 pub use material::Material;

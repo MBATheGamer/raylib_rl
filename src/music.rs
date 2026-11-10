@@ -1,11 +1,9 @@
 use std::ffi::{c_void, CString};
 
-use crate::audio_stream::AudioStream;
-
 #[repr(C)]
 #[derive(Clone)]
 pub struct Music {
-  stream: AudioStream,
+  stream: crate::ffi::AudioStream,
   frame_count: u32,
   pub looping: bool,
   ctx_type: i32,

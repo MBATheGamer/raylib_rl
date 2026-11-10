@@ -1,11 +1,9 @@
-use std::{ffi::CString, mem::ManuallyDrop};
-
-use crate::audio_stream::AudioStream;
+use std::ffi::CString;
 
 #[repr(C)]
 #[derive(Clone)]
 pub struct SoundRaw {
-  stream: ManuallyDrop<AudioStream>,
+  stream: crate::ffi::AudioStream,
   frame_count: u32,
 }
 
