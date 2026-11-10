@@ -3,13 +3,13 @@
 #[derive(Clone, Copy)]
 pub struct Material {
   /// Material shader
-  shader: super::Shader,
+  pub(crate) shader: super::Shader,
 
   /// Material maps array (MAX_MATERIAL_MAPS)
-  maps: *mut crate::material_map::MaterialMap,
+  pub(crate) maps: *mut crate::material_map::MaterialMap,
 
   /// Material generic parameters (if required)
-  params: [f32; 4],
+  pub(crate) params: [f32; 4],
 }
 
 impl Material {

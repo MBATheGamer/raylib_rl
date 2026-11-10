@@ -3,11 +3,11 @@
 /// Skeleton, animation bones hierarchy
 pub struct ModelSkeleton {
   /// Number of bones
-  bone_count: u32,
+  pub(crate) bone_count: u32,
 
   /// Bones information (skeleton)
-  bones: *mut super::BoneInfo,
+  pub(crate) bones: *mut super::BoneInfo,
 
   /// Bones base transformation (Transform[])
-  bind_pose: *mut super::Transform,
+  pub(crate) bind_pose: *mut super::Transform,
 }
