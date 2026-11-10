@@ -1,4 +1,5 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
 /// Mesh, vertex data and vao/vbo
 pub struct Mesh {
   /// Number of vertices stored in arrays
@@ -7,8 +8,7 @@ pub struct Mesh {
   /// Number of triangles stored (indexed or not)
   triangle_count: i32,
 
-  /// Vertex attributes data
-
+  // Vertex attributes data
   /// Vertex position (XYZ - 3 components per vertex) (shader-location = 0)
   vertices: *mut f32,
 
@@ -30,28 +30,25 @@ pub struct Mesh {
   /// Vertex indices (in case vertex data comes indexed)
   indices: *mut u16,
 
-  /// Animation vertex data
+  // Skin data for animation
+  /// Number of bones (MAX: 256 bones)
+  bone_count: i32,
 
+  /// Vertex bone indices, up to 4 bones influence by vertex (skinning) (shader-location = 6)
+  bone_indices: *mut u8,
+
+  /// Vertex bone weight, up to 4 bones influence by vertex (skinning) (shader-location = 7)
+  bone_weights: *mut f32,
+
+  // Runtime animation vertex data (CPU skinning)
+  // NOTE: In case of GPU skinning, not used, pointers are NULL
   /// Animated vertex positions (after bones transformations)
   anim_vertices: *mut f32,
 
   /// Animated normals (after bones transformations)
   anim_normals: *mut f32,
 
-  /// Vertex bone ids, max 255 bone ids, up to 4 bones influence by vertex (skinning) (shader-location = 6)
-  bone_ids: *mut u8,
-
-  /// Vertex bone weight, up to 4 bones influence by vertex (skinning) (shader-location = 7)
-  bone_weights: *mut f32,
-
-  /// Bones animated transformation matrices
-  bone_matrices: *mut crate::matrix::Matrix,
-
-  /// Number of bones
-  bone_count: i32,
-
-  /// OpenGL identifiers
-
+  // OpenGL identifiers
   /// OpenGL Vertex Array Object id
   vao_id: u32,
 
