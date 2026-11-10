@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use crate::{music::Music, sound::SoundRaw, wave::Wave};
+use crate::{sound::SoundRaw, wave::Wave};
 
 unsafe extern "C" {
   // Audio device management functions
@@ -41,22 +41,22 @@ unsafe extern "C" {
   // pub fn UnloadWaveSamples(samples: *mut f32);
 
   // Music management functions
-  pub fn LoadMusicStream(file_name: *const i8) -> Music;
+  pub fn LoadMusicStream(file_name: *const i8) -> super::Music;
   // pub fn LoadMusicStreamFromMemory(file_type: *const i8, data: *const u8, data_size: i32) -> Music;
   // pub fn IsMusicValid(music: Music) -> bool;
-  pub fn UnloadMusicStream(music: Music);
-  pub fn PlayMusicStream(music: Music);
+  pub fn UnloadMusicStream(music: super::Music);
+  pub fn PlayMusicStream(music: super::Music);
   // pub fn IsMusicStreamPlaying(music: Music) -> bool;
-  pub fn UpdateMusicStream(music: Music);
-  pub fn StopMusicStream(music: Music);
-  pub fn PauseMusicStream(music: Music);
-  pub fn ResumeMusicStream(music: Music);
+  pub fn UpdateMusicStream(music: super::Music);
+  pub fn StopMusicStream(music: super::Music);
+  pub fn PauseMusicStream(music: super::Music);
+  pub fn ResumeMusicStream(music: super::Music);
   // pub fn SeekMusicStream(music: Music, position: f32);
-  pub fn SetMusicVolume(music: Music, volume: f32);
-  pub fn SetMusicPitch(music: Music, pitch: f32);
-  pub fn SetMusicPan(music: Music, pan: f32);
-  pub fn GetMusicTimeLength(music: Music) -> f32;
-  pub fn GetMusicTimePlayed(music: Music) -> f32;
+  pub fn SetMusicVolume(music: super::Music, volume: f32);
+  pub fn SetMusicPitch(music: super::Music, pitch: f32);
+  pub fn SetMusicPan(music: super::Music, pan: f32);
+  pub fn GetMusicTimeLength(music: super::Music) -> f32;
+  pub fn GetMusicTimePlayed(music: super::Music) -> f32;
 
   // AudioStream management functions
   pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> super::AudioStream;

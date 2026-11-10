@@ -60,7 +60,7 @@ fn main() {
   }
 
   let mut music = Music::load("resources/mini1111.xm");
-  music.looping = false;
+  music.disable_loop();
   let mut pitch = 1.0;
 
   music.play();
