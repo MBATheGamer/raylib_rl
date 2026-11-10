@@ -1,6 +1,6 @@
 use std::ffi::c_void;
 
-use crate::{sound::SoundRaw, wave::Wave};
+use crate::wave::Wave;
 
 unsafe extern "C" {
   // Audio device management functions
@@ -14,26 +14,26 @@ unsafe extern "C" {
   pub fn LoadWave(file_name: *const i8) -> Wave;
   // pub fn LoadWaveFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Wave;
   // pub fn IsWaveValid(wave: Wave) -> bool;
-  pub fn LoadSound(file_name: *const i8) -> SoundRaw;
+  pub fn LoadSound(file_name: *const i8) -> super::Sound;
   // pub fn LoadSoundFromWave(wave: Wave) -> Sound;
-  pub fn LoadSoundAlias(source: SoundRaw) -> SoundRaw;
+  pub fn LoadSoundAlias(source: super::Sound) -> super::Sound;
   // pub fn IsSoundValid(sound: Sound) -> bool;
   // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);
   // pub fn UnloadWave(wave: Wave);
-  pub fn UnloadSound(sound: SoundRaw);
-  pub fn UnloadSoundAlias(alias: SoundRaw);
+  pub fn UnloadSound(sound: super::Sound);
+  pub fn UnloadSoundAlias(alias: super::Sound);
   // pub fn ExportWave(wave: Wave, file_name: *const i8) -> bool;
   // pub fn ExportWaveAsCode(wave: Wave, file_name: *const i8) -> bool;
 
   // Wave/Sound management functions
-  pub fn PlaySound(sound: SoundRaw);
+  pub fn PlaySound(sound: super::Sound);
   // pub fn StopSound(sound: Sound);
   // pub fn PauseSound(sound: Sound);
   // pub fn ResumeSound(sound: Sound);
-  pub fn IsSoundPlaying(sound: SoundRaw) -> bool;
-  pub fn SetSoundVolume(sound: SoundRaw, volume: f32);
+  pub fn IsSoundPlaying(sound: super::Sound) -> bool;
+  pub fn SetSoundVolume(sound: super::Sound, volume: f32);
   // pub fn SetSoundPitch(sound: Sound, pitch: f32);
-  pub fn SetSoundPan(sound: SoundRaw, pan: f32);
+  pub fn SetSoundPan(sound: super::Sound, pan: f32);
   // pub fn WaveCopy(wave: Wave) -> Wave;
   // pub fn WaveCrop(wave: *mut Wave, init_frame: i32, final_frame: i32);
   pub fn WaveFormat(wave: *mut Wave, sample_rate: i32, sample_size: i32, channels: i32);

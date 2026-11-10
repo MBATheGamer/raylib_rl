@@ -8,6 +8,7 @@ mod model_animation;
 mod model_skeleton;
 mod music;
 mod shader;
+mod sound;
 mod texture;
 mod transform;
 
@@ -21,5 +22,6 @@ pub use model_animation::ModelAnimation;
 pub use model_skeleton::ModelSkeleton;
 pub use music::Music;
 pub use shader::Shader;
+pub use sound::Sound;
 pub use texture::Texture;
 pub use transform::Transform;
