@@ -30,3 +30,9 @@ impl ModelAnimations {
     return Some(raw);
   }
 }
+
+impl Drop for ModelAnimations {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadModelAnimations(self.ptr, self.len as i32) };
+  }
+}

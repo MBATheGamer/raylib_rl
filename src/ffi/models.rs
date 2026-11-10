@@ -121,7 +121,7 @@ unsafe extern "C" {
   ) -> *mut super::ModelAnimation;
   pub fn UpdateModelAnimation(model: super::Model, anim: super::ModelAnimation, frame: i32);
   // pub fn UpdateModelAnimationEx(model: Model, anim_a: ModelAnimation, frame_a: i32, anim_b: ModelAnimation, frame_b: i32, blend: f32);
-  // pub fn UnloadModelAnimations(animations: *const ModelAnimation, anim_count: i32);
+  pub fn UnloadModelAnimations(animations: *const super::ModelAnimation, anim_count: i32);
   // pub fn IsModelAnimationValid(model: Model, anim: ModelAnimation) -> bool;
 
   // Collision detection functions
