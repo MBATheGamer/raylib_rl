@@ -1,4 +1,5 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
 /// Transform, vertex transformation data
 pub struct Transform {
   /// Translation

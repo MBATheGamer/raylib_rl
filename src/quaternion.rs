@@ -1,4 +1,5 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
 /// Quaternion, 4 components
 pub struct Quaternion {
   /// Quaternion x component
