@@ -5,9 +5,13 @@ use crate::{
   trace_log_level::TraceLogLevel, vector2::Vector2,
 };
 
+/// Window-related struct
 pub struct Window;
 
 impl Window {
+  // Window-related functions
+
+  /// Initialize window and OpenGL context
   pub fn new(width: i32, height: i32, title: &str) -> Window {
     let title = CString::new(title).expect("You must add title to your application");
 
@@ -23,128 +27,137 @@ impl Window {
     Window
   }
 
-  pub fn set_config_flags(flags: &[ConfigFlags]) {
-    let mut sum = 0u32;
-
-    for flag in flags {
-      sum = *flag | sum;
-    }
-
-    unsafe { crate::ffi::SetConfigFlags(sum) };
-  }
-
-  pub fn get_clipboard(&self) -> Image {
-    let raw = unsafe { crate::ffi::GetClipboardImage() };
-
-    return Image { raw };
-  }
-
-  pub fn get_frame_time(&self) -> f32 {
-    unsafe { crate::ffi::GetFrameTime() }
-  }
-
-  pub fn get_fps(&self) -> i32 {
-    unsafe { crate::ffi::GetFPS() }
-  }
-
-  pub fn set_target_fps(&self, fps: i32) {
-    unsafe { crate::ffi::SetTargetFPS(fps) };
-  }
-
+  /// Check if application should close (Keyboard::Escape pressed or windows close icon clicked)
   pub fn should_close(&self) -> bool {
     unsafe { crate::ffi::WindowShouldClose() }
   }
 
-  pub fn draw<Fn: FnOnce()>(&self, fun: Fn) {
-    unsafe { crate::ffi::BeginDrawing() };
-    fun();
-    unsafe { crate::ffi::EndDrawing() };
+  /// Check if window has been resized last frame
+  pub fn is_resized(&self) -> bool {
+    unsafe { crate::ffi::IsWindowResized() }
   }
 
-  pub fn clear_background(&self, color: crate::color::Color) {
-    unsafe { crate::ffi::ClearBackground(color) };
-  }
-
-  pub fn show_cursor(&self) {
-    unsafe { crate::ffi::ShowCursor() };
-  }
-
-  pub fn hide_cursor(&self) {
-    unsafe { crate::ffi::HideCursor() };
-  }
-
-  pub fn is_cursor_hidden(&self) -> bool {
-    unsafe { crate::ffi::IsCursorHidden() }
-  }
-
-  pub fn enable_cursor(&self) {
-    unsafe { crate::ffi::EnableCursor() };
-  }
-
-  pub fn disable_cursor(&self) {
-    unsafe { crate::ffi::DisableCursor() };
-  }
-
-  pub fn get_screen_width(&self) -> i32 {
-    unsafe { crate::ffi::GetScreenWidth() }
-  }
-
-  pub fn get_screen_height(&self) -> i32 {
-    unsafe { crate::ffi::GetScreenHeight() }
-  }
-
-  pub fn toggle_fullscreen(&self) {
-    unsafe { crate::ffi::ToggleFullscreen() };
-  }
-
+  /// Check if one specific window flag is enabled
   pub fn is_state(&self, flag: ConfigFlags) -> bool {
     unsafe { crate::ffi::IsWindowState(flag) }
   }
 
-  pub fn clear_state(&self, flag: ConfigFlags) {
-    unsafe { crate::ffi::ClearWindowState(flag) };
-  }
-
+  /// Set window configuration state using flags
   pub fn set_state(&self, flag: ConfigFlags) {
     unsafe { crate::ffi::SetWindowState(flag) };
   }
 
-  pub fn minimize(&self) {
-    unsafe { crate::ffi::MinimizeWindow() };
+  /// Clear window configuration state flags
+  pub fn clear_state(&self, flag: ConfigFlags) {
+    unsafe { crate::ffi::ClearWindowState(flag) };
   }
 
-  pub fn restore(&self) {
-    unsafe { crate::ffi::RestoreWindow() };
+  /// Toggle window state: fullscreen/windowed, resizes monitor to match window resolution
+  pub fn toggle_fullscreen(&self) {
+    unsafe { crate::ffi::ToggleFullscreen() };
   }
 
-  pub fn maximize(&self) {
-    unsafe { crate::ffi::MaximizeWindow() };
-  }
-
+  /// Toggle window state: borderless windowed, resizes window to match monitor resolution
   pub fn toggle_borderless(&self) {
     unsafe { crate::ffi::ToggleBorderlessWindowed() };
   }
 
+  /// Set window state: maximized, if resizable
+  pub fn maximize(&self) {
+    unsafe { crate::ffi::MaximizeWindow() };
+  }
+
+  /// Set window state: minimized, if resizable
+  pub fn minimize(&self) {
+    unsafe { crate::ffi::MinimizeWindow() };
+  }
+
+  /// Restore window from being minimized/maximized
+  pub fn restore(&self) {
+    unsafe { crate::ffi::RestoreWindow() };
+  }
+
+  /// Set monitor for the current window
+  pub fn set_monitor(&self, monitor: i32) {
+    unsafe { crate::ffi::SetWindowMonitor(monitor) };
+  }
+
+  /// Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)
   pub fn set_min_size(&self, width: i32, height: i32) {
     unsafe { crate::ffi::SetWindowMinSize(width, height) };
   }
 
-  pub fn set_exit_key(&self, key: KeyboardKey) {
-    unsafe { crate::ffi::SetExitKey(key) }
+  /// Get current screen width
+  pub fn get_screen_width(&self) -> i32 {
+    unsafe { crate::ffi::GetScreenWidth() }
   }
 
-  pub fn get_current_monitor(&self) -> i32 {
-    unsafe { crate::ffi::GetCurrentMonitor() }
+  /// Get current screen height
+  pub fn get_screen_height(&self) -> i32 {
+    unsafe { crate::ffi::GetScreenHeight() }
   }
 
+  /// Get current render width (it considers HiDPI)
+  pub fn get_render_width(&self) -> i32 {
+    unsafe { crate::ffi::GetRenderWidth() }
+  }
+
+  /// Get current render height (it considers HiDPI)
+  pub fn get_render_height(&self) -> i32 {
+    unsafe { crate::ffi::GetRenderHeight() }
+  }
+
+  /// Get number of connected monitors
   pub fn get_monitor_count(&self) -> i32 {
     unsafe { crate::ffi::GetMonitorCount() }
   }
 
+  /// Get current monitor where window is placed
+  pub fn get_current_monitor(&self) -> i32 {
+    unsafe { crate::ffi::GetCurrentMonitor() }
+  }
+
+  /// Get specified monitor position
   pub fn get_monitor_position(&self, monitor: i32) -> Vector2 {
     unsafe { crate::ffi::GetMonitorPosition(monitor) }
   }
 
+  /// Get specified monitor width (current video mode used by monitor)
+  pub fn get_monitor_width(&self, monitor: i32) -> i32 {
+    unsafe { crate::ffi::GetMonitorWidth(monitor) }
+  }
+
+  /// Get specified monitor height (current video mode used by monitor)
+  pub fn get_monitor_height(&self, monitor: i32) -> i32 {
+    unsafe { crate::ffi::GetMonitorHeight(monitor) }
+  }
+
+  /// Get specified monitor physical width in millimetres
+  pub fn get_monitor_physical_width(&self, monitor: i32) -> i32 {
+    unsafe { crate::ffi::GetMonitorPhysicalWidth(monitor) }
+  }
+
+  /// Get specified monitor physical height in millimetres
+  pub fn get_monitor_physical_height(&self, monitor: i32) -> i32 {
+    unsafe { crate::ffi::GetMonitorPhysicalHeight(monitor) }
+  }
+
+  /// Get specified monitor refresh rate
+  pub fn get_monitor_refresh_rate(&self, monitor: i32) -> i32 {
+    unsafe { crate::ffi::GetMonitorRefreshRate(monitor) }
+  }
+
+  /// Get window position XY on monitor
+  pub fn get_window_position(&self) -> Vector2 {
+    unsafe { crate::ffi::GetWindowPosition() }
+  }
+
+  /// Get window scale DPI factor
+  pub fn get_scale_dpi(&self) -> Vector2 {
+    unsafe { crate::ffi::GetWindowScaleDPI() }
+  }
+
+  /// Get the human-readable, UTF-8 encoded name of the specified monitor
   pub fn get_monitor_name(&self, monitor: i32) -> &'static str {
     unsafe {
       let monitor_name = super::ffi::GetMonitorName(monitor);
@@ -159,76 +172,131 @@ impl Window {
     }
   }
 
-  pub fn get_monitor_width(&self, monitor: i32) -> i32 {
-    unsafe { crate::ffi::GetMonitorWidth(monitor) }
+  /// Get clipboard image content
+  pub fn get_clipboard_image(&self) -> Image {
+    let raw = unsafe { crate::ffi::GetClipboardImage() };
+
+    return Image { raw };
   }
 
-  pub fn get_monitor_height(&self, monitor: i32) -> i32 {
-    unsafe { crate::ffi::GetMonitorHeight(monitor) }
+  // Cursor-related functions
+
+  /// Show cursor
+  pub fn show_cursor(&self) {
+    unsafe { crate::ffi::ShowCursor() };
   }
 
-  pub fn get_monitor_physical_width(&self, monitor: i32) -> i32 {
-    unsafe { crate::ffi::GetMonitorPhysicalWidth(monitor) }
+  /// Hide cursor
+  pub fn hide_cursor(&self) {
+    unsafe { crate::ffi::HideCursor() };
   }
 
-  pub fn get_monitor_physical_height(&self, monitor: i32) -> i32 {
-    unsafe { crate::ffi::GetMonitorPhysicalHeight(monitor) }
+  /// Check if cursor is not visible
+  pub fn is_cursor_hidden(&self) -> bool {
+    unsafe { crate::ffi::IsCursorHidden() }
   }
 
-  pub fn get_monitor_refresh_rate(&self, monitor: i32) -> i32 {
-    unsafe { crate::ffi::GetMonitorRefreshRate(monitor) }
+  /// Enable cursor (unlock cursor)
+  pub fn enable_cursor(&self) {
+    unsafe { crate::ffi::EnableCursor() };
   }
 
-  pub fn set_monitor(&self, monitor: i32) {
-    unsafe { crate::ffi::SetWindowMonitor(monitor) };
+  /// Disable cursor (lock cursor)
+  pub fn disable_cursor(&self) {
+    unsafe { crate::ffi::DisableCursor() };
   }
 
-  pub fn get_window_position(&self) -> Vector2 {
-    unsafe { crate::ffi::GetWindowPosition() }
+  // Drawing-related functions
+
+  /// Clear background (framebuffer) to color
+  pub fn clear_background(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::ClearBackground(color) };
   }
 
-  pub fn is_file_dropped(&self) -> bool {
-    unsafe { crate::ffi::IsFileDropped() }
+  /// Draw canvas (framebuffer) and swap buffer (double buffering)
+  pub fn draw<Fn: FnOnce()>(&self, fun: Fn) {
+    unsafe { crate::ffi::BeginDrawing() };
+    fun();
+    unsafe { crate::ffi::EndDrawing() };
   }
 
-  pub fn load_dropped_files(&self) -> FilePathList {
-    unsafe { crate::ffi::LoadDroppedFiles() }
+  // Timing-related functions
+
+  /// Set target FPS (maximum)
+  pub fn set_target_fps(&self, fps: i32) {
+    unsafe { crate::ffi::SetTargetFPS(fps) };
   }
 
+  /// Get time in seconds for last frame drawn (delta time)
+  pub fn get_frame_time(&self) -> f32 {
+    unsafe { crate::ffi::GetFrameTime() }
+  }
+
+  /// Get elapsed time in seconds since Window::new()
   pub fn get_time(&self) -> f64 {
     unsafe { crate::ffi::GetTime() }
   }
 
-  pub fn poll_input_events(&self) {
-    unsafe { crate::ffi::PollInputEvents() }
+  /// Get current FPS
+  pub fn get_fps(&self) -> i32 {
+    unsafe { crate::ffi::GetFPS() }
   }
 
+  // Custom frame control functions
+  // NOTE: Those functions are intended for advanced users that want full control over the frame processing
+  // By default EndDrawing() does this job: draws everything + SwapScreenBuffer() + manage frame timing + PollInputEvents()
+  // To avoid that behaviour and control frame processes manually, enable in config.h: SUPPORT_CUSTOM_FRAME_CONTROL
+
+  /// Swap back buffer with front buffer (screen drawing)
   pub fn swap_screen_buffer(&self) {
     unsafe { crate::ffi::SwapScreenBuffer() }
   }
 
+  /// Register all input events
+  pub fn poll_input_events(&self) {
+    unsafe { crate::ffi::PollInputEvents() }
+  }
+
+  /// Wait for some time (halt program execution)
   pub fn wait_time(&self, seconds: f32) {
     unsafe { crate::ffi::WaitTime(seconds) }
   }
 
-  pub fn get_scale_dpi(&self) -> Vector2 {
-    unsafe { crate::ffi::GetWindowScaleDPI() }
+  // Misc. functions
+
+  /// Set init configuration flags (view ConfigFlags)
+  pub fn set_config_flags(flags: &[ConfigFlags]) {
+    let mut sum = 0u32;
+
+    for flag in flags {
+      sum = *flag | sum;
+    }
+
+    unsafe { crate::ffi::SetConfigFlags(sum) };
   }
 
-  pub fn get_render_width(&self) -> i32 {
-    unsafe { crate::ffi::GetRenderWidth() }
+  // File access
+
+  /// Check if file has been dropped into window
+  pub fn is_file_dropped(&self) -> bool {
+    unsafe { crate::ffi::IsFileDropped() }
   }
 
-  pub fn get_render_height(&self) -> i32 {
-    unsafe { crate::ffi::GetRenderHeight() }
+  /// Load dropped filepaths
+  pub fn load_dropped_files(&self) -> FilePathList {
+    unsafe { crate::ffi::LoadDroppedFiles() }
   }
 
-  pub fn is_resized(&self) -> bool {
-    unsafe { crate::ffi::IsWindowResized() }
+  // Input-related functions: keyboard
+
+  /// Set a custom key to exit program (default is ESC)
+  pub fn set_exit_key(&self, key: KeyboardKey) {
+    unsafe { crate::ffi::SetExitKey(key) }
   }
 }
 
 impl Drop for Window {
+  /// Close window and unload OpenGL context
   fn drop(&mut self) {
     unsafe { crate::ffi::CloseWindow() };
   }

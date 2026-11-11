@@ -30,7 +30,7 @@ fn main() {
       && KeyboardKey::V.is_pressed()
       && collection.len() < MAX_TEXTURE_COLLECTION
     {
-      let image = window.get_clipboard();
+      let image = window.get_clipboard_image();
 
       if image.is_valid() {
         collection.push(TextureCollection {
