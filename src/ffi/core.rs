@@ -1,29 +1,3 @@
-use std::ffi::c_void;
-
-use crate::{
-  automation_event::AutomationEvent,
-  automation_event_list::AutomationEventList,
-  blend_mode::BlendMode,
-  camera_2d::Camera2D,
-  camera_3d::Camera3D,
-  camera_mode::CameraMode,
-  color::Color,
-  config_flags::ConfigFlags,
-  file_path_list::FilePathList,
-  gesture::Gesture,
-  matrix::Matrix,
-  mouse_button::MouseButton,
-  mouse_cursor::MouseCursor,
-  prelude::{GamepadAxis, GamepadButton, KeyboardKey, Vector2},
-  ray::Ray,
-  render_texture::RenderTexture,
-  shader_uniform_data_type::ShaderUniformDataType,
-  trace_log_level::TraceLogLevel,
-  vector3::Vector3,
-  vr_device_info::VrDeviceInfo,
-  vr_stereo_config::VrStereoConfig,
-};
-
 unsafe extern "C" {
   // Window-related functions
   pub fn InitWindow(width: i32, height: i32, title: *const i8);
@@ -36,9 +10,9 @@ unsafe extern "C" {
   // pub fn IsWindowMaximized() -> bool;
   // pub fn IsWindowFocused() -> bool;
   pub fn IsWindowResized() -> bool;
-  pub fn IsWindowState(flag: ConfigFlags) -> bool;
-  pub fn SetWindowState(flags: ConfigFlags);
-  pub fn ClearWindowState(flags: ConfigFlags);
+  pub fn IsWindowState(flag: crate::prelude::ConfigFlags) -> bool;
+  pub fn SetWindowState(flags: crate::prelude::ConfigFlags);
+  pub fn ClearWindowState(flags: crate::prelude::ConfigFlags);
   pub fn ToggleFullscreen();
   pub fn ToggleBorderlessWindowed();
   pub fn MaximizeWindow();
@@ -61,14 +35,14 @@ unsafe extern "C" {
   pub fn GetRenderHeight() -> i32;
   pub fn GetMonitorCount() -> i32;
   pub fn GetCurrentMonitor() -> i32;
-  pub fn GetMonitorPosition(monitor: i32) -> Vector2;
+  pub fn GetMonitorPosition(monitor: i32) -> crate::prelude::Vector2;
   pub fn GetMonitorWidth(monitor: i32) -> i32;
   pub fn GetMonitorHeight(monitor: i32) -> i32;
   pub fn GetMonitorPhysicalWidth(monitor: i32) -> i32;
   pub fn GetMonitorPhysicalHeight(monitor: i32) -> i32;
   pub fn GetMonitorRefreshRate(monitor: i32) -> i32;
-  pub fn GetWindowPosition() -> Vector2;
-  pub fn GetWindowScaleDPI() -> Vector2;
+  pub fn GetWindowPosition() -> crate::prelude::Vector2;
+  pub fn GetWindowScaleDPI() -> crate::prelude::Vector2;
   pub fn GetMonitorName(monitor: i32) -> *const i8;
   // pub fn SetClipboardText(text: *const i8);
   // pub fn GetClipboardText() -> *const i8;
@@ -85,27 +59,28 @@ unsafe extern "C" {
   // pub fn IsCursorOnScreen() -> bool;
 
   // Drawing-related functions
-  pub fn ClearBackground(color: Color);
+  pub fn ClearBackground(color: crate::prelude::Color);
   pub fn BeginDrawing();
   pub fn EndDrawing();
-  pub fn BeginMode2D(camera: Camera2D);
+  pub fn BeginMode2D(camera: crate::prelude::Camera2D);
   pub fn EndMode2D();
-  pub fn BeginMode3D(camera: Camera3D);
+  pub fn BeginMode3D(camera: crate::prelude::Camera3D);
   pub fn EndMode3D();
-  pub fn BeginTextureMode(target: RenderTexture);
+  pub fn BeginTextureMode(target: crate::prelude::RenderTexture);
   pub fn EndTextureMode();
   pub fn BeginShaderMode(shader: super::Shader);
   pub fn EndShaderMode();
-  pub fn BeginBlendMode(mode: BlendMode);
+  pub fn BeginBlendMode(mode: crate::prelude::BlendMode);
   pub fn EndBlendMode();
   pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
   pub fn EndScissorMode();
-  pub fn BeginVrStereoMode(config: VrStereoConfig);
+  pub fn BeginVrStereoMode(config: crate::prelude::VrStereoConfig);
   pub fn EndVrStereoMode();
 
   // VR stereo config functions for VR simulator
-  pub fn LoadVrStereoConfig(device: VrDeviceInfo) -> VrStereoConfig;
-  pub fn UnloadVrStereoConfig(config: VrStereoConfig);
+  pub fn LoadVrStereoConfig(device: crate::prelude::VrDeviceInfo)
+    -> crate::prelude::VrStereoConfig;
+  pub fn UnloadVrStereoConfig(config: crate::prelude::VrStereoConfig);
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1
@@ -117,8 +92,8 @@ unsafe extern "C" {
   pub fn SetShaderValue(
     shader: super::Shader,
     loc_index: i32,
-    value: *const c_void,
-    uniform_type: ShaderUniformDataType,
+    value: *const std::ffi::c_void,
+    uniform_type: crate::prelude::ShaderUniformDataType,
   );
   // pub fn SetShaderValueV(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32, count: i32);
   // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
@@ -126,13 +101,25 @@ unsafe extern "C" {
   pub fn UnloadShader(shader: super::Shader);
 
   // Screen-space-related functions
-  pub fn GetScreenToWorldRay(position: Vector2, camera: Camera3D) -> Ray;
+  pub fn GetScreenToWorldRay(
+    position: crate::prelude::Vector2,
+    camera: crate::prelude::Camera3D,
+  ) -> crate::prelude::Ray;
   // pub fn GetScreenToWorldRayEx(position: Vector2, camera: Camera3D, width: i32, height: i32) -> Ray;
-  pub fn GetWorldToScreen(position: Vector3, camera: Camera3D) -> Vector2;
+  pub fn GetWorldToScreen(
+    position: crate::prelude::Vector3,
+    camera: crate::prelude::Camera3D,
+  ) -> crate::prelude::Vector2;
   // pub fn GetWorldToScreenEx(position: Vector3, camera: Camera3D, width: i32, height: i32) -> Vector2;
-  pub fn GetWorldToScreen2D(position: Vector2, camera: Camera2D) -> Vector2;
-  pub fn GetScreenToWorld2D(position: Vector2, camera: Camera2D) -> Vector2;
-  pub fn GetCameraMatrix(camera: Camera3D) -> Matrix;
+  pub fn GetWorldToScreen2D(
+    position: crate::prelude::Vector2,
+    camera: crate::prelude::Camera2D,
+  ) -> crate::prelude::Vector2;
+  pub fn GetScreenToWorld2D(
+    position: crate::prelude::Vector2,
+    camera: crate::prelude::Camera2D,
+  ) -> crate::prelude::Vector2;
+  pub fn GetCameraMatrix(camera: crate::prelude::Camera3D) -> crate::prelude::Matrix;
   // pub fn GetCameraMatrix2D(camera: Camera2D) -> Matrix;
 
   // Timing-related functions
@@ -158,7 +145,7 @@ unsafe extern "C" {
   // pub fn OpenURL(url: *const i8);
 
   // Loggin system function
-  pub fn SetTraceLogLevel(log_level: TraceLogLevel);
+  pub fn SetTraceLogLevel(log_level: crate::prelude::TraceLogLevel);
   // pub fn TraceLog(log_level: TraceLogLevel, text: *const i8, ...);
   // pub fn SetTraceLogCallback(callback: extern "C" fn(log_level: TraceLogLevel, text: *const i8, ...));
 
@@ -181,6 +168,7 @@ unsafe extern "C" {
   // pub fn FileExists(file_name: *const i8) -> bool;
   // pub fn DirectoryExists(dir_path: *const i8) -> bool;
   pub fn IsFileExtension(file_name: *const i8, ext: *const i8) -> bool;
+  // pub fn IsFileHidden(file_path: *const i8) -> bool;
   // pub fn GetFileLength(file_name: *const i8) -> i32;
   // pub fn GetFileModTime(file_name: *const i8) -> i64;
   // pub fn GetFileExtension(file_name: *const i8) -> *const i8;
@@ -193,13 +181,15 @@ unsafe extern "C" {
   // pub fn MakeDirectory(dir_path: *const i8) -> i32;
   // pub fn ChangeDirectory(dir_path: *const i8) -> bool;
   // pub fn IsPathFile(path: *const i8) -> bool;
+  // pub fn IsPathDirectory(path: *const i8) -> bool;
+  // pub fn IsPathAbsolute(path: *const i8) -> bool;
   // pub fn IsFileNameValid(file_name: *const i8) -> bool;
   // pub fn LoadDirectoryFiles(dir_path: *const i8) -> FilePathList;
   // pub fn LoadDirectoryFilesEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> FilePathList;
   // pub fn UnloadDirectoryFiles(files: FilePathList);
   pub fn IsFileDropped() -> bool;
-  pub fn LoadDroppedFiles() -> FilePathList;
-  pub fn UnloadDroppedFiles(files: FilePathList);
+  pub fn LoadDroppedFiles() -> crate::prelude::FilePathList;
+  pub fn UnloadDroppedFiles(files: crate::prelude::FilePathList);
   // pub fn GetDirectoryFileCount(dir_path: *const i8) -> u32;
   // pub fn GetDirectoryFileCountEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> u32;
 
@@ -214,65 +204,68 @@ unsafe extern "C" {
   // pub fn ComputeSHA256(data: *mut u8, data_size: i32) -> *mut u32;
 
   // Automation events functionality
-  pub fn LoadAutomationEventList(file_name: *const i8) -> AutomationEventList;
-  pub fn UnloadAutomationEventList(list: AutomationEventList);
-  pub fn ExportAutomationEventList(list: AutomationEventList, file_name: *const i8) -> bool;
-  pub fn SetAutomationEventList(list: *mut AutomationEventList);
+  pub fn LoadAutomationEventList(file_name: *const i8) -> crate::prelude::AutomationEventList;
+  pub fn UnloadAutomationEventList(list: crate::prelude::AutomationEventList);
+  pub fn ExportAutomationEventList(
+    list: crate::prelude::AutomationEventList,
+    file_name: *const i8,
+  ) -> bool;
+  pub fn SetAutomationEventList(list: *mut crate::prelude::AutomationEventList);
   pub fn SetAutomationEventBaseFrame(frame: i32);
   pub fn StartAutomationEventRecording();
   pub fn StopAutomationEventRecording();
-  pub fn PlayAutomationEvent(event: AutomationEvent);
+  pub fn PlayAutomationEvent(event: crate::prelude::AutomationEvent);
 
   // Input-related functions: keyboard
-  pub fn IsKeyPressed(key: KeyboardKey) -> bool;
+  pub fn IsKeyPressed(key: crate::prelude::KeyboardKey) -> bool;
   // pub fn IsKeyPressedRepeat(key: i32) -> bool;
-  pub fn IsKeyDown(key: KeyboardKey) -> bool;
+  pub fn IsKeyDown(key: crate::prelude::KeyboardKey) -> bool;
   // pub fn IsKeyReleased(key: i32) -> bool;
   // pub fn IsKeyUp(key: i32) -> bool;
   pub fn GetKeyPressed() -> i32;
   pub fn GetCharPressed() -> i32;
   // pub fn GetKeyName(key: i32) -> *const i8;
-  pub fn SetExitKey(key: KeyboardKey);
+  pub fn SetExitKey(key: crate::prelude::KeyboardKey);
 
   // Input-related functions: gamepads
   pub fn IsGamepadAvailable(gamepad: i32) -> bool;
   pub fn GetGamepadName(gamepad: i32) -> *const i8;
-  pub fn IsGamepadButtonPressed(gamepad: i32, button: GamepadButton) -> bool;
-  pub fn IsGamepadButtonDown(gamepad: i32, button: GamepadButton) -> bool;
+  pub fn IsGamepadButtonPressed(gamepad: i32, button: crate::prelude::GamepadButton) -> bool;
+  pub fn IsGamepadButtonDown(gamepad: i32, button: crate::prelude::GamepadButton) -> bool;
   // pub fn IsGamepadButtonReleased(gamepad: i32, button: i32) -> bool;
   // pub fn IsGamepadButtonUp(gamepad: i32, button: i32) -> bool;
   pub fn GetGamepadButtonPressed() -> i32;
   pub fn GetGamepadAxisCount(gamepad: i32) -> i32;
-  pub fn GetGamepadAxisMovement(gamepad: i32, axis: GamepadAxis) -> f32;
+  pub fn GetGamepadAxisMovement(gamepad: i32, axis: crate::prelude::GamepadAxis) -> f32;
   // pub fn SetGamepadMappings(mappings: *const i8) -> i32;
   pub fn SetGamepadVibration(gamepad: i32, left_motor: f32, right_motor: f32, duration: f32);
 
   // Input-related functions: mouse
-  pub fn IsMouseButtonPressed(button: MouseButton) -> bool;
-  pub fn IsMouseButtonDown(button: MouseButton) -> bool;
-  pub fn IsMouseButtonReleased(button: MouseButton) -> bool;
+  pub fn IsMouseButtonPressed(button: crate::prelude::MouseButton) -> bool;
+  pub fn IsMouseButtonDown(button: crate::prelude::MouseButton) -> bool;
+  pub fn IsMouseButtonReleased(button: crate::prelude::MouseButton) -> bool;
   // pub fn IsMouseButtonUp(button: i32) -> bool;
   pub fn GetMouseX() -> i32;
   pub fn GetMouseY() -> i32;
-  pub fn GetMousePosition() -> Vector2;
-  pub fn GetMouseDelta() -> Vector2;
+  pub fn GetMousePosition() -> crate::prelude::Vector2;
+  pub fn GetMouseDelta() -> crate::prelude::Vector2;
   // pub fn SetMousePosition(x: i32, y: i32);
   // pub fn SetMouseOffset(offset_x: i32, offset_y: i32);
   // pub fn SetMouseScale(scale_x: f32, scale_y: f32);
   pub fn GetMouseWheelMove() -> f32;
   // pub fn GetMouseWheelMoveV() -> Vector2;
-  pub fn SetMouseCursor(cursor: MouseCursor);
+  pub fn SetMouseCursor(cursor: crate::prelude::MouseCursor);
 
   // Input-related functions: touch
   // pub fn GetTouchX() -> i32;
   // pub fn GetTouchY() -> i32;
-  pub fn GetTouchPosition(index: i32) -> Vector2;
+  pub fn GetTouchPosition(index: i32) -> crate::prelude::Vector2;
   // pub fn GetTouchPointId(index: i32) -> i32;
   pub fn GetTouchPointCount() -> i32;
 
   // Gestures and Touch Handling Functions
   // pub fn SetGesturesEnabled(flags: u32);
-  pub fn IsGestureDetected(gesture: Gesture) -> bool;
+  pub fn IsGestureDetected(gesture: crate::prelude::Gesture) -> bool;
   pub fn GetGestureDetected() -> i32;
   // pub fn GetGestureHoldDuration() -> f32;
   // pub fn GetGestureDragVector() -> Vector2;
@@ -281,15 +274,28 @@ unsafe extern "C" {
   pub fn GetGesturePinchAngle() -> f32;
 
   // Camera System Functions
-  pub fn CameraYaw(camera: *mut Camera3D, angle: f32, rotate_around_target: bool);
-  pub fn CameraPitch(
-    camera: *mut Camera3D,
-    angle: f32,
-    lock_view: bool,
-    rotate_around_target: bool,
-    rotate_up: bool,
-  );
-  pub fn UpdateCamera(camera: *mut Camera3D, mode: CameraMode);
-  // pub fn UpdateCameraPro(camera: *mut Camera3D, movement: Vector3, rotation: Vector3, zoom: f32);
+  // pub fn GetCameraForward(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Vector3;
+  // pub fn GetCameraUp(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Vector3;
+  // pub fn GetCameraRight(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Vector3;
 
+  // pub fn CameraMoveForward(camera: *mut crate::prelude::Camera3D, distance: f32, moveInWorldPlane: bool);
+  // pub fn CameraMoveUp(camera: *mut crate::prelude::Camera3D, distance: f32);
+  // pub fn CameraMoveRight(camera: *mut crate::prelude::Camera3D, distance: f32, moveInWorldPlane: bool);
+  // pub fn CameraMoveToTarget(camera: *mut crate::prelude::Camera3D, delta: f32);
+
+  pub fn CameraYaw(camera: *mut crate::prelude::Camera3D, angle: f32, rotateAroundTarget: bool);
+  pub fn CameraPitch(
+    camera: *mut crate::prelude::Camera3D,
+    angle: f32,
+    lockView: bool,
+    rotateAroundTarget: bool,
+    rotateUp: bool,
+  );
+  // pub fn CameraRoll(camera: *mut crate::prelude::Camera3D, angle: f32);
+
+  // pub fn GetCameraViewMatrix(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Matrix;
+  // pub fn GetCameraProjectionMatrix(camera: *mut crate::prelude::Camera3D, aspect: f32) -> crate::prelude::Matrix;
+
+  pub fn UpdateCamera(camera: *mut crate::prelude::Camera3D, mode: crate::prelude::CameraMode);
+  // pub fn UpdateCameraPro(camera: *mut Camera3D, movement: Vector3, rotation: Vector3, zoom: f32);
 }
