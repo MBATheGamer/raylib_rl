@@ -160,22 +160,22 @@ fn draw_camera_prism(camera: Camera3D, aspect: f32, color: Color) {
     let y = plane_ndc[i].y;
     let z = plane_ndc[i].z;
 
-    let vx = inverse_view_proj.m0 * x
-      + inverse_view_proj.m4 * y
-      + inverse_view_proj.m8 * z
-      + inverse_view_proj.m12;
-    let vy = inverse_view_proj.m1 * x
-      + inverse_view_proj.m5 * y
-      + inverse_view_proj.m9 * z
-      + inverse_view_proj.m13;
-    let vz = inverse_view_proj.m2 * x
-      + inverse_view_proj.m6 * y
-      + inverse_view_proj.m10 * z
-      + inverse_view_proj.m14;
-    let vw = inverse_view_proj.m3 * x
-      + inverse_view_proj.m7 * y
-      + inverse_view_proj.m11 * z
-      + inverse_view_proj.m15;
+    let vx = inverse_view_proj[0][0] * x
+      + inverse_view_proj[0][1] * y
+      + inverse_view_proj[0][2] * z
+      + inverse_view_proj[0][3];
+    let vy = inverse_view_proj[1][0] * x
+      + inverse_view_proj[1][1] * y
+      + inverse_view_proj[1][2] * z
+      + inverse_view_proj[1][3];
+    let vz = inverse_view_proj[2][0] * x
+      + inverse_view_proj[2][1] * y
+      + inverse_view_proj[2][2] * z
+      + inverse_view_proj[2][3];
+    let vw = inverse_view_proj[3][0] * x
+      + inverse_view_proj[3][1] * y
+      + inverse_view_proj[3][2] * z
+      + inverse_view_proj[3][3];
 
     corners[i] = Vector3::new(vx / vw, vy / vw, vz / vw);
   }
