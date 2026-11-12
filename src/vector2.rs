@@ -1,9 +1,11 @@
-use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
-
 #[repr(C)]
 #[derive(Clone, Copy)]
+/// Vector2, 2 components
 pub struct Vector2 {
+  /// Vector x component
   pub x: f32,
+
+  /// Vector y component
   pub y: f32,
 }
 
@@ -84,7 +86,7 @@ impl Vector2 {
   }
 }
 
-impl Add for Vector2 {
+impl std::ops::Add for Vector2 {
   type Output = Vector2;
 
   fn add(self, rhs: Vector2) -> Vector2 {
@@ -95,14 +97,14 @@ impl Add for Vector2 {
   }
 }
 
-impl AddAssign for Vector2 {
+impl std::ops::AddAssign for Vector2 {
   fn add_assign(&mut self, rhs: Vector2) {
     self.x += rhs.x;
     self.y += rhs.y;
   }
 }
 
-impl Sub for Vector2 {
+impl std::ops::Sub for Vector2 {
   type Output = Vector2;
 
   fn sub(self, rhs: Vector2) -> Vector2 {
@@ -113,14 +115,14 @@ impl Sub for Vector2 {
   }
 }
 
-impl SubAssign for Vector2 {
+impl std::ops::SubAssign for Vector2 {
   fn sub_assign(&mut self, rhs: Vector2) {
     self.x -= rhs.x;
     self.y -= rhs.y;
   }
 }
 
-impl Mul<f32> for Vector2 {
+impl std::ops::Mul<f32> for Vector2 {
   type Output = Vector2;
 
   fn mul(self, rhs: f32) -> Vector2 {
@@ -131,7 +133,7 @@ impl Mul<f32> for Vector2 {
   }
 }
 
-impl MulAssign<f32> for Vector2 {
+impl std::ops::MulAssign<f32> for Vector2 {
   fn mul_assign(&mut self, rhs: f32) {
     self.x *= rhs;
     self.y *= rhs;
