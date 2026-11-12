@@ -2,10 +2,18 @@ use crate::{circle::Circle, color::Color, vector2::Vector2};
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
+/// Rectangle, 4 components
 pub struct Rectangle {
+  /// Rectangle top-left corner position x
   pub x: f32,
+
+  /// Rectangle top-left corner position y
   pub y: f32,
+
+  /// Rectangle width
   pub width: f32,
+
+  /// Rectangle height
   pub height: f32,
 }
 
