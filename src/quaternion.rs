@@ -3,14 +3,14 @@
 /// Quaternion, 4 components
 pub struct Quaternion {
   /// Quaternion x component
-  x: f32,
+  pub x: f32,
 
   /// Quaternion y component
-  y: f32,
+  pub y: f32,
 
   /// Quaternion z component
-  z: f32,
+  pub z: f32,
 
   /// Quaternion w component
-  w: f32,
+  pub w: f32,
 }
