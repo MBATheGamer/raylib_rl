@@ -2,10 +2,18 @@ use crate::vector4::Vector4;
 
 #[repr(C)]
 #[derive(Clone, Copy, PartialEq)]
+/// Color, 4 components, R8G8B8A8 (32bit)
 pub struct Color {
+  /// Color red value
   pub red: u8,
+
+  /// Color green value
   pub green: u8,
+
+  /// Color blue value
   pub blue: u8,
+
+  /// Color alpha value
   pub alpha: u8,
 }
 
