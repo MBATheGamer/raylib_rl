@@ -1,10 +1,14 @@
-use std::ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign};
-
 #[repr(C)]
 #[derive(Clone, Copy)]
+/// Vector3, 3 components
 pub struct Vector3 {
+  /// Vector x component
   pub x: f32,
+
+  /// Vector y component
   pub y: f32,
+
+  /// Vector z component
   pub z: f32,
 }
 
@@ -159,7 +163,7 @@ impl Vector3 {
   }
 }
 
-impl Neg for Vector3 {
+impl std::ops::Neg for Vector3 {
   type Output = Vector3;
 
   fn neg(self) -> Vector3 {
@@ -171,7 +175,7 @@ impl Neg for Vector3 {
   }
 }
 
-impl Add for Vector3 {
+impl std::ops::Add for Vector3 {
   type Output = Vector3;
 
   fn add(self, rhs: Vector3) -> Vector3 {
@@ -183,7 +187,7 @@ impl Add for Vector3 {
   }
 }
 
-impl AddAssign for Vector3 {
+impl std::ops::AddAssign for Vector3 {
   fn add_assign(&mut self, rhs: Vector3) {
     self.x += rhs.x;
     self.y += rhs.y;
@@ -191,7 +195,7 @@ impl AddAssign for Vector3 {
   }
 }
 
-impl Sub for Vector3 {
+impl std::ops::Sub for Vector3 {
   type Output = Vector3;
 
   fn sub(self, rhs: Vector3) -> Vector3 {
@@ -203,7 +207,7 @@ impl Sub for Vector3 {
   }
 }
 
-impl SubAssign for Vector3 {
+impl std::ops::SubAssign for Vector3 {
   fn sub_assign(&mut self, rhs: Vector3) {
     self.x -= rhs.x;
     self.y -= rhs.y;
@@ -211,7 +215,7 @@ impl SubAssign for Vector3 {
   }
 }
 
-impl Mul<f32> for Vector3 {
+impl std::ops::Mul<f32> for Vector3 {
   type Output = Vector3;
 
   fn mul(self, rhs: f32) -> Vector3 {
@@ -223,7 +227,7 @@ impl Mul<f32> for Vector3 {
   }
 }
 
-impl MulAssign<f32> for Vector3 {
+impl std::ops::MulAssign<f32> for Vector3 {
   fn mul_assign(&mut self, rhs: f32) {
     self.x *= rhs;
     self.y *= rhs;
