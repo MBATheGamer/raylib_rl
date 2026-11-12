@@ -1,8 +1,17 @@
 #[repr(C)]
+#[derive(Clone, Copy)]
+/// Vector4, 4 components
 pub struct Vector4 {
+  /// Vector x component
   pub x: f32,
+
+  /// Vector y component
   pub y: f32,
+
+  /// Vector z component
   pub z: f32,
+
+  /// Vector w component
   pub w: f32,
 }
 
