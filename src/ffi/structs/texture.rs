@@ -14,8 +14,8 @@ pub struct Texture {
   /// Mipmap levels, 1 by default
   pub(crate) mipmaps: i32,
 
-  /// Data format (PixelFormat type)
-  pub(crate) format: i32,
+  /// Data format
+  pub(crate) format: crate::prelude::PixelFormat,
 }
 
 impl Texture {
