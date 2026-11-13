@@ -18,7 +18,7 @@ fn main() {
     font.clone(),
     "[Parrots font drawing]",
     Vector2::new(20.0, 20.0),
-    font.base_size as f32,
+    font.base_size() as f32,
     0.0,
     RED,
   );
@@ -42,7 +42,7 @@ fn main() {
       if !show_font {
         texture.draw(position.x as i32, position.y as i32, WHITE);
 
-        Text::new("[Parrots font drawing]", font.base_size).draw_ex(
+        Text::new("[Parrots font drawing]", font.base_size()).draw_ex(
           &font,
           Vector2::new(position.x + 20.0, position.y + 20.0 + 280.0),
           0.0,

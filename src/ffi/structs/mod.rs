@@ -1,5 +1,6 @@
 mod audio_stream;
 mod bone_info;
+mod font;
 mod image;
 mod material;
 mod mesh;
@@ -16,6 +17,7 @@ mod wave;
 
 pub use audio_stream::AudioStream;
 pub use bone_info::BoneInfo;
+pub use font::Font;
 pub use image::Image;
 pub use material::Material;
 pub use mesh::Mesh;

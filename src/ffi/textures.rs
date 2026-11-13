@@ -1,8 +1,8 @@
 use std::ffi::c_void;
 
 use crate::{
-  color::Color, font::Font, pixel_format::PixelFormat, rectangle::Rectangle,
-  texture_filter::TextureFilter, texture_wrap::TextureWrap, vector2::Vector2,
+  color::Color, pixel_format::PixelFormat, rectangle::Rectangle, texture_filter::TextureFilter,
+  texture_wrap::TextureWrap, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -133,7 +133,7 @@ unsafe extern "C" {
   // pub fn ImageDrawText(dst: *mut Image, text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
   pub fn ImageDrawTextEx(
     dst: *mut super::Image,
-    font: Font,
+    font: super::Font,
     text: *const i8,
     position: Vector2,
     font_size: f32,

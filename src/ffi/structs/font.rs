@@ -1,0 +1,63 @@
+#[repr(C)]
+#[derive(Clone, Copy)]
+/// Font, font texture and GlyphInfo array data
+pub struct Font {
+  /// Base size (default chars height)
+  pub(crate) base_size: i32,
+
+  /// Number of glyph characters
+  pub(crate) glyph_count: i32,
+
+  /// Padding around the glyph characters
+  pub(crate) glyph_padding: i32,
+
+  /// Texture atlas containing the glyphs
+  pub(crate) texture: crate::ffi::Texture,
+
+  /// Rectangles in texture for the glyphs
+  pub(crate) recs: *mut crate::prelude::Rectangle,
+
+  /// Glyphs info data
+  pub(crate) glyphs: *mut crate::glyph_info::GlyphInfo,
+}
+
+impl Font {
+  pub fn gen_image_atlas(&mut self, padding: i32, pack_method: i32) -> crate::prelude::Image {
+    let raw = unsafe {
+      crate::ffi::GenImageFontAtlas(
+        self.glyphs,
+        &mut self.recs,
+        self.glyph_count,
+        self.base_size,
+        padding,
+        pack_method,
+      )
+    };
+
+    return crate::prelude::Image { raw };
+  }
+
+  pub fn base_size(&self) -> i32 {
+    return self.base_size;
+  }
+
+  pub fn glyph_count(&self) -> i32 {
+    return self.glyph_count;
+  }
+
+  pub fn texture(&self) -> &crate::ffi::Texture {
+    return &self.texture;
+  }
+
+  pub fn mut_texture(&mut self) -> &mut crate::ffi::Texture {
+    return &mut self.texture;
+  }
+
+  pub fn set_texture(&mut self, texture: crate::prelude::Texture) {
+    self.texture = texture.raw;
+  }
+
+  pub fn set_glyphs(&mut self, glyphs: *mut crate::glyph_info::GlyphInfo) {
+    self.glyphs = glyphs;
+  }
+}

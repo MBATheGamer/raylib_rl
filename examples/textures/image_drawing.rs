@@ -47,7 +47,7 @@ fn main() {
     font.clone(),
     "PARROTS & CAT",
     Vector2::new(300.0, 230.0),
-    font.base_size as f32,
+    font.base_size() as f32,
     -2.0,
     WHITE,
   );

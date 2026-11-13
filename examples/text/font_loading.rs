@@ -36,14 +36,24 @@ fn main() {
       Text::new("Hold SPACE to use TTF generated font", 20).draw(20, 20, LIGHTGRAY);
 
       if !use_ttf {
-        Text::new(msg, font_bm.base_size).draw_ex(&font_bm, Vector2::new(20.0, 100.0), 2.0, MAROON);
+        Text::new(msg, font_bm.base_size()).draw_ex(
+          &font_bm,
+          Vector2::new(20.0, 100.0),
+          2.0,
+          MAROON,
+        );
         Text::new("Using BMFont (Angelcode) imported", 20).draw(
           20,
           window.get_screen_height() - 30,
           GRAY,
         );
       } else {
-        Text::new(msg, font_ttf.base_size).draw_ex(&font_ttf, Vector2::new(20.0, 100.0), 2.0, LIME);
+        Text::new(msg, font_ttf.base_size()).draw_ex(
+          &font_ttf,
+          Vector2::new(20.0, 100.0),
+          2.0,
+          LIME,
+        );
         Text::new("Using TTF font generated", 20).draw(20, window.get_screen_height() - 30, GRAY);
       }
     });

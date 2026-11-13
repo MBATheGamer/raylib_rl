@@ -16,7 +16,7 @@ fn main() {
 
   font.mut_texture().gen_mipmaps();
 
-  let mut font_size = font.base_size as f32;
+  let mut font_size = font.base_size() as f32;
   let mut font_position = Vector2::new(40.0, SCREEN_HEIGHT as f32 / 2.0 - 80.0);
 
   font.texture().set_filter(TextureFilter::Point);

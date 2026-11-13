@@ -24,7 +24,7 @@ fn main() {
     &[],
     95,
     FontType::Default,
-    &mut font_default.glyph_count,
+    &mut font_default.glyph_count(),
   );
 
   font_default.set_glyphs(glyphs);
@@ -39,7 +39,7 @@ fn main() {
     &[],
     0,
     FontType::SDF,
-    &mut font_sdf.glyph_count,
+    &mut font_sdf.glyph_count(),
   );
 
   font_sdf.set_glyphs(glyphs);

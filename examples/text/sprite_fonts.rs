@@ -39,11 +39,11 @@ fn main() {
 
   for i in 0..MAX_FONTS {
     positions[i].x = SCREEN_WIDTH as f32 / 2.0
-      - Text::new(messages[i], fonts[i].base_size * 2)
+      - Text::new(messages[i], fonts[i].base_size() * 2)
         .measure_ex(fonts[i].clone(), spacings[i] as f32)
         .x
         / 2.0;
-    positions[i].y = 60.0 + fonts[i].base_size as f32 + 45.0 * i as f32;
+    positions[i].y = 60.0 + fonts[i].base_size() as f32 + 45.0 * i as f32;
   }
 
   positions[3].y += 8.0;
@@ -64,7 +64,7 @@ fn main() {
       Line::new(Vector2::new(220.0, 50.0), Vector2::new(600.0, 50.0)).draw(DARKGRAY);
 
       for i in 0..MAX_FONTS {
-        Text::new(messages[i], fonts[i].base_size * 2).draw_ex(
+        Text::new(messages[i], fonts[i].base_size() * 2).draw_ex(
           &fonts[i],
           positions[i],
           spacings[i] as f32,

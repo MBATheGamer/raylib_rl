@@ -284,7 +284,7 @@ impl Image {
     unsafe {
       crate::ffi::ImageDrawTextEx(
         &mut self.raw,
-        font,
+        font.raw,
         text.as_ptr(),
         position,
         font_size,

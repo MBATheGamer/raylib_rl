@@ -28,7 +28,12 @@ impl Text {
 
   pub fn measure_ex(&self, font: Font, spacing: f32) -> Vector2 {
     unsafe {
-      crate::ffi::MeasureTextEx(font, self.content.as_ptr(), self.font_size as f32, spacing)
+      crate::ffi::MeasureTextEx(
+        font.raw,
+        self.content.as_ptr(),
+        self.font_size as f32,
+        spacing,
+      )
     }
   }
 
@@ -43,7 +48,7 @@ impl Text {
   pub fn draw_ex(&self, font: &Font, position: Vector2, spacing: f32, color: Color) {
     unsafe {
       crate::ffi::DrawTextEx(
-        font.clone(),
+        font.raw,
         self.content.as_ptr(),
         position,
         self.font_size as f32,
@@ -64,7 +69,7 @@ impl Text {
   ) {
     unsafe {
       crate::ffi::DrawTextPro(
-        font.clone(),
+        font.raw,
         self.content.as_ptr(),
         position,
         origin,
