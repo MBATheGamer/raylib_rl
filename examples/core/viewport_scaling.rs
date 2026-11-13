@@ -168,7 +168,7 @@ fn main() {
       const ROTATION: f32 = 0.0;
 
       target
-        .texture
+        .texture()
         .draw_pro(source_rect, dest_rect, ORIGIN_POSITION, ROTATION, WHITE);
 
       let info_rect = Rectangle::new(5.0, 5.0, 330.0, 105.0);

@@ -69,12 +69,12 @@ fn main() {
     mouse_position_previous = Mouse::get_position();
 
     window.draw(|| {
-      canvas.texture.draw_rec(
+      canvas.texture().draw_rec(
         Rectangle::new(
           0.0,
           0.0,
-          canvas.texture.width() as f32,
-          -canvas.texture.height() as f32,
+          canvas.texture().width() as f32,
+          -canvas.texture().height() as f32,
         ),
         Vector2::zero(),
         WHITE,

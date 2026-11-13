@@ -38,8 +38,8 @@ fn main() {
   let mut player_position = Vector2::new(180.0, 130.0);
 
   let fog_of_war = RenderTexture::load(map.tiles_x as i32, map.tiles_y as i32);
-  fog_of_war.texture.set_filter(TextureFilter::Bilinear);
-  fog_of_war.texture.set_wrap(TextureWrap::Clamp);
+  fog_of_war.texture().set_filter(TextureFilter::Bilinear);
+  fog_of_war.texture().set_wrap(TextureWrap::Clamp);
 
   window.set_target_fps(60);
 
@@ -141,12 +141,12 @@ fn main() {
       )
       .draw(RED);
 
-      fog_of_war.texture.draw_pro(
+      fog_of_war.texture().draw_pro(
         Rectangle::new(
           0.0,
           0.0,
-          fog_of_war.texture.width() as f32,
-          -fog_of_war.texture.height() as f32,
+          fog_of_war.texture().width() as f32,
+          -fog_of_war.texture().height() as f32,
         ),
         Rectangle::new(
           0.0,

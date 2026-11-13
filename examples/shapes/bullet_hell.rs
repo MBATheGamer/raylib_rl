@@ -159,9 +159,9 @@ fn main() {
 
                     if !bullets[i].disabled
                     {
-                      bullet_texture.texture.draw(
-                            (bullets[i].position.x - bullet_texture.texture.width() as f32*0.5) as i32,
-                            (bullets[i].position.y - bullet_texture.texture.height() as f32*0.5) as i32,
+                      bullet_texture.texture().draw(
+                            (bullets[i].position.x - bullet_texture.texture().width() as f32*0.5) as i32,
+                            (bullets[i].position.y - bullet_texture.texture().height() as f32*0.5) as i32,
                             bullets[i].color);
                     }
                 }

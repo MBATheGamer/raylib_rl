@@ -119,7 +119,7 @@ fn main() {
     let btn_save_mouse_hover = btn_save_rec.contains(mouse_pos);
 
     if (btn_save_mouse_hover && MouseButton::Left.is_released()) || KeyboardKey::S.is_pressed() {
-      let mut image = target.texture.to_image();
+      let mut image = target.texture().to_image();
 
       image.flip_vertical();
       image.export("my_amazing_texture_painting.png");
@@ -137,12 +137,12 @@ fn main() {
     window.draw(|| {
       window.clear_background(RAYWHITE);
 
-      target.texture.draw_rec(
+      target.texture().draw_rec(
         Rectangle::new(
           0.0,
           0.0,
-          target.texture.width() as f32,
-          -target.texture.height() as f32,
+          target.texture().width() as f32,
+          -target.texture().height() as f32,
         ),
         Vector2::zero(),
         WHITE,

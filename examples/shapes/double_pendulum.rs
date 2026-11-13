@@ -38,7 +38,7 @@ fn main() {
   let fate_alpha = 0.01;
 
   let target = RenderTexture::load(SCREEN_WIDTH, SCREEN_HEIGHT);
-  target.texture.set_filter(TextureFilter::Bilinear);
+  target.texture().set_filter(TextureFilter::Bilinear);
 
   window.set_target_fps(60);
 
@@ -88,12 +88,12 @@ fn main() {
     window.draw(|| {
       window.clear_background(BLACK);
 
-      target.texture.draw_rec(
+      target.texture().draw_rec(
         Rectangle::new(
           0.0,
           0.0,
-          target.texture.width() as f32,
-          -target.texture.height() as f32,
+          target.texture().width() as f32,
+          -target.texture().height() as f32,
         ),
         Vector2::zero(),
         WHITE,

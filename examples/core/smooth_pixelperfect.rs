@@ -34,8 +34,8 @@ fn main() {
   let source_rec = Rectangle::new(
     0.0,
     0.0,
-    target.texture.width() as f32,
-    -target.texture.height() as f32,
+    target.texture().width() as f32,
+    -target.texture().height() as f32,
   );
   let dest_rec = Rectangle::new(
     -VIRTUAL_RATIO,
@@ -81,7 +81,7 @@ fn main() {
 
       screen_space_camera.draw_mode(|| {
         target
-          .texture
+          .texture()
           .draw_pro(source_rec, dest_rec, origin, 0.0, WHITE);
       });
 

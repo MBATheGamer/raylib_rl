@@ -33,8 +33,8 @@ fn main() {
   let split_screen_rect = Rectangle {
     x: 0.0,
     y: 0.0,
-    width: screen_player1.texture.width() as f32,
-    height: -screen_player1.texture.height() as f32,
+    width: screen_player1.texture().width() as f32,
+    height: -screen_player1.texture().height() as f32,
   };
 
   let count = 5;
@@ -119,9 +119,9 @@ fn main() {
       window.clear_background(BLACK);
 
       screen_player1
-        .texture
+        .texture()
         .draw_rec(split_screen_rect, Vector2::zero(), WHITE);
-      screen_player2.texture.draw_rec(
+      screen_player2.texture().draw_rec(
         split_screen_rect,
         Vector2::new(SCREEN_WIDTH as f32 / 2.0, 0.0),
         WHITE,

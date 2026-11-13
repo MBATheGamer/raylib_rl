@@ -81,8 +81,8 @@ fn main() {
   let source_rec = Rectangle::new(
     0.0,
     0.0,
-    target.texture.width() as f32,
-    -target.texture.height() as f32,
+    target.texture().width() as f32,
+    -target.texture().height() as f32,
   );
   let dest_rec = Rectangle::new(
     0.0,
@@ -124,7 +124,7 @@ fn main() {
       window.clear_background(RAYWHITE);
       distortion.shader_mode(|| {
         target
-          .texture
+          .texture()
           .draw_pro(source_rec, dest_rec, Vector2 { x: 0.0, y: 0.0 }, 0.0, WHITE);
       });
       Text::draw_fps(10, 10);

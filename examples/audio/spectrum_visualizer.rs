@@ -146,7 +146,7 @@ fn main() {
 
       shader.shader_mode(|| {
         shader.set_value_texture(i_channel0_location, &fft_texture);
-        buffer_a.texture.draw_rec(
+        buffer_a.texture().draw_rec(
           Rectangle::new(0.0, 0.0, SCREEN_WIDTH as f32, -SCREEN_HEIGHT as f32),
           Vector2::new(0.0, 0.0),
           WHITE,

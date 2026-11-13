@@ -66,7 +66,7 @@ unsafe extern "C" {
   pub fn EndMode2D();
   pub fn BeginMode3D(camera: crate::prelude::Camera3D);
   pub fn EndMode3D();
-  pub fn BeginTextureMode(target: crate::prelude::RenderTexture);
+  pub fn BeginTextureMode(target: super::RenderTexture);
   pub fn EndTextureMode();
   pub fn BeginShaderMode(shader: super::Shader);
   pub fn EndShaderMode();

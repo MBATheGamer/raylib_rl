@@ -2,8 +2,7 @@ use std::ffi::c_void;
 
 use crate::{
   color::Color, font::Font, pixel_format::PixelFormat, rectangle::Rectangle,
-  render_texture::RenderTexture, texture_filter::TextureFilter, texture_wrap::TextureWrap,
-  vector2::Vector2,
+  texture_filter::TextureFilter, texture_wrap::TextureWrap, vector2::Vector2,
 };
 
 unsafe extern "C" {
@@ -146,11 +145,11 @@ unsafe extern "C" {
   pub fn LoadTexture(file_name: *const i8) -> super::Texture;
   pub fn LoadTextureFromImage(image: super::Image) -> super::Texture;
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
-  pub fn LoadRenderTexture(width: i32, height: i32) -> RenderTexture;
+  pub fn LoadRenderTexture(width: i32, height: i32) -> super::RenderTexture;
   pub fn IsTextureValid(texture: super::Texture) -> bool;
   pub fn UnloadTexture(texture: super::Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
-  pub fn UnloadRenderTexture(target: RenderTexture);
+  pub fn UnloadRenderTexture(target: super::RenderTexture);
   pub fn UpdateTexture(texture: super::Texture, pixels: *const c_void);
   // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 

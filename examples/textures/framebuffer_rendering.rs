@@ -31,8 +31,8 @@ fn main() {
   let observer_source = Rectangle::new(
     0.0,
     0.0,
-    observer_target.texture.width() as f32,
-    -observer_target.texture.height() as f32,
+    observer_target.texture().width() as f32,
+    -observer_target.texture().height() as f32,
   );
   let observer_dest = Rectangle::new(0.0, 0.0, SPLIT_WIDTH as f32, SCREEN_HEIGHT as f32);
 
@@ -40,8 +40,8 @@ fn main() {
   let subject_source = Rectangle::new(
     0.0,
     0.0,
-    subject_target.texture.width() as f32,
-    -subject_target.texture.height() as f32,
+    subject_target.texture().width() as f32,
+    -subject_target.texture().height() as f32,
   );
   let subject_dest = Rectangle::new(
     SPLIT_WIDTH as f32,
@@ -50,12 +50,12 @@ fn main() {
     SCREEN_HEIGHT as f32,
   );
   let texture_aspect_ratio =
-    subject_target.texture.width() as f32 / subject_target.texture.height() as f32;
+    subject_target.texture().width() as f32 / subject_target.texture().height() as f32;
 
   let capture_size = 128.0;
   let crop_source = Rectangle::new(
-    (subject_target.texture.width() as f32 - capture_size) / 2.0,
-    (subject_target.texture.height() as f32 - capture_size) / 2.0,
+    (subject_target.texture().width() as f32 - capture_size) / 2.0,
+    (subject_target.texture().height() as f32 - capture_size) / 2.0,
     capture_size,
     -capture_size,
   );
@@ -82,7 +82,7 @@ fn main() {
         draw_camera_prism(subject_camera, texture_aspect_ratio, GREEN);
       });
 
-      Text::new("Observer View", 20).draw(10, observer_target.texture.height() - 30, BLACK);
+      Text::new("Observer View", 20).draw(10, observer_target.texture().height() - 30, BLACK);
       Text::new("WASD + Mouse to Move", 20).draw(10, 10, DARKGRAY);
       Text::new("Scroll to Zoom", 20).draw(10, 30, DARKGRAY);
       Text::new("R to Reset Observer Target", 20).draw(10, 50, DARKGRAY);
@@ -98,28 +98,32 @@ fn main() {
       });
 
       Rectangle::new(
-        ((subject_target.texture.width() as f32 - capture_size) / 2.0).trunc(),
-        ((subject_target.texture.height() as f32 - capture_size) / 2.0).trunc(),
+        ((subject_target.texture().width() as f32 - capture_size) / 2.0).trunc(),
+        ((subject_target.texture().height() as f32 - capture_size) / 2.0).trunc(),
         capture_size,
         capture_size,
       )
       .draw_border(GREEN);
-      Text::new("Subject View", 20).draw(10, subject_target.texture.height() - 30, BLACK);
+      Text::new("Subject View", 20).draw(10, subject_target.texture().height() - 30, BLACK);
     });
 
     window.draw(|| {
       window.clear_background(BLACK);
 
-      observer_target
-        .texture
-        .draw_pro(observer_source, observer_dest, Vector2::zero(), 0.0, WHITE);
+      observer_target.texture().draw_pro(
+        observer_source,
+        observer_dest,
+        Vector2::zero(),
+        0.0,
+        WHITE,
+      );
 
       subject_target
-        .texture
+        .texture()
         .draw_pro(subject_source, subject_dest, Vector2::zero(), 0.0, WHITE);
 
       subject_target
-        .texture
+        .texture()
         .draw_pro(crop_source, crop_dest, Vector2::zero(), 0.0, WHITE);
       crop_dest.draw_border_ex(2.0, BLACK);
 

@@ -18,7 +18,7 @@ fn main() {
   let game_screen_height = 480;
 
   let target = RenderTexture::load(game_screen_width, game_screen_height);
-  target.texture.set_filter(TextureFilter::Bilinear);
+  target.texture().set_filter(TextureFilter::Bilinear);
 
   let mut colors: Vec<Color> = vec![];
 
@@ -96,12 +96,12 @@ fn main() {
     window.draw(|| {
       window.clear_background(BLACK);
 
-      target.texture.draw_pro(
+      target.texture().draw_pro(
         Rectangle::new(
           0.0,
           0.0,
-          target.texture.width() as f32,
-          -target.texture.height() as f32,
+          target.texture().width() as f32,
+          -target.texture().height() as f32,
         ),
         Rectangle::new(
           (window.get_screen_width() as f32 - game_screen_width as f32 * scale) as f32 * 0.5,
