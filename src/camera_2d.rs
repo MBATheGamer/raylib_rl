@@ -2,10 +2,18 @@ use crate::vector2::Vector2;
 
 #[repr(C)]
 #[derive(Clone, Copy)]
+/// Camera2D, defines position/orientation in 2d space
 pub struct Camera2D {
+  /// Camera offset (screen space offset from window origin, unscaled by DPI, real pixel size)
   pub offset: Vector2,
+
+  /// Camera target (world space target point that is mapped to screen space offset)
   pub target: Vector2,
+
+  /// Camera rotation in degrees (pivots around target)
   pub rotation: f32,
+
+  /// Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale
   pub zoom: f32,
 }
 
