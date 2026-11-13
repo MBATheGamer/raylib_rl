@@ -5,11 +5,21 @@ use crate::{
 
 #[repr(C)]
 #[derive(Clone, Copy)]
+/// Camera, defines position/orientation in 3d space
 pub struct Camera3D {
+  /// Camera position
   pub position: Vector3,
+
+  /// Camera target it looks-at
   pub target: Vector3,
+
+  /// Camera up vector (rotation over its axis)
   pub up: Vector3,
+
+  /// Camera field-of-view aperture in Y (degrees) in perspective, used as near plane height in world units in orthographic
   pub fovy: f32,
+
+  /// Camera projection: CameraProjection::Perspective or CameraProjection::Orthographic
   pub projection: CameraProjection,
 }
 
