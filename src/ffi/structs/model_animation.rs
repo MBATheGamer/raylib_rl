@@ -1,12 +1,12 @@
 #[repr(C)]
-/// ModelAnimation, contains a full animation sequence
 #[derive(Clone, Copy)]
+/// ModelAnimation, contains a full animation sequence
 pub struct ModelAnimation {
   /// Animation name
   pub(crate) name: [i8; 32],
 
   /// Number of bones (per pose)
-  pub(crate) bone_count: i32,
+  pub(crate) bone_count: u32,
 
   /// Number of animation key frames
   pub(crate) keyframe_count: i32,
