@@ -1,8 +1,13 @@
 use crate::vector3::Vector3;
 
 #[repr(C)]
+// BoundingBox
+#[derive(Clone, Copy)]
 pub struct BoundingBox {
+  /// Minimum vertex box-corner
   min: Vector3,
+
+  /// Maximum vertex box-corner
   max: Vector3,
 }
 
