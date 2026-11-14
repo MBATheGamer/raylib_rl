@@ -4,8 +4,12 @@ use crate::{
 
 #[repr(C)]
 #[derive(Clone, Copy)]
+/// Ray, ray for raycasting
 pub struct Ray {
+  /// Ray position (origin)
   position: Vector3,
+
+  /// Ray direction (normalized)
   direction: Vector3,
 }
 
