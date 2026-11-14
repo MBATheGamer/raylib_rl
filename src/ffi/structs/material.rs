@@ -1,11 +1,11 @@
 #[repr(C)]
-/// Material, includes shader and maps
 #[derive(Clone, Copy)]
+/// Material, includes shader and maps
 pub struct Material {
   /// Material shader
   pub(crate) shader: super::Shader,
 
-  /// Material maps array (MAX_MATERIAL_MAPS)
+  /// Material maps array
   pub(crate) maps: *mut crate::material_map::MaterialMap,
 
   /// Material generic parameters (if required)
