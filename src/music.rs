@@ -3,6 +3,7 @@ use std::{
   ops::{Deref, DerefMut},
 };
 
+#[derive(Clone)]
 pub struct Music {
   pub(crate) raw: crate::ffi::Music,
 }
