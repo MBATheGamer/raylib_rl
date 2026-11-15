@@ -203,13 +203,10 @@ unsafe extern "C" {
   // pub fn ComputeSHA256(data: *mut u8, data_size: i32) -> *mut u32;
 
   // Automation events functionality
-  pub fn LoadAutomationEventList(file_name: *const i8) -> crate::prelude::AutomationEventList;
-  pub fn UnloadAutomationEventList(list: crate::prelude::AutomationEventList);
-  pub fn ExportAutomationEventList(
-    list: crate::prelude::AutomationEventList,
-    file_name: *const i8,
-  ) -> bool;
-  pub fn SetAutomationEventList(list: *mut crate::prelude::AutomationEventList);
+  pub fn LoadAutomationEventList(file_name: *const i8) -> super::AutomationEventList;
+  pub fn UnloadAutomationEventList(list: super::AutomationEventList);
+  pub fn ExportAutomationEventList(list: super::AutomationEventList, file_name: *const i8) -> bool;
+  pub fn SetAutomationEventList(list: *mut super::AutomationEventList);
   pub fn SetAutomationEventBaseFrame(frame: i32);
   pub fn StartAutomationEventRecording();
   pub fn StopAutomationEventRecording();

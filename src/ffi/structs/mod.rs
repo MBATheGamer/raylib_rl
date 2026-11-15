@@ -1,4 +1,5 @@
 mod audio_stream;
+mod automation_event_list;
 mod bone_info;
 mod file_path_list;
 mod font;
@@ -18,6 +19,7 @@ mod vr_stereo_config;
 mod wave;
 
 pub use audio_stream::AudioStream;
+pub use automation_event_list::AutomationEventList;
 pub use bone_info::BoneInfo;
 pub use file_path_list::FilePathList;
 pub use font::Font;

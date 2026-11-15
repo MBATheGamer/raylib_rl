@@ -158,7 +158,7 @@ fn main() {
         automation_event.play();
         current_play_frame += 1;
 
-        if current_play_frame == automation_event_list.count {
+        if current_play_frame == automation_event_list.count() {
           event_playing = false;
           current_play_frame = 0;
           play_frame_counter = 0;
@@ -219,7 +219,7 @@ fn main() {
 
           automation_event_list.export("automation.rae");
 
-          println!("[INFO] RECORDED FRAMES: {}", automation_event_list.count);
+          println!("[INFO] RECORDED FRAMES: {}", automation_event_list.count());
         } else {
           AutomationEvent::set_base_frame(180);
           AutomationEvent::start_recording();
@@ -227,7 +227,7 @@ fn main() {
         }
       }
     } else if KeyboardKey::A.is_pressed() {
-      if !event_recording && automation_event_list.count > 0 {
+      if !event_recording && automation_event_list.count() > 0 {
         event_playing = true;
         play_frame_counter = 0;
         current_play_frame = 0;
@@ -284,7 +284,7 @@ fn main() {
 
         if (frame_counter / 15) % 2 == 1 {
           Text::new(
-            &format!("RECORDING EVENTS... [{}]", automation_event_list.count),
+            &format!("RECORDING EVENTS... [{}]", automation_event_list.count()),
             10,
           )
           .draw(50, 170, MAROON);
