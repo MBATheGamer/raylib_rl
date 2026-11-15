@@ -36,33 +36,33 @@ fn main() {
 
   distortion.set_value(
     distortion.get_location("leftLensCenter"),
-    &config.left_lens_center,
+    config.left_lens_center(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
     distortion.get_location("rightLensCenter"),
-    &config.right_lens_center,
+    config.right_lens_center(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
     distortion.get_location("leftScreenCenter"),
-    &config.left_screen_center,
+    config.left_screen_center(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
     distortion.get_location("rightScreenCenter"),
-    &config.right_screen_center,
+    config.right_screen_center(),
     ShaderUniformDataType::Vec2,
   );
 
   distortion.set_value(
     distortion.get_location("scale"),
-    &config.scale,
+    config.scale(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
     distortion.get_location("scaleIn"),
-    &config.scale_in,
+    config.scale_in(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(

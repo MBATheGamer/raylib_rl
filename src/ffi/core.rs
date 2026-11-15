@@ -74,13 +74,12 @@ unsafe extern "C" {
   pub fn EndBlendMode();
   pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
   pub fn EndScissorMode();
-  pub fn BeginVrStereoMode(config: crate::prelude::VrStereoConfig);
+  pub fn BeginVrStereoMode(config: super::VrStereoConfig);
   pub fn EndVrStereoMode();
 
   // VR stereo config functions for VR simulator
-  pub fn LoadVrStereoConfig(device: crate::prelude::VrDeviceInfo)
-    -> crate::prelude::VrStereoConfig;
-  pub fn UnloadVrStereoConfig(config: crate::prelude::VrStereoConfig);
+  pub fn LoadVrStereoConfig(device: crate::prelude::VrDeviceInfo) -> super::VrStereoConfig;
+  pub fn UnloadVrStereoConfig(config: super::VrStereoConfig);
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1
