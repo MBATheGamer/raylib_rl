@@ -154,7 +154,7 @@ fn main() {
 
     if event_playing {
       let mut automation_event = automation_event_list[current_play_frame as usize];
-      while play_frame_counter == automation_event.frame {
+      while play_frame_counter == automation_event.frame() {
         automation_event.play();
         current_play_frame += 1;
 

@@ -1,9 +1,15 @@
 #[repr(C)]
+// Automation event
 #[derive(Clone, Copy)]
 pub struct AutomationEvent {
-  pub frame: u32,
-  pub event_type: u32,
-  pub params: [i32; 4],
+  // Event frame
+  pub(crate) frame: u32,
+
+  // Event type (AutomationEventType)
+  pub(crate) event_type: crate::prelude::AutomationEventType,
+
+  // Event parameters (if required)
+  pub(crate) params: [i32; 4],
 }
 
 impl AutomationEvent {
@@ -17,6 +23,14 @@ impl AutomationEvent {
 
   pub fn stop_recording() {
     unsafe { crate::ffi::StopAutomationEventRecording() }
+  }
+
+  pub fn frame(&self) -> u32 {
+    return self.frame;
+  }
+
+  pub fn event_type(&self) -> crate::prelude::AutomationEventType {
+    return self.event_type;
   }
 
   pub fn play(&self) {
