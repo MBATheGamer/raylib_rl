@@ -187,8 +187,8 @@ unsafe extern "C" {
   // pub fn LoadDirectoryFilesEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> FilePathList;
   // pub fn UnloadDirectoryFiles(files: FilePathList);
   pub fn IsFileDropped() -> bool;
-  pub fn LoadDroppedFiles() -> crate::prelude::FilePathList;
-  pub fn UnloadDroppedFiles(files: crate::prelude::FilePathList);
+  pub fn LoadDroppedFiles() -> super::FilePathList;
+  pub fn UnloadDroppedFiles(files: super::FilePathList);
   // pub fn GetDirectoryFileCount(dir_path: *const i8) -> u32;
   // pub fn GetDirectoryFileCountEx(base_path: *const i8, filter: *const i8, scan_subdirs: bool) -> u32;
 

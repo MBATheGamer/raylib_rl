@@ -283,8 +283,10 @@ impl Window {
   }
 
   /// Load dropped filepaths
-  pub fn load_dropped_files(&self) -> FilePathList {
-    unsafe { crate::ffi::LoadDroppedFiles() }
+  pub fn load_dropped_files(&self) -> crate::prelude::FilePathList {
+    let raw = unsafe { crate::ffi::LoadDroppedFiles() };
+
+    return FilePathList { raw };
   }
 
   // Input-related functions: keyboard
