@@ -70,6 +70,7 @@ mod vector2;
 mod vector3;
 mod vector4;
 
+mod automation_event_type;
 mod blend_mode;
 mod camera_mode;
 mod camera_projection;

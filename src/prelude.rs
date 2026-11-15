@@ -55,6 +55,7 @@ pub use crate::vector2::Vector2;
 pub use crate::vector3::Vector3;
 pub use crate::vector4::Vector4;
 
+pub use crate::automation_event_type::AutomationEventType;
 pub use crate::blend_mode::BlendMode;
 pub use crate::camera_mode::CameraMode;
 pub use crate::camera_projection::CameraProjection;
