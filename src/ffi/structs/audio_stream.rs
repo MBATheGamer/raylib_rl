@@ -1,9 +1,13 @@
 #[repr(C)]
+// Opaque structs declaration
+// NOTE: Actual struct is defined internally in raudio module
 struct AudioBuffer {
   _private: [u8; 0],
 }
 
 #[repr(C)]
+// Opaque structs declaration
+// NOTE: Actual struct is defined internally in raudio module
 struct AudioProcessor {
   _private: [u8; 0],
 }

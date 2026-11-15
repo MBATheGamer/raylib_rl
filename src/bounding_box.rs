@@ -5,10 +5,10 @@ use crate::vector3::Vector3;
 #[derive(Clone, Copy)]
 pub struct BoundingBox {
   /// Minimum vertex box-corner
-  min: Vector3,
+  pub(crate) min: Vector3,
 
   /// Maximum vertex box-corner
-  max: Vector3,
+  pub(crate) max: Vector3,
 }
 
 impl BoundingBox {

@@ -7,10 +7,10 @@ use crate::{
 /// Ray, ray for raycasting
 pub struct Ray {
   /// Ray position (origin)
-  position: Vector3,
+  pub(crate) position: Vector3,
 
   /// Ray direction (normalized)
-  direction: Vector3,
+  pub(crate) direction: Vector3,
 }
 
 impl Ray {
