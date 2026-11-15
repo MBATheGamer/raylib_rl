@@ -2,6 +2,9 @@ use std::ops::BitOr;
 
 #[repr(u32)]
 #[derive(Clone, Copy)]
+/// System/Window config flags
+/// NOTE: Every bit registers one state (use it with bit masks)
+/// By default all flags are set to 0
 pub enum ConfigFlags {
   /// Set to try enabling V-Sync on GPU
   VsyncHint = 0x00000040,
@@ -39,7 +42,7 @@ pub enum ConfigFlags {
   /// Set to support HighDPI
   WindowHighDPI = 0x00002000,
 
-  /// Set to support mouse passthrough, only supported when FLAG_WINDOW_UNDECORATED
+  /// Set to support mouse passthrough, only supported when ConfigFlags::WindowUndecorated
   WindowMousePassthrough = 0x00004000,
 
   /// Set to run program in borderless windowed mode
