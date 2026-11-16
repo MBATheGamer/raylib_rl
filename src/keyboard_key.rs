@@ -1,8 +1,7 @@
 #[repr(i32)]
 #[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// Keyboard keys (US keyboard layout)
-/// NOTE: Use get_key_pressed() to allow redefining
-/// required keys for alternative layouts
+/// NOTE: Use get_key_pressed() to allow redefining required keys for alternative layouts
 pub enum KeyboardKey {
   /// Key: NULL, used for no key pressed
   Null = 0,
