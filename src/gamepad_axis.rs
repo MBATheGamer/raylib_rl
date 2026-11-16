@@ -1,4 +1,6 @@
 #[repr(i32)]
+/// Gamepad axes
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum GamepadAxis {
   /// Gamepad left stick X axis
   LeftX = 0,
