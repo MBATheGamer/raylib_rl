@@ -1,4 +1,6 @@
 #[repr(i32)]
+/// Mouse cursor
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum MouseCursor {
   /// Default pointer shape
   Default = 0,
