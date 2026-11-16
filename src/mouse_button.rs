@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// Mouse buttons
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum MouseButton {
   /// Mouse button left
   Left = 0,
