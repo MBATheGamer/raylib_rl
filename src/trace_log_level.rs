@@ -1,6 +1,7 @@
 #[repr(i32)]
 /// Trace log level
-/// NOTE: Organized by priority level, in C library
+/// NOTE: Organized by priority level
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum TraceLogLevel {
   /// Display all logs
   All = 0,
