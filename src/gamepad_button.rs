@@ -1,5 +1,6 @@
 #[repr(i32)]
-#[derive(Clone, Copy, PartialEq)]
+/// Gamepad buttons
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum GamepadButton {
   /// Unknown button, just for error checking
   Unknown = 0,
