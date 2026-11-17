@@ -233,6 +233,11 @@ impl Camera3D {
     self.up = self.up.rotate_by_axis_angle(forward, angle);
   }
 
+  /// Returns the camera view matrix
+  pub fn view_matrix(&self) -> Matrix {
+    return Matrix::look_at(self.position, self.target, self.up);
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
