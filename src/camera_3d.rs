@@ -96,6 +96,31 @@ impl Camera3D {
     self.target += up;
   }
 
+  /// Moves the camera target in its current right direction
+  pub fn move_right(&mut self, distance: f32, move_in_world_plane: bool) {
+    let mut right = self.right();
+
+    if move_in_world_plane {
+      // Project vector onto world plane (the plane defined by the up vector)
+      if self.up.z.abs() > 0.7071 {
+        right.z = 0.0;
+      } else if self.up.x.abs() > 0.7071 {
+        right.x = 0.0;
+      } else {
+        right.y = 0.0;
+      }
+
+      right = right.normalize();
+    }
+
+    // Scale by distance
+    right *= distance;
+
+    // Move position and target
+    self.position += right;
+    self.target += right;
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
