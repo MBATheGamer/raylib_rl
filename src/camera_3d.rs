@@ -162,6 +162,66 @@ impl Camera3D {
     }
   }
 
+  /// Rotates the camera around its right vector, pitch is "looking up and down"
+  ///  - lockView prevents camera overrotation (aka "somersaults")
+  ///  - rotateAroundTarget defines if rotation is around target or around its position
+  ///  - rotateUp rotates the up direction as well (typically only useful in CAMERA_FREE)
+  /// NOTE: [angle] must be provided in radians
+  pub fn pitch(
+    &mut self,
+    mut angle: f32,
+    lock_view: bool,
+    rotate_around_target: bool,
+    rotate_up: bool,
+  ) {
+    // Up direction
+    let up = self.up.normalize();
+
+    // View vector
+    let mut target_position = self.target - self.position;
+
+    if lock_view {
+      // In these camera modes, clamp the Pitch angle
+      // to allow only viewing straight up or down
+
+      // Clamp view up
+      let mut max_angle_up = up.angle(target_position);
+      max_angle_up -= 0.001; // avoid numerical errors
+      if angle > max_angle_up {
+        angle = max_angle_up;
+      }
+
+      // Clamp view down
+      let mut max_angle_down = (-up).angle(target_position);
+      max_angle_down *= -1.0; // downwards angle is negative
+      max_angle_down += 0.001; // avoid numerical errors
+      if angle < max_angle_down {
+        angle = max_angle_down;
+      }
+    }
+
+    // Rotation axis
+    let right = self.right();
+
+    // Rotate view vector around right axis
+    target_position = target_position.rotate_by_axis_angle(right, angle);
+
+    if rotate_around_target {
+      // Move position relative to target
+      self.position = self.target - target_position;
+    } else
+    // Rotate around camera.position
+    {
+      // Move target relative to position
+      self.target = self.position + target_position;
+    }
+
+    if rotate_up {
+      // Rotate up direction around right axis
+      self.up = self.up.rotate_by_axis_angle(right, angle);
+    }
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
@@ -182,16 +242,6 @@ impl Camera3D {
 
   pub fn matrix(&self) -> Matrix {
     return unsafe { crate::ffi::GetCameraMatrix(*self) };
-  }
-
-  pub fn pitch(
-    &mut self,
-    angle: f32,
-    lock_view: bool,
-    rotate_around_target: bool,
-    rotate_up: bool,
-  ) {
-    unsafe { crate::ffi::CameraPitch(self, angle, lock_view, rotate_around_target, rotate_up) };
   }
 
   pub fn draw_billboard(&self, texture: Texture, position: Vector3, scale: f32, tint: Color) {
