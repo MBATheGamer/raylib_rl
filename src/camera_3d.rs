@@ -51,6 +51,14 @@ impl Camera3D {
     return self.up.normalize();
   }
 
+  /// Returns the cameras right vector (normalized)
+  pub fn right(&self) -> Vector3 {
+    let forward = (self.target - self.position).normalize();
+    let up = self.up.normalize();
+
+    return forward.cross_product(up).normalize();
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
