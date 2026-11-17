@@ -57,6 +57,19 @@ impl Vector3 {
     return (dx * dx + dy * dy + dz * dz).sqrt();
   }
 
+  /// Transforms a Vector3 by a given Matrix
+  pub fn transform(&self, matrix: crate::prelude::Matrix) -> Vector3 {
+    let x = self.x;
+    let y = self.y;
+    let z = self.z;
+
+    return Vector3 {
+      x: matrix[0][0] * x + matrix[0][1] * y + matrix[0][2] * z + matrix[0][3],
+      y: matrix[1][0] * x + matrix[1][1] * y + matrix[1][2] * z + matrix[1][3],
+      z: matrix[2][0] * x + matrix[2][1] * y + matrix[2][2] * z + matrix[2][3],
+    };
+  }
+
   pub fn rotate_by_axis_angle(self, mut axis: Vector3, mut angle: f32) -> Vector3 {
     // Using Euler-Rodrigues Formula
     // Ref.: https://en.wikipedia.org/w/index.php?title=Euler%E2%80%93Rodrigues_formula
