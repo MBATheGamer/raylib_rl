@@ -2,7 +2,7 @@
 /// Camera system modes
 #[derive(Clone, Copy, PartialEq)]
 pub enum CameraMode {
-  /// Camera custom, controlled by user
+  /// Camera custom, controlled by user (UpdateCamera() does nothing)
   Custom = 0,
 
   /// Camera free mode
