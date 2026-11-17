@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// Texture parameters: wrap mode
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum TextureWrap {
   /// Repeats texture in tiled mode
   Repeat = 0,
