@@ -196,6 +196,65 @@ impl Matrix {
       ],
     };
   }
+
+  /// Get camera look-at matrix (view matrix)
+  pub fn look_at(
+    eye: crate::prelude::Vector3,
+    target: crate::prelude::Vector3,
+    up: crate::prelude::Vector3,
+  ) -> Matrix {
+    let mut result = Matrix {
+      rows: [[0.0; 4]; 4],
+    };
+
+    // Vector3Subtract(eye, target)
+    let mut vz = crate::prelude::Vector3::new(eye.x - target.x, eye.y - target.y, eye.z - target.z);
+
+    // Vector3Normalize(vz)
+    let v = vz;
+    let length = (v.x * v.x + v.y * v.y + v.z * v.z).sqrt();
+    let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+    vz *= ilength;
+
+    // Vector3CrossProduct(up, vz)
+    let mut vx = crate::prelude::Vector3::new(
+      up.y * vz.z - up.z * vz.y,
+      up.z * vz.x - up.x * vz.z,
+      up.x * vz.y - up.y * vz.x,
+    );
+
+    // Vector3Normalize(x)
+    let v = vx;
+    let length = (v.x * v.x + v.y * v.y + v.z * v.z).sqrt();
+    let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+    vx *= ilength;
+
+    // Vector3CrossProduct(vz, vx)
+    let vy = crate::prelude::Vector3::new(
+      vz.y * vx.z - vz.z * vx.y,
+      vz.z * vx.x - vz.x * vx.z,
+      vz.x * vx.y - vz.y * vx.x,
+    );
+
+    result[0][0] = vx.x;
+    result[1][0] = vy.x;
+    result[2][0] = vz.x;
+    result[3][0] = 0.0;
+    result[0][1] = vx.y;
+    result[1][1] = vy.y;
+    result[2][1] = vz.y;
+    result[3][1] = 0.0;
+    result[0][2] = vx.z;
+    result[1][2] = vy.z;
+    result[2][2] = vz.z;
+    result[3][2] = 0.0;
+    result[0][3] = -(vx.x * eye.x + vx.y * eye.y + vx.z * eye.z); // Vector3DotProduct(vx, eye)
+    result[1][3] = -(vy.x * eye.x + vy.y * eye.y + vy.z * eye.z); // Vector3DotProduct(vy, eye)
+    result[2][3] = -(vz.x * eye.x + vz.y * eye.y + vz.z * eye.z); // Vector3DotProduct(vz, eye)
+    result[3][3] = 1.0;
+
+    return result;
+  }
 }
 
 impl Mul for Matrix {
