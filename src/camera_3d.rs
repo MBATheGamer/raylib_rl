@@ -84,6 +84,18 @@ impl Camera3D {
     self.target += forward;
   }
 
+  /// Moves the camera in its up direction
+  pub fn move_up(&mut self, distance: f32) {
+    let mut up = self.up.normalize();
+
+    // Scale by distance
+    up *= distance;
+
+    // Move position and target
+    self.position += up;
+    self.target += up;
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
