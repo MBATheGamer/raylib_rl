@@ -138,6 +138,30 @@ impl Camera3D {
     self.position = self.target + (forward * -distance);
   }
 
+  /// Rotates the camera around its up vector
+  /// Yaw is "looking left and right"
+  /// If rotateAroundTarget is false, the camera rotates around its position
+  /// Note: angle must be provided in radians
+  pub fn yaw(&mut self, angle: f32, rotate_around_target: bool) {
+    // Rotation axis
+    let up = self.up.normalize();
+
+    // View vector
+    let mut target_position = self.target - self.position;
+
+    // Rotate view vector around up axis
+    target_position = target_position.rotate_by_axis_angle(up, angle);
+
+    if rotate_around_target {
+      // Move position relative to target
+      self.position = self.target - target_position;
+    } else {
+      // rotate around camera.position
+      // Move target relative to position
+      self.target = self.position + target_position;
+    }
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
@@ -158,10 +182,6 @@ impl Camera3D {
 
   pub fn matrix(&self) -> Matrix {
     return unsafe { crate::ffi::GetCameraMatrix(*self) };
-  }
-
-  pub fn yaw(&mut self, angle: f32, rotate_around_target: bool) {
-    unsafe { crate::ffi::CameraYaw(self, angle, rotate_around_target) };
   }
 
   pub fn pitch(

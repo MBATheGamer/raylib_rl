@@ -270,16 +270,6 @@ unsafe extern "C" {
   pub fn GetGesturePinchAngle() -> f32;
 
   // Camera System Functions
-  // pub fn GetCameraForward(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Vector3;
-  // pub fn GetCameraUp(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Vector3;
-  // pub fn GetCameraRight(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Vector3;
-
-  // pub fn CameraMoveForward(camera: *mut crate::prelude::Camera3D, distance: f32, moveInWorldPlane: bool);
-  // pub fn CameraMoveUp(camera: *mut crate::prelude::Camera3D, distance: f32);
-  // pub fn CameraMoveRight(camera: *mut crate::prelude::Camera3D, distance: f32, moveInWorldPlane: bool);
-  // pub fn CameraMoveToTarget(camera: *mut crate::prelude::Camera3D, delta: f32);
-
-  pub fn CameraYaw(camera: *mut crate::prelude::Camera3D, angle: f32, rotateAroundTarget: bool);
   pub fn CameraPitch(
     camera: *mut crate::prelude::Camera3D,
     angle: f32,
