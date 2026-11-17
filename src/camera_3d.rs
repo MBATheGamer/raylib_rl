@@ -45,6 +45,12 @@ impl Camera3D {
     return (self.target - self.position).normalize();
   }
 
+  /// Returns the cameras up vector (normalized)
+  /// Note: The up vector might not be perpendicular to the forward vector
+  pub fn up(&self) -> Vector3 {
+    return self.up.normalize();
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
