@@ -1,4 +1,6 @@
 #[repr(i32)]
+/// Font type, defines generation method
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum FontType {
   /// Default font generation, anti-aliased
   Default = 0,
