@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// Texture parameters: filter mode
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// NOTE 1: Filtering considers mipmaps if available in the texture
 /// NOTE 2: Filter is accordingly set for minification and magnification
 pub enum TextureFilter {
