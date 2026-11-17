@@ -1,6 +1,8 @@
 use crate::{
-  camera_mode::CameraMode, camera_projection::CameraProjection, color::Color, matrix::Matrix,
-  ray::Ray, rectangle::Rectangle, texture::Texture, vector2::Vector2, vector3::Vector3,
+  camera_mode::CameraMode, camera_projection::CameraProjection, color::Color, gamepad::Gamepad,
+  gamepad_axis::GamepadAxis, keyboard_key::KeyboardKey, matrix::Matrix, mouse::Mouse,
+  mouse_button::MouseButton, ray::Ray, rectangle::Rectangle, texture::Texture, vector2::Vector2,
+  vector3::Vector3, window::Window,
 };
 
 #[repr(C)]
@@ -26,6 +28,11 @@ pub struct Camera3D {
 impl Camera3D {
   const CAMERA_CULL_DISTANCE_NEAR: f64 = 0.05;
   const CAMERA_CULL_DISTANCE_FAR: f64 = 4000.0;
+  const CAMERA_MOVE_SPEED: f32 = 5.4;
+  const CAMERA_ROTATION_SPEED: f32 = 0.03;
+  const CAMERA_PAN_SPEED: f32 = 2.0;
+  const CAMERA_MOUSE_MOVE_SENSITIVITY: f32 = 0.003;
+  const CAMERA_ORBITAL_SPEED: f32 = 0.5;
 
   pub const fn new(
     position: Vector3,
@@ -168,7 +175,7 @@ impl Camera3D {
   /// Rotates the camera around its right vector, pitch is "looking up and down"
   ///  - lockView prevents camera overrotation (aka "somersaults")
   ///  - rotateAroundTarget defines if rotation is around target or around its position
-  ///  - rotateUp rotates the up direction as well (typically only useful in CAMERA_FREE)
+  ///  - rotateUp rotates the up direction as well (typically only useful in CameraMode::Free)
   /// NOTE: [angle] must be provided in radians
   pub fn pitch(
     &mut self,
@@ -242,16 +249,16 @@ impl Camera3D {
   }
 
   /// Returns the camera projection matrix
-  pub fn projection_matrix(camera: &Camera3D, aspect: f64) -> Matrix {
-    if camera.projection == CameraProjection::Perspective {
+  pub fn projection_matrix(&self, aspect: f64) -> Matrix {
+    if self.projection == CameraProjection::Perspective {
       return Matrix::perspective(
-        camera.fovy.to_radians() as f64,
+        self.fovy.to_radians() as f64,
         aspect,
         Self::CAMERA_CULL_DISTANCE_NEAR,
         Self::CAMERA_CULL_DISTANCE_FAR,
       );
-    } else if camera.projection == CameraProjection::Orthographic {
-      let top = camera.fovy as f64 / 2.0;
+    } else if self.projection == CameraProjection::Orthographic {
+      let top = self.fovy as f64 / 2.0;
       let right = top * aspect;
 
       return Matrix::orthographic(
@@ -267,14 +274,163 @@ impl Camera3D {
     return Matrix::identity();
   }
 
+  /// Update camera position for selected mode
+  /// Camera mode: Free, FirstPerson, ThirdPerson, Orbital or Custom
+  pub fn update(&mut self, mode: CameraMode) {
+    let mouse_position_delta = Mouse::get_delta();
+
+    let move_in_world_plane = mode == CameraMode::FirstPerson || mode == CameraMode::ThirdPerson;
+    let rotate_around_target = mode == CameraMode::ThirdPerson || mode == CameraMode::Orbital;
+    let lock_view = mode == CameraMode::Free
+      || (mode == CameraMode::FirstPerson)
+      || mode == CameraMode::ThirdPerson
+      || mode == CameraMode::Orbital;
+    let rotate_up = false;
+
+    // Camera speeds based on frame time
+    let camera_move_speed = Self::CAMERA_MOVE_SPEED * Window::frame_time();
+    let camera_rotation_speed = Self::CAMERA_ROTATION_SPEED * Window::frame_time();
+    let camera_pan_speed = Self::CAMERA_PAN_SPEED * Window::frame_time();
+    let camera_orbital_speed = Self::CAMERA_ORBITAL_SPEED * Window::frame_time();
+
+    if mode == CameraMode::Custom {
+    } else if mode == CameraMode::Orbital {
+      let rotation = Matrix::rotate(self.up(), camera_orbital_speed);
+      let mut view = self.position - self.target;
+      view = view.transform(rotation);
+      self.position = self.target + view;
+    } else {
+      // Camera rotation
+      if KeyboardKey::Down.is_down() {
+        self.pitch(
+          -camera_rotation_speed,
+          lock_view,
+          rotate_around_target,
+          rotate_up,
+        );
+      }
+      if KeyboardKey::Up.is_down() {
+        self.pitch(
+          camera_rotation_speed,
+          lock_view,
+          rotate_around_target,
+          rotate_up,
+        );
+      }
+      if KeyboardKey::Right.is_down() {
+        self.yaw(-camera_rotation_speed, rotate_around_target);
+      }
+      if KeyboardKey::Left.is_down() {
+        self.yaw(camera_rotation_speed, rotate_around_target);
+      }
+      if KeyboardKey::Q.is_down() {
+        self.roll(-camera_rotation_speed);
+      }
+      if KeyboardKey::E.is_down() {
+        self.roll(camera_rotation_speed);
+      }
+
+      // Camera movement
+      // Camera pan (for CameraMode::Free)
+      if mode == CameraMode::Free && MouseButton::Middle.is_down() {
+        let mouse_delta = Mouse::get_delta();
+        if mouse_delta.x > 0.0 {
+          self.move_right(camera_pan_speed, move_in_world_plane);
+        }
+        if mouse_delta.x < 0.0 {
+          self.move_right(-camera_pan_speed, move_in_world_plane);
+        }
+        if mouse_delta.y > 0.0 {
+          self.move_up(-camera_pan_speed);
+        }
+        if mouse_delta.y < 0.0 {
+          self.move_up(camera_pan_speed);
+        }
+      } else {
+        // Mouse support
+        self.yaw(
+          -mouse_position_delta.x * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+          rotate_around_target,
+        );
+        self.pitch(
+          -mouse_position_delta.y * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+          lock_view,
+          rotate_around_target,
+          rotate_up,
+        );
+      }
+
+      // Keyboard support
+      if KeyboardKey::W.is_down() {
+        self.move_forward(camera_move_speed, move_in_world_plane);
+      }
+      if KeyboardKey::A.is_down() {
+        self.move_right(-camera_move_speed, move_in_world_plane);
+      }
+      if KeyboardKey::S.is_down() {
+        self.move_forward(-camera_move_speed, move_in_world_plane);
+      }
+      if KeyboardKey::D.is_down() {
+        self.move_right(camera_move_speed, move_in_world_plane);
+      }
+
+      // Gamepad movement
+      let gamepad = Gamepad::new(0);
+      if gamepad.is_available() {
+        // Gamepad controller support
+        self.yaw(
+          -(gamepad.get_axis_movement(GamepadAxis::RightX) * 2.0)
+            * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+          rotate_around_target,
+        );
+        self.pitch(
+          -(gamepad.get_axis_movement(GamepadAxis::RightY) * 2.0)
+            * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+          lock_view,
+          rotate_around_target,
+          rotate_up,
+        );
+
+        if gamepad.get_axis_movement(GamepadAxis::LeftY) <= -0.25 {
+          self.move_forward(camera_move_speed, move_in_world_plane);
+        }
+        if gamepad.get_axis_movement(GamepadAxis::LeftX) <= -0.25 {
+          self.move_right(-camera_move_speed, move_in_world_plane);
+        }
+        if gamepad.get_axis_movement(GamepadAxis::LeftY) >= 0.25 {
+          self.move_forward(-camera_move_speed, move_in_world_plane);
+        }
+        if gamepad.get_axis_movement(GamepadAxis::LeftX) >= 0.25 {
+          self.move_right(camera_move_speed, move_in_world_plane);
+        }
+      }
+
+      if mode == CameraMode::Free {
+        if KeyboardKey::Space.is_down() {
+          self.move_up(camera_move_speed);
+        }
+        if KeyboardKey::LeftControl.is_down() {
+          self.move_up(-camera_move_speed);
+        }
+      }
+    }
+
+    if mode == CameraMode::ThirdPerson || mode == CameraMode::Orbital || mode == CameraMode::Free {
+      // Zoom target distance
+      self.move_to_target(-Mouse::get_wheel_move());
+      if KeyboardKey::KpSubtract.is_pressed() {
+        self.move_to_target(2.0);
+      }
+      if KeyboardKey::KpAdd.is_pressed() {
+        self.move_to_target(-2.0);
+      }
+    }
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
     unsafe { crate::ffi::EndMode3D() };
-  }
-
-  pub fn update(&mut self, mode: CameraMode) {
-    unsafe { crate::ffi::UpdateCamera(self, mode) };
   }
 
   pub fn screen_to_world_ray(&self, position: Vector2) -> Ray {

@@ -270,9 +270,5 @@ unsafe extern "C" {
   pub fn GetGesturePinchAngle() -> f32;
 
   // Camera System Functions
-  // pub fn GetCameraViewMatrix(camera: *mut crate::prelude::Camera3D) -> crate::prelude::Matrix;
-  // pub fn GetCameraProjectionMatrix(camera: *mut crate::prelude::Camera3D, aspect: f32) -> crate::prelude::Matrix;
-
-  pub fn UpdateCamera(camera: *mut crate::prelude::Camera3D, mode: crate::prelude::CameraMode);
   // pub fn UpdateCameraPro(camera: *mut Camera3D, movement: Vector3, rotation: Vector3, zoom: f32);
 }
