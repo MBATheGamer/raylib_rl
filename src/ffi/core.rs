@@ -268,7 +268,4 @@ unsafe extern "C" {
   pub fn GetGestureDragAngle() -> f32;
   // pub fn GetGesturePinchVector() -> Vector2;
   pub fn GetGesturePinchAngle() -> f32;
-
-  // Camera System Functions
-  // pub fn UpdateCameraPro(camera: *mut Camera3D, movement: Vector3, rotation: Vector3, zoom: f32);
 }

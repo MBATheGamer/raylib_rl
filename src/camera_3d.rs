@@ -427,6 +427,41 @@ impl Camera3D {
     }
   }
 
+  /// Update camera movement, movement/rotation values should be provided by user
+  pub fn update_pro(&mut self, movement: Vector3, rotation: Vector3, zoom: f32) {
+    // Required values
+    // movement.x - Move forward/backward
+    // movement.y - Move right/left
+    // movement.z - Move up/down
+    // rotation.x - yaw
+    // rotation.y - pitch
+    // rotation.z - roll
+    // zoom - Move towards target
+
+    let lock_view = true;
+    let rotate_around_target = false;
+    let rotate_up = false;
+    let move_in_world_plane = true;
+
+    // Camera rotation
+    self.pitch(
+      -rotation.y.to_radians(),
+      lock_view,
+      rotate_around_target,
+      rotate_up,
+    );
+    self.yaw(-rotation.x.to_radians(), rotate_around_target);
+    self.roll(rotation.z.to_radians());
+
+    // Camera movement
+    self.move_forward(movement.x, move_in_world_plane);
+    self.move_right(movement.y, move_in_world_plane);
+    self.move_up(movement.z);
+
+    // Zoom target distance
+    self.move_to_target(zoom);
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
