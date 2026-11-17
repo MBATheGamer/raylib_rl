@@ -59,6 +59,31 @@ impl Camera3D {
     return forward.cross_product(up).normalize();
   }
 
+  /// Moves the camera in its forward direction
+  pub fn move_forward(&mut self, distance: f32, move_in_world_plane: bool) {
+    let mut forward = (self.target - self.position).normalize();
+
+    if move_in_world_plane {
+      // Project vector onto world plane (the plane defined by the up vector)
+      if self.up.z.abs() > 0.7071 {
+        forward.z = 0.0;
+      } else if self.up.x.abs() > 0.7071 {
+        forward.x = 0.0;
+      } else {
+        forward.y = 0.0;
+      }
+
+      forward = forward.normalize();
+    }
+
+    // Scale by distance
+    forward *= distance;
+
+    // Move position and target
+    self.position += forward;
+    self.target += forward;
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
