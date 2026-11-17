@@ -73,6 +73,7 @@ pub use crate::mouse_cursor::MouseCursor;
 pub use crate::n_patch_layout::NPatchLayout;
 pub use crate::pixel_format::PixelFormat;
 pub use crate::shader_attribute_data_type::ShaderAttributeDataType;
+pub use crate::shader_location_index::ShaderLocationIndex;
 pub use crate::shader_uniform_data_type::ShaderUniformDataType;
 pub use crate::spline_type::SplineType;
 pub use crate::texture_filter::TextureFilter;

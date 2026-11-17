@@ -91,6 +91,7 @@ mod mouse_cursor;
 mod n_patch_layout;
 mod pixel_format;
 mod shader_attribute_data_type;
+mod shader_location_index;
 mod shader_uniform_data_type;
 mod spline_type;
 mod texture_filter;
