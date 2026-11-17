@@ -24,6 +24,9 @@ pub struct Camera3D {
 }
 
 impl Camera3D {
+  const CAMERA_CULL_DISTANCE_NEAR: f64 = 0.05;
+  const CAMERA_CULL_DISTANCE_FAR: f64 = 4000.0;
+
   pub const fn new(
     position: Vector3,
     target: Vector3,
@@ -236,6 +239,32 @@ impl Camera3D {
   /// Returns the camera view matrix
   pub fn view_matrix(&self) -> Matrix {
     return Matrix::look_at(self.position, self.target, self.up);
+  }
+
+  /// Returns the camera projection matrix
+  pub fn projection_matrix(camera: &Camera3D, aspect: f64) -> Matrix {
+    if camera.projection == CameraProjection::Perspective {
+      return Matrix::perspective(
+        camera.fovy.to_radians() as f64,
+        aspect,
+        Self::CAMERA_CULL_DISTANCE_NEAR,
+        Self::CAMERA_CULL_DISTANCE_FAR,
+      );
+    } else if camera.projection == CameraProjection::Orthographic {
+      let top = camera.fovy as f64 / 2.0;
+      let right = top * aspect;
+
+      return Matrix::orthographic(
+        -right,
+        right,
+        -top,
+        top,
+        Self::CAMERA_CULL_DISTANCE_NEAR,
+        Self::CAMERA_CULL_DISTANCE_FAR,
+      );
+    }
+
+    return Matrix::identity();
   }
 
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
