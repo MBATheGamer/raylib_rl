@@ -40,6 +40,11 @@ impl Camera3D {
     }
   }
 
+  /// Returns the cameras forward vector (normalized)
+  pub fn forward(&self) -> Vector3 {
+    return (self.target - self.position).normalize();
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
