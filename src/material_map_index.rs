@@ -1,10 +1,11 @@
 #[repr(i32)]
 /// Material map index
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum MaterialMapIndex {
-  /// Albedo material (same as: MATERIAL_MAP_DIFFUSE)
+  /// Albedo material (same as: Diffuse)
   Albedo = 0,
 
-  /// Metalness material (same as: MATERIAL_MAP_SPECULAR)
+  /// Metalness material (same as: Specular)
   Metalness,
 
   /// Normal material
