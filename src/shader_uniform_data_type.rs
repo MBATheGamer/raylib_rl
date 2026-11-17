@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// Shader uniform data type
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum ShaderUniformDataType {
   /// Shader uniform type: float
   Float = 0,
@@ -38,5 +39,5 @@ pub enum ShaderUniformDataType {
   Uivec4,
 
   /// Shader uniform type: sampler2d
-  Sampler2d,
+  Sampler2D,
 }
