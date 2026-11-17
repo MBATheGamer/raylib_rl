@@ -69,23 +69,23 @@ impl Camera3D {
     unsafe { crate::ffi::UpdateCamera(self, mode) };
   }
 
-  pub fn get_screen_to_world_ray(&self, position: Vector2) -> Ray {
+  pub fn screen_to_world_ray(&self, position: Vector2) -> Ray {
     unsafe { crate::ffi::GetScreenToWorldRay(position, *self) }
   }
 
-  pub fn get_world_to_screen(&self, position: Vector3) -> Vector2 {
+  pub fn world_to_screen(&self, position: Vector3) -> Vector2 {
     unsafe { crate::ffi::GetWorldToScreen(position, *self) }
   }
 
-  pub fn get_matrix(&self) -> Matrix {
+  pub fn matrix(&self) -> Matrix {
     return unsafe { crate::ffi::GetCameraMatrix(*self) };
   }
 
-  pub fn camera_yaw(&mut self, angle: f32, rotate_around_target: bool) {
+  pub fn yaw(&mut self, angle: f32, rotate_around_target: bool) {
     unsafe { crate::ffi::CameraYaw(self, angle, rotate_around_target) };
   }
 
-  pub fn camera_pitch(
+  pub fn pitch(
     &mut self,
     angle: f32,
     lock_view: bool,

@@ -40,7 +40,7 @@ fn main() {
 
     if MouseButton::Left.is_pressed() {
       if !collision.hit {
-        ray = camera.get_screen_to_world_ray(Mouse::get_position());
+        ray = camera.screen_to_world_ray(Mouse::get_position());
 
         collision = ray.get_collision_box(BoundingBox::new(
           Vector3::new(

@@ -75,8 +75,8 @@ fn main() {
         camera.up = Vector3::new(0.0, 1.0, 0.0);
         camera.projection = CameraProjection::Orthographic;
         camera.fovy = 20.0;
-        camera.camera_yaw(-135.0f32.to_radians(), true);
-        camera.camera_pitch(-45.0f32.to_radians(), true, true, false);
+        camera.yaw(-135.0f32.to_radians(), true);
+        camera.pitch(-45.0f32.to_radians(), true, true, false);
       } else if camera.projection == CameraProjection::Orthographic {
         camera_mode = CameraMode::ThirdPerson;
         camera.position = Vector3::new(0.0, 2.0, 10.0);

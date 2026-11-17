@@ -29,7 +29,7 @@ fn main() {
   while !window.should_close() {
     camera.update(CameraMode::ThirdPerson);
 
-    let cube_screen_position = camera.get_world_to_screen(Vector3::new(
+    let cube_screen_position = camera.world_to_screen(Vector3::new(
       cube_position.x,
       cube_position.y + 2.5,
       cube_position.z,

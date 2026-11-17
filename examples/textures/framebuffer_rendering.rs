@@ -146,7 +146,7 @@ fn draw_camera_prism(camera: Camera3D, aspect: f32, color: Color) {
     Vector3::new(-1.0, 1.0, 1.0),
   ];
 
-  let view = camera.get_matrix();
+  let view = camera.matrix();
   let proj = Matrix::perspective(
     camera.fovy.to_radians() as f64,
     aspect as f64,
