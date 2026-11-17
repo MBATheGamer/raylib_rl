@@ -222,6 +222,17 @@ impl Camera3D {
     }
   }
 
+  /// Rotates the camera around its forward vector
+  /// Roll is "turning your head sideways to the left or right"
+  /// Note: angle must be provided in radians
+  pub fn roll(&mut self, angle: f32) {
+    // Rotation axis
+    let forward = (self.target - self.position).normalize();
+
+    // Rotate up direction around forward axis
+    self.up = self.up.rotate_by_axis_angle(forward, angle);
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
