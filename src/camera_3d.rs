@@ -121,6 +121,23 @@ impl Camera3D {
     self.target += right;
   }
 
+  /// Moves the camera position closer/farther to/from the camera target
+  pub fn move_to_target(&mut self, delta: f32) {
+    let mut distance = self.position.distance(self.target);
+
+    // Apply delta
+    distance += delta;
+
+    // Distance must be greater than 0
+    if distance <= 0.0 {
+      distance = 0.001;
+    }
+
+    // Set new distance by moving the position along the forward vector
+    let forward = (self.target - self.position).normalize();
+    self.position = self.target + (forward * -distance);
+  }
+
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
