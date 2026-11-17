@@ -228,17 +228,17 @@ impl Window {
   }
 
   /// Get time in seconds for last frame drawn (delta time)
-  pub fn get_frame_time(&self) -> f32 {
+  pub fn frame_time() -> f32 {
     unsafe { crate::ffi::GetFrameTime() }
   }
 
-  /// Get elapsed time in seconds since Window::new()
-  pub fn get_time(&self) -> f64 {
+  /// Get elapsed time in seconds since window initialization
+  pub fn time() -> f64 {
     unsafe { crate::ffi::GetTime() }
   }
 
   /// Get current FPS
-  pub fn get_fps(&self) -> i32 {
+  pub fn fps() -> i32 {
     unsafe { crate::ffi::GetFPS() }
   }
 

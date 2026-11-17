@@ -17,7 +17,7 @@ fn main() {
     "raylib [core] example - custom frame control",
   );
 
-  let mut previous_time = window.get_time();
+  let mut previous_time = Window::time();
   let mut delta_time = 0.0;
 
   let mut time_counter = 0.0;
@@ -117,14 +117,14 @@ fn main() {
 
     window.swap_screen_buffer();
 
-    let mut current_time = window.get_time();
+    let mut current_time = Window::time();
     let update_draw_time = current_time - previous_time;
 
     if target_fps > 0 {
       let waiting_time = (1.0 / target_fps as f64) - update_draw_time as f64;
       if waiting_time > 0.0 {
         window.wait_time(waiting_time as f32);
-        current_time = window.get_time();
+        current_time = Window::time();
         delta_time = (current_time - previous_time) as f32;
       }
     } else {

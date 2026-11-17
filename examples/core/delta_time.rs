@@ -31,7 +31,7 @@ fn main() {
       "Use the scroll wheel to change the fps limit, r to reset",
       20,
     ),
-    Text::new("FUNC: x += window.get_frame_time() * speed", 20),
+    Text::new("FUNC: x += Window::frame_time() * speed", 20),
     Text::new("FUNC: x += speed", 20),
   ];
 
@@ -48,7 +48,7 @@ fn main() {
       window.set_target_fps(current_fps);
     }
 
-    delta_circle.center.x += window.get_frame_time() * 6.0 * SPEED;
+    delta_circle.center.x += Window::frame_time() * 6.0 * SPEED;
     frame_circle.center.x += 0.1 * SPEED;
 
     if delta_circle.center.x > SCREEN_WIDTH as f32 {
@@ -65,14 +65,14 @@ fn main() {
     }
 
     let fps_text_content = if current_fps <= 0 {
-      format!("FPS: unlimited ({})", window.get_fps())
+      format!("FPS: unlimited ({})", Window::fps())
     } else {
-      format!("FPS: {} (target: {})", window.get_fps(), current_fps)
+      format!("FPS: {} (target: {})", Window::fps(), current_fps)
     };
 
     hints[0].set_content(&fps_text_content);
 
-    let frame_time_content = format!("Frame time: {:2.2}ms", window.get_frame_time());
+    let frame_time_content = format!("Frame time: {:2.2}ms", Window::frame_time());
     hints[1].set_content(&frame_time_content);
 
     window.draw(|| {

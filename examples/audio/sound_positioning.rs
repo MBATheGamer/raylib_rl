@@ -29,7 +29,7 @@ fn main() {
   while !window.should_close() {
     camera.update(CameraMode::Free);
 
-    let th = window.get_time() as f32;
+    let th = Window::time() as f32;
 
     let sphere_pos = Vector3::new(5.0 * th.cos(), 0.0, 5.0 * th.sin());
 

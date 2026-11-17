@@ -97,7 +97,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    camera_updater.delta_time = window.get_frame_time();
+    camera_updater.delta_time = Window::frame_time();
 
     camera_updater
       .player

@@ -93,10 +93,10 @@ fn main() {
     }
 
     match pressed_button {
-      PadButton::Up => player_position.y -= player_speed * window.get_frame_time(),
-      PadButton::Left => player_position.x -= player_speed * window.get_frame_time(),
-      PadButton::Right => player_position.x += player_speed * window.get_frame_time(),
-      PadButton::Down => player_position.y += player_speed * window.get_frame_time(),
+      PadButton::Up => player_position.y -= player_speed * Window::frame_time(),
+      PadButton::Left => player_position.x -= player_speed * Window::frame_time(),
+      PadButton::Right => player_position.x += player_speed * Window::frame_time(),
+      PadButton::Down => player_position.y += player_speed * Window::frame_time(),
       _ => {}
     };
 

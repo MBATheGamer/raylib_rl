@@ -111,10 +111,10 @@ fn main() {
       forward,
       KeyboardKey::Space.is_pressed(),
       crouching,
-      window.get_frame_time(),
+      Window::frame_time(),
     );
 
-    let delta = window.get_frame_time();
+    let delta = Window::frame_time();
     state.head_lerp = Utils::lerp(
       state.head_lerp,
       if crouching {

@@ -43,7 +43,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let dt = window.get_frame_time();
+    let dt = Window::frame_time();
     let step = dt / SIMULATION_STEPS as f32;
     let step2 = step * step;
 
