@@ -173,6 +173,51 @@ impl Matrix {
     };
   }
 
+  /// Create rotation matrix from axis and angle
+  /// NOTE: Angle should be provided in radians
+  pub fn rotate(axis: crate::prelude::Vector3, angle: f32) -> Matrix {
+    let mut x = axis.x;
+    let mut y = axis.y;
+    let mut z = axis.z;
+
+    let length_squared = x * x + y * y + z * z;
+
+    if length_squared != 1.0 && length_squared != 0.0 {
+      let ilength = 1.0 / length_squared.sqrt();
+      x *= ilength;
+      y *= ilength;
+      z *= ilength;
+    }
+
+    let sinres = angle.sin();
+    let cosres = angle.cos();
+    let t = 1.0 - cosres;
+
+    return Matrix {
+      rows: [
+        [
+          x * x * t + cosres,
+          x * y * t - z * sinres,
+          x * z * t + y * sinres,
+          0.0,
+        ],
+        [
+          y * x * t + z * sinres,
+          y * y * t + cosres,
+          y * z * t - x * sinres,
+          0.0,
+        ],
+        [
+          z * x * t - y * sinres,
+          z * y * t + x * sinres,
+          z * z * t + cosres,
+          0.0,
+        ],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
+
   pub fn perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) -> Matrix {
     let top = near_plane * (fov_y * 0.5).tan();
     let bottom = -top;
