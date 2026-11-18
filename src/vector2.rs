@@ -1,5 +1,5 @@
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 /// Vector2, 2 components
 pub struct Vector2 {
   /// Vector x component
@@ -210,9 +210,9 @@ impl Vector2 {
   }
 
   /// Move Vector towards target
-  pub fn move_towards(v: Vector2, target: Vector2, max_distance: f32) -> Vector2 {
-    let dx = target.x - v.x;
-    let dy = target.y - v.y;
+  pub fn move_towards(self, target: Vector2, max_distance: f32) -> Vector2 {
+    let dx = target.x - self.x;
+    let dy = target.y - self.y;
     let value = (dx * dx) + (dy * dy);
 
     if value == 0.0 || (max_distance >= 0.0 && value <= max_distance * max_distance) {
@@ -222,8 +222,8 @@ impl Vector2 {
     let dist = value.sqrt();
 
     return Vector2 {
-      x: v.x + dx / dist * max_distance,
-      y: v.y + dy / dist * max_distance,
+      x: self.x + dx / dist * max_distance,
+      y: self.y + dy / dist * max_distance,
     };
   }
 
@@ -241,6 +241,30 @@ impl Vector2 {
       x: max.x.min(min.x.max(self.x)),
       y: max.y.min(min.y.max(self.y)),
     };
+  }
+
+  /// Clamp the magnitude of the vector between two min and max values
+  pub fn clamp_value(self, min: f32, max: f32) -> Vector2 {
+    let mut length = (self.x * self.x) + (self.y * self.y);
+
+    if length > 0.0 {
+      length = length.sqrt();
+
+      let scale = if length < min {
+        min / length
+      } else if length > max {
+        max / length
+      } else {
+        1.0 // By default, 1 as the neutral element
+      };
+
+      return Vector2 {
+        x: self.x * scale,
+        y: self.y * scale,
+      };
+    }
+
+    return self;
   }
 }
 
