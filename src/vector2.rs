@@ -209,6 +209,24 @@ impl Vector2 {
     };
   }
 
+  /// Move Vector towards target
+  pub fn move_towards(v: Vector2, target: Vector2, max_distance: f32) -> Vector2 {
+    let dx = target.x - v.x;
+    let dy = target.y - v.y;
+    let value = (dx * dx) + (dy * dy);
+
+    if value == 0.0 || (max_distance >= 0.0 && value <= max_distance * max_distance) {
+      return target;
+    }
+
+    let dist = value.sqrt();
+
+    return Vector2 {
+      x: v.x + dx / dist * max_distance,
+      y: v.y + dy / dist * max_distance,
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
