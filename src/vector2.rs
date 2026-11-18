@@ -266,6 +266,26 @@ impl Vector2 {
 
     return self;
   }
+
+  /// Compute the direction of a refracted ray
+  /// self: normalized direction of the incoming ray
+  /// normalized: normalized normal vector of the interface of two optical media
+  /// ratio: ratio of the refractive index of the medium from where the ray comes to the refractive index of the medium on the other side of the surface
+  pub fn refract(self, normalized: Vector2, ratio: f32) -> Vector2 {
+    let dot = self.x * normalized.x + self.y * normalized.y;
+    let mut d = 1.0 - ratio * ratio * (1.0 - dot * dot);
+
+    if d >= 0.0 {
+      d = d.sqrt();
+
+      return Vector2 {
+        x: ratio * self.x - (ratio * dot + d) * normalized.x,
+        y: ratio * self.y - (ratio * dot + d) * normalized.y,
+      };
+    }
+
+    return Vector2 { x: 0.0, y: 0.0 };
+  }
 }
 
 impl std::ops::Add for Vector2 {
