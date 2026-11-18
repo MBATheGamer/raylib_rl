@@ -182,6 +182,14 @@ impl Vector2 {
     };
   }
 
+  /// Get min value for each pair of components
+  pub fn min(self, v2: Vector2) -> Vector2 {
+    return Vector2 {
+      x: self.x.min(v2.x),
+      y: self.y.min(v2.y),
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
