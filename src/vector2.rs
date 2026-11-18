@@ -83,6 +83,11 @@ impl Vector2 {
       .sqrt();
   }
 
+  /// Calculate square distance between two vectors
+  pub fn distance_sqr(self, v2: Vector2) -> f32 {
+    return (self.x - v2.x) * (self.x - v2.x) + (self.y - v2.y) * (self.y - v2.y);
+  }
+
   /// Calculate the signed angle from v1 to v2, relative to the origin (0, 0)
   /// NOTE: Coordinate system convention: positive X right, positive Y down positive angles appear clockwise, and negative angles appear counterclockwise
   pub fn angle(self, other: Vector2) -> f32 {
