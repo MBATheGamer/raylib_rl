@@ -164,6 +164,14 @@ impl Vector2 {
     };
   }
 
+  /// Calculate linear interpolation between two vectors
+  pub fn lerp(self, v2: Vector2, amount: f32) -> Vector2 {
+    return Vector2 {
+      x: self.x + amount * (v2.x - self.x),
+      y: self.y + amount * (v2.y - self.y),
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
