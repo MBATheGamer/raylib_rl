@@ -120,6 +120,14 @@ impl Vector2 {
     };
   }
 
+  /// Negate vector
+  pub fn negate(self) -> Vector2 {
+    return Vector2 {
+      x: -self.x,
+      y: -self.y,
+    };
+  }
+
   /// Normalize provided vector
   pub fn normalize(self) -> Vector2 {
     let length = (self.x * self.x + self.y * self.y).sqrt();
@@ -262,5 +270,17 @@ impl std::ops::MulAssign<f32> for Vector2 {
   fn mul_assign(&mut self, rhs: f32) {
     self.x *= rhs;
     self.y *= rhs;
+  }
+}
+
+impl std::ops::Neg for Vector2 {
+  type Output = Vector2;
+
+  /// Negate vector
+  fn neg(self) -> Vector2 {
+    return Vector2 {
+      x: -self.x,
+      y: -self.y,
+    };
   }
 }
