@@ -198,6 +198,17 @@ impl Vector2 {
     };
   }
 
+  /// Rotate vector by angle
+  pub fn rotate(self, angle: f32) -> Vector2 {
+    let cosres = angle.cos();
+    let sinres = angle.sin();
+
+    return Vector2 {
+      x: self.x * cosres - self.y * sinres,
+      y: self.x * sinres + self.y * cosres,
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
