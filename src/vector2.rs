@@ -112,6 +112,14 @@ impl Vector2 {
     };
   }
 
+  /// Multiply vector by vector
+  pub fn multiply(self, v2: Vector2) -> Vector2 {
+    return Vector2 {
+      x: self.x * v2.x,
+      y: self.y * v2.y,
+    };
+  }
+
   /// Normalize provided vector
   pub fn normalize(self) -> Vector2 {
     let length = (self.x * self.x + self.y * self.y).sqrt();
@@ -217,6 +225,18 @@ impl std::ops::SubAssign<f32> for Vector2 {
   }
 }
 
+impl std::ops::Mul for Vector2 {
+  type Output = Vector2;
+
+  /// Multiply vector by vector
+  fn mul(self, rhs: Vector2) -> Vector2 {
+    return Vector2 {
+      x: self.x * rhs.x,
+      y: self.y * rhs.y,
+    };
+  }
+}
+
 impl std::ops::Mul<f32> for Vector2 {
   type Output = Vector2;
 
@@ -226,6 +246,14 @@ impl std::ops::Mul<f32> for Vector2 {
       x: self.x * rhs,
       y: self.y * rhs,
     };
+  }
+}
+
+impl std::ops::MulAssign for Vector2 {
+  /// Multiply vector by vector
+  fn mul_assign(&mut self, rhs: Vector2) {
+    self.x *= rhs.x;
+    self.y *= rhs.y;
   }
 }
 
