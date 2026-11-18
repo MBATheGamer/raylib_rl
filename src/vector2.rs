@@ -227,6 +227,14 @@ impl Vector2 {
     };
   }
 
+  /// Invert the given vector
+  pub fn invert(self) -> Vector2 {
+    return Vector2 {
+      x: 1.0 / self.x,
+      y: 1.0 / self.y,
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
