@@ -10,130 +10,207 @@ pub struct Vector2 {
 }
 
 impl Vector2 {
+  /// Vector2 constructor
   pub const fn new(x: f32, y: f32) -> Vector2 {
-    Vector2 { x, y }
+    return Vector2 { x, y };
   }
 
+  /// Vector with components value 0.0
   pub const fn zero() -> Vector2 {
-    Vector2 { x: 0.0, y: 0.0 }
+    return Vector2 { x: 0.0, y: 0.0 };
   }
 
+  /// Vector with components value 1.0
   pub const fn one() -> Vector2 {
-    Vector2 { x: 1.0, y: 1.0 }
+    return Vector2 { x: 1.0, y: 1.0 };
   }
 
-  pub const fn scale(self, scaler: f32) -> Vector2 {
-    Vector2 {
-      x: self.x * scaler,
-      y: self.y * scaler,
-    }
-  }
-
+  /// Add two vectors (v1 + v2)
   pub const fn add(self, other_vector: Vector2) -> Vector2 {
-    Vector2 {
+    return Vector2 {
       x: self.x + other_vector.x,
       y: self.y + other_vector.y,
-    }
+    };
   }
 
+  /// Add vector and float value
+  pub fn add_value(self, add: f32) -> Vector2 {
+    return Vector2 {
+      x: self.x + add,
+      y: self.y + add,
+    };
+  }
+
+  /// Subtract two vectors (v1 - v2)
   pub const fn subtract(self, other_vector: Vector2) -> Vector2 {
-    Vector2 {
+    return Vector2 {
       x: self.x - other_vector.x,
       y: self.y - other_vector.y,
-    }
+    };
   }
 
+  /// Subtract vector by float value
+  pub fn subtract_value(self, sub: f32) -> Vector2 {
+    return Vector2 {
+      x: self.x - sub,
+      y: self.y - sub,
+    };
+  }
+
+  /// Calculate vector length
   pub fn length(self) -> f32 {
-    (self.x * self.x + self.y * self.y).sqrt()
+    return (self.x * self.x + self.y * self.y).sqrt();
   }
 
+  /// Calculate distance between two vectors
+  pub fn distance(self, other: Vector2) -> f32 {
+    return ((self.x - other.x) * (self.x - other.x) + (self.y - other.y) * (self.y - other.y))
+      .sqrt();
+  }
+
+  /// Calculate the signed angle from v1 to v2, relative to the origin (0, 0)
+  /// NOTE: Coordinate system convention: positive X right, positive Y down positive angles appear clockwise, and negative angles appear counterclockwise
   pub fn angle(self, other: Vector2) -> f32 {
     let dot = self.x * other.x + self.y * other.y;
     let det = self.x * other.y - self.y * other.x;
 
-    det.atan2(dot)
+    return det.atan2(dot);
   }
 
+  /// Calculate angle defined by a two vectors line
+  /// NOTE: Parameters need to be normalized Current implementation should be aligned with glm::angle
   pub fn line_angle(self, end: Vector2) -> f32 {
     // TODO(10/9/2023): Currently angles move clockwise, determine if this is wanted behavior
-    -(end.y - self.y).atan2(end.x - self.x)
+    return -(end.y - self.y).atan2(end.x - self.x);
   }
 
+  /// Scale vector (multiply by value)
+  pub const fn scale(self, scaler: f32) -> Vector2 {
+    return Vector2 {
+      x: self.x * scaler,
+      y: self.y * scaler,
+    };
+  }
+
+  /// Normalize provided vector
   pub fn normalize(self) -> Vector2 {
     let length = (self.x * self.x + self.y * self.y).sqrt();
 
     if length > 0.0 {
       let length = 1.0 / length;
 
-      Vector2 {
+      return Vector2 {
         x: self.x * length,
         y: self.y * length,
-      }
-    } else {
-      Vector2 { x: 0.0, y: 0.0 }
+      };
     }
+
+    return Vector2 { x: 0.0, y: 0.0 };
   }
 
+  /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
-    Vector2 {
+    return Vector2 {
       x: max.x.min(min.x.max(self.x)),
       y: max.y.min(min.y.max(self.y)),
-    }
-  }
-
-  pub fn distance(self, other: Vector2) -> f32 {
-    ((self.x - other.x) * (self.x - other.x) + (self.y - other.y) * (self.y - other.y)).sqrt()
+    };
   }
 }
 
 impl std::ops::Add for Vector2 {
   type Output = Vector2;
 
+  /// Add two vectors (v1 + v2)
   fn add(self, rhs: Vector2) -> Vector2 {
-    Vector2 {
+    return Vector2 {
       x: self.x + rhs.x,
       y: self.y + rhs.y,
-    }
+    };
+  }
+}
+
+impl std::ops::Add<f32> for Vector2 {
+  type Output = Vector2;
+
+  /// Add vector and float value
+  fn add(self, rhs: f32) -> Vector2 {
+    return Vector2 {
+      x: self.x + rhs,
+      y: self.y + rhs,
+    };
   }
 }
 
 impl std::ops::AddAssign for Vector2 {
+  /// Add two vectors (v1 + v2)
   fn add_assign(&mut self, rhs: Vector2) {
     self.x += rhs.x;
     self.y += rhs.y;
   }
 }
 
+impl std::ops::AddAssign<f32> for Vector2 {
+  /// Add vector and float value
+  fn add_assign(&mut self, rhs: f32) {
+    self.x += rhs;
+    self.y += rhs;
+  }
+}
+
 impl std::ops::Sub for Vector2 {
   type Output = Vector2;
 
+  /// Subtract two vectors (v1 - v2)
   fn sub(self, rhs: Vector2) -> Vector2 {
-    Vector2 {
+    return Vector2 {
       x: self.x - rhs.x,
       y: self.y - rhs.y,
-    }
+    };
+  }
+}
+
+impl std::ops::Sub<f32> for Vector2 {
+  type Output = Vector2;
+
+  /// Subtract vector by float value
+  fn sub(self, rhs: f32) -> Vector2 {
+    return Vector2 {
+      x: self.x - rhs,
+      y: self.y - rhs,
+    };
   }
 }
 
 impl std::ops::SubAssign for Vector2 {
+  /// Subtract two vectors (v1 - v2)
   fn sub_assign(&mut self, rhs: Vector2) {
     self.x -= rhs.x;
     self.y -= rhs.y;
   }
 }
 
+impl std::ops::SubAssign<f32> for Vector2 {
+  /// Subtract vector by float value
+  fn sub_assign(&mut self, rhs: f32) {
+    self.x -= rhs;
+    self.y -= rhs;
+  }
+}
+
 impl std::ops::Mul<f32> for Vector2 {
   type Output = Vector2;
 
+  /// Scale vector (multiply by value)
   fn mul(self, rhs: f32) -> Vector2 {
-    Vector2 {
+    return Vector2 {
       x: self.x * rhs,
       y: self.y * rhs,
-    }
+    };
   }
 }
 
 impl std::ops::MulAssign<f32> for Vector2 {
+  /// Scale vector (multiply by value)
   fn mul_assign(&mut self, rhs: f32) {
     self.x *= rhs;
     self.y *= rhs;
