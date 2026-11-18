@@ -152,6 +152,18 @@ impl Vector2 {
     return Vector2 { x: 0.0, y: 0.0 };
   }
 
+  /// Transforms a Vector2 by a given Matrix
+  pub fn transform(self, mat: crate::prelude::Matrix) -> Vector2 {
+    let x = self.x;
+    let y = self.y;
+    let z = 0.0;
+
+    return Vector2 {
+      x: mat[0][0] * x + mat[0][1] * y + mat[0][2] * z + mat[0][3],
+      y: mat[1][0] * x + mat[1][1] * y + mat[1][2] * z + mat[1][3],
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
