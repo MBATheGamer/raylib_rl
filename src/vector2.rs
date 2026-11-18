@@ -72,6 +72,11 @@ impl Vector2 {
     return self.x * v2.x + self.y * v2.y;
   }
 
+  /// Calculate two vectors cross product
+  pub fn cross_product(self, v2: Vector2) -> f32 {
+    return self.x * v2.y - self.y * v2.x;
+  }
+
   /// Calculate distance between two vectors
   pub fn distance(self, other: Vector2) -> f32 {
     return ((self.x - other.x) * (self.x - other.x) + (self.y - other.y) * (self.y - other.y))
