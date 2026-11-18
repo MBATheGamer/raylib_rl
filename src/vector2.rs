@@ -62,6 +62,11 @@ impl Vector2 {
     return (self.x * self.x + self.y * self.y).sqrt();
   }
 
+  /// Calculate vector square length
+  pub fn length_sqr(self) -> f32 {
+    return self.x * self.x + self.y * self.y;
+  }
+
   /// Calculate distance between two vectors
   pub fn distance(self, other: Vector2) -> f32 {
     return ((self.x - other.x) * (self.x - other.x) + (self.y - other.y) * (self.y - other.y))
