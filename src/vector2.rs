@@ -128,6 +128,14 @@ impl Vector2 {
     };
   }
 
+  /// Divide vector by vector
+  pub fn divide(self, v2: Vector2) -> Vector2 {
+    return Vector2 {
+      x: self.x / v2.x,
+      y: self.y / v2.y,
+    };
+  }
+
   /// Normalize provided vector
   pub fn normalize(self) -> Vector2 {
     let length = (self.x * self.x + self.y * self.y).sqrt();
@@ -270,6 +278,26 @@ impl std::ops::MulAssign<f32> for Vector2 {
   fn mul_assign(&mut self, rhs: f32) {
     self.x *= rhs;
     self.y *= rhs;
+  }
+}
+
+impl std::ops::Div for Vector2 {
+  type Output = Vector2;
+
+  /// Divide vector by vector
+  fn div(self, rhs: Self) -> Vector2 {
+    return Vector2 {
+      x: self.x / rhs.x,
+      y: self.y / rhs.y,
+    };
+  }
+}
+
+impl std::ops::DivAssign for Vector2 {
+  /// Divide vector by vector
+  fn div_assign(&mut self, rhs: Self) {
+    self.x /= rhs.x;
+    self.y /= rhs.y;
   }
 }
 
