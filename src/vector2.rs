@@ -172,6 +172,16 @@ impl Vector2 {
     };
   }
 
+  /// Calculate reflected vector to normal
+  pub fn reflect(self, normal: Vector2) -> Vector2 {
+    let dot_product = self.x * normal.x + self.y * normal.y; // Dot product
+
+    return Vector2 {
+      x: self.x - (2.0 * normal.x) * dot_product,
+      y: self.y - (2.0 * normal.y) * dot_product,
+    };
+  }
+
   /// Clamp the components of the vector between min and max values specified by the given vectors
   pub fn clamp(self, min: Vector2, max: Vector2) -> Vector2 {
     return Vector2 {
