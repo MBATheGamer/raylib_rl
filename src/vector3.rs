@@ -81,6 +81,15 @@ impl Vector3 {
     };
   }
 
+  /// Multiply vector by vector
+  pub fn multiply(self, v2: Vector3) -> Vector3 {
+    return Vector3 {
+      x: self.x * v2.x,
+      y: self.y * v2.y,
+      z: self.z * v2.z,
+    };
+  }
+
   /// Calculate two vectors cross product
   pub fn cross_product(self, other: Vector3) -> Vector3 {
     return Vector3 {
@@ -316,6 +325,19 @@ impl std::ops::SubAssign<f32> for Vector3 {
   }
 }
 
+impl std::ops::Mul for Vector3 {
+  type Output = Vector3;
+
+  /// Multiply vector by vector
+  fn mul(self, rhs: Vector3) -> Vector3 {
+    return Vector3 {
+      x: self.x * rhs.x,
+      y: self.y * rhs.y,
+      z: self.z * rhs.z,
+    };
+  }
+}
+
 impl std::ops::Mul<f32> for Vector3 {
   type Output = Vector3;
 
@@ -326,6 +348,15 @@ impl std::ops::Mul<f32> for Vector3 {
       y: self.y * rhs,
       z: self.z * rhs,
     };
+  }
+}
+
+impl std::ops::MulAssign for Vector3 {
+  /// Multiply vector by vector
+  fn mul_assign(&mut self, rhs: Vector3) {
+    self.x *= rhs.x;
+    self.y *= rhs.y;
+    self.z *= rhs.z;
   }
 }
 
