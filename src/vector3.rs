@@ -140,6 +140,11 @@ impl Vector3 {
     return (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
   }
 
+  /// Calculate vector square length
+  pub fn length_sqr(self) -> f32 {
+    return self.x * self.x + self.y * self.y + self.z * self.z;
+  }
+
   /// Calculate two vectors dot product
   pub fn dot_product(self, other: Vector3) -> f32 {
     return self.x * other.x + self.y * other.y + self.z * other.z;
