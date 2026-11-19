@@ -63,6 +63,15 @@ impl Vector3 {
     };
   }
 
+  /// Subtract vector by float value
+  pub fn subtract_value(self, sub: f32) -> Vector3 {
+    return Vector3 {
+      x: self.x - sub,
+      y: self.y - sub,
+      z: self.z - sub,
+    };
+  }
+
   /// Multiply vector by scalar
   pub fn scale(self, scalar: f32) -> Vector3 {
     return Vector3 {
@@ -276,12 +285,34 @@ impl std::ops::Sub for Vector3 {
   }
 }
 
+impl std::ops::Sub<f32> for Vector3 {
+  type Output = Vector3;
+
+  /// Subtract vector by float value
+  fn sub(self, rhs: f32) -> Vector3 {
+    return Vector3 {
+      x: self.x - rhs,
+      y: self.y - rhs,
+      z: self.z - rhs,
+    };
+  }
+}
+
 impl std::ops::SubAssign for Vector3 {
   /// Subtract two vectors
   fn sub_assign(&mut self, rhs: Vector3) {
     self.x -= rhs.x;
     self.y -= rhs.y;
     self.z -= rhs.z;
+  }
+}
+
+impl std::ops::SubAssign<f32> for Vector3 {
+  /// Subtract vector by float value
+  fn sub_assign(&mut self, rhs: f32) {
+    self.x -= rhs;
+    self.y -= rhs;
+    self.z -= rhs;
   }
 }
 
