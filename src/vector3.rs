@@ -436,6 +436,15 @@ impl Vector3 {
       z: self.z - (2.0 * normal.z) * dot_product,
     };
   }
+
+  /// Get min value for each pair of components
+  pub fn min(self, v2: Vector3) -> Vector3 {
+    return Vector3 {
+      x: self.x.min(v2.x),
+      y: self.y.min(v2.y),
+      z: self.z.min(v2.z),
+    };
+  }
 }
 
 impl std::ops::Add for Vector3 {
