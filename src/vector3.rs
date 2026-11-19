@@ -674,6 +674,11 @@ impl Vector3 {
       z: qtransformed.z / qtransformed.w,
     };
   }
+
+  /// Get Vector3 as float array
+  pub fn to_array(self) -> [f32; 3] {
+    return [self.x, self.y, self.z];
+  }
 }
 
 impl std::ops::Add for Vector3 {
