@@ -244,6 +244,43 @@ impl Vector3 {
     };
   }
 
+  /// Orthonormalize provided vectors
+  /// Makes vectors normalized and orthogonal to each other
+  /// Gram-Schmidt function implementation
+  pub fn ortho_normalize(&mut self, v2: &mut Vector3) {
+    // Vector3Normalize(*v1);
+    let v = *self;
+    let length = (v.x * v.x + v.y * v.y + v.z * v.z).sqrt();
+    let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+    self.x *= ilength;
+    self.y *= ilength;
+    self.z *= ilength;
+
+    // Vector3CrossProduct(*v1, *v2)
+    let mut vn1 = Vector3 {
+      x: self.y * v2.z - self.z * v2.y,
+      y: self.z * v2.x - self.x * v2.z,
+      z: self.x * v2.y - self.y * v2.x,
+    };
+
+    // Vector3Normalize(vn1);
+    let v = vn1;
+    let length = (v.x * v.x + v.y * v.y + v.z * v.z).sqrt();
+    let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+    vn1.x *= ilength;
+    vn1.y *= ilength;
+    vn1.z *= ilength;
+
+    // Vector3CrossProduct(vn1, *v1)
+    let vn2 = Vector3 {
+      x: vn1.y * self.z - vn1.z * self.y,
+      y: vn1.z * self.x - vn1.x * self.z,
+      z: vn1.x * self.y - vn1.y * self.x,
+    };
+
+    *v2 = vn2;
+  }
+
   /// Transforms a Vector3 by a given Matrix
   pub fn transform(&self, matrix: crate::prelude::Matrix) -> Vector3 {
     let x = self.x;
