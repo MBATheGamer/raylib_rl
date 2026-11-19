@@ -45,6 +45,15 @@ impl Vector3 {
     };
   }
 
+  /// Add vector and float value
+  pub fn add_value(self, add: f32) -> Vector3 {
+    return Vector3 {
+      x: self.x + add,
+      y: self.y + add,
+      z: self.z + add,
+    };
+  }
+
   /// Subtract two vectors
   pub fn subtract(self, rhs: Vector3) -> Vector3 {
     return Vector3 {
@@ -223,12 +232,34 @@ impl std::ops::Add for Vector3 {
   }
 }
 
+impl std::ops::Add<f32> for Vector3 {
+  type Output = Vector3;
+
+  /// Add vector and float value
+  fn add(self, rhs: f32) -> Vector3 {
+    return Vector3 {
+      x: self.x + rhs,
+      y: self.y + rhs,
+      z: self.z + rhs,
+    };
+  }
+}
+
 impl std::ops::AddAssign for Vector3 {
   /// Add two vectors
   fn add_assign(&mut self, rhs: Vector3) {
     self.x += rhs.x;
     self.y += rhs.y;
     self.z += rhs.z;
+  }
+}
+
+impl std::ops::AddAssign<f32> for Vector3 {
+  /// Add vector and float value
+  fn add_assign(&mut self, rhs: f32) {
+    self.x += rhs;
+    self.y += rhs;
+    self.z += rhs;
   }
 }
 
