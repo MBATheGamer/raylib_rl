@@ -99,6 +99,42 @@ impl Vector3 {
     };
   }
 
+  /// Calculate one vector perpendicular vector
+  pub fn perpendicular(self) -> Vector3 {
+    let mut min = self.x.abs();
+    let mut cardinal_axis = Vector3 {
+      x: 1.0,
+      y: 0.0,
+      z: 0.0,
+    };
+
+    if self.y.abs() < min {
+      min = self.y.abs();
+      let tmp = Vector3 {
+        x: 0.0,
+        y: 1.0,
+        z: 0.0,
+      };
+      cardinal_axis = tmp;
+    }
+
+    if self.z.abs() < min {
+      let tmp = Vector3 {
+        x: 0.0,
+        y: 0.0,
+        z: 1.0,
+      };
+      cardinal_axis = tmp;
+    }
+
+    // Cross product between vectors
+    return Vector3 {
+      x: self.y * cardinal_axis.z - self.z * cardinal_axis.y,
+      y: self.z * cardinal_axis.x - self.x * cardinal_axis.z,
+      z: self.x * cardinal_axis.y - self.y * cardinal_axis.x,
+    };
+  }
+
   /// Calculate vector length
   pub fn length(self) -> f32 {
     return (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
