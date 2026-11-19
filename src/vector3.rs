@@ -445,6 +445,15 @@ impl Vector3 {
       z: self.z.min(v2.z),
     };
   }
+
+  /// Get max value for each pair of components
+  pub fn max(self, v2: Vector3) -> Vector3 {
+    return Vector3 {
+      x: self.x.max(v2.x),
+      y: self.y.max(v2.y),
+      z: self.z.max(v2.z),
+    };
+  }
 }
 
 impl std::ops::Add for Vector3 {
