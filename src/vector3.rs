@@ -697,6 +697,31 @@ impl Vector3 {
       z: max.z.min(min.z.max(self.z)),
     };
   }
+
+  /// Clamp the magnitude of the vector between two values
+  pub fn clamp_value(self, min: f32, max: f32) -> Vector3 {
+    let mut length = (self.x * self.x) + (self.y * self.y) + (self.z * self.z);
+
+    if length > 0.0 {
+      length = length.sqrt();
+
+      let scale = if length < min {
+        min / length
+      } else if length > max {
+        max / length
+      } else {
+        1.0 // By default, 1 as the neutral element
+      };
+
+      return Vector3 {
+        x: self.x * scale,
+        y: self.y * scale,
+        z: self.z * scale,
+      };
+    }
+
+    return self;
+  }
 }
 
 impl std::ops::Add for Vector3 {
