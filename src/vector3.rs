@@ -159,6 +159,15 @@ impl Vector3 {
     return (dx * dx + dy * dy + dz * dz).sqrt();
   }
 
+  /// Calculate square distance between two vectors
+  pub fn distance_sqr(self, v2: Vector3) -> f32 {
+    let dx = v2.x - self.x;
+    let dy = v2.y - self.y;
+    let dz = v2.z - self.z;
+
+    return dx * dx + dy * dy + dz * dz;
+  }
+
   /// Calculate angle between two vectors
   pub fn angle(self, other: Vector3) -> f32 {
     let cross = Vector3 {
