@@ -230,6 +230,20 @@ impl Vector3 {
     };
   }
 
+  /// Calculate the rejection of the vector v1 on to v2
+  pub fn reject(self, v2: Vector3) -> Vector3 {
+    let v1dv2 = self.x * v2.x + self.y * v2.y + self.z * v2.z;
+    let v2dv2 = v2.x * v2.x + v2.y * v2.y + v2.z * v2.z;
+
+    let mag = v1dv2 / v2dv2;
+
+    return Vector3 {
+      x: self.x - (v2.x * mag),
+      y: self.y - (v2.y * mag),
+      z: self.z - (v2.z * mag),
+    };
+  }
+
   /// Transforms a Vector3 by a given Matrix
   pub fn transform(&self, matrix: crate::prelude::Matrix) -> Vector3 {
     let x = self.x;
