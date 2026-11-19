@@ -190,6 +190,15 @@ impl Vector3 {
     };
   }
 
+  /// Divide vector by vector
+  pub fn divide(self, v2: Vector3) -> Vector3 {
+    return Vector3 {
+      x: self.x / v2.x,
+      y: self.y / v2.y,
+      z: self.z / v2.z,
+    };
+  }
+
   /// Normalize provided vector
   pub fn normalize(self) -> Vector3 {
     let length = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
@@ -416,6 +425,28 @@ impl std::ops::MulAssign<f32> for Vector3 {
     self.x *= rhs;
     self.y *= rhs;
     self.z *= rhs;
+  }
+}
+
+impl std::ops::Div for Vector3 {
+  type Output = Vector3;
+
+  /// Divide vector by vector
+  fn div(self, rhs: Vector3) -> Vector3 {
+    return Vector3 {
+      x: self.x / rhs.x,
+      y: self.y / rhs.y,
+      z: self.z / rhs.z,
+    };
+  }
+}
+
+impl std::ops::DivAssign for Vector3 {
+  /// Divide vector by vector
+  fn div_assign(&mut self, rhs: Vector3) {
+    self.x /= rhs.x;
+    self.y /= rhs.y;
+    self.z /= rhs.z;
   }
 }
 
