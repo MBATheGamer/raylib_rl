@@ -366,6 +366,26 @@ impl Vector3 {
     };
   }
 
+  /// Move Vector towards target
+  pub fn move_towards(self, target: Vector3, max_distance: f32) -> Vector3 {
+    let dx = target.x - self.x;
+    let dy = target.y - self.y;
+    let dz = target.z - self.z;
+    let value = (dx * dx) + (dy * dy) + (dz * dz);
+
+    if value == 0.0 || max_distance >= 0.0 && value <= max_distance * max_distance {
+      return target;
+    }
+
+    let dist = value.sqrt();
+
+    return Vector3 {
+      x: self.x + dx / dist * max_distance,
+      y: self.y + dy / dist * max_distance,
+      z: self.z + dz / dist * max_distance,
+    };
+  }
+
   /// Calculate linear interpolation between two vectors
   pub fn lerp(self, other: Vector3, amount: f32) -> Vector3 {
     return Vector3 {
