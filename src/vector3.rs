@@ -216,6 +216,20 @@ impl Vector3 {
     return self;
   }
 
+  /// Calculate the projection of the vector v1 on to v2
+  pub fn project(self, v2: Vector3) -> Vector3 {
+    let v1dv2 = self.x * v2.x + self.y * v2.y + self.z * v2.z;
+    let v2dv2 = v2.x * v2.x + v2.y * v2.y + v2.z * v2.z;
+
+    let mag = v1dv2 / v2dv2;
+
+    return Vector3 {
+      x: v2.x * mag,
+      y: v2.y * mag,
+      z: v2.z * mag,
+    };
+  }
+
   /// Transforms a Vector3 by a given Matrix
   pub fn transform(&self, matrix: crate::prelude::Matrix) -> Vector3 {
     let x = self.x;
