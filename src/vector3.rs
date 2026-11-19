@@ -294,6 +294,21 @@ impl Vector3 {
     };
   }
 
+  /// Transform a vector by quaternion rotation
+  pub fn rotate_by_quaternion(self, q: crate::quaternion::Quaternion) -> Vector3 {
+    return Vector3 {
+      x: self.x * (q.x * q.x + q.w * q.w - q.y * q.y - q.z * q.z)
+        + self.y * (2.0 * q.x * q.y - 2.0 * q.w * q.z)
+        + self.z * (2.0 * q.x * q.z + 2.0 * q.w * q.y),
+      y: self.x * (2.0 * q.w * q.z + 2.0 * q.x * q.y)
+        + self.y * (q.w * q.w - q.x * q.x + q.y * q.y - q.z * q.z)
+        + self.z * (-2.0 * q.w * q.x + 2.0 * q.y * q.z),
+      z: self.x * (-2.0 * q.w * q.y + 2.0 * q.x * q.z)
+        + self.y * (2.0 * q.w * q.x + 2.0 * q.y * q.z)
+        + self.z * (q.w * q.w - q.x * q.x - q.y * q.y + q.z * q.z),
+    };
+  }
+
   /// Rotates a vector around an axis
   pub fn rotate_by_axis_angle(self, mut axis: Vector3, mut angle: f32) -> Vector3 {
     // Using Euler-Rodrigues Formula
