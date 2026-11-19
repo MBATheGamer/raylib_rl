@@ -722,6 +722,31 @@ impl Vector3 {
 
     return self;
   }
+
+  /// Compute the direction of a refracted ray
+  /// self: normalized direction of the incoming ray
+  /// normal: normalized normal vector of the interface of two optical media
+  /// ratio: ratio of the refractive index of the medium from where the ray comes to the refractive index of the medium on the other side of the surface
+  pub fn refract(v: Vector3, normal: Vector3, ratio: f32) -> Vector3 {
+    let dot = v.x * normal.x + v.y * normal.y + v.z * normal.z;
+    let mut d = 1.0 - ratio * ratio * (1.0 - dot * dot);
+
+    if d >= 0.0 {
+      d = d.sqrt();
+
+      return Vector3 {
+        x: ratio * v.x - (ratio * dot + d) * normal.x,
+        y: ratio * v.y - (ratio * dot + d) * normal.y,
+        z: ratio * v.z - (ratio * dot + d) * normal.z,
+      };
+    }
+
+    return Vector3 {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+    };
+  }
 }
 
 impl std::ops::Add for Vector3 {
