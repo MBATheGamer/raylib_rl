@@ -45,6 +45,11 @@ impl Matrix {
           + m23 * (m31 * m42 - m41 * m32));
   }
 
+  /// Get the trace of the matrix (sum of the values along the diagonal)
+  pub fn trace(self) -> f32 {
+    return self[0][0] + self[1][1] + self[2][2] + self[3][3];
+  }
+
   /// Invert provided matrix
   pub fn invert(self) -> Matrix {
     // Cache the matrix values (speed optimization)
