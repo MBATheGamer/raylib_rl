@@ -148,6 +148,38 @@ impl Matrix {
     };
   }
 
+  /// Add two matrices
+  pub fn add(self, right: Matrix) -> Matrix {
+    return Matrix {
+      rows: [
+        [
+          self[0][0] + right[0][0],
+          self[0][1] + right[0][1],
+          self[0][2] + right[0][2],
+          self[0][3] + right[0][3],
+        ],
+        [
+          self[1][0] + right[1][0],
+          self[1][1] + right[1][1],
+          self[1][2] + right[1][2],
+          self[1][3] + right[1][3],
+        ],
+        [
+          self[2][0] + right[2][0],
+          self[2][1] + right[2][1],
+          self[2][2] + right[2][2],
+          self[2][3] + right[2][3],
+        ],
+        [
+          self[3][0] + right[3][0],
+          self[3][1] + right[3][1],
+          self[3][2] + right[3][2],
+          self[3][3] + right[3][3],
+        ],
+      ],
+    };
+  }
+
   /// Get two matrix multiplication
   // NOTE: When multiplying matrices... the order matters!
   pub fn multiply(self, rhs: Matrix) -> Matrix {
@@ -406,6 +438,67 @@ impl Matrix {
         [0.0, 0.0, 0.0, 1.0],
       ],
     };
+  }
+}
+
+impl std::ops::Add for Matrix {
+  type Output = Matrix;
+
+  /// Add two matrices
+  fn add(self, rhs: Matrix) -> Matrix {
+    return Matrix {
+      rows: [
+        [
+          self[0][0] + rhs[0][0],
+          self[0][1] + rhs[0][1],
+          self[0][2] + rhs[0][2],
+          self[0][3] + rhs[0][3],
+        ],
+        [
+          self[1][0] + rhs[1][0],
+          self[1][1] + rhs[1][1],
+          self[1][2] + rhs[1][2],
+          self[1][3] + rhs[1][3],
+        ],
+        [
+          self[2][0] + rhs[2][0],
+          self[2][1] + rhs[2][1],
+          self[2][2] + rhs[2][2],
+          self[2][3] + rhs[2][3],
+        ],
+        [
+          self[3][0] + rhs[3][0],
+          self[3][1] + rhs[3][1],
+          self[3][2] + rhs[3][2],
+          self[3][3] + rhs[3][3],
+        ],
+      ],
+    };
+  }
+}
+
+impl std::ops::AddAssign for Matrix {
+  /// Add two matrices
+  fn add_assign(&mut self, rhs: Matrix) {
+    self[0][0] += rhs[0][0];
+    self[0][1] += rhs[0][1];
+    self[0][2] += rhs[0][2];
+    self[0][3] += rhs[0][3];
+
+    self[1][0] += rhs[1][0];
+    self[1][1] += rhs[1][1];
+    self[1][2] += rhs[1][2];
+    self[1][3] += rhs[1][3];
+
+    self[2][0] += rhs[2][0];
+    self[2][1] += rhs[2][1];
+    self[2][2] += rhs[2][2];
+    self[2][3] += rhs[2][3];
+
+    self[3][0] += rhs[3][0];
+    self[3][1] += rhs[3][1];
+    self[3][2] += rhs[3][2];
+    self[3][3] += rhs[3][3];
   }
 }
 
