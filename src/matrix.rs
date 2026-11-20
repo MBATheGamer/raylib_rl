@@ -1,5 +1,3 @@
-use std::ops::{Index, Mul, MulAssign};
-
 #[repr(C)]
 #[derive(Clone, Copy)]
 /// Matrix, 4x4 components, column major, OpenGL style, right-handed
@@ -9,85 +7,7 @@ pub struct Matrix {
 }
 
 impl Matrix {
-  pub fn multiply(self, rhs: Matrix) -> Matrix {
-    return Matrix {
-      rows: [
-        [
-          self.rows[0][0] * rhs.rows[0][0]
-            + self.rows[1][0] * rhs.rows[0][1]
-            + self.rows[2][0] * rhs.rows[0][2]
-            + self.rows[3][0] * rhs.rows[0][3],
-          self.rows[0][1] * rhs.rows[0][0]
-            + self.rows[1][1] * rhs.rows[0][1]
-            + self.rows[2][1] * rhs.rows[0][2]
-            + self.rows[3][1] * rhs.rows[0][3],
-          self.rows[0][2] * rhs.rows[0][0]
-            + self.rows[1][2] * rhs.rows[0][1]
-            + self.rows[2][2] * rhs.rows[0][2]
-            + self.rows[3][2] * rhs.rows[0][3],
-          self.rows[0][3] * rhs.rows[0][0]
-            + self.rows[1][3] * rhs.rows[0][1]
-            + self.rows[2][3] * rhs.rows[0][2]
-            + self.rows[3][3] * rhs.rows[0][3],
-        ],
-        [
-          self.rows[0][0] * rhs.rows[1][0]
-            + self.rows[1][0] * rhs.rows[1][1]
-            + self.rows[2][0] * rhs.rows[1][2]
-            + self.rows[3][0] * rhs.rows[1][3],
-          self.rows[0][1] * rhs.rows[1][0]
-            + self.rows[1][1] * rhs.rows[1][1]
-            + self.rows[2][1] * rhs.rows[1][2]
-            + self.rows[3][1] * rhs.rows[1][3],
-          self.rows[0][2] * rhs.rows[1][0]
-            + self.rows[1][2] * rhs.rows[1][1]
-            + self.rows[2][2] * rhs.rows[1][2]
-            + self.rows[3][2] * rhs.rows[1][3],
-          self.rows[0][3] * rhs.rows[1][0]
-            + self.rows[1][3] * rhs.rows[1][1]
-            + self.rows[2][3] * rhs.rows[1][2]
-            + self.rows[3][3] * rhs.rows[1][3],
-        ],
-        [
-          self.rows[0][0] * rhs.rows[2][0]
-            + self.rows[1][0] * rhs.rows[2][1]
-            + self.rows[2][0] * rhs.rows[2][2]
-            + self.rows[3][0] * rhs.rows[2][3],
-          self.rows[0][1] * rhs.rows[2][0]
-            + self.rows[1][1] * rhs.rows[2][1]
-            + self.rows[2][1] * rhs.rows[2][2]
-            + self.rows[3][1] * rhs.rows[2][3],
-          self.rows[0][2] * rhs.rows[2][0]
-            + self.rows[1][2] * rhs.rows[2][1]
-            + self.rows[2][2] * rhs.rows[2][2]
-            + self.rows[3][2] * rhs.rows[2][3],
-          self.rows[0][3] * rhs.rows[2][0]
-            + self.rows[1][3] * rhs.rows[2][1]
-            + self.rows[2][3] * rhs.rows[2][2]
-            + self.rows[3][3] * rhs.rows[2][3],
-        ],
-        [
-          self.rows[0][0] * rhs.rows[3][0]
-            + self.rows[1][0] * rhs.rows[3][1]
-            + self.rows[2][0] * rhs.rows[3][2]
-            + self.rows[3][0] * rhs.rows[3][3],
-          self.rows[0][1] * rhs.rows[3][0]
-            + self.rows[1][1] * rhs.rows[3][1]
-            + self.rows[2][1] * rhs.rows[3][2]
-            + self.rows[3][1] * rhs.rows[3][3],
-          self.rows[0][2] * rhs.rows[3][0]
-            + self.rows[1][2] * rhs.rows[3][1]
-            + self.rows[2][2] * rhs.rows[3][2]
-            + self.rows[3][2] * rhs.rows[3][3],
-          self.rows[0][3] * rhs.rows[3][0]
-            + self.rows[1][3] * rhs.rows[3][1]
-            + self.rows[2][3] * rhs.rows[3][2]
-            + self.rows[3][3] * rhs.rows[3][3],
-        ],
-      ],
-    };
-  }
-
+  /// Invert provided matrix
   pub fn invert(self) -> Matrix {
     // Cache the matrix values (speed optimization)
     let (a00, a01, a02, a03) = (
@@ -169,6 +89,87 @@ impl Matrix {
         [0.0, 1.0, 0.0, 0.0],
         [0.0, 0.0, 1.0, 0.0],
         [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
+
+  /// Get two matrix multiplication
+  // NOTE: When multiplying matrices... the order matters!
+  pub fn multiply(self, rhs: Matrix) -> Matrix {
+    return Matrix {
+      rows: [
+        [
+          self.rows[0][0] * rhs.rows[0][0]
+            + self.rows[1][0] * rhs.rows[0][1]
+            + self.rows[2][0] * rhs.rows[0][2]
+            + self.rows[3][0] * rhs.rows[0][3],
+          self.rows[0][1] * rhs.rows[0][0]
+            + self.rows[1][1] * rhs.rows[0][1]
+            + self.rows[2][1] * rhs.rows[0][2]
+            + self.rows[3][1] * rhs.rows[0][3],
+          self.rows[0][2] * rhs.rows[0][0]
+            + self.rows[1][2] * rhs.rows[0][1]
+            + self.rows[2][2] * rhs.rows[0][2]
+            + self.rows[3][2] * rhs.rows[0][3],
+          self.rows[0][3] * rhs.rows[0][0]
+            + self.rows[1][3] * rhs.rows[0][1]
+            + self.rows[2][3] * rhs.rows[0][2]
+            + self.rows[3][3] * rhs.rows[0][3],
+        ],
+        [
+          self.rows[0][0] * rhs.rows[1][0]
+            + self.rows[1][0] * rhs.rows[1][1]
+            + self.rows[2][0] * rhs.rows[1][2]
+            + self.rows[3][0] * rhs.rows[1][3],
+          self.rows[0][1] * rhs.rows[1][0]
+            + self.rows[1][1] * rhs.rows[1][1]
+            + self.rows[2][1] * rhs.rows[1][2]
+            + self.rows[3][1] * rhs.rows[1][3],
+          self.rows[0][2] * rhs.rows[1][0]
+            + self.rows[1][2] * rhs.rows[1][1]
+            + self.rows[2][2] * rhs.rows[1][2]
+            + self.rows[3][2] * rhs.rows[1][3],
+          self.rows[0][3] * rhs.rows[1][0]
+            + self.rows[1][3] * rhs.rows[1][1]
+            + self.rows[2][3] * rhs.rows[1][2]
+            + self.rows[3][3] * rhs.rows[1][3],
+        ],
+        [
+          self.rows[0][0] * rhs.rows[2][0]
+            + self.rows[1][0] * rhs.rows[2][1]
+            + self.rows[2][0] * rhs.rows[2][2]
+            + self.rows[3][0] * rhs.rows[2][3],
+          self.rows[0][1] * rhs.rows[2][0]
+            + self.rows[1][1] * rhs.rows[2][1]
+            + self.rows[2][1] * rhs.rows[2][2]
+            + self.rows[3][1] * rhs.rows[2][3],
+          self.rows[0][2] * rhs.rows[2][0]
+            + self.rows[1][2] * rhs.rows[2][1]
+            + self.rows[2][2] * rhs.rows[2][2]
+            + self.rows[3][2] * rhs.rows[2][3],
+          self.rows[0][3] * rhs.rows[2][0]
+            + self.rows[1][3] * rhs.rows[2][1]
+            + self.rows[2][3] * rhs.rows[2][2]
+            + self.rows[3][3] * rhs.rows[2][3],
+        ],
+        [
+          self.rows[0][0] * rhs.rows[3][0]
+            + self.rows[1][0] * rhs.rows[3][1]
+            + self.rows[2][0] * rhs.rows[3][2]
+            + self.rows[3][0] * rhs.rows[3][3],
+          self.rows[0][1] * rhs.rows[3][0]
+            + self.rows[1][1] * rhs.rows[3][1]
+            + self.rows[2][1] * rhs.rows[3][2]
+            + self.rows[3][1] * rhs.rows[3][3],
+          self.rows[0][2] * rhs.rows[3][0]
+            + self.rows[1][2] * rhs.rows[3][1]
+            + self.rows[2][2] * rhs.rows[3][2]
+            + self.rows[3][2] * rhs.rows[3][3],
+          self.rows[0][3] * rhs.rows[3][0]
+            + self.rows[1][3] * rhs.rows[3][1]
+            + self.rows[2][3] * rhs.rows[3][2]
+            + self.rows[3][3] * rhs.rows[3][3],
+        ],
       ],
     };
   }
@@ -353,9 +354,11 @@ impl Matrix {
   }
 }
 
-impl Mul for Matrix {
+impl std::ops::Mul for Matrix {
   type Output = Self;
 
+  /// Get two matrix multiplication
+  // NOTE: When multiplying matrices... the order matters!
   fn mul(self, rhs: Self) -> Self {
     return Self {
       rows: [
@@ -436,7 +439,9 @@ impl Mul for Matrix {
   }
 }
 
-impl MulAssign for Matrix {
+impl std::ops::MulAssign for Matrix {
+  /// Get two matrix multiplication
+  // NOTE: When multiplying matrices... the order matters!
   fn mul_assign(&mut self, rhs: Self) {
     self.rows[0][0] = self.rows[0][0] * rhs.rows[0][0]
       + self.rows[1][0] * rhs.rows[0][1]
@@ -505,7 +510,7 @@ impl MulAssign for Matrix {
   }
 }
 
-impl Index<usize> for Matrix {
+impl std::ops::Index<usize> for Matrix {
   type Output = [f32; 4];
 
   fn index(&self, row: usize) -> &[f32; 4] {
