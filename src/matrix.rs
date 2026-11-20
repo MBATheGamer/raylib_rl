@@ -7,6 +7,44 @@ pub struct Matrix {
 }
 
 impl Matrix {
+  /// Compute matrix determinant
+  pub fn determinant(self) -> f32 {
+    // Using Laplace expansion (https://en.wikipedia.org/wiki/Laplace_expansion),
+    // previous operation can be simplified to 40 multiplications, decreasing matrix
+    // size from 4x4 to 2x2 using minors
+
+    // Cache the matrix values (speed optimization)
+    let m11 = self[0][0];
+    let m12 = self[0][1];
+    let m13 = self[0][2];
+    let m14 = self[0][3];
+    let m21 = self[1][0];
+    let m22 = self[1][1];
+    let m23 = self[1][2];
+    let m24 = self[1][3];
+    let m31 = self[2][0];
+    let m32 = self[2][1];
+    let m33 = self[2][2];
+    let m34 = self[2][3];
+    let m41 = self[3][0];
+    let m42 = self[3][1];
+    let m43 = self[3][2];
+    let m44 = self[3][3];
+
+    return m11
+      * (m22 * (m33 * m44 - m43 * m34) - m23 * (m32 * m44 - m42 * m34)
+        + m24 * (m32 * m43 - m42 * m33))
+      - m12
+        * (m21 * (m33 * m44 - m43 * m34) - m23 * (m31 * m44 - m41 * m34)
+          + m24 * (m31 * m43 - m41 * m33))
+      + m13
+        * (m21 * (m32 * m44 - m42 * m34) - m22 * (m31 * m44 - m41 * m34)
+          + m24 * (m31 * m42 - m41 * m32))
+      - m14
+        * (m21 * (m32 * m43 - m42 * m33) - m22 * (m31 * m43 - m41 * m33)
+          + m23 * (m31 * m42 - m41 * m32));
+  }
+
   /// Invert provided matrix
   pub fn invert(self) -> Matrix {
     // Cache the matrix values (speed optimization)
