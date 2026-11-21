@@ -502,6 +502,44 @@ impl Matrix {
     };
   }
 
+  /// Get perspective projection matrix
+  pub fn frustum(
+    left: f64,
+    right: f64,
+    bottom: f64,
+    top: f64,
+    near_plane: f64,
+    far_plane: f64,
+  ) -> Matrix {
+    let right_left = (right - left) as f32;
+    let top_bottom = (top - bottom) as f32;
+    let far_near = (far_plane - near_plane) as f32;
+
+    return Matrix {
+      rows: [
+        [
+          (near_plane as f32 * 2.0) / right_left,
+          0.0,
+          (right as f32 + left as f32) / right_left,
+          0.0,
+        ],
+        [
+          0.0,
+          (near_plane as f32 * 2.0) / top_bottom,
+          (top as f32 + bottom as f32) / top_bottom,
+          0.0,
+        ],
+        [
+          0.0,
+          0.0,
+          -(far_plane as f32 + near_plane as f32) / far_near,
+          -(far_plane as f32 * near_plane as f32 * 2.0) / far_near,
+        ],
+        [0.0, 0.0, -1.0, 0.0],
+      ],
+    };
+  }
+
   pub fn perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) -> Matrix {
     let top = near_plane * (fov_y * 0.5).tan();
     let bottom = -top;
