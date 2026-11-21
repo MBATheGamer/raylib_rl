@@ -430,6 +430,36 @@ impl Matrix {
     };
   }
 
+  /// Get xyz-rotation matrix
+  /// NOTE: Angle must be provided in radians
+  pub fn rotate_xyz(angle: crate::vector3::Vector3) -> Matrix {
+    let cosz = (-angle.z).cos();
+    let sinz = (-angle.z).sin();
+    let cosy = (-angle.y).cos();
+    let siny = (-angle.y).sin();
+    let cosx = (-angle.x).cos();
+    let sinx = (-angle.x).sin();
+
+    return Matrix {
+      rows: [
+        [cosz * cosy, sinz * cosy, -siny, 0.0],
+        [
+          (cosz * siny * sinx) - (sinz * cosx),
+          (sinz * siny * sinx) + (cosz * cosx),
+          cosy * sinx,
+          0.0,
+        ],
+        [
+          (cosz * siny * cosx) + (sinz * sinx),
+          (sinz * siny * cosx) - (cosz * sinx),
+          cosy * cosx,
+          0.0,
+        ],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
+
   pub fn perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) -> Matrix {
     let top = near_plane * (fov_y * 0.5).tan();
     let bottom = -top;
