@@ -414,6 +414,22 @@ impl Matrix {
     };
   }
 
+  /// Get z-rotation matrix
+  /// NOTE: Angle must be provided in radians
+  pub fn rotate_z(angle: f32) -> Matrix {
+    let cosres = angle.cos();
+    let sinres = angle.sin();
+
+    return Matrix {
+      rows: [
+        [cosres, -sinres, 0.0, 0.0],
+        [sinres, cosres, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
+
   pub fn perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) -> Matrix {
     let top = near_plane * (fov_y * 0.5).tan();
     let bottom = -top;
