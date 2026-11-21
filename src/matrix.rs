@@ -325,6 +325,18 @@ impl Matrix {
     };
   }
 
+  /// Get translation matrix
+  pub fn translate(x: f32, y: f32, z: f32) -> Matrix {
+    return Matrix {
+      rows: [
+        [1.0, 0.0, 0.0, x],
+        [0.0, 1.0, 0.0, y],
+        [0.0, 0.0, 1.0, z],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
+
   /// Create rotation matrix from axis and angle
   /// NOTE: Angle should be provided in radians
   pub fn rotate(axis: crate::prelude::Vector3, angle: f32) -> Matrix {
