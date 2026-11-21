@@ -14,22 +14,22 @@ impl Matrix {
     // size from 4x4 to 2x2 using minors
 
     // Cache the matrix values (speed optimization)
-    let m11 = self[0][0];
-    let m12 = self[0][1];
-    let m13 = self[0][2];
-    let m14 = self[0][3];
-    let m21 = self[1][0];
-    let m22 = self[1][1];
-    let m23 = self[1][2];
-    let m24 = self[1][3];
-    let m31 = self[2][0];
-    let m32 = self[2][1];
-    let m33 = self[2][2];
-    let m34 = self[2][3];
-    let m41 = self[3][0];
-    let m42 = self[3][1];
-    let m43 = self[3][2];
-    let m44 = self[3][3];
+    let m11 = self.rows[0][0];
+    let m12 = self.rows[0][1];
+    let m13 = self.rows[0][2];
+    let m14 = self.rows[0][3];
+    let m21 = self.rows[1][0];
+    let m22 = self.rows[1][1];
+    let m23 = self.rows[1][2];
+    let m24 = self.rows[1][3];
+    let m31 = self.rows[2][0];
+    let m32 = self.rows[2][1];
+    let m33 = self.rows[2][2];
+    let m34 = self.rows[2][3];
+    let m41 = self.rows[3][0];
+    let m42 = self.rows[3][1];
+    let m43 = self.rows[3][2];
+    let m44 = self.rows[3][3];
 
     return m11
       * (m22 * (m33 * m44 - m43 * m34) - m23 * (m32 * m44 - m42 * m34)
@@ -47,17 +47,37 @@ impl Matrix {
 
   /// Get the trace of the matrix (sum of the values along the diagonal)
   pub fn trace(self) -> f32 {
-    return self[0][0] + self[1][1] + self[2][2] + self[3][3];
+    return self.rows[0][0] + self.rows[1][1] + self.rows[2][2] + self.rows[3][3];
   }
 
   /// Transposes provided matrix
   pub fn transpose(self) -> Matrix {
     return Matrix {
       rows: [
-        [self[0][0], self[1][0], self[2][0], self[3][0]],
-        [self[0][1], self[1][1], self[2][1], self[3][1]],
-        [self[0][2], self[1][2], self[2][2], self[3][2]],
-        [self[0][3], self[1][3], self[2][3], self[3][3]],
+        [
+          self.rows[0][0],
+          self.rows[1][0],
+          self.rows[2][0],
+          self.rows[3][0],
+        ],
+        [
+          self.rows[0][1],
+          self.rows[1][1],
+          self.rows[2][1],
+          self.rows[3][1],
+        ],
+        [
+          self.rows[0][2],
+          self.rows[1][2],
+          self.rows[2][2],
+          self.rows[3][2],
+        ],
+        [
+          self.rows[0][3],
+          self.rows[1][3],
+          self.rows[2][3],
+          self.rows[3][3],
+        ],
       ],
     };
   }
@@ -153,28 +173,28 @@ impl Matrix {
     return Matrix {
       rows: [
         [
-          self[0][0] + right[0][0],
-          self[0][1] + right[0][1],
-          self[0][2] + right[0][2],
-          self[0][3] + right[0][3],
+          self.rows[0][0] + right[0][0],
+          self.rows[0][1] + right[0][1],
+          self.rows[0][2] + right[0][2],
+          self.rows[0][3] + right[0][3],
         ],
         [
-          self[1][0] + right[1][0],
-          self[1][1] + right[1][1],
-          self[1][2] + right[1][2],
-          self[1][3] + right[1][3],
+          self.rows[1][0] + right[1][0],
+          self.rows[1][1] + right[1][1],
+          self.rows[1][2] + right[1][2],
+          self.rows[1][3] + right[1][3],
         ],
         [
-          self[2][0] + right[2][0],
-          self[2][1] + right[2][1],
-          self[2][2] + right[2][2],
-          self[2][3] + right[2][3],
+          self.rows[2][0] + right[2][0],
+          self.rows[2][1] + right[2][1],
+          self.rows[2][2] + right[2][2],
+          self.rows[2][3] + right[2][3],
         ],
         [
-          self[3][0] + right[3][0],
-          self[3][1] + right[3][1],
-          self[3][2] + right[3][2],
-          self[3][3] + right[3][3],
+          self.rows[3][0] + right[3][0],
+          self.rows[3][1] + right[3][1],
+          self.rows[3][2] + right[3][2],
+          self.rows[3][3] + right[3][3],
         ],
       ],
     };
@@ -185,28 +205,28 @@ impl Matrix {
     return Matrix {
       rows: [
         [
-          self[0][0] - right[0][0],
-          self[0][1] - right[0][1],
-          self[0][2] - right[0][2],
-          self[0][3] - right[0][3],
+          self.rows[0][0] - right[0][0],
+          self.rows[0][1] - right[0][1],
+          self.rows[0][2] - right[0][2],
+          self.rows[0][3] - right[0][3],
         ],
         [
-          self[1][0] - right[1][0],
-          self[1][1] - right[1][1],
-          self[1][2] - right[1][2],
-          self[1][3] - right[1][3],
+          self.rows[1][0] - right[1][0],
+          self.rows[1][1] - right[1][1],
+          self.rows[1][2] - right[1][2],
+          self.rows[1][3] - right[1][3],
         ],
         [
-          self[2][0] - right[2][0],
-          self[2][1] - right[2][1],
-          self[2][2] - right[2][2],
-          self[2][3] - right[2][3],
+          self.rows[2][0] - right[2][0],
+          self.rows[2][1] - right[2][1],
+          self.rows[2][2] - right[2][2],
+          self.rows[2][3] - right[2][3],
         ],
         [
-          self[3][0] - right[3][0],
-          self[3][1] - right[3][1],
-          self[3][2] - right[3][2],
-          self[3][3] - right[3][3],
+          self.rows[3][0] - right[3][0],
+          self.rows[3][1] - right[3][1],
+          self.rows[3][2] - right[3][2],
+          self.rows[3][3] - right[3][3],
         ],
       ],
     };
@@ -298,28 +318,28 @@ impl Matrix {
     return Matrix {
       rows: [
         [
-          self[0][0] * value,
-          self[0][1] * value,
-          self[0][2] * value,
-          self[0][3] * value,
+          self.rows[0][0] * value,
+          self.rows[0][1] * value,
+          self.rows[0][2] * value,
+          self.rows[0][3] * value,
         ],
         [
-          self[1][0] * value,
-          self[1][1] * value,
-          self[1][2] * value,
-          self[1][3] * value,
+          self.rows[1][0] * value,
+          self.rows[1][1] * value,
+          self.rows[1][2] * value,
+          self.rows[1][3] * value,
         ],
         [
-          self[2][0] * value,
-          self[2][1] * value,
-          self[2][2] * value,
-          self[2][3] * value,
+          self.rows[2][0] * value,
+          self.rows[2][1] * value,
+          self.rows[2][2] * value,
+          self.rows[2][3] * value,
         ],
         [
-          self[3][0] * value,
-          self[3][1] * value,
-          self[3][2] * value,
-          self[3][3] * value,
+          self.rows[3][0] * value,
+          self.rows[3][1] * value,
+          self.rows[3][2] * value,
+          self.rows[3][3] * value,
         ],
       ],
     };
@@ -679,9 +699,22 @@ impl Matrix {
   /// Get float array of matrix data
   pub fn to_array(self) -> [f32; 16] {
     return [
-      self[0][0], self[1][0], self[2][0], self[3][0], self[0][1], self[1][1], self[2][1],
-      self[3][1], self[0][2], self[1][2], self[2][2], self[3][2], self[0][3], self[1][3],
-      self[2][3], self[3][3],
+      self.rows[0][0],
+      self.rows[1][0],
+      self.rows[2][0],
+      self.rows[3][0],
+      self.rows[0][1],
+      self.rows[1][1],
+      self.rows[2][1],
+      self.rows[3][1],
+      self.rows[0][2],
+      self.rows[1][2],
+      self.rows[2][2],
+      self.rows[3][2],
+      self.rows[0][3],
+      self.rows[1][3],
+      self.rows[2][3],
+      self.rows[3][3],
     ];
   }
 }
@@ -694,28 +727,28 @@ impl std::ops::Add for Matrix {
     return Matrix {
       rows: [
         [
-          self[0][0] + rhs[0][0],
-          self[0][1] + rhs[0][1],
-          self[0][2] + rhs[0][2],
-          self[0][3] + rhs[0][3],
+          self.rows[0][0] + rhs[0][0],
+          self.rows[0][1] + rhs[0][1],
+          self.rows[0][2] + rhs[0][2],
+          self.rows[0][3] + rhs[0][3],
         ],
         [
-          self[1][0] + rhs[1][0],
-          self[1][1] + rhs[1][1],
-          self[1][2] + rhs[1][2],
-          self[1][3] + rhs[1][3],
+          self.rows[1][0] + rhs[1][0],
+          self.rows[1][1] + rhs[1][1],
+          self.rows[1][2] + rhs[1][2],
+          self.rows[1][3] + rhs[1][3],
         ],
         [
-          self[2][0] + rhs[2][0],
-          self[2][1] + rhs[2][1],
-          self[2][2] + rhs[2][2],
-          self[2][3] + rhs[2][3],
+          self.rows[2][0] + rhs[2][0],
+          self.rows[2][1] + rhs[2][1],
+          self.rows[2][2] + rhs[2][2],
+          self.rows[2][3] + rhs[2][3],
         ],
         [
-          self[3][0] + rhs[3][0],
-          self[3][1] + rhs[3][1],
-          self[3][2] + rhs[3][2],
-          self[3][3] + rhs[3][3],
+          self.rows[3][0] + rhs[3][0],
+          self.rows[3][1] + rhs[3][1],
+          self.rows[3][2] + rhs[3][2],
+          self.rows[3][3] + rhs[3][3],
         ],
       ],
     };
@@ -725,25 +758,25 @@ impl std::ops::Add for Matrix {
 impl std::ops::AddAssign for Matrix {
   /// Add two matrices
   fn add_assign(&mut self, rhs: Matrix) {
-    self[0][0] += rhs[0][0];
-    self[0][1] += rhs[0][1];
-    self[0][2] += rhs[0][2];
-    self[0][3] += rhs[0][3];
+    self.rows[0][0] += rhs[0][0];
+    self.rows[0][1] += rhs[0][1];
+    self.rows[0][2] += rhs[0][2];
+    self.rows[0][3] += rhs[0][3];
 
-    self[1][0] += rhs[1][0];
-    self[1][1] += rhs[1][1];
-    self[1][2] += rhs[1][2];
-    self[1][3] += rhs[1][3];
+    self.rows[1][0] += rhs[1][0];
+    self.rows[1][1] += rhs[1][1];
+    self.rows[1][2] += rhs[1][2];
+    self.rows[1][3] += rhs[1][3];
 
-    self[2][0] += rhs[2][0];
-    self[2][1] += rhs[2][1];
-    self[2][2] += rhs[2][2];
-    self[2][3] += rhs[2][3];
+    self.rows[2][0] += rhs[2][0];
+    self.rows[2][1] += rhs[2][1];
+    self.rows[2][2] += rhs[2][2];
+    self.rows[2][3] += rhs[2][3];
 
-    self[3][0] += rhs[3][0];
-    self[3][1] += rhs[3][1];
-    self[3][2] += rhs[3][2];
-    self[3][3] += rhs[3][3];
+    self.rows[3][0] += rhs[3][0];
+    self.rows[3][1] += rhs[3][1];
+    self.rows[3][2] += rhs[3][2];
+    self.rows[3][3] += rhs[3][3];
   }
 }
 
@@ -755,28 +788,28 @@ impl std::ops::Sub for Matrix {
     return Matrix {
       rows: [
         [
-          self[0][0] - rhs[0][0],
-          self[0][1] - rhs[0][1],
-          self[0][2] - rhs[0][2],
-          self[0][3] - rhs[0][3],
+          self.rows[0][0] - rhs[0][0],
+          self.rows[0][1] - rhs[0][1],
+          self.rows[0][2] - rhs[0][2],
+          self.rows[0][3] - rhs[0][3],
         ],
         [
-          self[1][0] - rhs[1][0],
-          self[1][1] - rhs[1][1],
-          self[1][2] - rhs[1][2],
-          self[1][3] - rhs[1][3],
+          self.rows[1][0] - rhs[1][0],
+          self.rows[1][1] - rhs[1][1],
+          self.rows[1][2] - rhs[1][2],
+          self.rows[1][3] - rhs[1][3],
         ],
         [
-          self[2][0] - rhs[2][0],
-          self[2][1] - rhs[2][1],
-          self[2][2] - rhs[2][2],
-          self[2][3] - rhs[2][3],
+          self.rows[2][0] - rhs[2][0],
+          self.rows[2][1] - rhs[2][1],
+          self.rows[2][2] - rhs[2][2],
+          self.rows[2][3] - rhs[2][3],
         ],
         [
-          self[3][0] - rhs[3][0],
-          self[3][1] - rhs[3][1],
-          self[3][2] - rhs[3][2],
-          self[3][3] - rhs[3][3],
+          self.rows[3][0] - rhs[3][0],
+          self.rows[3][1] - rhs[3][1],
+          self.rows[3][2] - rhs[3][2],
+          self.rows[3][3] - rhs[3][3],
         ],
       ],
     };
@@ -786,25 +819,25 @@ impl std::ops::Sub for Matrix {
 impl std::ops::SubAssign for Matrix {
   /// Subtract two matrices (left - right)
   fn sub_assign(&mut self, rhs: Matrix) {
-    self[0][0] -= rhs[0][0];
-    self[0][1] -= rhs[0][1];
-    self[0][2] -= rhs[0][2];
-    self[0][3] -= rhs[0][3];
+    self.rows[0][0] -= rhs[0][0];
+    self.rows[0][1] -= rhs[0][1];
+    self.rows[0][2] -= rhs[0][2];
+    self.rows[0][3] -= rhs[0][3];
 
-    self[1][0] -= rhs[1][0];
-    self[1][1] -= rhs[1][1];
-    self[1][2] -= rhs[1][2];
-    self[1][3] -= rhs[1][3];
+    self.rows[1][0] -= rhs[1][0];
+    self.rows[1][1] -= rhs[1][1];
+    self.rows[1][2] -= rhs[1][2];
+    self.rows[1][3] -= rhs[1][3];
 
-    self[2][0] -= rhs[2][0];
-    self[2][1] -= rhs[2][1];
-    self[2][2] -= rhs[2][2];
-    self[2][3] -= rhs[2][3];
+    self.rows[2][0] -= rhs[2][0];
+    self.rows[2][1] -= rhs[2][1];
+    self.rows[2][2] -= rhs[2][2];
+    self.rows[2][3] -= rhs[2][3];
 
-    self[3][0] -= rhs[3][0];
-    self[3][1] -= rhs[3][1];
-    self[3][2] -= rhs[3][2];
-    self[3][3] -= rhs[3][3];
+    self.rows[3][0] -= rhs[3][0];
+    self.rows[3][1] -= rhs[3][1];
+    self.rows[3][2] -= rhs[3][2];
+    self.rows[3][3] -= rhs[3][3];
   }
 }
 
@@ -901,28 +934,28 @@ impl std::ops::Mul<f32> for Matrix {
     return Matrix {
       rows: [
         [
-          self[0][0] * rhs,
-          self[0][1] * rhs,
-          self[0][2] * rhs,
-          self[0][3] * rhs,
+          self.rows[0][0] * rhs,
+          self.rows[0][1] * rhs,
+          self.rows[0][2] * rhs,
+          self.rows[0][3] * rhs,
         ],
         [
-          self[1][0] * rhs,
-          self[1][1] * rhs,
-          self[1][2] * rhs,
-          self[1][3] * rhs,
+          self.rows[1][0] * rhs,
+          self.rows[1][1] * rhs,
+          self.rows[1][2] * rhs,
+          self.rows[1][3] * rhs,
         ],
         [
-          self[2][0] * rhs,
-          self[2][1] * rhs,
-          self[2][2] * rhs,
-          self[2][3] * rhs,
+          self.rows[2][0] * rhs,
+          self.rows[2][1] * rhs,
+          self.rows[2][2] * rhs,
+          self.rows[2][3] * rhs,
         ],
         [
-          self[3][0] * rhs,
-          self[3][1] * rhs,
-          self[3][2] * rhs,
-          self[3][3] * rhs,
+          self.rows[3][0] * rhs,
+          self.rows[3][1] * rhs,
+          self.rows[3][2] * rhs,
+          self.rows[3][3] * rhs,
         ],
       ],
     };
@@ -1003,25 +1036,25 @@ impl std::ops::MulAssign for Matrix {
 impl std::ops::MulAssign<f32> for Matrix {
   /// Multiply matrix components by value
   fn mul_assign(&mut self, rhs: f32) {
-    self[0][0] *= rhs;
-    self[0][1] *= rhs;
-    self[0][2] *= rhs;
-    self[0][3] *= rhs;
+    self.rows[0][0] *= rhs;
+    self.rows[0][1] *= rhs;
+    self.rows[0][2] *= rhs;
+    self.rows[0][3] *= rhs;
 
-    self[1][0] *= rhs;
-    self[1][1] *= rhs;
-    self[1][2] *= rhs;
-    self[1][3] *= rhs;
+    self.rows[1][0] *= rhs;
+    self.rows[1][1] *= rhs;
+    self.rows[1][2] *= rhs;
+    self.rows[1][3] *= rhs;
 
-    self[2][0] *= rhs;
-    self[2][1] *= rhs;
-    self[2][2] *= rhs;
-    self[2][3] *= rhs;
+    self.rows[2][0] *= rhs;
+    self.rows[2][1] *= rhs;
+    self.rows[2][2] *= rhs;
+    self.rows[2][3] *= rhs;
 
-    self[3][0] *= rhs;
-    self[3][1] *= rhs;
-    self[3][2] *= rhs;
-    self[3][3] *= rhs;
+    self.rows[3][0] *= rhs;
+    self.rows[3][1] *= rhs;
+    self.rows[3][2] *= rhs;
+    self.rows[3][3] *= rhs;
   }
 }
 
