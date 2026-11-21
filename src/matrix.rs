@@ -490,6 +490,18 @@ impl Matrix {
     };
   }
 
+  /// Get scaling matrix
+  pub fn scale(x: f32, y: f32, z: f32) -> Matrix {
+    return Matrix {
+      rows: [
+        [x, 0.0, 0.0, 0.0],
+        [0.0, y, 0.0, 0.0],
+        [0.0, 0.0, z, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
+
   pub fn perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) -> Matrix {
     let top = near_plane * (fov_y * 0.5).tan();
     let bottom = -top;
