@@ -540,6 +540,8 @@ impl Matrix {
     };
   }
 
+  /// Get perspective projection matrix
+  /// NOTE: Fovy angle must be provided in radians
   pub fn perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) -> Matrix {
     let top = near_plane * (fov_y * 0.5).tan();
     let bottom = -top;
@@ -672,6 +674,15 @@ impl Matrix {
         [0.0, 0.0, 0.0, 1.0],
       ],
     };
+  }
+
+  /// Get float array of matrix data
+  pub fn to_array(self) -> [f32; 16] {
+    return [
+      self[0][0], self[1][0], self[2][0], self[3][0], self[0][1], self[1][1], self[2][1],
+      self[3][1], self[0][2], self[1][2], self[2][2], self[3][2], self[0][3], self[1][3],
+      self[2][3], self[3][3],
+    ];
   }
 }
 
