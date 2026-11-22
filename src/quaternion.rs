@@ -237,6 +237,64 @@ impl Quaternion {
 
     return (p0 + m0 + p1 + m1).normalize();
   }
+
+  /// Calculate quaternion based on the rotation from one vector to another
+  pub fn from_vector3_to_vector3(
+    from: crate::vector3::Vector3,
+    to: crate::vector3::Vector3,
+  ) -> Quaternion {
+    let mut q = Quaternion {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+      w: 0.0,
+    };
+
+    // Vector3DotProduct(from, to)
+    let cos2_theta = from.x * to.x + from.y * to.y + from.z * to.z;
+    // Vector3CrossProduct(from, to)
+    let cross = crate::vector3::Vector3 {
+      x: from.y * to.z - from.z * to.y,
+      y: from.z * to.x - from.x * to.z,
+      z: from.x * to.y - from.y * to.x,
+    };
+
+    // |from|*|to|
+    let lengths =
+      (cross.x * cross.x + cross.y * cross.y + cross.z * cross.z + cos2_theta * cos2_theta).sqrt();
+
+    q.x = cross.x;
+    q.y = cross.y;
+    q.z = cross.z;
+    q.w = lengths + cos2_theta;
+
+    // Opposite vectors: cross product is zero, rotate 180 degrees around any axis perpendicular to 'from'
+    if lengths > 0.0 && q.w <= lengths * f32::EPSILON {
+      if from.x.abs() > from.z.abs() {
+        q.x = -from.y;
+        q.y = from.x;
+        q.z = 0.0;
+      } else {
+        q.x = 0.0;
+        q.y = -from.z;
+        q.z = from.y;
+      }
+
+      q.w = 0.0;
+    }
+
+    // QuaternionNormalize(q);
+    // NOTE: Normalize to essentially nlerp the original and identity to 0.5
+    let length = (q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w).sqrt();
+    let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+
+    return Quaternion {
+      x: q.x * ilength,
+      y: q.y * ilength,
+      z: q.z * ilength,
+      w: q.w * ilength,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
