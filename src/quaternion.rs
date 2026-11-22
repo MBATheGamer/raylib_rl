@@ -45,6 +45,16 @@ impl Quaternion {
       w: self.w - q2.w,
     };
   }
+
+  /// Subtract quaternion and float value
+  pub fn subtract_value(self, sub: f32) -> Quaternion {
+    return Quaternion {
+      x: self.x - sub,
+      y: self.y - sub,
+      z: self.z - sub,
+      w: self.w - sub,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
@@ -109,6 +119,20 @@ impl std::ops::Sub for Quaternion {
   }
 }
 
+impl std::ops::Sub<f32> for Quaternion {
+  type Output = Quaternion;
+
+  /// Subtract quaternion and float value
+  fn sub(self, rhs: f32) -> Quaternion {
+    return Quaternion {
+      x: self.x - rhs,
+      y: self.y - rhs,
+      z: self.z - rhs,
+      w: self.w - rhs,
+    };
+  }
+}
+
 impl std::ops::SubAssign for Quaternion {
   /// Subtract two quaternions
   fn sub_assign(&mut self, rhs: Self) {
@@ -116,5 +140,15 @@ impl std::ops::SubAssign for Quaternion {
     self.y -= rhs.y;
     self.z -= rhs.z;
     self.w -= rhs.w;
+  }
+}
+
+impl std::ops::SubAssign<f32> for Quaternion {
+  /// Subtract quaternion and float value
+  fn sub_assign(&mut self, rhs: f32) {
+    self.x -= rhs;
+    self.y -= rhs;
+    self.z -= rhs;
+    self.w -= rhs;
   }
 }
