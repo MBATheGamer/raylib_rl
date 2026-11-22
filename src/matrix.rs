@@ -717,6 +717,112 @@ impl Matrix {
       self.rows[3][3],
     ];
   }
+
+  /// Compose a transformation matrix from rotational, translational and scaling components
+  pub fn compose(
+    translation: crate::vector3::Vector3,
+    rotation: crate::quaternion::Quaternion,
+    scale: crate::vector3::Vector3,
+  ) -> Matrix {
+    // Initialize vectors
+    let mut right = crate::vector3::Vector3 {
+      x: 1.0,
+      y: 0.0,
+      z: 0.0,
+    };
+    let mut up = crate::vector3::Vector3 {
+      x: 0.0,
+      y: 1.0,
+      z: 0.0,
+    };
+    let mut forward = crate::vector3::Vector3 {
+      x: 0.0,
+      y: 0.0,
+      z: 1.0,
+    };
+
+    // Scale vectors
+    right.x *= scale.x;
+    right.y *= scale.x;
+    right.z *= scale.x;
+
+    up.x *= scale.y;
+    up.y *= scale.y;
+    up.z *= scale.y;
+
+    forward.x *= scale.z;
+    forward.y *= scale.z;
+    forward.z *= scale.z;
+
+    // Rotate vectors
+    // NOTE: A copy of each vector is required, every rotated component depends on all original components
+    let temp = right;
+    // right = Vector3RotateByQuaternion(right, rotation);
+    right.x = temp.x
+      * (rotation.x * rotation.x + rotation.w * rotation.w
+        - rotation.y * rotation.y
+        - rotation.z * rotation.z)
+      + temp.y * (2.0 * rotation.x * rotation.y - 2.0 * rotation.w * rotation.z)
+      + temp.z * (2.0 * rotation.x * rotation.z + 2.0 * rotation.w * rotation.y);
+    right.y = temp.x * (2.0 * rotation.w * rotation.z + 2.0 * rotation.x * rotation.y)
+      + temp.y
+        * (rotation.w * rotation.w - rotation.x * rotation.x + rotation.y * rotation.y
+          - rotation.z * rotation.z)
+      + temp.z * (-2.0 * rotation.w * rotation.x + 2.0 * rotation.y * rotation.z);
+    right.z = temp.x * (-2.0 * rotation.w * rotation.y + 2.0 * rotation.x * rotation.z)
+      + temp.y * (2.0 * rotation.w * rotation.x + 2.0 * rotation.y * rotation.z)
+      + temp.z
+        * (rotation.w * rotation.w - rotation.x * rotation.x - rotation.y * rotation.y
+          + rotation.z * rotation.z);
+
+    let temp = up;
+    // up = Vector3RotateByQuaternion(up, rotation);
+    up.x = temp.x
+      * (rotation.x * rotation.x + rotation.w * rotation.w
+        - rotation.y * rotation.y
+        - rotation.z * rotation.z)
+      + temp.y * (2.0 * rotation.x * rotation.y - 2.0 * rotation.w * rotation.z)
+      + temp.z * (2.0 * rotation.x * rotation.z + 2.0 * rotation.w * rotation.y);
+    up.y = temp.x * (2.0 * rotation.w * rotation.z + 2.0 * rotation.x * rotation.y)
+      + temp.y
+        * (rotation.w * rotation.w - rotation.x * rotation.x + rotation.y * rotation.y
+          - rotation.z * rotation.z)
+      + temp.z * (-2.0 * rotation.w * rotation.x + 2.0 * rotation.y * rotation.z);
+    up.z = temp.x * (-2.0 * rotation.w * rotation.y + 2.0 * rotation.x * rotation.z)
+      + temp.y * (2.0 * rotation.w * rotation.x + 2.0 * rotation.y * rotation.z)
+      + temp.z
+        * (rotation.w * rotation.w - rotation.x * rotation.x - rotation.y * rotation.y
+          + rotation.z * rotation.z);
+
+    let temp = forward;
+    // forward = Vector3RotateByQuaternion(forward, rotation);
+    forward.x = temp.x
+      * (rotation.x * rotation.x + rotation.w * rotation.w
+        - rotation.y * rotation.y
+        - rotation.z * rotation.z)
+      + temp.y * (2.0 * rotation.x * rotation.y - 2.0 * rotation.w * rotation.z)
+      + temp.z * (2.0 * rotation.x * rotation.z + 2.0 * rotation.w * rotation.y);
+    forward.y = temp.x * (2.0 * rotation.w * rotation.z + 2.0 * rotation.x * rotation.y)
+      + temp.y
+        * (rotation.w * rotation.w - rotation.x * rotation.x + rotation.y * rotation.y
+          - rotation.z * rotation.z)
+      + temp.z * (-2.0 * rotation.w * rotation.x + 2.0 * rotation.y * rotation.z);
+    forward.z = temp.x * (-2.0 * rotation.w * rotation.y + 2.0 * rotation.x * rotation.z)
+      + temp.y * (2.0 * rotation.w * rotation.x + 2.0 * rotation.y * rotation.z)
+      + temp.z
+        * (rotation.w * rotation.w - rotation.x * rotation.x - rotation.y * rotation.y
+          + rotation.z * rotation.z);
+
+    // Set result matrix output
+    return Matrix {
+      rows: [
+        [right.x, up.x, forward.x, translation.x],
+        [right.y, up.y, forward.y, translation.y],
+        [right.z, up.z, forward.z, translation.z],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
 }
 
 impl std::ops::Add for Matrix {
