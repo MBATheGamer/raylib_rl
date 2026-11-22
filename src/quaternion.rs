@@ -295,6 +295,28 @@ impl Quaternion {
       w: q.w * ilength,
     };
   }
+
+  /// Get a matrix for a given quaternion
+  pub fn to_matrix(self) -> crate::matrix::Matrix {
+    let a2 = self.x * self.x;
+    let b2 = self.y * self.y;
+    let c2 = self.z * self.z;
+    let ac = self.x * self.z;
+    let ab = self.x * self.y;
+    let bc = self.y * self.z;
+    let ad = self.w * self.x;
+    let bd = self.w * self.y;
+    let cd = self.w * self.z;
+
+    return crate::matrix::Matrix {
+      rows: [
+        [1.0 - 2.0 * (b2 + c2), 2.0 * (ab - cd), 2.0 * (ac + bd), 0.0],
+        [2.0 * (ab + cd), 1.0 - 2.0 * (a2 + c2), 2.0 * (bc - ad), 0.0],
+        [2.0 * (ac - bd), 2.0 * (bc + ad), 1.0 - 2.0 * (a2 + b2), 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
