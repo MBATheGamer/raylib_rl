@@ -369,6 +369,29 @@ impl Quaternion {
       w: x0 * y0 * z0 + x1 * y1 * z1,
     };
   }
+
+  /// Get the Euler angles equivalent to quaternion (roll, pitch, yaw)
+  /// NOTE: Angles are returned in a Vector3 struct in radians
+  pub fn to_euler(self) -> crate::vector3::Vector3 {
+    // Roll (x-axis rotation)
+    let x0 = 2.0 * (self.w * self.x + self.y * self.z);
+    let x1 = 1.0 - 2.0 * (self.x * self.x + self.y * self.y);
+
+    // Pitch (y-axis rotation)
+    let mut y0 = 2.0 * (self.w * self.y - self.z * self.x);
+    y0 = if y0 > 1.0 { 1.0 } else { y0 };
+    y0 = if y0 < -1.0 { -1.0 } else { y0 };
+
+    // Yaw (z-axis rotation)
+    let z0 = 2.0 * (self.w * self.z + self.x * self.y);
+    let z1 = 1.0 - 2.0 * (self.y * self.y + self.z * self.z);
+
+    return crate::vector3::Vector3 {
+      x: x0.atan2(x1),
+      y: y0.asin(),
+      z: z0.atan2(z1),
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
