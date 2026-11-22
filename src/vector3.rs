@@ -747,6 +747,50 @@ impl Vector3 {
       z: 0.0,
     };
   }
+
+  /// Get rotation quaternion for an angle and axis
+  /// NOTE: Angle must be provided in radians
+  pub fn to_quaternion(mut self, mut angle: f32) -> crate::quaternion::Quaternion {
+    let mut length = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt();
+
+    if length != 0.0 {
+      angle *= 0.5;
+
+      // Vector3Normalize(axis)
+      let ilength = 1.0 / length;
+      self.x *= ilength;
+      self.y *= ilength;
+      self.z *= ilength;
+
+      let sinres = angle.sin();
+      let cosres = angle.cos();
+
+      let q = crate::quaternion::Quaternion {
+        x: self.x * sinres,
+        y: self.y * sinres,
+        z: self.z * sinres,
+        w: cosres,
+      };
+
+      // QuaternionNormalize(q);
+      length = (q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w).sqrt();
+      let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+
+      return crate::quaternion::Quaternion {
+        x: q.x * ilength,
+        y: q.y * ilength,
+        z: q.z * ilength,
+        w: q.w * ilength,
+      };
+    }
+
+    return crate::quaternion::Quaternion {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+      w: 1.0,
+    };
+  }
 }
 
 impl std::ops::Add for Vector3 {
