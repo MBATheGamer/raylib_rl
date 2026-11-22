@@ -885,6 +885,121 @@ impl Matrix {
       ],
     };
   }
+
+  /// Decompose a transformation matrix into its rotational, translational and scaling components and remove shear
+  /// TODO: WARNING: Following raymath convention and make the function self-contained
+  pub fn decompose(
+    self,
+  ) -> (
+    crate::vector3::Vector3,
+    crate::quaternion::Quaternion,
+    crate::vector3::Vector3,
+  ) {
+    let eps = 1e-9 as f32;
+
+    // Extract Translation
+    let translation = crate::vector3::Vector3 {
+      x: self.rows[0][3],
+      y: self.rows[1][3],
+      z: self.rows[2][3],
+    };
+
+    // Matrix Columns - Rotation will be extracted into here
+    let mut mat_columns = [
+      crate::vector3::Vector3 {
+        x: self.rows[0][0],
+        y: self.rows[1][0],
+        z: self.rows[2][0],
+      },
+      crate::vector3::Vector3 {
+        x: self.rows[0][1],
+        y: self.rows[1][1],
+        z: self.rows[2][1],
+      },
+      crate::vector3::Vector3 {
+        x: self.rows[0][2],
+        y: self.rows[1][2],
+        z: self.rows[2][2],
+      },
+    ];
+
+    // Shear Parameters XY, XZ, and YZ (extract and ignored)
+    let mut shear = [0.0f32; 3];
+
+    // Normalized Scale Parameters
+    let mut scl = crate::vector3::Vector3 {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+    };
+
+    // Max-Normalizing helps numerical stability
+    let mut stabilizer = eps;
+    for i in 0..3 {
+      stabilizer = stabilizer.max(mat_columns[i].x.abs());
+      stabilizer = stabilizer.max(mat_columns[i].y.abs());
+      stabilizer = stabilizer.max(mat_columns[i].z.abs());
+    }
+    mat_columns[0] = mat_columns[0] * (1.0 / stabilizer);
+    mat_columns[1] = mat_columns[1] * (1.0 / stabilizer);
+    mat_columns[2] = mat_columns[2] * (1.0 / stabilizer);
+
+    // X Scale
+    scl.x = mat_columns[0].length();
+    if scl.x > eps {
+      mat_columns[0] = mat_columns[0] * (1.0 / scl.x);
+    }
+
+    // Compute XY shear and make col2 orthogonal
+    shear[0] = mat_columns[0].dot_product(mat_columns[1]);
+    mat_columns[1] = mat_columns[1] - (mat_columns[0] * shear[0]);
+
+    // Y Scale
+    scl.y = mat_columns[1].length();
+    if scl.y > eps {
+      mat_columns[1] = mat_columns[1] * (1.0 / scl.y);
+      shear[0] /= scl.y; // Correct XY shear
+    }
+
+    // Compute XZ and YZ shears and make col3 orthogonal
+    shear[1] = mat_columns[0].dot_product(mat_columns[2]);
+    mat_columns[2] = mat_columns[2] - (mat_columns[0] * shear[1]);
+    shear[2] = mat_columns[1].dot_product(mat_columns[2]);
+    mat_columns[2] = mat_columns[2] - (mat_columns[1] * shear[2]);
+
+    // Z Scale
+    scl.z = mat_columns[2].length();
+    if scl.z > eps {
+      mat_columns[2] = mat_columns[2] * (1.0 / scl.z);
+      // shear[1] /= scl.z; // Correct XZ shear
+      // shear[2] /= scl.z; // Correct YZ shear
+    }
+
+    // matColumns are now orthonormal in O(3). Now ensure its in SO(3) by enforcing det = 1
+    if mat_columns[0].dot_product(mat_columns[1].cross_product(mat_columns[2])) < 0.0 {
+      scl = -scl;
+      mat_columns[0] = -mat_columns[0];
+      mat_columns[1] = -mat_columns[1];
+      mat_columns[2] = -mat_columns[2];
+    }
+
+    // Set Scale
+    let scale = scl * stabilizer;
+
+    // Extract Rotation
+    let rotation_matrix = Matrix {
+      rows: [
+        [mat_columns[0].x, mat_columns[1].x, mat_columns[2].x, 0.0],
+        [mat_columns[0].y, mat_columns[1].y, mat_columns[2].y, 0.0],
+        [mat_columns[0].z, mat_columns[1].z, mat_columns[2].z, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+      ],
+    };
+
+    let rotation = rotation_matrix.to_quaternion();
+
+    return (translation, rotation, scale);
+  }
 }
 
 impl std::ops::Add for Matrix {
