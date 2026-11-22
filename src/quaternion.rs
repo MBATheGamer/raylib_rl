@@ -317,6 +317,40 @@ impl Quaternion {
       ],
     };
   }
+
+  /// Get the rotation angle and axis for a given quaternion
+  pub fn to_axis_angle(mut self) -> (crate::vector3::Vector3, f32) {
+    if self.w.abs() > 1.0 {
+      // QuaternionNormalize(q);
+      let length = (self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w).sqrt();
+      let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
+
+      self.x = self.x * ilength;
+      self.y = self.y * ilength;
+      self.z = self.z * ilength;
+      self.w = self.w * ilength;
+    }
+
+    let mut res_axis = crate::vector3::Vector3 {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+    };
+    let res_angle = 2.0 * self.w.acos();
+    let den = (1.0 - self.w * self.w).sqrt();
+
+    if den > f32::EPSILON {
+      res_axis.x = self.x / den;
+      res_axis.y = self.y / den;
+      res_axis.z = self.z / den;
+    } else {
+      // This occurs when the angle is zero
+      // Not a problem, set an arbitrary normalized axis
+      res_axis.x = 1.0;
+    }
+
+    return (res_axis, res_angle);
+  }
 }
 
 impl std::ops::Add for Quaternion {
