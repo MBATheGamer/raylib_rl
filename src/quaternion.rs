@@ -131,6 +131,16 @@ impl Quaternion {
       w: self.w * mul,
     };
   }
+
+  /// Divide two quaternions
+  pub fn divide(self, q2: Quaternion) -> Quaternion {
+    return Quaternion {
+      x: self.x / q2.x,
+      y: self.y / q2.y,
+      z: self.z / q2.z,
+      w: self.w / q2.w,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
@@ -292,5 +302,29 @@ impl std::ops::MulAssign<f32> for Quaternion {
     self.y *= rhs;
     self.z *= rhs;
     self.w *= rhs;
+  }
+}
+
+impl std::ops::Div for Quaternion {
+  type Output = Quaternion;
+
+  /// Divide two quaternions
+  fn div(self, rhs: Self) -> Quaternion {
+    return Quaternion {
+      x: self.x / rhs.x,
+      y: self.y / rhs.y,
+      z: self.z / rhs.z,
+      w: self.w / rhs.w,
+    };
+  }
+}
+
+impl std::ops::DivAssign for Quaternion {
+  /// Divide two quaternions
+  fn div_assign(&mut self, rhs: Self) {
+    self.x /= rhs.x;
+    self.y /= rhs.y;
+    self.z /= rhs.z;
+    self.w /= rhs.w;
   }
 }
