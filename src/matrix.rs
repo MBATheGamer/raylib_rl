@@ -718,6 +718,68 @@ impl Matrix {
     ];
   }
 
+  /// Get a quaternion for a given rotation matrix
+  pub fn to_quaternion(self) -> crate::quaternion::Quaternion {
+    let four_wsquared_minus1 = self.rows[0][0] + self.rows[1][1] + self.rows[2][2];
+    let four_xsquared_minus1 = self.rows[0][0] - self.rows[1][1] - self.rows[2][2];
+    let four_ysquared_minus1 = self.rows[1][1] - self.rows[0][0] - self.rows[2][2];
+    let four_zsquared_minus1 = self.rows[2][2] - self.rows[0][0] - self.rows[1][1];
+
+    let mut biggest_index = 0;
+    let mut four_biggest_squared_minus1 = four_wsquared_minus1;
+
+    if four_xsquared_minus1 > four_biggest_squared_minus1 {
+      four_biggest_squared_minus1 = four_xsquared_minus1;
+      biggest_index = 1;
+    }
+
+    if four_ysquared_minus1 > four_biggest_squared_minus1 {
+      four_biggest_squared_minus1 = four_ysquared_minus1;
+      biggest_index = 2;
+    }
+
+    if four_zsquared_minus1 > four_biggest_squared_minus1 {
+      four_biggest_squared_minus1 = four_zsquared_minus1;
+      biggest_index = 3;
+    }
+
+    let biggest_val = (four_biggest_squared_minus1 + 1.0).sqrt() * 0.5;
+    let mult = 0.25 / biggest_val;
+
+    return match biggest_index {
+      0 => crate::quaternion::Quaternion {
+        w: biggest_val,
+        x: (self.rows[2][1] - self.rows[1][2]) * mult,
+        y: (self.rows[0][2] - self.rows[2][0]) * mult,
+        z: (self.rows[1][0] - self.rows[0][1]) * mult,
+      },
+      1 => crate::quaternion::Quaternion {
+        x: biggest_val,
+        w: (self.rows[2][1] - self.rows[1][2]) * mult,
+        y: (self.rows[1][0] + self.rows[0][1]) * mult,
+        z: (self.rows[0][2] + self.rows[2][0]) * mult,
+      },
+      2 => crate::quaternion::Quaternion {
+        y: biggest_val,
+        w: (self.rows[0][2] - self.rows[2][0]) * mult,
+        x: (self.rows[1][0] + self.rows[0][1]) * mult,
+        z: (self.rows[2][1] + self.rows[1][2]) * mult,
+      },
+      3 => crate::quaternion::Quaternion {
+        z: biggest_val,
+        w: (self.rows[1][0] - self.rows[0][1]) * mult,
+        x: (self.rows[0][2] + self.rows[2][0]) * mult,
+        y: (self.rows[2][1] + self.rows[1][2]) * mult,
+      },
+      _ => crate::quaternion::Quaternion {
+        x: 0.0,
+        y: 0.0,
+        z: 0.0,
+        w: 0.0,
+      },
+    };
+  }
+
   /// Compose a transformation matrix from rotational, translational and scaling components
   pub fn compose(
     translation: crate::vector3::Vector3,
