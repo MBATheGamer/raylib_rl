@@ -84,6 +84,24 @@ impl Quaternion {
       w: self.w * ilength,
     };
   }
+
+  /// Invert provided quaternion
+  pub fn invert(self) -> Quaternion {
+    let length_sq = self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w;
+
+    if length_sq != 0.0 {
+      let ilength = 1.0 / length_sq;
+
+      return Quaternion {
+        x: self.x * -ilength,
+        y: self.y * -ilength,
+        z: self.z * -ilength,
+        w: self.w * ilength,
+      };
+    }
+
+    return self;
+  }
 }
 
 impl std::ops::Add for Quaternion {
