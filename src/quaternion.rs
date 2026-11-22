@@ -25,6 +25,16 @@ impl Quaternion {
       w: self.w + q2.w,
     };
   }
+
+  /// Add quaternion and float value
+  pub fn add_value(self, add: f32) -> Quaternion {
+    return Quaternion {
+      x: self.x + add,
+      y: self.y + add,
+      z: self.z + add,
+      w: self.w + add,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
@@ -41,6 +51,20 @@ impl std::ops::Add for Quaternion {
   }
 }
 
+impl std::ops::Add<f32> for Quaternion {
+  type Output = Quaternion;
+
+  /// Add quaternion and float value
+  fn add(self, rhs: f32) -> Quaternion {
+    return Quaternion {
+      x: self.x + rhs,
+      y: self.y + rhs,
+      z: self.z + rhs,
+      w: self.w + rhs,
+    };
+  }
+}
+
 impl std::ops::AddAssign for Quaternion {
   /// Add two quaternions
   fn add_assign(&mut self, rhs: Self) {
@@ -48,5 +72,15 @@ impl std::ops::AddAssign for Quaternion {
     self.y += rhs.y;
     self.z += rhs.z;
     self.w += rhs.w;
+  }
+}
+
+impl std::ops::AddAssign<f32> for Quaternion {
+  /// Add quaternion and float value
+  fn add_assign(&mut self, rhs: f32) {
+    self.x += rhs;
+    self.y += rhs;
+    self.z += rhs;
+    self.w += rhs;
   }
 }
