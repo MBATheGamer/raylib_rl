@@ -121,6 +121,16 @@ impl Quaternion {
       w: qaw * qbw - qax * qbx - qay * qby - qaz * qbz,
     };
   }
+
+  /// Scale quaternion by float value
+  pub fn scale(self, mul: f32) -> Quaternion {
+    return Quaternion {
+      x: self.x * mul,
+      y: self.y * mul,
+      z: self.z * mul,
+      w: self.w * mul,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
@@ -242,6 +252,20 @@ impl std::ops::Mul for Quaternion {
   }
 }
 
+impl std::ops::Mul<f32> for Quaternion {
+  type Output = Quaternion;
+
+  /// Scale quaternion by float value
+  fn mul(self, rhs: f32) -> Quaternion {
+    return Quaternion {
+      x: self.x * rhs,
+      y: self.y * rhs,
+      z: self.z * rhs,
+      w: self.w * rhs,
+    };
+  }
+}
+
 impl std::ops::MulAssign for Quaternion {
   /// Calculate two quaternion multiplication
   fn mul_assign(&mut self, rhs: Self) {
@@ -258,5 +282,15 @@ impl std::ops::MulAssign for Quaternion {
     self.y = qay * qbw + qaw * qby + qaz * qbx - qax * qbz;
     self.z = qaz * qbw + qaw * qbz + qax * qby - qay * qbx;
     self.w = qaw * qbw - qax * qbx - qay * qby - qaz * qbz;
+  }
+}
+
+impl std::ops::MulAssign<f32> for Quaternion {
+  /// Scale quaternion by float value
+  fn mul_assign(&mut self, rhs: f32) {
+    self.x *= rhs;
+    self.y *= rhs;
+    self.z *= rhs;
+    self.w *= rhs;
   }
 }
