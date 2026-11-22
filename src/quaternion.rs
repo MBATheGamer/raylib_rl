@@ -392,6 +392,16 @@ impl Quaternion {
       z: z0.atan2(z1),
     };
   }
+
+  /// Transform a quaternion given a transformation matrix
+  pub fn transform(self, mat: crate::matrix::Matrix) -> Quaternion {
+    return Quaternion {
+      x: mat[0][0] * self.x + mat[0][1] * self.y + mat[0][2] * self.z + mat[0][3] * self.w,
+      y: mat[1][0] * self.x + mat[1][1] * self.y + mat[1][2] * self.z + mat[1][3] * self.w,
+      z: mat[2][0] * self.x + mat[2][1] * self.y + mat[2][2] * self.z + mat[2][3] * self.w,
+      w: mat[3][0] * self.x + mat[3][1] * self.y + mat[3][2] * self.z + mat[3][3] * self.w,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
