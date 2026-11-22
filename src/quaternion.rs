@@ -14,3 +14,39 @@ pub struct Quaternion {
   /// Quaternion w component
   pub w: f32,
 }
+
+impl Quaternion {
+  /// Add two quaternions
+  pub fn add(self, q2: Quaternion) -> Quaternion {
+    return Quaternion {
+      x: self.x + q2.x,
+      y: self.y + q2.y,
+      z: self.z + q2.z,
+      w: self.w + q2.w,
+    };
+  }
+}
+
+impl std::ops::Add for Quaternion {
+  type Output = Quaternion;
+
+  /// Add two quaternions
+  fn add(self, rhs: Self) -> Quaternion {
+    return Quaternion {
+      x: self.x + rhs.x,
+      y: self.y + rhs.y,
+      z: self.z + rhs.z,
+      w: self.w + rhs.w,
+    };
+  }
+}
+
+impl std::ops::AddAssign for Quaternion {
+  /// Add two quaternions
+  fn add_assign(&mut self, rhs: Self) {
+    self.x += rhs.x;
+    self.y += rhs.y;
+    self.z += rhs.z;
+    self.w += rhs.w;
+  }
+}
