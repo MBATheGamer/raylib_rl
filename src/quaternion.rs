@@ -102,6 +102,25 @@ impl Quaternion {
 
     return self;
   }
+
+  /// Calculate two quaternion multiplication
+  pub fn multiply(self, q2: Quaternion) -> Quaternion {
+    let qax = self.x;
+    let qay = self.y;
+    let qaz = self.z;
+    let qaw = self.w;
+    let qbx = q2.x;
+    let qby = q2.y;
+    let qbz = q2.z;
+    let qbw = q2.w;
+
+    return Quaternion {
+      x: qax * qbw + qaw * qbx + qay * qbz - qaz * qby,
+      y: qay * qbw + qaw * qby + qaz * qbx - qax * qbz,
+      z: qaz * qbw + qaw * qbz + qax * qby - qay * qbx,
+      w: qaw * qbw - qax * qbx - qay * qby - qaz * qbz,
+    };
+  }
 }
 
 impl std::ops::Add for Quaternion {
@@ -197,5 +216,47 @@ impl std::ops::SubAssign<f32> for Quaternion {
     self.y -= rhs;
     self.z -= rhs;
     self.w -= rhs;
+  }
+}
+
+impl std::ops::Mul for Quaternion {
+  type Output = Quaternion;
+
+  /// Calculate two quaternion multiplication
+  fn mul(self, rhs: Self) -> Quaternion {
+    let qax = self.x;
+    let qay = self.y;
+    let qaz = self.z;
+    let qaw = self.w;
+    let qbx = rhs.x;
+    let qby = rhs.y;
+    let qbz = rhs.z;
+    let qbw = rhs.w;
+
+    return Quaternion {
+      x: qax * qbw + qaw * qbx + qay * qbz - qaz * qby,
+      y: qay * qbw + qaw * qby + qaz * qbx - qax * qbz,
+      z: qaz * qbw + qaw * qbz + qax * qby - qay * qbx,
+      w: qaw * qbw - qax * qbx - qay * qby - qaz * qbz,
+    };
+  }
+}
+
+impl std::ops::MulAssign for Quaternion {
+  /// Calculate two quaternion multiplication
+  fn mul_assign(&mut self, rhs: Self) {
+    let qax = self.x;
+    let qay = self.y;
+    let qaz = self.z;
+    let qaw = self.w;
+    let qbx = rhs.x;
+    let qby = rhs.y;
+    let qbz = rhs.z;
+    let qbw = rhs.w;
+
+    self.x = qax * qbw + qaw * qbx + qay * qbz - qaz * qby;
+    self.y = qay * qbw + qaw * qby + qaz * qbx - qax * qbz;
+    self.z = qaz * qbw + qaw * qbz + qax * qby - qay * qbx;
+    self.w = qaw * qbw - qax * qbx - qay * qby - qaz * qbz;
   }
 }
