@@ -132,6 +132,16 @@ impl Vector4 {
       w: v1.w * v2.w,
     };
   }
+
+  /// Negate vector
+  pub fn negate(self) -> Vector4 {
+    return Vector4 {
+      x: -self.x,
+      y: -self.y,
+      z: -self.z,
+      w: -self.w,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
@@ -275,5 +285,19 @@ impl std::ops::MulAssign<f32> for Vector4 {
     self.y *= rhs;
     self.z *= rhs;
     self.w *= rhs;
+  }
+}
+
+impl std::ops::Neg for Vector4 {
+  type Output = Vector4;
+
+  /// Negate vector
+  fn neg(self) -> Vector4 {
+    return Vector4 {
+      x: -self.x,
+      y: -self.y,
+      z: -self.z,
+      w: -self.w,
+    };
   }
 }
