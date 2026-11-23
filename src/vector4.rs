@@ -16,7 +16,18 @@ pub struct Vector4 {
 }
 
 impl Vector4 {
+  /// Vector4 constructor
   pub const fn new(x: f32, y: f32, z: f32, w: f32) -> Vector4 {
     Vector4 { x, y, z, w }
+  }
+
+  /// Vector with components value 0.0
+  pub fn zero() -> Vector4 {
+    return Vector4 {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+      w: 0.0,
+    };
   }
 }
