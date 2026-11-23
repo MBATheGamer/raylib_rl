@@ -112,6 +112,16 @@ impl Vector4 {
       + (self.z - v2.z) * (self.z - v2.z)
       + (self.w - v2.w) * (self.w - v2.w);
   }
+
+  /// Scale vector components by value (multiply)
+  pub fn scale(self, scale: f32) -> Vector4 {
+    return Vector4 {
+      x: self.x * scale,
+      y: self.y * scale,
+      z: self.z * scale,
+      w: self.w * scale,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
@@ -207,5 +217,29 @@ impl std::ops::SubAssign<f32> for Vector4 {
     self.y -= rhs;
     self.z -= rhs;
     self.w -= rhs;
+  }
+}
+
+impl std::ops::Mul<f32> for Vector4 {
+  type Output = Vector4;
+
+  /// Scale vector components by value (multiply)
+  fn mul(self, rhs: f32) -> Vector4 {
+    return Vector4 {
+      x: self.x * rhs,
+      y: self.y * rhs,
+      z: self.z * rhs,
+      w: self.w * rhs,
+    };
+  }
+}
+
+impl std::ops::MulAssign<f32> for Vector4 {
+  /// Scale vector components by value (multiply)
+  fn mul_assign(&mut self, rhs: f32) {
+    self.x *= rhs;
+    self.y *= rhs;
+    self.z *= rhs;
+    self.w *= rhs;
   }
 }
