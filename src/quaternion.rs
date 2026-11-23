@@ -16,6 +16,11 @@ pub struct Quaternion {
 }
 
 impl Quaternion {
+  /// Quaternion constructor
+  pub const fn new(x: f32, y: f32, z: f32, w: f32) -> Quaternion {
+    return Quaternion { x, y, z, w };
+  }
+
   /// Add two quaternions
   pub fn add(self, q2: Quaternion) -> Quaternion {
     return Quaternion {
