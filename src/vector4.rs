@@ -152,6 +152,29 @@ impl Vector4 {
       w: self.w / rhs.w,
     };
   }
+
+  /// Normalize provided vector
+  pub fn normalize(self) -> Vector4 {
+    let length = (self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w).sqrt();
+
+    if length > 0.0 {
+      let ilength = 1.0 / length;
+
+      return Vector4 {
+        x: self.x * ilength,
+        y: self.y * ilength,
+        z: self.z * ilength,
+        w: self.w * ilength,
+      };
+    }
+
+    return Vector4 {
+      x: 0.0,
+      y: 0.0,
+      z: 0.0,
+      w: 0.0,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
