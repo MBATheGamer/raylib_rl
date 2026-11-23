@@ -122,6 +122,16 @@ impl Vector4 {
       w: self.w * scale,
     };
   }
+
+  /// Multiply vector by vector
+  pub fn multiply(v1: Vector4, v2: Vector4) -> Vector4 {
+    return Vector4 {
+      x: v1.x * v2.x,
+      y: v1.y * v2.y,
+      z: v1.z * v2.z,
+      w: v1.w * v2.w,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
@@ -220,6 +230,20 @@ impl std::ops::SubAssign<f32> for Vector4 {
   }
 }
 
+impl std::ops::Mul for Vector4 {
+  type Output = Vector4;
+
+  /// Multiply vector by vector
+  fn mul(self, rhs: Self) -> Vector4 {
+    return Vector4 {
+      x: self.x * rhs.x,
+      y: self.y * rhs.y,
+      z: self.z * rhs.z,
+      w: self.w * rhs.w,
+    };
+  }
+}
+
 impl std::ops::Mul<f32> for Vector4 {
   type Output = Vector4;
 
@@ -231,6 +255,16 @@ impl std::ops::Mul<f32> for Vector4 {
       z: self.z * rhs,
       w: self.w * rhs,
     };
+  }
+}
+
+impl std::ops::MulAssign for Vector4 {
+  /// Multiply vector by vector
+  fn mul_assign(&mut self, rhs: Self) {
+    self.x *= rhs.x;
+    self.y *= rhs.y;
+    self.z *= rhs.z;
+    self.w *= rhs.w;
   }
 }
 
