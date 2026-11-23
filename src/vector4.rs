@@ -85,6 +85,11 @@ impl Vector4 {
   pub fn length(v: Vector4) -> f32 {
     return (v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w).sqrt();
   }
+
+  /// Vector square length
+  pub fn length_sqr(v: Vector4) -> f32 {
+    return v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w;
+  }
 }
 
 impl std::ops::Add for Vector4 {
