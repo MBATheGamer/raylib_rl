@@ -90,6 +90,11 @@ impl Vector4 {
   pub fn length_sqr(v: Vector4) -> f32 {
     return v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w;
   }
+
+  /// Vectors dot product
+  pub fn dot_product(self, v2: Vector4) -> f32 {
+    return self.x * v2.x + self.y * v2.y + self.z * v2.z + self.w * v2.w;
+  }
 }
 
 impl std::ops::Add for Vector4 {
