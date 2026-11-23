@@ -30,6 +30,15 @@ impl Quaternion {
     };
   }
 
+  pub const fn one() -> Quaternion {
+    return Quaternion {
+      x: 1.0,
+      y: 1.0,
+      z: 1.0,
+      w: 1.0,
+    };
+  }
+
   /// Add two quaternions
   pub fn add(self, q2: Quaternion) -> Quaternion {
     return Quaternion {
