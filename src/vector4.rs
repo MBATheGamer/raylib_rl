@@ -70,6 +70,16 @@ impl Vector4 {
       w: self.w - rhs.w,
     };
   }
+
+  /// Substract value from vector components
+  pub fn subtract_value(self, rhs: f32) -> Vector4 {
+    return Vector4 {
+      x: self.x - rhs,
+      y: self.y - rhs,
+      z: self.z - rhs,
+      w: self.w - rhs,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
@@ -134,6 +144,20 @@ impl std::ops::Sub for Vector4 {
   }
 }
 
+impl std::ops::Sub<f32> for Vector4 {
+  type Output = Vector4;
+
+  /// Substract value from vector components
+  fn sub(self, rhs: f32) -> Vector4 {
+    return Vector4 {
+      x: self.x - rhs,
+      y: self.y - rhs,
+      z: self.z - rhs,
+      w: self.w - rhs,
+    };
+  }
+}
+
 impl std::ops::SubAssign for Vector4 {
   /// Substract vectors
   fn sub_assign(&mut self, rhs: Self) {
@@ -141,5 +165,15 @@ impl std::ops::SubAssign for Vector4 {
     self.y -= rhs.y;
     self.z -= rhs.z;
     self.w -= rhs.w;
+  }
+}
+
+impl std::ops::SubAssign<f32> for Vector4 {
+  /// Substract value from vector components
+  fn sub_assign(&mut self, rhs: f32) {
+    self.x -= rhs;
+    self.y -= rhs;
+    self.z -= rhs;
+    self.w -= rhs;
   }
 }
