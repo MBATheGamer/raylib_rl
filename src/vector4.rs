@@ -80,6 +80,11 @@ impl Vector4 {
       w: self.w - rhs,
     };
   }
+
+  /// Vector length
+  pub fn length(v: Vector4) -> f32 {
+    return (v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w).sqrt();
+  }
 }
 
 impl std::ops::Add for Vector4 {
