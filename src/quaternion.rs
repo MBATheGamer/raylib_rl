@@ -21,6 +21,7 @@ impl Quaternion {
     return Quaternion { x, y, z, w };
   }
 
+  /// Quaternion with components value 0.0
   pub const fn zero() -> Quaternion {
     return Quaternion {
       x: 0.0,
@@ -30,6 +31,7 @@ impl Quaternion {
     };
   }
 
+  /// Quaternion with components value 1.0
   pub const fn one() -> Quaternion {
     return Quaternion {
       x: 1.0,

@@ -1,5 +1,5 @@
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 /// Vector4, 4 components
 pub struct Vector4 {
   /// Vector x component
