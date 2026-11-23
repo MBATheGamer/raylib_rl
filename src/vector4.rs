@@ -142,6 +142,16 @@ impl Vector4 {
       w: -self.w,
     };
   }
+
+  /// Divide vector by vector
+  pub fn divide(self, rhs: Vector4) -> Vector4 {
+    return Vector4 {
+      x: self.x / rhs.x,
+      y: self.y / rhs.y,
+      z: self.z / rhs.z,
+      w: self.w / rhs.w,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
@@ -285,6 +295,30 @@ impl std::ops::MulAssign<f32> for Vector4 {
     self.y *= rhs;
     self.z *= rhs;
     self.w *= rhs;
+  }
+}
+
+impl std::ops::Div for Vector4 {
+  type Output = Vector4;
+
+  /// Divide vector by vector
+  fn div(self, rhs: Self) -> Vector4 {
+    return Vector4 {
+      x: self.x / rhs.x,
+      y: self.y / rhs.y,
+      z: self.z / rhs.z,
+      w: self.w / rhs.w,
+    };
+  }
+}
+
+impl std::ops::DivAssign for Vector4 {
+  /// Divide vector by vector
+  fn div_assign(&mut self, rhs: Self) {
+    self.x /= rhs.x;
+    self.y /= rhs.y;
+    self.z /= rhs.z;
+    self.w /= rhs.w;
   }
 }
 
