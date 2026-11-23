@@ -40,4 +40,38 @@ impl Vector4 {
       w: 1.0,
     };
   }
+
+  /// Add two vectors
+  pub fn add(self, rhs: Vector4) -> Vector4 {
+    return Vector4 {
+      x: self.x + rhs.x,
+      y: self.y + rhs.y,
+      z: self.z + rhs.z,
+      w: self.w + rhs.w,
+    };
+  }
+}
+
+impl std::ops::Add for Vector4 {
+  type Output = Vector4;
+
+  /// Add two vectors
+  fn add(self, rhs: Self) -> Vector4 {
+    return Vector4 {
+      x: self.x + rhs.x,
+      y: self.y + rhs.y,
+      z: self.z + rhs.z,
+      w: self.w + rhs.w,
+    };
+  }
+}
+
+impl std::ops::AddAssign for Vector4 {
+  /// Add two vectors
+  fn add_assign(&mut self, rhs: Self) {
+    self.x += rhs.x;
+    self.y += rhs.y;
+    self.z += rhs.z;
+    self.w += rhs.w;
+  }
 }
