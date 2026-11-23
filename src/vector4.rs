@@ -227,6 +227,16 @@ impl Vector4 {
       w: self.w + dw / dist * max_distance,
     };
   }
+
+  /// Invert the given vector
+  pub fn invert(self) -> Vector4 {
+    return Vector4 {
+      x: 1.0 / self.x,
+      y: 1.0 / self.y,
+      z: 1.0 / self.z,
+      w: 1.0 / self.w,
+    };
+  }
 }
 
 impl std::ops::Add for Vector4 {
