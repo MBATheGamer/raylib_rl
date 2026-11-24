@@ -101,3 +101,11 @@ mod trace_log_level;
 mod colors;
 
 pub(crate) const SPLINE_SEGMENT_DIVISIONS: usize = 24;
+
+pub(crate) const CAMERA_CULL_DISTANCE_NEAR: f64 = 0.05;
+pub(crate) const CAMERA_CULL_DISTANCE_FAR: f64 = 4000.0;
+pub(crate) const CAMERA_MOVE_SPEED: f32 = 5.4;
+pub(crate) const CAMERA_ROTATION_SPEED: f32 = 0.03;
+pub(crate) const CAMERA_PAN_SPEED: f32 = 2.0;
+pub(crate) const CAMERA_MOUSE_MOVE_SENSITIVITY: f32 = 0.003;
+pub(crate) const CAMERA_ORBITAL_SPEED: f32 = 0.5;

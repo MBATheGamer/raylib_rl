@@ -26,14 +26,6 @@ pub struct Camera3D {
 }
 
 impl Camera3D {
-  const CAMERA_CULL_DISTANCE_NEAR: f64 = 0.05;
-  const CAMERA_CULL_DISTANCE_FAR: f64 = 4000.0;
-  const CAMERA_MOVE_SPEED: f32 = 5.4;
-  const CAMERA_ROTATION_SPEED: f32 = 0.03;
-  const CAMERA_PAN_SPEED: f32 = 2.0;
-  const CAMERA_MOUSE_MOVE_SENSITIVITY: f32 = 0.003;
-  const CAMERA_ORBITAL_SPEED: f32 = 0.5;
-
   pub const fn new(
     position: Vector3,
     target: Vector3,
@@ -254,8 +246,8 @@ impl Camera3D {
       return Matrix::perspective(
         self.fovy.to_radians() as f64,
         aspect,
-        Self::CAMERA_CULL_DISTANCE_NEAR,
-        Self::CAMERA_CULL_DISTANCE_FAR,
+        crate::CAMERA_CULL_DISTANCE_NEAR,
+        crate::CAMERA_CULL_DISTANCE_FAR,
       );
     } else if self.projection == CameraProjection::Orthographic {
       let top = self.fovy as f64 / 2.0;
@@ -266,8 +258,8 @@ impl Camera3D {
         right,
         -top,
         top,
-        Self::CAMERA_CULL_DISTANCE_NEAR,
-        Self::CAMERA_CULL_DISTANCE_FAR,
+        crate::CAMERA_CULL_DISTANCE_NEAR,
+        crate::CAMERA_CULL_DISTANCE_FAR,
       );
     }
 
@@ -288,10 +280,10 @@ impl Camera3D {
     let rotate_up = false;
 
     // Camera speeds based on frame time
-    let camera_move_speed = Self::CAMERA_MOVE_SPEED * Window::frame_time();
-    let camera_rotation_speed = Self::CAMERA_ROTATION_SPEED * Window::frame_time();
-    let camera_pan_speed = Self::CAMERA_PAN_SPEED * Window::frame_time();
-    let camera_orbital_speed = Self::CAMERA_ORBITAL_SPEED * Window::frame_time();
+    let camera_move_speed = crate::CAMERA_MOVE_SPEED * Window::frame_time();
+    let camera_rotation_speed = crate::CAMERA_ROTATION_SPEED * Window::frame_time();
+    let camera_pan_speed = crate::CAMERA_PAN_SPEED * Window::frame_time();
+    let camera_orbital_speed = crate::CAMERA_ORBITAL_SPEED * Window::frame_time();
 
     if mode == CameraMode::Custom {
     } else if mode == CameraMode::Orbital {
@@ -349,11 +341,11 @@ impl Camera3D {
       } else {
         // Mouse support
         self.yaw(
-          -mouse_position_delta.x * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+          -mouse_position_delta.x * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           rotate_around_target,
         );
         self.pitch(
-          -mouse_position_delta.y * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+          -mouse_position_delta.y * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           lock_view,
           rotate_around_target,
           rotate_up,
@@ -380,12 +372,12 @@ impl Camera3D {
         // Gamepad controller support
         self.yaw(
           -(gamepad.get_axis_movement(GamepadAxis::RightX) * 2.0)
-            * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+            * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           rotate_around_target,
         );
         self.pitch(
           -(gamepad.get_axis_movement(GamepadAxis::RightY) * 2.0)
-            * Self::CAMERA_MOUSE_MOVE_SENSITIVITY,
+            * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           lock_view,
           rotate_around_target,
           rotate_up,
