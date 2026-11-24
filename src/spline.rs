@@ -25,7 +25,10 @@ impl Spline {
   }
 
   pub fn get_point_linear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2 {
-    unsafe { crate::ffi::GetSplinePointLinear(start_pos, end_pos, t) }
+    return Vector2::new(
+      start_pos.x * (1.0 - t) + end_pos.x * t,
+      start_pos.y * (1.0 - t) + end_pos.y * t,
+    );
   }
 
   pub fn get_point_basis(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, t: f32) -> Vector2 {
