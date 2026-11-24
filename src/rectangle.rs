@@ -18,15 +18,17 @@ pub struct Rectangle {
 }
 
 impl Rectangle {
+  /// Rectangle constructor
   pub const fn new(x: f32, y: f32, width: f32, height: f32) -> Rectangle {
-    Rectangle {
+    return Rectangle {
       x,
       y,
       width,
       height,
-    }
+    };
   }
 
+  /// Check if point is inside rectangle
   pub fn contains(&self, point: Vector2) -> bool {
     return (point.x >= self.x)
       && (point.x < (self.x + self.width))
@@ -34,11 +36,13 @@ impl Rectangle {
       && (point.y < (self.y + self.height));
   }
 
+  /// Check collision between two rectangles
   pub fn intersects(&self, other: Rectangle) -> bool {
     return (self.x < (other.x + other.width) && (self.x + self.width) > other.x)
       && (self.y < (other.y + other.height) && (self.y + self.height) > other.y);
   }
 
+  /// Check collision between circle and rectangle
   pub fn intersects_with_circle(&self, other: Circle) -> bool {
     let rec_center_x = self.x + self.width / 2.0;
     let rec_center_y = self.y + self.height / 2.0;
@@ -60,9 +64,8 @@ impl Rectangle {
     return false;
   }
 
+  /// Get collision rectangle for two rectangles collision
   pub fn intersection(&self, other: Rectangle) -> Rectangle {
-    let mut overlap = Rectangle::default();
-
     let left = if self.x > other.x { self.x } else { other.x };
     let right1 = self.x + self.width;
     let right2 = other.x + other.width;
@@ -73,17 +76,24 @@ impl Rectangle {
     let bottom = if bottom1 < bottom2 { bottom1 } else { bottom2 };
 
     if (left < right) && (top < bottom) {
-      overlap.x = left;
-      overlap.y = top;
-      overlap.width = right - left;
-      overlap.height = bottom - top;
+      return Rectangle {
+        x: left,
+        y: top,
+        width: right - left,
+        height: bottom - top,
+      };
     }
 
-    return overlap;
+    return Rectangle {
+      x: 0.0,
+      y: 0.0,
+      width: 0.0,
+      height: 0.0,
+    };
   }
 
   pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawRectanglePro(*self, Vector2::zero(), 0.0, color) }
+    unsafe { crate::ffi::DrawRectanglePro(*self, Vector2::zero(), 0.0, color) };
   }
 
   pub fn draw_gradient_v(&self, top: Color, bottom: Color) {
@@ -114,14 +124,12 @@ impl Rectangle {
         self.width as i32,
         self.height as i32,
         color,
-      );
+      )
     };
   }
 
   pub fn draw_border_ex(&self, line_thick: f32, color: Color) {
-    unsafe {
-      crate::ffi::DrawRectangleLinesEx(*self, line_thick, color);
-    };
+    unsafe { crate::ffi::DrawRectangleLinesEx(*self, line_thick, color) };
   }
 
   pub fn draw_rounded(&self, roundness: f32, segments: i32, color: Color) {
@@ -145,6 +153,6 @@ impl Rectangle {
   }
 
   pub fn draw_pro(&self, origin: Vector2, rotation: f32, color: Color) {
-    unsafe { crate::ffi::DrawRectanglePro(*self, origin, rotation, color) }
+    unsafe { crate::ffi::DrawRectanglePro(*self, origin, rotation, color) };
   }
 }
