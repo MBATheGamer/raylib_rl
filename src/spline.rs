@@ -24,6 +24,7 @@ impl Spline {
     self.points.pop()
   }
 
+  /// Get spline point for a given t [0.0 .. 1.0], Linear
   pub fn get_point_linear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2 {
     return Vector2::new(
       start_pos.x * (1.0 - t) + end_pos.x * t,
@@ -31,19 +32,20 @@ impl Spline {
     );
   }
 
-  pub fn get_point_basis(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, t: f32) -> Vector2 {
+  /// Get spline point for a given t [0.0 .. 1.0], B-Spline
+  pub fn get_point_basis(points: [Vector2; 4], t: f32) -> Vector2 {
     let a = [
-      (-p1.x + 3.0 * p2.x - 3.0 * p3.x + p4.x) / 6.0,
-      (3.0 * p1.x - 6.0 * p2.x + 3.0 * p3.x) / 6.0,
-      (-3.0 * p1.x + 3.0 * p3.x) / 6.0,
-      (p1.x + 4.0 * p2.x + p3.x) / 6.0,
+      (-points[0].x + 3.0 * points[1].x - 3.0 * points[2].x + points[3].x) / 6.0,
+      (3.0 * points[0].x - 6.0 * points[1].x + 3.0 * points[2].x) / 6.0,
+      (-3.0 * points[0].x + 3.0 * points[2].x) / 6.0,
+      (points[0].x + 4.0 * points[1].x + points[2].x) / 6.0,
     ];
 
     let b = [
-      (-p1.y + 3.0 * p2.y - 3.0 * p3.y + p4.y) / 6.0,
-      (3.0 * p1.y - 6.0 * p2.y + 3.0 * p3.y) / 6.0,
-      (-3.0 * p1.y + 3.0 * p3.y) / 6.0,
-      (p1.y + 4.0 * p2.y + p3.y) / 6.0,
+      (-points[0].y + 3.0 * points[1].y - 3.0 * points[2].y + points[3].y) / 6.0,
+      (3.0 * points[0].y - 6.0 * points[1].y + 3.0 * points[2].y) / 6.0,
+      (-3.0 * points[0].y + 3.0 * points[2].y) / 6.0,
+      (points[0].y + 4.0 * points[1].y + points[2].y) / 6.0,
     ];
 
     return Vector2::new(
@@ -52,14 +54,17 @@ impl Spline {
     );
   }
 
-  pub fn get_point_catmull_rom(
-    p1: Vector2,
-    p2: Vector2,
-    p3: Vector2,
-    p4: Vector2,
-    t: f32,
-  ) -> Vector2 {
-    unsafe { crate::ffi::GetSplinePointCatmullRom(p1, p2, p3, p4, t) }
+  /// Get spline point for a given t [0.0 .. 1.0], Catmull-Rom
+  pub fn get_point_catmull_rom(points: [Vector2; 4], t: f32) -> Vector2 {
+    let q0 = (-1.0 * t * t * t) + (2.0 * t * t) + (-1.0 * t);
+    let q1 = (3.0 * t * t * t) + (-5.0 * t * t) + 2.0;
+    let q2 = (-3.0 * t * t * t) + (4.0 * t * t) + t;
+    let q3 = t * t * t - t * t;
+
+    return Vector2::new(
+      0.5 * ((points[0].x * q0) + (points[1].x * q1) + (points[2].x * q2) + (points[3].x * q3)),
+      0.5 * ((points[0].y * q0) + (points[1].y * q1) + (points[2].y * q2) + (points[3].y * q3)),
+    );
   }
 
   pub fn get_point_bezier_quadratic(p1: Vector2, p2: Vector2, p3: Vector2, t: f32) -> Vector2 {
