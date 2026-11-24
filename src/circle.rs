@@ -121,4 +121,18 @@ impl Circle {
   pub fn draw_border(&self, color: Color) {
     unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
   }
+
+  pub fn draw_border_ex(&self, thick: f32, color: Color) {
+    unsafe {
+      crate::ffi::DrawRing(
+        self.center,
+        self.radius - thick,
+        self.radius,
+        0.0,
+        360.0,
+        36,
+        color,
+      );
+    }
+  }
 }
