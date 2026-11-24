@@ -34,6 +34,15 @@ unsafe extern "C" {
     segments: i32,
     color: Color,
   );
+  pub fn DrawCircleSectorLinesEx(
+    center: Vector2,
+    radius: f32,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    thick: f32,
+    color: Color,
+  );
   pub fn DrawCircleGradient(center: Vector2, radius: f32, inner: Color, outer: Color);
   pub fn DrawCircleLinesV(center: Vector2, radius: f32, color: Color);
   pub fn DrawEllipseV(center: Vector2, radius_h: f32, radius_v: f32, color: Color);

@@ -95,6 +95,28 @@ impl Circle {
     };
   }
 
+  /// Draw a piece of a circle outlines with thickness
+  pub fn draw_sector_border_ex(
+    &self,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    thick: f32,
+    color: Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawCircleSectorLinesEx(
+        self.center,
+        self.radius,
+        start_angle,
+        end_angle,
+        segments,
+        thick,
+        color,
+      )
+    };
+  }
+
   /// Draw circle outline
   pub fn draw_border(&self, color: Color) {
     unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
