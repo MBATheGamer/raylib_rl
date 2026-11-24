@@ -7,10 +7,12 @@ pub struct Circle {
 }
 
 impl Circle {
-  pub fn new(center: Vector2, radius: f32) -> Circle {
-    Circle { center, radius }
+  /// Circle constructor
+  pub const fn new(center: Vector2, radius: f32) -> Circle {
+    return Circle { center, radius };
   }
 
+  /// Check if point is inside circle
   pub fn contains(&self, point: Vector2) -> bool {
     let distance_squared = (point.x - self.center.x) * (point.x - self.center.x)
       + (point.y - self.center.y) * (point.y - self.center.y);
@@ -22,6 +24,7 @@ impl Circle {
     return false;
   }
 
+  /// Check collision between two circles
   pub fn intersects(&self, other: Circle) -> bool {
     let dx = other.center.x - self.center.x; // X distance between centers
     let dy = other.center.y - self.center.y; // Y distance between centers
@@ -32,6 +35,7 @@ impl Circle {
     return distance_squared <= (radius_sum * radius_sum);
   }
 
+  /// Check collision between circle and rectangle
   pub fn intersects_with_rect(&self, other: Rectangle) -> bool {
     let rec_center_x = other.x + other.width / 2.0;
     let rec_center_y = other.y + other.height / 2.0;
@@ -53,10 +57,17 @@ impl Circle {
     return false;
   }
 
+  /// Draw a color-filled circle
   pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawCircleSector(self.center, self.radius, 0.0, 360.0, 36, color) }
+    unsafe { crate::ffi::DrawCircleSector(self.center, self.radius, 0.0, 360.0, 36, color) };
   }
 
+  /// Draw a gradient-filled circle
+  pub fn draw_gradient(&self, inner: Color, outer: Color) {
+    unsafe { crate::ffi::DrawCircleGradient(self.center, self.radius, inner, outer) };
+  }
+
+  /// Draw a piece of a circle
   pub fn draw_sector(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {
     unsafe {
       crate::ffi::DrawCircleSector(
@@ -67,17 +78,10 @@ impl Circle {
         segments,
         color,
       )
-    }
+    };
   }
 
-  pub fn draw_gradient(&self, inner: Color, outer: Color) {
-    unsafe { crate::ffi::DrawCircleGradient(self.center, self.radius, inner, outer) };
-  }
-
-  pub fn draw_border(&self, color: Color) {
-    unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
-  }
-
+  /// Draw a piece of a circle outlines
   pub fn draw_sector_border(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {
     unsafe {
       crate::ffi::DrawCircleSectorLines(
@@ -87,7 +91,12 @@ impl Circle {
         end_angle,
         segments,
         color,
-      );
-    }
+      )
+    };
+  }
+
+  /// Draw circle outline
+  pub fn draw_border(&self, color: Color) {
+    unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
   }
 }
