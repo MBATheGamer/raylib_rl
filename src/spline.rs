@@ -8,6 +8,7 @@ pub struct Spline {
 }
 
 impl Spline {
+  /// Spline constructor
   pub fn new(spline_type: SplineType, points: &[Vector2], thick: f32) -> Spline {
     Spline {
       points: points.to_vec(),
@@ -16,12 +17,14 @@ impl Spline {
     }
   }
 
+  /// Add point to Spline
   pub fn push(&mut self, point: Vector2) {
     self.points.push(point);
   }
 
+  /// Remove last point from Spline
   pub fn pop(&mut self) -> Option<Vector2> {
-    self.points.pop()
+    return self.points.pop();
   }
 
   /// Get spline point for a given t [0.0 .. 1.0], Linear
@@ -303,6 +306,7 @@ impl Spline {
     return false;
   }
 
+  /// Check if point belongs to spline with defined margin in pixels [threshold]
   pub fn contains(&self, point: Vector2) -> bool {
     match self.spline_type {
       SplineType::Linear => {
@@ -369,6 +373,7 @@ impl Spline {
     return false;
   }
 
+  /// Draw spline
   pub fn draw(&self, color: Color) {
     match self.spline_type {
       SplineType::Linear => {
