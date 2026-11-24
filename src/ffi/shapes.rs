@@ -1,16 +1,15 @@
 use crate::{color::Color, prelude::Vector2, rectangle::Rectangle};
 
 unsafe extern "C" {
-  // pub fn SetShapesTexture(texture: Texture, source: Rectangle);
+  // Set texture and rectangle to be used on shapes drawing
+  // pub fn SetShapesTexture(texture: Texture, rec: Rectangle);
   // pub fn GetShapesTexture() -> Texture;
   // pub fn GetShapesTextureRectangle() -> Rectangle;
 
   // Basic shapes drawing functions
   pub fn DrawPixelV(position: Vector2, color: Color);
   pub fn DrawLineV(start_pos: Vector2, end_pos: Vector2, color: Color);
-  pub fn DrawLineEx(start_pos: Vector2, end_pos: Vector2, thick: f32, color: Color);
   pub fn DrawLineStrip(points: *const Vector2, point_count: i32, color: Color);
-  pub fn DrawLineBezier(start_pos: Vector2, end_pos: Vector2, thick: f32, color: Color);
   pub fn DrawLineDashed(
     start_pos: Vector2,
     end_pos: Vector2,
@@ -47,6 +46,7 @@ unsafe extern "C" {
   pub fn DrawCircleLinesV(center: Vector2, radius: f32, color: Color);
   pub fn DrawEllipseV(center: Vector2, radius_h: f32, radius_v: f32, color: Color);
   pub fn DrawEllipseLinesV(center: Vector2, radius_h: f32, radius_v: f32, color: Color);
+  // pub fn DrawEllipseLinesEx(center: Vector2, radiusH: f32, radiusV: f32, thick: f32, color: Color);
   pub fn DrawRing(
     center: Vector2,
     inner_radius: f32,
@@ -65,6 +65,7 @@ unsafe extern "C" {
     segments: i32,
     color: Color,
   );
+  // pub fn DrawRingLinesEx(center: Vector2, innerRadius: f32, outerRadius: f32, startAngle: f32, endAngle: f32, segments: i32, thick: f32, color: Color);
   pub fn DrawRectanglePro(rec: Rectangle, origin: Vector2, rotation: f32, color: Color);
   pub fn DrawRectangleGradientEx(
     rec: Rectangle,
@@ -84,10 +85,18 @@ unsafe extern "C" {
     line_thick: f32,
     color: Color,
   );
-  pub fn DrawTriangle(v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
+  pub fn DrawTriangleGradient(
+    v1: Vector2,
+    v2: Vector2,
+    v3: Vector2,
+    c1: Color,
+    c2: Color,
+    c3: Color,
+  );
   pub fn DrawTriangleLines(v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
+  // pub fn DrawTriangleLinesEx(v1: Vector2, v2: Vector2, v3: Vector2, line_thick: f32, color: Color);
   // pub fn DrawTriangleFan(points: *const Vector2, point_count: i32, color: Color);
-  // pub fn DrawTriangleStrip(points: *const Vector2<f32>, point_count: i32, color: Color);
+  pub fn DrawTriangleStrip(points: *const Vector2, point_count: i32, color: Color);
   pub fn DrawPoly(center: Vector2, sides: i32, radius: f32, rotation: f32, color: Color);
   pub fn DrawPolyLines(center: Vector2, sides: i32, radius: f32, rotation: f32, color: Color);
   pub fn DrawPolyLinesEx(
@@ -110,6 +119,11 @@ unsafe extern "C" {
     color: Color,
   );
   pub fn DrawSplineBezierCubic(points: *const Vector2, point_count: i32, thick: f32, color: Color);
+  // pub fn DrawSplineSegmentLinear(p1: Vector2, p2: Vector2, thick: f32, color: Color);
+  // pub fn DrawSplineSegmentBasis(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, thick: f32, color: Color);
+  // pub fn DrawSplineSegmentCatmullRom(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, thick: f32, color: Color);
+  // pub fn DrawSplineSegmentBezierQuadratic(p1: Vector2, c2: Vector2, p3: Vector2, thick: f32, color: Color);
+  // pub fn DrawSplineSegmentBezierCubic(p1: Vector2, c2: Vector2, c3: Vector2, p4: Vector2, thick: f32, color: Color);
 
   // Spline segment point evaluation functions, for a given t [0.0 .. 1.0]
   pub fn GetSplinePointLinear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2;

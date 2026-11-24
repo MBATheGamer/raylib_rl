@@ -12,7 +12,7 @@ impl Triangle {
   }
 
   pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawTriangle(self.a, self.b, self.c, color) };
+    unsafe { crate::ffi::DrawTriangleGradient(self.a, self.b, self.c, color, color, color) };
   }
 
   pub fn draw_border(&self, color: Color) {
