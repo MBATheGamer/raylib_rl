@@ -32,7 +32,24 @@ impl Spline {
   }
 
   pub fn get_point_basis(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, t: f32) -> Vector2 {
-    unsafe { crate::ffi::GetSplinePointBasis(p1, p2, p3, p4, t) }
+    let a = [
+      (-p1.x + 3.0 * p2.x - 3.0 * p3.x + p4.x) / 6.0,
+      (3.0 * p1.x - 6.0 * p2.x + 3.0 * p3.x) / 6.0,
+      (-3.0 * p1.x + 3.0 * p3.x) / 6.0,
+      (p1.x + 4.0 * p2.x + p3.x) / 6.0,
+    ];
+
+    let b = [
+      (-p1.y + 3.0 * p2.y - 3.0 * p3.y + p4.y) / 6.0,
+      (3.0 * p1.y - 6.0 * p2.y + 3.0 * p3.y) / 6.0,
+      (-3.0 * p1.y + 3.0 * p3.y) / 6.0,
+      (p1.y + 4.0 * p2.y + p3.y) / 6.0,
+    ];
+
+    return Vector2::new(
+      a[3] + t * (a[2] + t * (a[1] + t * a[0])),
+      b[3] + t * (b[2] + t * (b[1] + t * b[0])),
+    );
   }
 
   pub fn get_point_catmull_rom(
