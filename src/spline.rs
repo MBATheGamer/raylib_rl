@@ -27,6 +27,11 @@ impl Spline {
     return self.points.pop();
   }
 
+  /// Remove point from Spline
+  pub fn remove(&mut self, index: usize) -> Vector2 {
+    return self.points.remove(index);
+  }
+
   /// Get spline point for a given t [0.0 .. 1.0], Linear
   pub fn get_point_linear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2 {
     return Vector2::new(
