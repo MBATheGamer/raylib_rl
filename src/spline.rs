@@ -67,8 +67,20 @@ impl Spline {
     );
   }
 
-  pub fn get_point_bezier_quadratic(p1: Vector2, p2: Vector2, p3: Vector2, t: f32) -> Vector2 {
-    unsafe { crate::ffi::GetSplinePointBezierQuad(p1, p2, p3, t) }
+  pub fn get_point_bezier_quadratic(
+    start_pos: Vector2,
+    control_pos: Vector2,
+    end_pos: Vector2,
+    t: f32,
+  ) -> Vector2 {
+    let a = (1.0 - t).powi(2);
+    let b = 2.0 * (1.0 - t) * t;
+    let c = t.powi(2);
+
+    return Vector2::new(
+      a * start_pos.y + b * control_pos.y + c * end_pos.y,
+      a * start_pos.x + b * control_pos.x + c * end_pos.x,
+    );
   }
 
   pub fn get_point_bezier_cubic(
