@@ -5,8 +5,6 @@ pub struct Line {
 }
 
 impl Line {
-  const SPLINE_SEGMENT_DIVISIONS: usize = 24;
-
   pub fn new(start_pos: Vector2, end_pos: Vector2) -> Line {
     Line {
       points: vec![start_pos, end_pos],
@@ -81,19 +79,19 @@ impl Line {
     let mut previous = self.points[0];
     let mut current = Vector2::zero();
 
-    let mut points = [Vector2::zero(); 2 * Self::SPLINE_SEGMENT_DIVISIONS + 2];
+    let mut points = [Vector2::zero(); 2 * crate::SPLINE_SEGMENT_DIVISIONS + 2];
 
-    for i in 1..Self::SPLINE_SEGMENT_DIVISIONS {
+    for i in 1..crate::SPLINE_SEGMENT_DIVISIONS {
       // Cubic easing in-out
       // NOTE: Easing is calculated only for y position value
       current.y = Self::ease_cubic_in_out(
         i as f32,
         self.points[0].y,
         self.points[1].y - self.points[0].y,
-        Self::SPLINE_SEGMENT_DIVISIONS as f32,
+        crate::SPLINE_SEGMENT_DIVISIONS as f32,
       );
       current.x =
-        previous.x + (self.points[1].x - self.points[0].x) / Self::SPLINE_SEGMENT_DIVISIONS as f32;
+        previous.x + (self.points[1].x - self.points[0].x) / crate::SPLINE_SEGMENT_DIVISIONS as f32;
 
       let dy = current.y - previous.y;
       let dx = current.x - previous.x;
@@ -117,7 +115,7 @@ impl Line {
     unsafe {
       crate::ffi::DrawTriangleStrip(
         self.points.as_ptr(),
-        (2 * Self::SPLINE_SEGMENT_DIVISIONS + 2) as i32,
+        (2 * crate::SPLINE_SEGMENT_DIVISIONS + 2) as i32,
         color,
       )
     };

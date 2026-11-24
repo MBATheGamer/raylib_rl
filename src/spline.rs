@@ -7,8 +7,6 @@ pub struct Spline {
   thick: f32,
 }
 
-const SPLINE_SEGMENT_DIVISIONS: usize = 24;
-
 impl Spline {
   pub fn new(spline_type: SplineType, points: &[Vector2], thick: f32) -> Spline {
     Spline {
@@ -167,8 +165,8 @@ impl Spline {
     let r_sq = r * r;
     let mut prev = segment[0];
 
-    for i in 1..=SPLINE_SEGMENT_DIVISIONS {
-      let t = i as f32 / SPLINE_SEGMENT_DIVISIONS as f32;
+    for i in 1..=crate::SPLINE_SEGMENT_DIVISIONS {
+      let t = i as f32 / crate::SPLINE_SEGMENT_DIVISIONS as f32;
       let a = 1.0 - t;
 
       // B(t) = (1-t)^2*p0 + 2(1-t)t*c1 + t^2*p2
@@ -236,10 +234,10 @@ impl Spline {
     let r_sq = r * r;
     let mut prev = segment[0];
 
-    for i in 1..=SPLINE_SEGMENT_DIVISIONS {
+    for i in 1..=crate::SPLINE_SEGMENT_DIVISIONS {
       // land exactly on the end point, no rounding drift
-      let current = if i < SPLINE_SEGMENT_DIVISIONS {
-        let t = i as f32 / SPLINE_SEGMENT_DIVISIONS as f32;
+      let current = if i < crate::SPLINE_SEGMENT_DIVISIONS {
+        let t = i as f32 / crate::SPLINE_SEGMENT_DIVISIONS as f32;
 
         Vector2::new(
           ((a.x * t + b.x) * t + c.x) * t + segment[0].x,

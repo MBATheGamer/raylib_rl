@@ -99,3 +99,5 @@ mod texture_wrap;
 mod trace_log_level;
 
 mod colors;
+
+pub(crate) const SPLINE_SEGMENT_DIVISIONS: usize = 24;
