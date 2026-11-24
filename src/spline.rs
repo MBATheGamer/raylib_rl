@@ -67,6 +67,7 @@ impl Spline {
     );
   }
 
+  /// Get spline point for a given t [0.0 .. 1.0], Quadratic Bezier
   pub fn get_point_bezier_quadratic(
     start_pos: Vector2,
     control_pos: Vector2,
@@ -83,14 +84,23 @@ impl Spline {
     );
   }
 
+  /// Get spline point for a given t [0.0 .. 1.0], Cubic Bezier
   pub fn get_point_bezier_cubic(
-    p1: Vector2,
-    p2: Vector2,
-    p3: Vector2,
-    p4: Vector2,
+    start_pos: Vector2,
+    start_control_pos: Vector2,
+    end_control_pos: Vector2,
+    end_pos: Vector2,
     t: f32,
   ) -> Vector2 {
-    unsafe { crate::ffi::GetSplinePointBezierCubic(p1, p2, p3, p4, t) }
+    let a = (1.0 - t).powi(3);
+    let b = 3.0 * (1.0 - t).powi(2) * t;
+    let c = 3.0 * (1.0 - t) * t.powi(2);
+    let d = t.powi(3);
+
+    return Vector2::new(
+      a * start_pos.y + b * start_control_pos.y + c * end_control_pos.y + d * end_pos.y,
+      a * start_pos.x + b * start_control_pos.x + c * end_control_pos.x + d * end_pos.x,
+    );
   }
 
   fn dist_sq_point_segment(p: Vector2, segment: &[Vector2]) -> f32 {

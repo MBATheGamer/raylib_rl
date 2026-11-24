@@ -125,15 +125,6 @@ unsafe extern "C" {
   // pub fn DrawSplineSegmentBezierQuadratic(p1: Vector2, c2: Vector2, p3: Vector2, thick: f32, color: Color);
   // pub fn DrawSplineSegmentBezierCubic(p1: Vector2, c2: Vector2, c3: Vector2, p4: Vector2, thick: f32, color: Color);
 
-  // Spline segment point evaluation functions, for a given t [0.0 .. 1.0]
-  pub fn GetSplinePointBezierCubic(
-    p1: Vector2,
-    c2: Vector2,
-    c3: Vector2,
-    p4: Vector2,
-    t: f32,
-  ) -> Vector2;
-
   // Basic shapes collision detection functions
   // pub fn CheckCollisionCircleLine(center: Vector2, radius: f32, p1: Vector2, p2: Vector2) -> bool;
   // pub fn CheckCollisionPointTriangle(point: Vector2, p1: Vector2, p2: Vector2, p3: Vector2) -> bool;
