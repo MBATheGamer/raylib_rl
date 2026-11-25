@@ -37,6 +37,11 @@ impl Window {
     return unsafe { crate::ffi::IsWindowReady() };
   }
 
+  /// Check if window is currently fullscreen
+  pub fn is_fullscreen(&self) -> bool {
+    return unsafe { crate::ffi::IsWindowFullscreen() };
+  }
+
   /// Check if window has been resized last frame
   pub fn is_resized(&self) -> bool {
     unsafe { crate::ffi::IsWindowResized() }
