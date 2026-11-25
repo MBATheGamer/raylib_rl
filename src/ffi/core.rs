@@ -48,7 +48,7 @@ unsafe extern "C" {
   pub fn GetClipboardText() -> *const i8;
   pub fn GetClipboardImage() -> super::Image;
   pub fn EnableEventWaiting();
-  // pub fn DisableEventWaiting();
+  pub fn DisableEventWaiting();
 
   // Cursor-related functions
   pub fn ShowCursor();

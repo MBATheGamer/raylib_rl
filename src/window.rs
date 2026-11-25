@@ -278,6 +278,11 @@ impl Window {
     unsafe { crate::ffi::EnableEventWaiting() };
   }
 
+  /// Disable waiting for events on end Window::draw(), automatic events polling
+  pub fn disable_event_waiting(&self) {
+    unsafe { crate::ffi::DisableEventWaiting() };
+  }
+
   // Cursor-related functions
 
   /// Show cursor
