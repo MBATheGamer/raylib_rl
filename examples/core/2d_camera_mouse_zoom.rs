@@ -35,7 +35,7 @@ fn main() {
     if zoom_mode == 0 {
       let wheel = Mouse::get_wheel_move();
       if wheel != 0.0 {
-        let mouse_world_pos = camera.get_screen_to_world(Mouse::get_position());
+        let mouse_world_pos = camera.screen_to_world(Mouse::get_position());
 
         camera.offset = Mouse::get_position();
 
@@ -46,7 +46,7 @@ fn main() {
       }
     } else {
       if MouseButton::Right.is_pressed() {
-        let mouse_world_pos = camera.get_screen_to_world(Mouse::get_position());
+        let mouse_world_pos = camera.screen_to_world(Mouse::get_position());
 
         camera.offset = Mouse::get_position();
 

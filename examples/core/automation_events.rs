@@ -195,8 +195,8 @@ fn main() {
       max_y = (element.rect.y + element.rect.height).max(max_y);
     }
 
-    let max = camera.get_world_to_screen(Vector2::new(max_x, max_y));
-    let min = camera.get_world_to_screen(Vector2::new(min_x, min_y));
+    let max = camera.world_to_screen(Vector2::new(max_x, max_y));
+    let min = camera.world_to_screen(Vector2::new(min_x, min_y));
 
     if max.x < SCREEN_WIDTH as f32 {
       camera.offset.x = SCREEN_WIDTH as f32 - (max.x - SCREEN_WIDTH as f32 / 2.0);

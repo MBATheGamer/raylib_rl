@@ -250,8 +250,8 @@ impl CameraUpdater {
       max_y = (ei.rect.y + ei.rect.height).max(max_y);
     }
 
-    let max = self.camera.get_world_to_screen(Vector2::new(max_x, max_y));
-    let min = self.camera.get_world_to_screen(Vector2::new(min_x, min_y));
+    let max = self.camera.world_to_screen(Vector2::new(max_x, max_y));
+    let min = self.camera.world_to_screen(Vector2::new(min_x, min_y));
 
     if max.x < self.width as f32 {
       self.camera.offset.x = self.width as f32 - (max.x - self.width as f32 / 2.0) as f32;
@@ -324,11 +324,11 @@ impl CameraUpdater {
   fn player_bounds_push(&mut self) {
     const BBOX: Vector2 = Vector2 { x: 0.2, y: 0.2 };
 
-    let bbox_world_min = self.camera.get_screen_to_world(Vector2 {
+    let bbox_world_min = self.camera.screen_to_world(Vector2 {
       x: (1.0 - BBOX.x) * 0.5 * self.width as f32,
       y: (1.0 - BBOX.y) * 0.5 * self.height as f32,
     });
-    let bbox_world_max = self.camera.get_screen_to_world(Vector2 {
+    let bbox_world_max = self.camera.screen_to_world(Vector2 {
       x: (1.0 + BBOX.x) * 0.5 * self.width as f32,
       y: (1.0 + BBOX.y) * 0.5 * self.height as f32,
     });
