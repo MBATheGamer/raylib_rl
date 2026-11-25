@@ -260,7 +260,7 @@ unsafe extern "C" {
   pub fn GetTouchPointCount() -> i32;
 
   // Gestures and Touch Handling Functions
-  // pub fn SetGesturesEnabled(flags: u32);
+  pub fn SetGesturesEnabled(flags: u32);
   pub fn IsGestureDetected(gesture: crate::prelude::Gesture) -> bool;
   pub fn GetGestureDetected() -> i32;
   // pub fn GetGestureHoldDuration() -> f32;

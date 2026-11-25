@@ -38,6 +38,17 @@ pub enum Gesture {
 }
 
 impl Gesture {
+  /// Enable a set of gestures using flags
+  pub fn set_enabled(flags: &[Gesture]) {
+    let mut sum = 0u32;
+
+    for flag in flags {
+      sum = *flag | sum;
+    }
+
+    unsafe { crate::ffi::SetGesturesEnabled(sum) };
+  }
+
   /// Check if gesture has been detected
   pub fn is_detected(&self) -> bool {
     return unsafe { crate::ffi::IsGestureDetected(*self) };
