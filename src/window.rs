@@ -386,6 +386,13 @@ impl Window {
     unsafe { crate::ffi::SetConfigFlags(sum) };
   }
 
+  // Open URL with default system browser (if available)
+  pub fn open_url(url: &str) {
+    let url = std::ffi::CString::new(url).expect("[ERROR] Expecting a valid url");
+
+    unsafe { crate::ffi::OpenURL(url.as_ptr()) };
+  }
+
   // File access
 
   /// Check if file has been dropped into window

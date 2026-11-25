@@ -141,7 +141,7 @@ unsafe extern "C" {
   // Misc. functions
   pub fn TakeScreenshot(file_name: *const i8);
   pub fn SetConfigFlags(flags: u32);
-  // pub fn OpenURL(url: *const i8);
+  pub fn OpenURL(url: *const i8);
 
   // Loggin system function
   pub fn SetTraceLogLevel(log_level: crate::prelude::TraceLogLevel);
