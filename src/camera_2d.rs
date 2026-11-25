@@ -48,7 +48,7 @@ impl Camera2D {
     return unsafe { crate::ffi::GetWorldToScreen2D(position, *self) };
   }
 
-  // Get camera 2D transform matrix
+  /// Get camera 2D transform matrix
   pub fn matrix(&self) -> crate::prelude::Matrix {
     // The camera in world-space is set by
     //   1. Move it to target

@@ -1,8 +1,3 @@
-use crate::{
-  file_path_list::FilePathList, keyboard_key::KeyboardKey, prelude::ConfigFlags,
-  trace_log_level::TraceLogLevel, vector2::Vector2,
-};
-
 /// Window-related struct
 pub struct Window;
 
@@ -17,7 +12,7 @@ impl Window {
 
     unsafe {
       if profile == "release" {
-        crate::ffi::SetTraceLogLevel(TraceLogLevel::None);
+        crate::ffi::SetTraceLogLevel(crate::prelude::TraceLogLevel::None);
       }
       crate::ffi::InitWindow(width, height, title.as_ptr());
     };
@@ -66,17 +61,17 @@ impl Window {
   }
 
   /// Check if one specific window flag is enabled
-  pub fn is_state(&self, flag: ConfigFlags) -> bool {
+  pub fn is_state(&self, flag: crate::prelude::ConfigFlags) -> bool {
     unsafe { crate::ffi::IsWindowState(flag) }
   }
 
   /// Set window configuration state using flags
-  pub fn set_state(&self, flag: ConfigFlags) {
+  pub fn set_state(&self, flag: crate::prelude::ConfigFlags) {
     unsafe { crate::ffi::SetWindowState(flag) };
   }
 
   /// Clear window configuration state flags
-  pub fn clear_state(&self, flag: ConfigFlags) {
+  pub fn clear_state(&self, flag: crate::prelude::ConfigFlags) {
     unsafe { crate::ffi::ClearWindowState(flag) };
   }
 
@@ -190,7 +185,7 @@ impl Window {
   }
 
   /// Get specified monitor position
-  pub fn get_monitor_position(&self, monitor: i32) -> Vector2 {
+  pub fn get_monitor_position(&self, monitor: i32) -> crate::prelude::Vector2 {
     unsafe { crate::ffi::GetMonitorPosition(monitor) }
   }
 
@@ -220,12 +215,12 @@ impl Window {
   }
 
   /// Get window position XY on monitor
-  pub fn get_position(&self) -> Vector2 {
+  pub fn get_position(&self) -> crate::prelude::Vector2 {
     unsafe { crate::ffi::GetWindowPosition() }
   }
 
   /// Get window scale DPI factor
-  pub fn get_scale_dpi(&self) -> Vector2 {
+  pub fn get_scale_dpi(&self) -> crate::prelude::Vector2 {
     unsafe { crate::ffi::GetWindowScaleDPI() }
   }
 
@@ -297,7 +292,7 @@ impl Window {
 
   /// Check if cursor is not visible
   pub fn is_cursor_hidden(&self) -> bool {
-    unsafe { crate::ffi::IsCursorHidden() }
+    return unsafe { crate::ffi::IsCursorHidden() };
   }
 
   /// Enable cursor (unlock cursor)
@@ -338,17 +333,17 @@ impl Window {
 
   /// Get time in seconds for last frame drawn (delta time)
   pub fn frame_time(&self) -> f32 {
-    unsafe { crate::ffi::GetFrameTime() }
+    return unsafe { crate::ffi::GetFrameTime() };
   }
 
   /// Get elapsed time in seconds since window initialization
   pub fn time(&self) -> f64 {
-    unsafe { crate::ffi::GetTime() }
+    return unsafe { crate::ffi::GetTime() };
   }
 
   /// Get current FPS
   pub fn fps(&self) -> i32 {
-    unsafe { crate::ffi::GetFPS() }
+    return unsafe { crate::ffi::GetFPS() };
   }
 
   // Custom frame control functions
@@ -373,8 +368,15 @@ impl Window {
 
   // Misc. functions
 
+  /// Takes a screenshot of current screen (filename extension defines format)
+  pub fn take_screenshot(file_name: &str) {
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid file name");
+
+    unsafe { crate::ffi::TakeScreenshot(file_name.as_ptr()) };
+  }
+
   /// Set init configuration flags (view ConfigFlags)
-  pub fn set_config_flags(flags: &[ConfigFlags]) {
+  pub fn set_config_flags(flags: &[crate::prelude::ConfigFlags]) {
     let mut sum = 0u32;
 
     for flag in flags {
@@ -395,13 +397,13 @@ impl Window {
   pub fn load_dropped_files(&self) -> crate::prelude::FilePathList {
     let raw = unsafe { crate::ffi::LoadDroppedFiles() };
 
-    return FilePathList { raw };
+    return crate::prelude::FilePathList { raw };
   }
 
   // Input-related functions: keyboard
 
   /// Set a custom key to exit program (default is ESC)
-  pub fn set_exit_key(&self, key: KeyboardKey) {
+  pub fn set_exit_key(&self, key: crate::prelude::KeyboardKey) {
     unsafe { crate::ffi::SetExitKey(key) }
   }
 }
