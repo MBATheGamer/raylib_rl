@@ -118,14 +118,14 @@ impl Window {
   }
 
   /// Set title for window
-  pub fn set_title(title: &str) {
+  pub fn set_title(&self, title: &str) {
     let title = std::ffi::CString::new(title).expect("[ERROR] Expecting a valid title");
 
     unsafe { crate::ffi::SetWindowTitle(title.as_ptr()) };
   }
 
   /// Set window position on screen
-  pub fn set_position(x: i32, y: i32) {
+  pub fn set_position(&self, x: i32, y: i32) {
     unsafe { crate::ffi::SetWindowPosition(x, y) };
   }
 
@@ -134,9 +134,14 @@ impl Window {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
   }
 
-  /// Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)
+  /// Set window minimum dimensions (for ConfigFlag::WindowResizable)
   pub fn set_min_size(&self, width: i32, height: i32) {
     unsafe { crate::ffi::SetWindowMinSize(width, height) };
+  }
+
+  /// Set window maximum dimensions (for ConfigFlag::WindowResizable)
+  pub fn set_max_size(&self, width: i32, height: i32) {
+    unsafe { crate::ffi::SetWindowMaxSize(width, height) };
   }
 
   /// Get current screen width

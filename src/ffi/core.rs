@@ -24,7 +24,7 @@ unsafe extern "C" {
   pub fn SetWindowPosition(x: i32, y: i32);
   pub fn SetWindowMonitor(monitor: i32);
   pub fn SetWindowMinSize(width: i32, height: i32);
-  // pub fn SetWindowMaxSize(width: i32, height: i32);
+  pub fn SetWindowMaxSize(width: i32, height: i32);
   // pub fn SetWindowSize(width: i32, height: i32);
   // pub fn SetWindowOpacity(opacity: f32);
   // pub fn SetWindowFocused();
