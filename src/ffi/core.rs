@@ -145,7 +145,7 @@ unsafe extern "C" {
 
   // Loggin system function
   pub fn SetTraceLogLevel(log_level: crate::prelude::TraceLogLevel);
-  // pub fn TraceLog(log_level: TraceLogLevel, text: *const i8, ...);
+  pub fn TraceLog(log_level: crate::prelude::TraceLogLevel, text: *const i8, ...);
   // pub fn SetTraceLogCallback(callback: extern "C" fn(log_level: TraceLogLevel, text: *const i8, ...));
 
   // File system management functions

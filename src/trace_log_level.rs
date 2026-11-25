@@ -33,4 +33,11 @@ impl TraceLogLevel {
   pub fn set(&self) {
     unsafe { crate::ffi::SetTraceLogLevel(*self) };
   }
+
+  // Show trace log messages
+  pub fn show_message(&self, text: &str) {
+    let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid text");
+
+    unsafe { crate::ffi::TraceLog(*self, text.as_ptr()) };
+  }
 }
