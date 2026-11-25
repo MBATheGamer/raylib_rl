@@ -8,6 +8,11 @@ impl Touch {
     return unsafe { crate::ffi::GetTouchX() };
   }
 
+  /// Get touch position Y for touch point 0 (relative to screen size)
+  pub fn y() -> i32 {
+    return unsafe { crate::ffi::GetTouchY() };
+  }
+
   /// Get touch position XY for a touch point index (relative to screen size)
   pub fn position(index: i32) -> Vector2 {
     unsafe { crate::ffi::GetTouchPosition(index) }
