@@ -52,6 +52,11 @@ impl Window {
     return unsafe { crate::ffi::IsWindowMinimized() };
   }
 
+  /// Check if window is currently maximized
+  pub fn is_maximized(&self) -> bool {
+    return unsafe { crate::ffi::IsWindowMaximized() };
+  }
+
   /// Check if window has been resized last frame
   pub fn is_resized(&self) -> bool {
     unsafe { crate::ffi::IsWindowResized() }
