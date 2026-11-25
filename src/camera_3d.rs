@@ -464,7 +464,19 @@ impl Camera3D {
 
   /// Get a ray trace from screen position (i.e mouse)
   pub fn screen_to_world_ray(&self, position: Vector2) -> Ray {
-    return unsafe { crate::ffi::GetScreenToWorldRay(position, *self) };
+    return unsafe {
+      crate::ffi::GetScreenToWorldRayEx(
+        position,
+        *self,
+        crate::ffi::GetScreenWidth(),
+        crate::ffi::GetScreenHeight(),
+      )
+    };
+  }
+
+  /// Get a ray trace from screen position (i.e mouse) in a viewport
+  pub fn screen_to_world_ray_ex(&self, position: Vector2, width: i32, height: i32) -> Ray {
+    return unsafe { crate::ffi::GetScreenToWorldRayEx(position, *self, width, height) };
   }
 
   /// Get screen space position for a 3d world space position

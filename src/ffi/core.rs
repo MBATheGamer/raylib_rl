@@ -100,11 +100,12 @@ unsafe extern "C" {
   pub fn UnloadShader(shader: super::Shader);
 
   // Screen-space-related functions
-  pub fn GetScreenToWorldRay(
+  pub fn GetScreenToWorldRayEx(
     position: crate::prelude::Vector2,
     camera: crate::prelude::Camera3D,
+    width: i32,
+    height: i32,
   ) -> crate::prelude::Ray;
-  // pub fn GetScreenToWorldRayEx(position: Vector2, camera: Camera3D, width: i32, height: i32) -> Ray;
   pub fn GetWorldToScreen(
     position: crate::prelude::Vector3,
     camera: crate::prelude::Camera3D,
