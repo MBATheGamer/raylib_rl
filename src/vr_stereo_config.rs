@@ -4,6 +4,7 @@ pub struct VrStereoConfig {
 }
 
 impl VrStereoConfig {
+  /// Load VR stereo config for VR simulator device parameters
   pub fn load(device: crate::prelude::VrDeviceInfo) -> VrStereoConfig {
     let raw = unsafe { crate::ffi::LoadVrStereoConfig(device) };
 
@@ -12,6 +13,7 @@ impl VrStereoConfig {
 }
 
 impl Drop for VrStereoConfig {
+  /// Unload VR stereo config
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadVrStereoConfig(self.raw) };
   }

@@ -92,6 +92,7 @@ impl VrStereoConfig {
     return &mut self.scale_in;
   }
 
+  /// Stereo rendering (requires VR simulator)
   pub fn vr_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginVrStereoMode(*self) };
     fun();
