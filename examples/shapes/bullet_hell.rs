@@ -196,7 +196,7 @@ fn main() {
 
             Rectangle::new(135.0, 410.0, 530.0, 30.0).draw(Color::new(0,0, 0, 200));
             Text::new(&format!("[ FPS: {}, Bullets: {}, Rows: {}, Bullet speed: {:.2}, Angle increment per frame: {}, Cooldown: {:.0} ]",
-                    Window::fps(), bullet_count - bullet_disabled_count, bullet_rows, bullet_speed,  angle_increment, spawn_cooldown),
+                    window.fps(), bullet_count - bullet_disabled_count, bullet_rows, bullet_speed,  angle_increment, spawn_cooldown),
 10).draw(                155, 420,  GREEN);
 
         });

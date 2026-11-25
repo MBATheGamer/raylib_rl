@@ -27,7 +27,7 @@ fn main() {
       Text::new(&format!("Lives: {:02}", lives), 40).draw(200, 160, BLUE);
 
       Text::new(
-        &format!("Elapsed Time: {:02.02} ms", Window::frame_time() * 1000.0),
+        &format!("Elapsed Time: {:02.02} ms", window.frame_time() * 1000.0),
         20,
       )
       .draw(200, 220, BLACK);

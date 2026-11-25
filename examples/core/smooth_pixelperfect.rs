@@ -51,10 +51,10 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    rotation += 60.0 * Window::frame_time();
+    rotation += 60.0 * window.frame_time();
 
-    let camera_x = Window::time().sin() * 50.0 - 10.0;
-    let camera_y = Window::time().cos() * 30.0;
+    let camera_x = window.time().sin() * 50.0 - 10.0;
+    let camera_y = window.time().cos() * 30.0;
 
     screen_space_camera.target = Vector2::new(camera_x as f32, camera_y as f32);
 

@@ -48,7 +48,7 @@ fn main() {
       window.set_target_fps(current_fps);
     }
 
-    delta_circle.center.x += Window::frame_time() * 6.0 * SPEED;
+    delta_circle.center.x += window.frame_time() * 6.0 * SPEED;
     frame_circle.center.x += 0.1 * SPEED;
 
     if delta_circle.center.x > SCREEN_WIDTH as f32 {
@@ -65,14 +65,14 @@ fn main() {
     }
 
     let fps_text_content = if current_fps <= 0 {
-      format!("FPS: unlimited ({})", Window::fps())
+      format!("FPS: unlimited ({})", window.fps())
     } else {
-      format!("FPS: {} (target: {})", Window::fps(), current_fps)
+      format!("FPS: {} (target: {})", window.fps(), current_fps)
     };
 
     hints[0].set_content(&fps_text_content);
 
-    let frame_time_content = format!("Frame time: {:2.2}ms", Window::frame_time());
+    let frame_time_content = format!("Frame time: {:2.2}ms", window.frame_time());
     hints[1].set_content(&frame_time_content);
 
     window.draw(|| {

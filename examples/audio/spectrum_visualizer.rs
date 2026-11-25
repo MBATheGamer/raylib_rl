@@ -137,7 +137,7 @@ fn main() {
       }
     }
 
-    fft.capture(&audio_samples);
+    fft.capture(&audio_samples, &window);
     fft.render(&mut fft_image);
     fft_texture.update(fft_image.data(0));
 
@@ -214,7 +214,7 @@ fn cooley_tukey_fftslow(spectrum: &mut Vec<FFTComplex>, n: usize) {
 }
 
 impl FFTData {
-  pub fn capture(&mut self, audio_samples: &[f32]) {
+  pub fn capture(&mut self, audio_samples: &[f32], window: &Window) {
     for i in 0..FFT_WINDOW_SIZE as usize {
       let x = (2.0 * PI * i as f32) / (FFT_WINDOW_SIZE as f32 - 1.0);
       let blackman_weight = 0.42 - 0.5 * x.cos() + 0.08 * (2.0 * x).cos();
@@ -255,7 +255,7 @@ impl FFTData {
       smoothed_spectrum[bin] = normalized.clamp(0.0, 1.0);
     }
 
-    self.last_fft_time = Window::time();
+    self.last_fft_time = window.time();
     self.fft_history[self.history_pos] = smoothed_spectrum;
 
     self.history_pos = (self.history_pos + 1) % self.fft_history_len;

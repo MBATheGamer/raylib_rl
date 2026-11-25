@@ -2,7 +2,7 @@ use crate::{
   camera_mode::CameraMode, camera_projection::CameraProjection, color::Color, gamepad::Gamepad,
   gamepad_axis::GamepadAxis, keyboard_key::KeyboardKey, matrix::Matrix, mouse::Mouse,
   mouse_button::MouseButton, ray::Ray, rectangle::Rectangle, texture::Texture, vector2::Vector2,
-  vector3::Vector3, window::Window,
+  vector3::Vector3,
 };
 
 #[repr(C)]
@@ -281,10 +281,12 @@ impl Camera3D {
     let rotate_up = false;
 
     // Camera speeds based on frame time
-    let camera_move_speed = crate::CAMERA_MOVE_SPEED * Window::frame_time();
-    let camera_rotation_speed = crate::CAMERA_ROTATION_SPEED * Window::frame_time();
-    let camera_pan_speed = crate::CAMERA_PAN_SPEED * Window::frame_time();
-    let camera_orbital_speed = crate::CAMERA_ORBITAL_SPEED * Window::frame_time();
+    let frame_time = unsafe { crate::ffi::GetFrameTime() };
+
+    let camera_move_speed = crate::CAMERA_MOVE_SPEED * frame_time;
+    let camera_rotation_speed = crate::CAMERA_ROTATION_SPEED * frame_time;
+    let camera_pan_speed = crate::CAMERA_PAN_SPEED * frame_time;
+    let camera_orbital_speed = crate::CAMERA_ORBITAL_SPEED * frame_time;
 
     if mode == CameraMode::Custom {
     } else if mode == CameraMode::Orbital {

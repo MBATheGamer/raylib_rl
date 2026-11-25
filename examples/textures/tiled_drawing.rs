@@ -183,7 +183,7 @@ fn main() {
         DARKBLUE,
       );
 
-      Text::new(&format!("{} FPS", Window::fps()), 20).draw(
+      Text::new(&format!("{} FPS", window.fps()), 20).draw(
         2 + MARGIN_SIZE as i32,
         2 + MARGIN_SIZE as i32,
         BLACK,

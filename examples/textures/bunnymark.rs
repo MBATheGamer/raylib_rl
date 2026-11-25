@@ -54,8 +54,8 @@ fn main() {
 
     if !paused {
       for bunny in &mut bunnies {
-        bunny.position.x += bunny.speed.x * Window::frame_time();
-        bunny.position.y += bunny.speed.y * Window::frame_time();
+        bunny.position.x += bunny.speed.x * window.frame_time();
+        bunny.position.y += bunny.speed.y * window.frame_time();
 
         if (bunny.position.x + tex_bunny.width() as f32 / 2.0) > window.get_screen_width() as f32
           || (bunny.position.x + tex_bunny.width() as f32 / 2.0) < 0.0

@@ -44,7 +44,7 @@ fn main() {
       draw_lines = !draw_lines;
     }
 
-    let dt = Window::frame_time();
+    let dt = window.frame_time();
     for i in 0..STAR_COUNT {
       stars[i].z -= dt * speed;
 

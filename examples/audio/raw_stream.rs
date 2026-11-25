@@ -73,7 +73,7 @@ fn main() {
         if sine_index >= wavelength {
           sine_frequency = new_sine_frequency;
           sine_index = 0;
-          sine_start_time = Window::time();
+          sine_start_time = window.time();
         }
       }
 
@@ -92,7 +92,7 @@ fn main() {
       Text::new("Up/down to change frequency", 20).draw(10, 10, DARKGRAY);
       Text::new("Left/right to pan", 20).draw(10, 30, DARKGRAY);
 
-      let window_start = ((Window::time() - sine_start_time) * SAMPLE_RATE as f64) as i32;
+      let window_start = ((window.time() - sine_start_time) * SAMPLE_RATE as f64) as i32;
       let window_size = (0.1 * SAMPLE_RATE as f32) as i32;
       let wavelength = SAMPLE_RATE / sine_frequency;
 

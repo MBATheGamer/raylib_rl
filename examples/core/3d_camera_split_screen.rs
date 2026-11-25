@@ -43,7 +43,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let offset_this_frame = 10.0 * Window::frame_time();
+    let offset_this_frame = 10.0 * window.frame_time();
 
     if KeyboardKey::W.is_down() {
       camera_player1.position.z += offset_this_frame;

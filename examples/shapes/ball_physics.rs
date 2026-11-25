@@ -48,7 +48,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let delta = Window::frame_time();
+    let delta = window.frame_time();
     let mouse_pos = Mouse::get_position();
 
     if MouseButton::Left.is_pressed() {

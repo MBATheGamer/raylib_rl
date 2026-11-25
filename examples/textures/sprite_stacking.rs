@@ -32,7 +32,7 @@ fn main() {
       rotation_speed += speed_change;
     }
 
-    rotation += rotation_speed * Window::frame_time();
+    rotation += rotation_speed * window.frame_time();
 
     window.draw(|| {
       window.clear_background(RAYWHITE);
