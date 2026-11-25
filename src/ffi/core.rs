@@ -253,7 +253,7 @@ unsafe extern "C" {
   pub fn SetMouseCursor(cursor: crate::prelude::MouseCursor);
 
   // Input-related functions: touch
-  // pub fn GetTouchX() -> i32;
+  pub fn GetTouchX() -> i32;
   // pub fn GetTouchY() -> i32;
   pub fn GetTouchPosition(index: i32) -> crate::prelude::Vector2;
   // pub fn GetTouchPointId(index: i32) -> i32;
