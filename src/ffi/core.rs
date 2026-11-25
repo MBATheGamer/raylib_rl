@@ -8,7 +8,7 @@ unsafe extern "C" {
   pub fn IsWindowHidden() -> bool;
   pub fn IsWindowMinimized() -> bool;
   pub fn IsWindowMaximized() -> bool;
-  // pub fn IsWindowFocused() -> bool;
+  pub fn IsWindowFocused() -> bool;
   pub fn IsWindowResized() -> bool;
   pub fn IsWindowState(flag: crate::prelude::ConfigFlags) -> bool;
   pub fn SetWindowState(flags: crate::prelude::ConfigFlags);

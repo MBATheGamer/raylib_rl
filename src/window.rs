@@ -57,6 +57,11 @@ impl Window {
     return unsafe { crate::ffi::IsWindowMaximized() };
   }
 
+  /// Check if window is currently focused
+  pub fn is_focused(&self) -> bool {
+    return unsafe { crate::ffi::IsWindowFocused() };
+  }
+
   /// Check if window has been resized last frame
   pub fn is_resized(&self) -> bool {
     unsafe { crate::ffi::IsWindowResized() }
