@@ -78,6 +78,11 @@ impl Gesture {
     return unsafe { crate::ffi::GetGestureHoldDuration() };
   }
 
+  /// Get gesture drag vector
+  pub fn drag_vector() -> crate::prelude::Vector2 {
+    return unsafe { crate::ffi::GetGestureDragVector() };
+  }
+
   /// Get gesture drag angle
   pub fn drag_angle() -> f32 {
     return unsafe { crate::ffi::GetGestureDragAngle() };
