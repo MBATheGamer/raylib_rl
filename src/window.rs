@@ -310,6 +310,11 @@ impl Window {
     unsafe { crate::ffi::DisableCursor() };
   }
 
+  /// Check if cursor is on the screen
+  pub fn is_cursor_on_screen(&self) -> bool {
+    return unsafe { crate::ffi::IsCursorOnScreen() };
+  }
+
   // Drawing-related functions
 
   /// Clear background (framebuffer) to color

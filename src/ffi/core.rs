@@ -56,7 +56,7 @@ unsafe extern "C" {
   pub fn IsCursorHidden() -> bool;
   pub fn EnableCursor();
   pub fn DisableCursor();
-  // pub fn IsCursorOnScreen() -> bool;
+  pub fn IsCursorOnScreen() -> bool;
 
   // Drawing-related functions
   pub fn ClearBackground(color: crate::prelude::Color);
