@@ -6,7 +6,7 @@ unsafe extern "C" {
   pub fn IsWindowReady() -> bool;
   pub fn IsWindowFullscreen() -> bool;
   pub fn IsWindowHidden() -> bool;
-  // pub fn IsWindowMinimized() -> bool;
+  pub fn IsWindowMinimized() -> bool;
   // pub fn IsWindowMaximized() -> bool;
   // pub fn IsWindowFocused() -> bool;
   pub fn IsWindowResized() -> bool;
