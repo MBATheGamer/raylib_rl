@@ -32,6 +32,11 @@ impl Window {
     unsafe { crate::ffi::WindowShouldClose() }
   }
 
+  /// Check if window has been initialized successfully
+  pub fn is_ready(&self) -> bool {
+    return unsafe { crate::ffi::IsWindowReady() };
+  }
+
   /// Check if window has been resized last frame
   pub fn is_resized(&self) -> bool {
     unsafe { crate::ffi::IsWindowResized() }
