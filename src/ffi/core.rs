@@ -106,11 +106,12 @@ unsafe extern "C" {
     width: i32,
     height: i32,
   ) -> crate::prelude::Ray;
-  pub fn GetWorldToScreen(
+  pub fn GetWorldToScreenEx(
     position: crate::prelude::Vector3,
     camera: crate::prelude::Camera3D,
+    width: i32,
+    height: i32,
   ) -> crate::prelude::Vector2;
-  // pub fn GetWorldToScreenEx(position: Vector3, camera: Camera3D, width: i32, height: i32) -> Vector2;
   pub fn GetWorldToScreen2D(
     position: crate::prelude::Vector2,
     camera: crate::prelude::Camera2D,

@@ -481,7 +481,19 @@ impl Camera3D {
 
   /// Get screen space position for a 3d world space position
   pub fn world_to_screen(&self, position: Vector3) -> Vector2 {
-    return unsafe { crate::ffi::GetWorldToScreen(position, *self) };
+    return unsafe {
+      crate::ffi::GetWorldToScreenEx(
+        position,
+        *self,
+        crate::ffi::GetScreenWidth(),
+        crate::ffi::GetScreenHeight(),
+      )
+    };
+  }
+
+  /// Get sized screen space position for a 3d world space position
+  pub fn world_to_screen_ex(&self, position: Vector3, width: i32, height: i32) -> Vector2 {
+    return unsafe { crate::ffi::GetWorldToScreenEx(position, *self, width, height) };
   }
 
   /// Get transform matrix for camera
