@@ -244,6 +244,13 @@ impl Window {
     }
   }
 
+  /// Set clipboard text content
+  pub fn set_clipboard_text(&self, text: &str) {
+    let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid text");
+
+    unsafe { crate::ffi::SetClipboardText(text.as_ptr()) };
+  }
+
   /// Get clipboard image content
   pub fn get_clipboard_image(&self) -> crate::prelude::Image {
     let raw = unsafe { crate::ffi::GetClipboardImage() };

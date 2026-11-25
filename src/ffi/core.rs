@@ -44,7 +44,7 @@ unsafe extern "C" {
   pub fn GetWindowPosition() -> crate::prelude::Vector2;
   pub fn GetWindowScaleDPI() -> crate::prelude::Vector2;
   pub fn GetMonitorName(monitor: i32) -> *const i8;
-  // pub fn SetClipboardText(text: *const i8);
+  pub fn SetClipboardText(text: *const i8);
   // pub fn GetClipboardText() -> *const i8;
   pub fn GetClipboardImage() -> super::Image;
   // pub fn EnableEventWaiting();
