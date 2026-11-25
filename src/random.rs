@@ -5,18 +5,21 @@ pub struct Random {
 }
 
 impl Random {
-  pub fn get_value(min: i32, max: i32) -> i32 {
-    unsafe { crate::ffi::GetRandomValue(min, max) }
+  /// Get a random value between min and max (both included)
+  pub fn value(min: i32, max: i32) -> i32 {
+    return unsafe { crate::ffi::GetRandomValue(min, max) };
   }
 
+  /// Load random values sequence, no values repeated
   pub fn load_sequence(count: usize, min: i32, max: i32) -> Random {
     let seq = unsafe { crate::ffi::LoadRandomSequence(count as u32, min, max) };
 
-    Random { sequence: seq }
+    return Random { sequence: seq };
   }
 }
 
 impl Drop for Random {
+  /// Unload random values sequence
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadRandomSequence(self.sequence) }
   }
@@ -26,6 +29,6 @@ impl Index<usize> for Random {
   type Output = i32;
 
   fn index(&self, index: usize) -> &i32 {
-    unsafe { &*self.sequence.add(index) }
+    return unsafe { &*self.sequence.add(index) };
   }
 }

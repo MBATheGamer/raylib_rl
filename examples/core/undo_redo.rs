@@ -73,9 +73,9 @@ fn main() {
 
     if KeyboardKey::Space.is_pressed() {
       player.color = Color::new(
-        Random::get_value(20, 255) as u8,
-        Random::get_value(20, 220) as u8,
-        Random::get_value(20, 240) as u8,
+        Random::value(20, 255) as u8,
+        Random::value(20, 220) as u8,
+        Random::value(20, 240) as u8,
         255,
       );
     }

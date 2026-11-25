@@ -22,8 +22,8 @@ fn main() {
   let mut stars_screen_pos = vec![Vector2::zero(); STAR_COUNT];
 
   for i in 0..STAR_COUNT {
-    stars[i].x = Random::get_value(-SCREEN_WIDTH / 2, SCREEN_WIDTH / 2) as f32;
-    stars[i].y = Random::get_value(-SCREEN_HEIGHT / 2, SCREEN_HEIGHT / 2) as f32;
+    stars[i].x = Random::value(-SCREEN_WIDTH / 2, SCREEN_WIDTH / 2) as f32;
+    stars[i].y = Random::value(-SCREEN_HEIGHT / 2, SCREEN_HEIGHT / 2) as f32;
     stars[i].z = 1.0;
   }
 
@@ -59,8 +59,8 @@ fn main() {
         || stars_screen_pos[i].x > SCREEN_WIDTH as f32
         || stars_screen_pos[i].y > SCREEN_HEIGHT as f32
       {
-        stars[i].x = Random::get_value(-SCREEN_WIDTH / 2, SCREEN_WIDTH / 2) as f32;
-        stars[i].y = Random::get_value(-SCREEN_HEIGHT / 2, SCREEN_HEIGHT / 2) as f32;
+        stars[i].x = Random::value(-SCREEN_WIDTH / 2, SCREEN_WIDTH / 2) as f32;
+        stars[i].y = Random::value(-SCREEN_HEIGHT / 2, SCREEN_HEIGHT / 2) as f32;
         stars[i].z = 1.0;
       }
     }

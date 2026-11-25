@@ -10,7 +10,7 @@ fn main() {
     "raylib [core] example - random values",
   );
 
-  let mut rand_value = Random::get_value(-8, 5);
+  let mut rand_value = Random::value(-8, 5);
 
   let mut frames_counter = 0;
 
@@ -20,7 +20,7 @@ fn main() {
     frames_counter += 1;
 
     if ((frames_counter / 120) % 2) == 1 {
-      rand_value = Random::get_value(-8, 5);
+      rand_value = Random::value(-8, 5);
       frames_counter = 0;
     }
 

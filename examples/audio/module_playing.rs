@@ -46,17 +46,17 @@ fn main() {
 
   for i in (0..MAX_CIRCLES).rev() {
     circles[i].alpha = 0.0;
-    circles[i].radius = Random::get_value(10, 40) as f32;
-    circles[i].position.x = Random::get_value(
+    circles[i].radius = Random::value(10, 40) as f32;
+    circles[i].position.x = Random::value(
       circles[i].radius as i32,
       SCREEN_WIDTH - circles[i].radius as i32,
     ) as f32;
-    circles[i].position.y = Random::get_value(
+    circles[i].position.y = Random::value(
       circles[i].radius as i32,
       SCREEN_HEIGHT - circles[i].radius as i32,
     ) as f32;
-    circles[i].speed = Random::get_value(1, 100) as f32 / 2000.0;
-    circles[i].color = colors[Random::get_value(0, 13) as usize];
+    circles[i].speed = Random::value(1, 100) as f32 / 2000.0;
+    circles[i].color = colors[Random::value(0, 13) as usize];
   }
 
   let mut music = Music::load("resources/mini1111.xm");
@@ -113,17 +113,17 @@ fn main() {
 
       if circles[i].alpha <= 0.0 {
         circles[i].alpha = 0.0;
-        circles[i].radius = Random::get_value(10, 40) as f32;
-        circles[i].position.x = Random::get_value(
+        circles[i].radius = Random::value(10, 40) as f32;
+        circles[i].position.x = Random::value(
           circles[i].radius as i32,
           SCREEN_WIDTH - circles[i].radius as i32,
         ) as f32;
-        circles[i].position.y = Random::get_value(
+        circles[i].position.y = Random::value(
           circles[i].radius as i32,
           SCREEN_HEIGHT - circles[i].radius as i32,
         ) as f32;
-        circles[i].color = colors[Random::get_value(0, 13) as usize];
-        circles[i].speed = Random::get_value(1, 100) as f32 / 2000.0;
+        circles[i].color = colors[Random::value(0, 13) as usize];
+        circles[i].speed = Random::value(1, 100) as f32 / 2000.0;
       }
     }
 

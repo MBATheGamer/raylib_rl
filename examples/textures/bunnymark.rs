@@ -34,13 +34,13 @@ fn main() {
           bunnies.push(Bunny {
             position: Mouse::get_position(),
             speed: Vector2::new(
-              Random::get_value(-250, 250) as f32,
-              Random::get_value(-250, 250) as f32,
+              Random::value(-250, 250) as f32,
+              Random::value(-250, 250) as f32,
             ),
             color: Color::new(
-              Random::get_value(50, 240) as u8,
-              Random::get_value(80, 240) as u8,
-              Random::get_value(100, 240) as u8,
+              Random::value(50, 240) as u8,
+              Random::value(80, 240) as u8,
+              Random::value(100, 240) as u8,
               255,
             ),
           });

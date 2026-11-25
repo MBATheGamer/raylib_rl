@@ -32,7 +32,7 @@ fn main() {
   };
 
   for i in 0..map.tiles_y * map.tiles_x {
-    map.tile_ids[i] = Random::get_value(0, 1) as u8;
+    map.tile_ids[i] = Random::value(0, 1) as u8;
   }
 
   let mut player_position = Vector2::new(180.0, 130.0);

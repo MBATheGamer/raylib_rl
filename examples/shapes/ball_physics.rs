@@ -78,17 +78,17 @@ fn main() {
         balls.push(Ball {
           position: mouse_pos,
           speed: Vector2::new(
-            Random::get_value(-300, 300) as f32,
-            Random::get_value(-300, 300) as f32,
+            Random::value(-300, 300) as f32,
+            Random::value(-300, 300) as f32,
           ),
           prev_position: Vector2::zero(),
-          radius: 20.0 + Random::get_value(0, 30) as f32,
+          radius: 20.0 + Random::value(0, 30) as f32,
           friction: 0.99,
           elasticity: 0.9,
           color: Color::new(
-            Random::get_value(0, 255) as u8,
-            Random::get_value(0, 255) as u8,
-            Random::get_value(0, 255) as u8,
+            Random::value(0, 255) as u8,
+            Random::value(0, 255) as u8,
+            Random::value(0, 255) as u8,
             255,
           ),
           grabbed: false,
@@ -100,8 +100,8 @@ fn main() {
       for ball in &mut balls {
         if !ball.grabbed {
           ball.speed = Vector2::new(
-            Random::get_value(-2000, 2000) as f32,
-            Random::get_value(-2000, 2000) as f32,
+            Random::value(-2000, 2000) as f32,
+            Random::value(-2000, 2000) as f32,
           );
         }
       }

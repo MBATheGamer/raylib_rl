@@ -27,15 +27,15 @@ fn main() {
   let mut colors: Vec<Color> = vec![];
 
   for i in 0..MAX_COLUMNS {
-    heights.push(Random::get_value(1, 12) as f32);
+    heights.push(Random::value(1, 12) as f32);
     positions.push(Vector3::new(
-      Random::get_value(-15, 15) as f32,
+      Random::value(-15, 15) as f32,
       heights[i] / 2.0,
-      Random::get_value(-15, 15) as f32,
+      Random::value(-15, 15) as f32,
     ));
     colors.push(Color::new(
-      Random::get_value(20, 255) as u8,
-      Random::get_value(10, 55) as u8,
+      Random::value(20, 255) as u8,
+      Random::value(10, 55) as u8,
       30,
       255,
     ));

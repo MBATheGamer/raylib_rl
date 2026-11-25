@@ -18,18 +18,18 @@ fn main() {
   let mut spacing = 0.0;
 
   for i in 0..MAX_BUILDINGS {
-    let height = Random::get_value(100, 800);
+    let height = Random::value(100, 800);
     buildings.push(Rectangle::new(
       -6000.0 + spacing,
       (SCREEN_HEIGHT - 130 - height) as f32,
-      Random::get_value(50, 200) as f32,
+      Random::value(50, 200) as f32,
       height as f32,
     ));
 
     building_colors.push(Color::new(
-      Random::get_value(200, 240) as u8,
-      Random::get_value(200, 240) as u8,
-      Random::get_value(200, 250) as u8,
+      Random::value(200, 240) as u8,
+      Random::value(200, 240) as u8,
+      Random::value(200, 250) as u8,
       255,
     ));
 

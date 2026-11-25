@@ -84,7 +84,7 @@ fn main() {
 
   while !window.should_close() {
     if emission_rate < 0 {
-      if Random::get_value(0, -emission_rate) == 0 {
+      if Random::value(0, -emission_rate) == 0 {
         circular_buffer.emit_particle(emitter_position, current_type);
       }
     } else {
@@ -170,7 +170,7 @@ impl CircularBuffer {
       particle.alive = true;
       particle.life_time = 0.0;
       particle.particle_type = particle_type;
-      let mut speed = Random::get_value(0, 10) as f32 / 5.0;
+      let mut speed = Random::value(0, 10) as f32 / 5.0;
       match particle_type {
         ParticleType::WATER => {
           particle.radius = 5.0;
@@ -187,7 +187,7 @@ impl CircularBuffer {
         }
       }
 
-      let direction = Random::get_value(0, 360) as f32;
+      let direction = Random::value(0, 360) as f32;
       particle.velocity = Vector2::new(
         speed * direction.to_radians().cos(),
         speed * direction.to_radians().sin(),

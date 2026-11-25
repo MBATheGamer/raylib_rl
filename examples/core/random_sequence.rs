@@ -86,9 +86,9 @@ fn main() {
 
 fn generate_random_color() -> Color {
   return Color::new(
-    Random::get_value(0, 255) as u8,
-    Random::get_value(0, 255) as u8,
-    Random::get_value(0, 255) as u8,
+    Random::value(0, 255) as u8,
+    Random::value(0, 255) as u8,
+    Random::value(0, 255) as u8,
     255,
   );
 }

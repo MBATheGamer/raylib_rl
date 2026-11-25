@@ -40,14 +40,14 @@ fn main() {
   for i in 0..MAX_PARTICLES {
     mouse_tail[i].position = Vector2::new(0.0, 0.0);
     mouse_tail[i].color = Color::new(
-      Random::get_value(0, 255) as u8,
-      Random::get_value(0, 255) as u8,
-      Random::get_value(0, 255) as u8,
+      Random::value(0, 255) as u8,
+      Random::value(0, 255) as u8,
+      Random::value(0, 255) as u8,
       255,
     );
     mouse_tail[i].alpha = 1.0;
-    mouse_tail[i].size = Random::get_value(1, 30) as f32 / 20.0;
-    mouse_tail[i].rotation = Random::get_value(0, 360) as f32;
+    mouse_tail[i].size = Random::value(1, 30) as f32 / 20.0;
+    mouse_tail[i].rotation = Random::value(0, 360) as f32;
     mouse_tail[i].active = false;
   }
 
