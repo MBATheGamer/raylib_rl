@@ -153,7 +153,7 @@ unsafe extern "C" {
   // pub fn UnloadFileData(data: *const u8);
   pub fn SaveFileData(file_name: *const i8, data: *const std::ffi::c_void, data_size: i32) -> bool;
   // pub fn ExportDataAsCode(data: *const u8, data_size: i32, file_name: *const i8) -> bool;
-  // pub fn LoadFileText(file_name: *const i8) -> *const i8;
+  pub fn LoadFileText(file_name: *const i8) -> *const i8;
   // pub fn UnloadFileText(text: *const i8);
   // pub fn SaveFileText(file_name: *const i8, text: *const i8) -> bool;
 

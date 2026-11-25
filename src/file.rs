@@ -10,7 +10,7 @@ impl File {
     let mut data_size = 0;
     let ptr = unsafe { crate::ffi::LoadFileData(file_name.as_ptr(), &mut data_size) };
 
-    unsafe { Vec::from_raw_parts(ptr as *mut u8, data_size as usize, data_size as usize) }
+    return unsafe { Vec::from_raw_parts(ptr as *mut u8, data_size as usize, data_size as usize) };
   }
 
   /// Save data to file from byte array (write), returns true on success
@@ -24,5 +24,22 @@ impl File {
         data.len() as i32,
       )
     };
+  }
+
+  /// Load text data from file (read), returns a '\0' terminated string
+  pub fn load_text(file_name: &str) -> &'static str {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    let ptr = unsafe { crate::ffi::LoadFileText(file_name.as_ptr()) };
+
+    if ptr.is_null() {
+      return "";
+    } else {
+      return unsafe {
+        std::ffi::CStr::from_ptr(ptr)
+          .to_str()
+          .expect("[ERROR] Expecting a valid string")
+      };
+    }
   }
 }
