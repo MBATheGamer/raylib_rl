@@ -73,6 +73,11 @@ impl Gesture {
     };
   }
 
+  /// Get gesture hold time in seconds
+  pub fn hold_duration() -> f32 {
+    return unsafe { crate::ffi::GetGestureHoldDuration() };
+  }
+
   /// Get gesture drag angle
   pub fn drag_angle() -> f32 {
     return unsafe { crate::ffi::GetGestureDragAngle() };

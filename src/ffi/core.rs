@@ -263,7 +263,7 @@ unsafe extern "C" {
   pub fn SetGesturesEnabled(flags: u32);
   pub fn IsGestureDetected(gesture: crate::prelude::Gesture) -> bool;
   pub fn GetGestureDetected() -> i32;
-  // pub fn GetGestureHoldDuration() -> f32;
+  pub fn GetGestureHoldDuration() -> f32;
   // pub fn GetGestureDragVector() -> Vector2;
   pub fn GetGestureDragAngle() -> f32;
   // pub fn GetGesturePinchVector() -> Vector2;
