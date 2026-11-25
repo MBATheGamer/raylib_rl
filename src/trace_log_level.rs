@@ -27,3 +27,10 @@ pub enum TraceLogLevel {
   /// Disable logging
   None,
 }
+
+impl TraceLogLevel {
+  /// Set the current threshold (minimum) log level
+  pub fn set(&self) {
+    unsafe { crate::ffi::SetTraceLogLevel(*self) };
+  }
+}
