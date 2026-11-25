@@ -10,6 +10,7 @@ pub struct Shader {
 }
 
 impl Shader {
+  /// Get shader uniform location
   pub fn get_location(&self, uniform_name: &str) -> i32 {
     let uniform_name =
       std::ffi::CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
@@ -17,6 +18,7 @@ impl Shader {
     return unsafe { crate::ffi::GetShaderLocation(*self, uniform_name.as_ptr()) };
   }
 
+  /// Set shader uniform value
   pub fn set_value(
     &self,
     loc_index: i32,
@@ -33,10 +35,12 @@ impl Shader {
     };
   }
 
+  /// Set shader uniform value and bind the texture (sampler2d)
   pub fn set_value_texture(&self, loc_index: i32, texture: &crate::prelude::Texture) {
     unsafe { crate::ffi::SetShaderValueTexture(*self, loc_index, texture.raw) }
   }
 
+  /// Custom shader drawing
   pub fn shader_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginShaderMode(*self) };
     fun();

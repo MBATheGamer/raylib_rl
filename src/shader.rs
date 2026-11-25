@@ -1,16 +1,14 @@
-use std::{
-  ffi::CString,
-  ops::{Deref, DerefMut},
-};
-
 pub struct Shader {
   pub(crate) raw: crate::ffi::Shader,
 }
 
 impl Shader {
+  /// Load shader from files and bind default locations
   pub fn load(vs_file_name: &str, fs_file_name: &str) -> Shader {
-    let vs_file_name = CString::new(vs_file_name).expect("[ERROR] Expecting a valid string");
-    let fs_file_name = CString::new(fs_file_name).expect("[ERROR] Expecting a valid string");
+    let vs_file_name =
+      std::ffi::CString::new(vs_file_name).expect("[ERROR] Expecting a valid string");
+    let fs_file_name =
+      std::ffi::CString::new(fs_file_name).expect("[ERROR] Expecting a valid string");
 
     let vs_file_name = if vs_file_name.is_empty() {
       std::ptr::null()
@@ -31,12 +29,13 @@ impl Shader {
 }
 
 impl Drop for Shader {
+  /// Unload shader from GPU memory (VRAM)
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadShader(self.raw) };
   }
 }
 
-impl Deref for Shader {
+impl std::ops::Deref for Shader {
   type Target = crate::ffi::Shader;
 
   fn deref(&self) -> &crate::ffi::Shader {
@@ -44,7 +43,7 @@ impl Deref for Shader {
   }
 }
 
-impl DerefMut for Shader {
+impl std::ops::DerefMut for Shader {
   fn deref_mut(&mut self) -> &mut crate::ffi::Shader {
     return &mut self.raw;
   }
