@@ -5,6 +5,11 @@ pub struct Random {
 }
 
 impl Random {
+  /// Set the seed for the random number generator
+  pub fn set_seed(seed: u32) {
+    unsafe { crate::ffi::SetRandomSeed(seed) };
+  }
+
   /// Get a random value between min and max (both included)
   pub fn value(min: i32, max: i32) -> i32 {
     return unsafe { crate::ffi::GetRandomValue(min, max) };
