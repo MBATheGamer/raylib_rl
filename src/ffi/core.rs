@@ -151,7 +151,7 @@ unsafe extern "C" {
   // File system management functions
   pub fn LoadFileData(file_name: *const i8, data_size: *mut i32) -> *const u8;
   // pub fn UnloadFileData(data: *const u8);
-  // pub fn SaveFileData(file_name: *const i8, data: *const c_void, data_size: i32) -> bool;
+  pub fn SaveFileData(file_name: *const i8, data: *const std::ffi::c_void, data_size: i32) -> bool;
   // pub fn ExportDataAsCode(data: *const u8, data_size: i32, file_name: *const i8) -> bool;
   // pub fn LoadFileText(file_name: *const i8) -> *const i8;
   // pub fn UnloadFileText(text: *const i8);
