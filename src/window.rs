@@ -117,6 +117,13 @@ impl Window {
     unsafe { crate::ffi::SetWindowIcons(images.as_ptr(), count) };
   }
 
+  /// Set title for window
+  pub fn set_title(title: &str) {
+    let title = std::ffi::CString::new(title).expect("[ERROR] Expecting a valid title");
+
+    unsafe { crate::ffi::SetWindowTitle(title.as_ptr()) };
+  }
+
   /// Set monitor for the current window
   pub fn set_monitor(&self, monitor: i32) {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
