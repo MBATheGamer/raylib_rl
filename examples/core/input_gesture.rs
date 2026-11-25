@@ -40,7 +40,7 @@ fn main() {
     let last_gesture = current_gesture;
     let touch_position = Touch::get_position(0);
 
-    current_gesture = Gesture::get_detected();
+    current_gesture = Gesture::detected();
 
     if touch_area_border.contains(touch_position) && current_gesture != Gesture::None {
       if current_gesture != last_gesture {

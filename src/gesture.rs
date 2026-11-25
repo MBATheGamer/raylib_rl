@@ -38,10 +38,16 @@ pub enum Gesture {
 }
 
 impl Gesture {
-  pub fn get_detected() -> Gesture {
+  /// Check if gesture has been detected
+  pub fn is_detected(&self) -> bool {
+    return unsafe { crate::ffi::IsGestureDetected(*self) };
+  }
+
+  /// Get latest detected gesture
+  pub fn detected() -> Gesture {
     let detected = unsafe { crate::ffi::GetGestureDetected() };
 
-    match detected {
+    return match detected {
       1 => Gesture::Tap,
       2 => Gesture::DoubleTap,
       4 => Gesture::Hold,
@@ -53,18 +59,16 @@ impl Gesture {
       256 => Gesture::PinchIn,
       512 => Gesture::PinchOut,
       _ => Gesture::None,
-    }
+    };
   }
 
-  pub fn get_drag_angle() -> f32 {
-    unsafe { crate::ffi::GetGestureDragAngle() }
+  /// Get gesture drag angle
+  pub fn drag_angle() -> f32 {
+    return unsafe { crate::ffi::GetGestureDragAngle() };
   }
 
-  pub fn get_pinch_angle() -> f32 {
-    unsafe { crate::ffi::GetGesturePinchAngle() }
-  }
-
-  pub fn is_detected(&self) -> bool {
-    unsafe { crate::ffi::IsGestureDetected(*self) }
+  /// Get gesture pinch angle
+  pub fn pinch_angle() -> f32 {
+    return unsafe { crate::ffi::GetGesturePinchAngle() };
   }
 }

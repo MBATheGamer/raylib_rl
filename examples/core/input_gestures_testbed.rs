@@ -40,9 +40,9 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let current_gesture = Gesture::get_detected();
-    let current_drag_degrees = Gesture::get_drag_angle();
-    let current_pitch_degrees = Gesture::get_pinch_angle();
+    let current_gesture = Gesture::detected();
+    let current_drag_degrees = Gesture::drag_angle();
+    let current_pitch_degrees = Gesture::pinch_angle();
     let touch_count: i32 = Touch::get_point_count();
 
     if current_gesture != Gesture::None

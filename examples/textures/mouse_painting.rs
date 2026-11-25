@@ -90,7 +90,7 @@ fn main() {
       });
     }
 
-    if MouseButton::Left.is_down() || Gesture::get_detected() == Gesture::Drag {
+    if MouseButton::Left.is_down() || Gesture::detected() == Gesture::Drag {
       target.texture_mode(|| {
         if mouse_pos.y > 50.0 {
           Circle::new(mouse_pos, brush_size).draw(colors[color_selected as usize]);
