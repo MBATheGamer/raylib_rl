@@ -88,6 +88,11 @@ impl Gesture {
     return unsafe { crate::ffi::GetGestureDragAngle() };
   }
 
+  /// Get gesture pinch delta
+  pub fn pinch_vector() -> crate::prelude::Vector2 {
+    return unsafe { crate::ffi::GetGesturePinchVector() };
+  }
+
   /// Get gesture pinch angle
   pub fn pinch_angle() -> f32 {
     return unsafe { crate::ffi::GetGesturePinchAngle() };
