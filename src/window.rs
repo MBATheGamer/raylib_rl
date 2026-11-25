@@ -124,6 +124,11 @@ impl Window {
     unsafe { crate::ffi::SetWindowTitle(title.as_ptr()) };
   }
 
+  /// Set window position on screen
+  pub fn set_position(x: i32, y: i32) {
+    unsafe { crate::ffi::SetWindowPosition(x, y) };
+  }
+
   /// Set monitor for the current window
   pub fn set_monitor(&self, monitor: i32) {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
