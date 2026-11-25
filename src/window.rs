@@ -149,6 +149,11 @@ impl Window {
     unsafe { crate::ffi::SetWindowSize(width, height) };
   }
 
+  /// Set window opacity [0.0..1.0]
+  pub fn set_opacity(&self, opacity: f32) {
+    unsafe { crate::ffi::SetWindowOpacity(opacity) };
+  }
+
   /// Get current screen width
   pub fn get_screen_width(&self) -> i32 {
     unsafe { crate::ffi::GetScreenWidth() }
