@@ -22,14 +22,14 @@ fn main() {
   );
 
   while !window.should_close() {
-    let mut t_count = Touch::get_point_count();
+    let mut t_count = Touch::point_count();
 
     if t_count > MAX_TOUCH_POINT {
       t_count = MAX_TOUCH_POINT;
     }
 
     for i in 0..t_count {
-      touch_positions[i as usize] = Touch::get_position(i);
+      touch_positions[i as usize] = Touch::position(i);
     }
 
     window.draw(|| {

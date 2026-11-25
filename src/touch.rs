@@ -3,11 +3,13 @@ use crate::prelude::Vector2;
 pub struct Touch;
 
 impl Touch {
-  pub fn get_point_count() -> i32 {
-    unsafe { crate::ffi::GetTouchPointCount() }
+  /// Get touch position XY for a touch point index (relative to screen size)
+  pub fn position(index: i32) -> Vector2 {
+    unsafe { crate::ffi::GetTouchPosition(index) }
   }
 
-  pub fn get_position(index: i32) -> Vector2 {
-    unsafe { crate::ffi::GetTouchPosition(index) }
+  /// Get number of touch points
+  pub fn point_count() -> i32 {
+    unsafe { crate::ffi::GetTouchPointCount() }
   }
 }

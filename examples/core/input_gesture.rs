@@ -38,7 +38,7 @@ fn main() {
 
   while !window.should_close() {
     let last_gesture = current_gesture;
-    let touch_position = Touch::get_position(0);
+    let touch_position = Touch::position(0);
 
     current_gesture = Gesture::detected();
 

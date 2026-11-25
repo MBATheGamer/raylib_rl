@@ -64,17 +64,15 @@ fn main() {
   while !window.should_close() {
     let input_position: Vector2;
 
-    if Touch::get_point_count() > 0 {
-      input_position = Touch::get_position(0);
+    if Touch::point_count() > 0 {
+      input_position = Touch::position(0);
     } else {
       input_position = Mouse::get_position();
     }
 
     let mut pressed_button: PadButton = PadButton::None;
 
-    if Touch::get_point_count() > 0
-      || (Touch::get_point_count() == 0 && MouseButton::Left.is_down())
-    {
+    if Touch::point_count() > 0 || (Touch::point_count() == 0 && MouseButton::Left.is_down()) {
       for i in 0..MAX_BUTTON {
         let dist_x = (button_positions[i as usize].x - input_position.x).abs();
         let dist_y = (button_positions[i as usize].y - input_position.y).abs();

@@ -43,7 +43,7 @@ fn main() {
     let current_gesture = Gesture::detected();
     let current_drag_degrees = Gesture::drag_angle();
     let current_pitch_degrees = Gesture::pinch_angle();
-    let touch_count: i32 = Touch::get_point_count();
+    let touch_count: i32 = Touch::point_count();
 
     if current_gesture != Gesture::None
       && current_gesture != Gesture::Hold
@@ -123,7 +123,7 @@ fn main() {
     if current_gesture != Gesture::None {
       if touch_count != 0 {
         for i in 0..touch_count {
-          touch_position.push(Touch::get_position(i));
+          touch_position.push(Touch::position(i));
         }
       } else {
         mouse_position = Mouse::get_position();
