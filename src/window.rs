@@ -154,6 +154,11 @@ impl Window {
     unsafe { crate::ffi::SetWindowOpacity(opacity) };
   }
 
+  /// Set window focused
+  pub fn set_focused(&self) {
+    unsafe { crate::ffi::SetWindowFocused() }
+  }
+
   /// Get current screen width
   pub fn get_screen_width(&self) -> i32 {
     unsafe { crate::ffi::GetScreenWidth() }
