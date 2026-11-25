@@ -273,6 +273,11 @@ impl Window {
     return crate::prelude::Image { raw };
   }
 
+  /// Enable waiting for events on end Window::draw(), no automatic event polling
+  pub fn enable_event_waiting(&self) {
+    unsafe { crate::ffi::EnableEventWaiting() };
+  }
+
   // Cursor-related functions
 
   /// Show cursor
