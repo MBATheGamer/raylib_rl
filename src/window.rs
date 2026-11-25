@@ -1,7 +1,5 @@
-use std::ffi::{CStr, CString};
-
 use crate::{
-  file_path_list::FilePathList, image::Image, keyboard_key::KeyboardKey, prelude::ConfigFlags,
+  file_path_list::FilePathList, keyboard_key::KeyboardKey, prelude::ConfigFlags,
   trace_log_level::TraceLogLevel, vector2::Vector2,
 };
 
@@ -13,7 +11,7 @@ impl Window {
 
   /// Initialize window and OpenGL context
   pub fn new(width: i32, height: i32, title: &str) -> Window {
-    let title = CString::new(title).expect("You must add title to your application");
+    let title = std::ffi::CString::new(title).expect("You must add title to your application");
 
     let profile = env!("PROFILE");
 
@@ -107,6 +105,11 @@ impl Window {
     unsafe { crate::ffi::RestoreWindow() };
   }
 
+  /// Set icon for window (single image, RGBA 32bit)
+  pub fn set_icon(&self, image: crate::prelude::Image) {
+    unsafe { crate::ffi::SetWindowIcon(image.raw) };
+  }
+
   /// Set monitor for the current window
   pub fn set_monitor(&self, monitor: i32) {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
@@ -195,7 +198,7 @@ impl Window {
       if monitor_name.is_null() {
         ""
       } else {
-        CStr::from_ptr(monitor_name)
+        std::ffi::CStr::from_ptr(monitor_name)
           .to_str()
           .expect("[ERROR] Expecting a valid monitor name")
       }
@@ -203,10 +206,10 @@ impl Window {
   }
 
   /// Get clipboard image content
-  pub fn get_clipboard_image(&self) -> Image {
+  pub fn get_clipboard_image(&self) -> crate::prelude::Image {
     let raw = unsafe { crate::ffi::GetClipboardImage() };
 
-    return Image { raw };
+    return crate::prelude::Image { raw };
   }
 
   // Cursor-related functions

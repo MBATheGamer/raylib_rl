@@ -18,7 +18,7 @@ unsafe extern "C" {
   pub fn MaximizeWindow();
   pub fn MinimizeWindow();
   pub fn RestoreWindow();
-  // pub fn SetWindowIcon(image: Image);
+  pub fn SetWindowIcon(image: super::Image);
   // pub fn SetWindowIcons(images: *const Image, count: i32);
   // pub fn SetWindowTitle(title: *const i8);
   // pub fn SetWindowPosition(x: i32, y: i32);
