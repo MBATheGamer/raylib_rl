@@ -110,6 +110,13 @@ impl Window {
     unsafe { crate::ffi::SetWindowIcon(image.raw) };
   }
 
+  /// Set icon for window (multiple images, RGBA 32bit)
+  pub fn set_icons(&self, images: &[crate::prelude::Image], count: i32) {
+    let images: Vec<crate::ffi::Image> = images.iter().map(|image| image.raw).collect();
+
+    unsafe { crate::ffi::SetWindowIcons(images.as_ptr(), count) };
+  }
+
   /// Set monitor for the current window
   pub fn set_monitor(&self, monitor: i32) {
     unsafe { crate::ffi::SetWindowMonitor(monitor) };
