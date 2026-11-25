@@ -231,16 +231,16 @@ impl Window {
 
   /// Get the human-readable, UTF-8 encoded name of the specified monitor
   pub fn get_monitor_name(&self, monitor: i32) -> &'static str {
-    unsafe {
-      let monitor_name = super::ffi::GetMonitorName(monitor);
+    let monitor_name = unsafe { super::ffi::GetMonitorName(monitor) };
 
-      if monitor_name.is_null() {
-        ""
-      } else {
+    if monitor_name.is_null() {
+      return "";
+    } else {
+      return unsafe {
         std::ffi::CStr::from_ptr(monitor_name)
           .to_str()
           .expect("[ERROR] Expecting a valid monitor name")
-      }
+      };
     }
   }
 
@@ -249,6 +249,21 @@ impl Window {
     let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid text");
 
     unsafe { crate::ffi::SetClipboardText(text.as_ptr()) };
+  }
+
+  /// Get clipboard text content
+  pub fn get_clipboard_text(&self) -> &'static str {
+    let text = unsafe { crate::ffi::GetClipboardText() };
+
+    if text.is_null() {
+      return "";
+    } else {
+      return unsafe {
+        std::ffi::CStr::from_ptr(text)
+          .to_str()
+          .expect("[ERROR] Expecting a valid text")
+      };
+    }
   }
 
   /// Get clipboard image content
