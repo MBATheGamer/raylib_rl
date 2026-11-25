@@ -26,6 +26,7 @@ pub struct Camera3D {
 }
 
 impl Camera3D {
+  /// Camera3D constructor
   pub const fn new(
     position: Vector3,
     target: Vector3,
@@ -33,13 +34,13 @@ impl Camera3D {
     fovy: f32,
     projection: CameraProjection,
   ) -> Camera3D {
-    Camera3D {
+    return Camera3D {
       position,
       target,
       up,
       fovy,
       projection,
-    }
+    };
   }
 
   /// Returns the cameras forward vector (normalized)
@@ -454,24 +455,29 @@ impl Camera3D {
     self.move_to_target(zoom);
   }
 
+  /// 3D mode with custom camera (3D)
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginMode3D(*self) };
     fun();
     unsafe { crate::ffi::EndMode3D() };
   }
 
+  /// Get a ray trace from screen position (i.e mouse)
   pub fn screen_to_world_ray(&self, position: Vector2) -> Ray {
-    unsafe { crate::ffi::GetScreenToWorldRay(position, *self) }
+    return unsafe { crate::ffi::GetScreenToWorldRay(position, *self) };
   }
 
+  /// Get screen space position for a 3d world space position
   pub fn world_to_screen(&self, position: Vector3) -> Vector2 {
-    unsafe { crate::ffi::GetWorldToScreen(position, *self) }
+    return unsafe { crate::ffi::GetWorldToScreen(position, *self) };
   }
 
+  /// Get transform matrix for camera
   pub fn matrix(&self) -> Matrix {
-    return unsafe { crate::ffi::GetCameraMatrix(*self) };
+    return Matrix::look_at(self.position, self.target, self.up);
   }
 
+  /// Draw a billboard texture
   pub fn draw_billboard(&self, texture: Texture, position: Vector3, scale: f32, tint: Color) {
     let rec = Rectangle::new(0.0, 0.0, texture.width() as f32, texture.height() as f32);
     let size = Vector2::new(scale * (rec.width / rec.height).abs(), scale);
@@ -492,6 +498,7 @@ impl Camera3D {
     };
   }
 
+  /// Draw a billboard texture defined by source rectangle with scaling and rotation
   pub fn draw_billboard_pro(
     &self,
     texture: Texture,

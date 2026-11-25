@@ -118,7 +118,6 @@ unsafe extern "C" {
     position: crate::prelude::Vector2,
     camera: crate::prelude::Camera2D,
   ) -> crate::prelude::Vector2;
-  pub fn GetCameraMatrix(camera: crate::prelude::Camera3D) -> crate::prelude::Matrix;
   // pub fn GetCameraMatrix2D(camera: Camera2D) -> Matrix;
 
   // Timing-related functions
