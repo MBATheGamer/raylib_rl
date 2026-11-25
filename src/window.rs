@@ -144,6 +144,11 @@ impl Window {
     unsafe { crate::ffi::SetWindowMaxSize(width, height) };
   }
 
+  /// Set window dimensions
+  pub fn set_size(&self, width: i32, height: i32) {
+    unsafe { crate::ffi::SetWindowSize(width, height) };
+  }
+
   /// Get current screen width
   pub fn get_screen_width(&self) -> i32 {
     unsafe { crate::ffi::GetScreenWidth() }
