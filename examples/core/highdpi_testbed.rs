@@ -19,7 +19,7 @@ fn main() {
     let mouse_pos = Mouse::get_position();
     let current_monitor = window.get_current_monitor();
     let scale_dpi = window.get_scale_dpi();
-    let window_pos = window.get_window_position();
+    let window_pos = window.get_position();
 
     if KeyboardKey::Space.is_pressed() {
       window.toggle_borderless();

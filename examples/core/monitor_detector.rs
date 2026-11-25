@@ -137,8 +137,8 @@ fn main() {
         if i == current_monitor_index as usize {
           rec.draw_border_ex( 5.0, RED);
           let window_position = Vector2::new(
-            (window.get_window_position().x + monitor_offset_x as f32) * monitor_scale + 140.0,
-            window.get_window_position().y * monitor_scale + 80.0,
+            (window.get_position().x + monitor_offset_x as f32) * monitor_scale + 140.0,
+            window.get_position().y * monitor_scale + 80.0,
           );
 
           Rectangle::new(

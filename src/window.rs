@@ -220,7 +220,7 @@ impl Window {
   }
 
   /// Get window position XY on monitor
-  pub fn get_window_position(&self) -> Vector2 {
+  pub fn get_position(&self) -> Vector2 {
     unsafe { crate::ffi::GetWindowPosition() }
   }
 
