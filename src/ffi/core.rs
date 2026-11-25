@@ -155,7 +155,7 @@ unsafe extern "C" {
   // pub fn ExportDataAsCode(data: *const u8, data_size: i32, file_name: *const i8) -> bool;
   pub fn LoadFileText(file_name: *const i8) -> *const i8;
   // pub fn UnloadFileText(text: *const i8);
-  // pub fn SaveFileText(file_name: *const i8, text: *const i8) -> bool;
+  pub fn SaveFileText(file_name: *const i8, text: *const i8) -> bool;
 
   // File system functions
   // pub fn FileRename(file_name: *const i8, file_rename: *const i8) -> i32;

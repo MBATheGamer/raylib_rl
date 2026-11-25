@@ -42,4 +42,12 @@ impl File {
       };
     }
   }
+
+  /// Save text data to file (write), string must be '\0' terminated, returns true on success
+  pub fn save_text(file_name: &str, text: &str) -> bool {
+    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+    let text = CString::new(text).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::SaveFileText(file_name.as_ptr(), text.as_ptr()) };
+  }
 }
