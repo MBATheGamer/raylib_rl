@@ -120,7 +120,6 @@ unsafe extern "C" {
     position: crate::prelude::Vector2,
     camera: crate::prelude::Camera2D,
   ) -> crate::prelude::Vector2;
-  // pub fn GetCameraMatrix2D(camera: Camera2D) -> Matrix;
 
   // Timing-related functions
   pub fn SetTargetFPS(fps: i32);

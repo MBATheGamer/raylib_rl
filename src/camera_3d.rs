@@ -496,7 +496,7 @@ impl Camera3D {
     return unsafe { crate::ffi::GetWorldToScreenEx(position, *self, width, height) };
   }
 
-  /// Get transform matrix for camera
+  /// Get camera transform matrix
   pub fn matrix(&self) -> Matrix {
     return Matrix::look_at(self.position, self.target, self.up);
   }
