@@ -1,5 +1,5 @@
 /// Gesture
-#[repr(i32)]
+#[repr(u32)]
 #[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// NOTE: Provided as bit-wise flags to enable only desired gestures
 pub enum Gesture {
@@ -70,5 +70,13 @@ impl Gesture {
   /// Get gesture pinch angle
   pub fn pinch_angle() -> f32 {
     return unsafe { crate::ffi::GetGesturePinchAngle() };
+  }
+}
+
+impl std::ops::BitOr<u32> for Gesture {
+  type Output = u32;
+
+  fn bitor(self, rhs: u32) -> u32 {
+    self as u32 | rhs
   }
 }
