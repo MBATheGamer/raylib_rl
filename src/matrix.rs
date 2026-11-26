@@ -1,5 +1,5 @@
 #[repr(C)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default)]
 /// Matrix, 4x4 components, column major, OpenGL style, right-handed
 pub struct Matrix {
   /// Matrix rows (4 x 4 components)

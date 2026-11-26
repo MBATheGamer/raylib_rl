@@ -15,7 +15,6 @@ mod shader;
 mod sound;
 mod texture;
 mod transform;
-mod vr_stereo_config;
 mod wave;
 
 pub use audio_stream::AudioStream;
@@ -35,5 +34,4 @@ pub use shader::Shader;
 pub use sound::Sound;
 pub use texture::Texture;
 pub use transform::Transform;
-pub use vr_stereo_config::VrStereoConfig;
 pub use wave::Wave;
