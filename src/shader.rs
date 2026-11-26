@@ -41,6 +41,14 @@ impl Shader {
   pub fn is_valid(&self) -> bool {
     return unsafe { crate::ffi::IsShaderValid(self.raw) };
   }
+
+  /// Get shader attribute location
+  pub fn location_attrib(&self, attrib_name: &str) -> i32 {
+    let attrib_name =
+      std::ffi::CString::new(attrib_name).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::GetShaderLocationAttrib(self.raw, attrib_name.as_ptr()) };
+  }
 }
 
 impl Drop for Shader {

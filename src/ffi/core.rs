@@ -87,7 +87,7 @@ unsafe extern "C" {
   pub fn LoadShaderFromMemory(vs_code: *const i8, fs_code: *const i8) -> super::Shader;
   pub fn IsShaderValid(shader: super::Shader) -> bool;
   pub fn GetShaderLocation(shader: super::Shader, uniform_name: *const i8) -> i32;
-  // pub fn GetShaderLocationAttrib(shader: Shader, attrib_name: *const i8) -> i32;
+  pub fn GetShaderLocationAttrib(shader: super::Shader, attrib_name: *const i8) -> i32;
   pub fn SetShaderValue(
     shader: super::Shader,
     loc_index: i32,
