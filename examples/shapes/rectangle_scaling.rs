@@ -20,7 +20,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_position = Mouse::get_position();
+    let mouse_position = Mouse::position();
 
     if Rectangle::new(
       rec.x + rec.width - MOUSE_SCALE_MARK_SIZE as f32,

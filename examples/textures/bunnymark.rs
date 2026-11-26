@@ -32,7 +32,7 @@ fn main() {
       for _ in 0..100 {
         if bunnies.len() < MAX_BUNNIES {
           bunnies.push(Bunny {
-            position: Mouse::get_position(),
+            position: Mouse::position(),
             speed: Vector2::new(
               Random::value(-250, 250) as f32,
               Random::value(-250, 250) as f32,

@@ -42,8 +42,8 @@ fn main() {
       box_aspeed_x *= -1;
     }
 
-    box_b.x = Mouse::get_x() as f32 - box_b.width / 2.0;
-    box_b.y = Mouse::get_y() as f32 - box_b.height / 2.0;
+    box_b.x = Mouse::x() as f32 - box_b.width / 2.0;
+    box_b.y = Mouse::y() as f32 - box_b.height / 2.0;
 
     if box_b.x + box_b.width >= window.get_screen_width() as f32 {
       box_b.x = window.get_screen_width() as f32 - box_b.width;

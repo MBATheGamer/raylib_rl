@@ -70,7 +70,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let scroll = Mouse::get_wheel_move();
+    let scroll = Mouse::wheel_move();
     camera.target.y -= scroll * font_size as f32 * 1.5;
 
     if camera.target.y < 0.0 {

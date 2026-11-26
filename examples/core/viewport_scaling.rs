@@ -92,7 +92,7 @@ fn main() {
         &mut target,
       );
     }
-    let mouse_position = Mouse::get_position();
+    let mouse_position = Mouse::position();
     let mouse_pressed = MouseButton::Left.is_pressed();
 
     if decrease_resolution_button.contains(mouse_position) && mouse_pressed {

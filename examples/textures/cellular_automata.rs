@@ -60,7 +60,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse = Mouse::get_position();
+    let mouse = Mouse::position();
     let mut mouse_in_cell = -1;
 
     for i in 0..8 {

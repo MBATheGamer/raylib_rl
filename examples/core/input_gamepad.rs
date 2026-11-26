@@ -45,7 +45,7 @@ fn main() {
     if KeyboardKey::Right.is_pressed() {
       gamepad_id += 1;
     }
-    let mouse_position = Mouse::get_position();
+    let mouse_position = Mouse::position();
 
     window.draw(|| {
       window.clear_background(RAYWHITE);

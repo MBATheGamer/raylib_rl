@@ -25,14 +25,14 @@ fn main() {
       0.0
     };
 
-    let v2 = Mouse::get_position();
+    let v2 = Mouse::position();
 
     if KeyboardKey::Space.is_pressed() {
       angle_mode = (angle_mode - 1).abs();
     }
 
     if angle_mode == 0 && MouseButton::Right.is_down() {
-      v1 = Mouse::get_position();
+      v1 = Mouse::position();
     }
 
     if angle_mode == 0 {

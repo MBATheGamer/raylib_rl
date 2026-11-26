@@ -34,7 +34,7 @@ fn main() {
 
   while !window.should_close() {
     if MouseButton::Left.is_pressed() && !active {
-      position = Mouse::get_position();
+      position = Mouse::position();
       active = true;
 
       position.x -= frame_width / 2.0;

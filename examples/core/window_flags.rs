@@ -147,7 +147,7 @@ fn main() {
       )
       .draw_border_ex(4.0, RAYWHITE);
 
-      Circle::new(Mouse::get_position(), 10.0).draw(DARKBLUE);
+      Circle::new(Mouse::position(), 10.0).draw(DARKBLUE);
 
       Text::draw_fps(10, 10);
 

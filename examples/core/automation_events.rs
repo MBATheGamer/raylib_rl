@@ -180,7 +180,7 @@ fn main() {
     let mut max_x = -1000.0;
     let mut max_y = -1000.0;
 
-    camera.zoom += Mouse::get_wheel_move() * 0.05;
+    camera.zoom += Mouse::wheel_move() * 0.05;
     if camera.zoom > 3.0 {
       camera.zoom = 3.0;
     } else if camera.zoom < 0.25 {

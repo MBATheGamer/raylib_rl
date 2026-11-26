@@ -46,7 +46,7 @@ fn main() {
   window.set_target_fps(120);
 
   while !window.should_close() {
-    let mouse_pos = Mouse::get_position();
+    let mouse_pos = Mouse::position();
 
     color_selected += if KeyboardKey::Right.is_pressed() {
       1
@@ -76,7 +76,7 @@ fn main() {
       color_selected_prev = color_selected;
     }
 
-    brush_size += Mouse::get_wheel_move() * 5.0;
+    brush_size += Mouse::wheel_move() * 5.0;
     if brush_size < 2.0 {
       brush_size = 2.0;
     }
@@ -153,7 +153,7 @@ fn main() {
           Circle::new(mouse_pos, brush_size).draw_border(GRAY);
         } else {
           Circle::new(
-            Vector2::new(Mouse::get_x() as f32, Mouse::get_y() as f32),
+            Vector2::new(Mouse::x() as f32, Mouse::y() as f32),
             brush_size,
           )
           .draw(colors[color_selected as usize]);

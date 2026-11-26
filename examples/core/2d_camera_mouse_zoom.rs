@@ -27,17 +27,17 @@ fn main() {
     }
 
     if MouseButton::Left.is_down() {
-      let mut delta = Mouse::get_delta();
+      let mut delta = Mouse::delta();
       delta = delta.scale(-1.0 / camera.zoom);
       camera.target = camera.target + delta;
     }
 
     if zoom_mode == 0 {
-      let wheel = Mouse::get_wheel_move();
+      let wheel = Mouse::wheel_move();
       if wheel != 0.0 {
-        let mouse_world_pos = camera.screen_to_world(Mouse::get_position());
+        let mouse_world_pos = camera.screen_to_world(Mouse::position());
 
-        camera.offset = Mouse::get_position();
+        camera.offset = Mouse::position();
 
         camera.target = mouse_world_pos;
 
@@ -46,15 +46,15 @@ fn main() {
       }
     } else {
       if MouseButton::Right.is_pressed() {
-        let mouse_world_pos = camera.screen_to_world(Mouse::get_position());
+        let mouse_world_pos = camera.screen_to_world(Mouse::position());
 
-        camera.offset = Mouse::get_position();
+        camera.offset = Mouse::position();
 
         camera.target = mouse_world_pos;
       }
 
       if MouseButton::Right.is_down() {
-        let delta_x = Mouse::get_delta().x;
+        let delta_x = Mouse::delta().x;
         let scale = 0.005 * delta_x;
         camera.zoom = (camera.zoom.ln() + scale).exp().clamp(0.125, 64.0);
       }
@@ -80,10 +80,10 @@ fn main() {
         .draw(MAROON);
       });
 
-      Circle::new(Mouse::get_position(), 4.0).draw(DARKGRAY);
-      Text::new(&format!("[{}, {}]", Mouse::get_x(), Mouse::get_y()), 20).draw_ex(
+      Circle::new(Mouse::position(), 4.0).draw(DARKGRAY);
+      Text::new(&format!("[{}, {}]", Mouse::x(), Mouse::y()), 20).draw_ex(
         &Font::default(),
-        Mouse::get_position() + Vector2::new(-44.0, -24.0),
+        Mouse::position() + Vector2::new(-44.0, -24.0),
         2.0,
         BLACK,
       );

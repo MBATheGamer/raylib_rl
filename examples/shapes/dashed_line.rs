@@ -21,7 +21,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let line_end_position = Mouse::get_position();
+    let line_end_position = Mouse::position();
 
     if KeyboardKey::Up.is_down() {
       dash_length += 1.0;

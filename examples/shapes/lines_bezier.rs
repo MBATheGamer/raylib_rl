@@ -20,7 +20,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse = Mouse::get_position();
+    let mouse = Mouse::position();
 
     if Circle::new(start_point, 10.0).contains(mouse) && MouseButton::Left.is_down() {
       move_start_point = true;

@@ -26,7 +26,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    small_box.y -= Mouse::get_wheel_move() * scroll_speed;
+    small_box.y -= Mouse::wheel_move() * scroll_speed;
 
     hints[1].set_content(&format!("Box position Y: {:03.0}", small_box.y));
 

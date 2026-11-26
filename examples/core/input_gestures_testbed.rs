@@ -53,14 +53,14 @@ fn main() {
     }
 
     if MouseButton::Left.is_released() {
-      if log_button1.contains(Mouse::get_position()) {
+      if log_button1.contains(Mouse::position()) {
         match log_mode {
           3 => log_mode = 2,
           2 => log_mode = 3,
           1 => log_mode = 0,
           _ => log_mode = 1,
         }
-      } else if log_button2.contains(Mouse::get_position()) {
+      } else if log_button2.contains(Mouse::position()) {
         match log_mode {
           3 => log_mode = 1,
           2 => log_mode = 0,
@@ -126,7 +126,7 @@ fn main() {
           touch_position.push(Touch::position(i));
         }
       } else {
-        mouse_position = Mouse::get_position();
+        mouse_position = Mouse::position();
       }
     }
 

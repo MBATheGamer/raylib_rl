@@ -17,7 +17,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_position = Mouse::get_position();
+    let mouse_position = Mouse::position();
 
     for i in (1..MAX_TRAIL_LENGTH).rev() {
       trail_positions[i] = trail_positions[i - 1];

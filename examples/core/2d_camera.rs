@@ -66,7 +66,7 @@ fn main() {
       camera.rotation = -40.0;
     }
 
-    camera.zoom = (camera.zoom.ln() + Mouse::get_wheel_move() * 0.1).exp();
+    camera.zoom = (camera.zoom.ln() + Mouse::wheel_move() * 0.1).exp();
 
     if camera.zoom > 3.0 {
       camera.zoom = 3.0;

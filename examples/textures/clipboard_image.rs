@@ -35,7 +35,7 @@ fn main() {
       if image.is_valid() {
         collection.push(TextureCollection {
           texture: image.to_texture(),
-          position: Mouse::get_position(),
+          position: Mouse::position(),
         });
       } else {
         println!("[INFO] IMAGE: Could not retrieve image from clipboard");

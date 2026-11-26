@@ -22,7 +22,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    stack_spacing += Mouse::get_wheel_move() * 0.1;
+    stack_spacing += Mouse::wheel_move() * 0.1;
     stack_spacing = stack_spacing.clamp(0.0, 5.0);
 
     if KeyboardKey::Left.is_down() || KeyboardKey::A.is_down() {

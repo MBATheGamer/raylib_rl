@@ -55,7 +55,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_point = Mouse::get_position();
+    let mouse_point = Mouse::position();
 
     for i in 0..MAX_COLORS_COUNT {
       if colors_recs[i].contains(mouse_point) {

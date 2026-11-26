@@ -48,7 +48,7 @@ fn main() {
       }
     }
 
-    let mouse = Mouse::get_position();
+    let mouse = Mouse::position();
     let mut virtual_mouse = Vector2::new(
       (mouse.x - (window.get_screen_width() as f32 - game_screen_width as f32 * scale) * 0.5)
         / scale as f32,

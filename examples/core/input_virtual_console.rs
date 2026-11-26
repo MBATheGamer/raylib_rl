@@ -67,7 +67,7 @@ fn main() {
     if Touch::point_count() > 0 {
       input_position = Touch::position(0);
     } else {
-      input_position = Mouse::get_position();
+      input_position = Mouse::position();
     }
 
     let mut pressed_button: PadButton = PadButton::None;

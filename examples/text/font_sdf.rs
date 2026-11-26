@@ -59,7 +59,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    font_size += Mouse::get_wheel_move() * 8.0;
+    font_size += Mouse::wheel_move() * 8.0;
 
     if font_size < 6.0 {
       font_size = 6.0;

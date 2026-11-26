@@ -36,7 +36,7 @@ fn main() {
       }
     }
 
-    ball.center = Mouse::get_position();
+    ball.center = Mouse::position();
 
     ball_color = if MouseButton::Left.is_pressed() {
       MAROON

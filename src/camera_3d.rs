@@ -271,7 +271,7 @@ impl Camera3D {
   /// Update camera position for selected mode
   /// Camera mode: Free, FirstPerson, ThirdPerson, Orbital or Custom
   pub fn update(&mut self, mode: CameraMode) {
-    let mouse_position_delta = Mouse::get_delta();
+    let mouse_position_delta = Mouse::delta();
 
     let move_in_world_plane = mode == CameraMode::FirstPerson || mode == CameraMode::ThirdPerson;
     let rotate_around_target = mode == CameraMode::ThirdPerson || mode == CameraMode::Orbital;
@@ -329,7 +329,7 @@ impl Camera3D {
       // Camera movement
       // Camera pan (for CameraMode::Free)
       if mode == CameraMode::Free && MouseButton::Middle.is_down() {
-        let mouse_delta = Mouse::get_delta();
+        let mouse_delta = Mouse::delta();
         if mouse_delta.x > 0.0 {
           self.move_right(camera_pan_speed, move_in_world_plane);
         }
@@ -413,7 +413,7 @@ impl Camera3D {
 
     if mode == CameraMode::ThirdPerson || mode == CameraMode::Orbital || mode == CameraMode::Free {
       // Zoom target distance
-      self.move_to_target(-Mouse::get_wheel_move());
+      self.move_to_target(-Mouse::wheel_move());
       if KeyboardKey::KpSubtract.is_pressed() {
         self.move_to_target(2.0);
       }

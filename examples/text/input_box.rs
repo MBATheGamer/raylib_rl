@@ -21,7 +21,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_on_text = text_box.contains(Mouse::get_position());
+    let mouse_on_text = text_box.contains(Mouse::position());
 
     if mouse_on_text {
       Mouse::set_cursor(MouseCursor::IBeam);

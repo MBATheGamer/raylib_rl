@@ -32,7 +32,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_point = Mouse::get_position();
+    let mouse_point = Mouse::position();
     let mut btn_action = false;
 
     if btn_bounds.contains(mouse_point) {

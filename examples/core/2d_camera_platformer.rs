@@ -103,7 +103,7 @@ fn main() {
       .player
       .update(&camera_updater.env_items, camera_updater.delta_time);
 
-    camera_updater.camera.zoom += Mouse::get_wheel_move() as f32 * 0.05;
+    camera_updater.camera.zoom += Mouse::wheel_move() as f32 * 0.05;
 
     if camera_updater.camera.zoom > 3.0 {
       camera_updater.camera.zoom = 3.0;

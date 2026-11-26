@@ -368,7 +368,7 @@ fn gui_keyboard_key(bounds: Rectangle, key: KeyboardKey) {
     }
   }
 
-  if bounds.contains(Mouse::get_position()) {
+  if bounds.contains(Mouse::position()) {
     bounds.draw(RED.fade(0.2));
     bounds.draw_border_ex(3.0, RED);
   }

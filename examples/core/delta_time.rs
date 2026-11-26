@@ -36,7 +36,7 @@ fn main() {
   ];
 
   while !window.should_close() {
-    let mouse_wheel = Mouse::get_wheel_move();
+    let mouse_wheel = Mouse::wheel_move();
 
     if mouse_wheel != 0.0 {
       current_fps += mouse_wheel as i32;

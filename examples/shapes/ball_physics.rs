@@ -49,7 +49,7 @@ fn main() {
 
   while !window.should_close() {
     let delta = window.frame_time();
-    let mouse_pos = Mouse::get_position();
+    let mouse_pos = Mouse::position();
 
     if MouseButton::Left.is_pressed() {
       for (i, ball) in balls.iter_mut().enumerate() {
@@ -107,7 +107,7 @@ fn main() {
       }
     }
 
-    gravity += Mouse::get_wheel_move() * 5.0;
+    gravity += Mouse::wheel_move() * 5.0;
 
     for ball in &mut balls {
       if !ball.grabbed {

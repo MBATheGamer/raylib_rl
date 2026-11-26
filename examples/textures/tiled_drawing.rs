@@ -59,7 +59,7 @@ fn main() {
 
   while !window.should_close() {
     if MouseButton::Left.is_pressed() {
-      let mouse = Mouse::get_position();
+      let mouse = Mouse::position();
 
       for i in 0..rec_pattern.len() {
         if Rectangle::new(

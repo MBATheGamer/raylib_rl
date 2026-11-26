@@ -65,7 +65,7 @@ fn main() {
       if !mouse_tail[i].active {
         mouse_tail[i].active = true;
         mouse_tail[i].alpha = 1.0;
-        mouse_tail[i].position = Mouse::get_position();
+        mouse_tail[i].position = Mouse::position();
         i = MAX_PARTICLES;
       }
 

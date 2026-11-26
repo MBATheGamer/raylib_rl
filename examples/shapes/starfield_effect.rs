@@ -30,7 +30,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_move = Mouse::get_wheel_move();
+    let mouse_move = Mouse::wheel_move();
     if mouse_move != 0.0 {
       speed += 2.0 * mouse_move / 9.0;
     }

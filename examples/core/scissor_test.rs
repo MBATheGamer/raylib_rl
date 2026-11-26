@@ -20,8 +20,8 @@ fn main() {
       scissor_mode = !scissor_mode;
     }
 
-    scissor_area.x = Mouse::get_x() as f32 - scissor_area.width / 2.0;
-    scissor_area.y = Mouse::get_y() as f32 - scissor_area.height / 2.0;
+    scissor_area.x = Mouse::x() as f32 - scissor_area.width / 2.0;
+    scissor_area.y = Mouse::y() as f32 - scissor_area.height / 2.0;
 
     window.draw(|| {
       window.clear_background(RAYWHITE);

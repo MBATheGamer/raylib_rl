@@ -16,7 +16,7 @@ fn main() {
 
   window.set_target_fps(60);
   while !window.should_close() {
-    let mouse_pos = Mouse::get_position();
+    let mouse_pos = Mouse::position();
     let current_monitor = window.get_current_monitor();
     let scale_dpi = window.get_scale_dpi();
     let window_pos = window.get_position();
@@ -100,10 +100,10 @@ fn main() {
       )
       .draw(BLUE);
 
-      Circle::new(Mouse::get_position(), 20.0).draw(MAROON);
+      Circle::new(Mouse::position(), 20.0).draw(MAROON);
       Rectangle::new(mouse_pos.x - 25.0, mouse_pos.y, 50.0, 2.0).draw(BLACK);
       Rectangle::new(mouse_pos.x, mouse_pos.y - 25.0, 2.0, 50.0).draw(BLACK);
-      Text::new(&format!("[{},{}]", Mouse::get_x(), Mouse::get_y()), 20).draw(
+      Text::new(&format!("[{},{}]", Mouse::x(), Mouse::y()), 20).draw(
         mouse_pos.x as i32 - 44,
         if mouse_pos.y as i32 > (window.get_screen_height() - 60) {
           mouse_pos.y as i32 - 46

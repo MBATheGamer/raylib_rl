@@ -12,7 +12,7 @@ fn main() {
 
   let mut start_text = true;
 
-  let mut mouse_position_previous = Mouse::get_position();
+  let mut mouse_position_previous = Mouse::position();
 
   let canvas = RenderTexture::load(SCREEN_WIDTH, SCREEN_HEIGHT);
 
@@ -42,7 +42,7 @@ fn main() {
 
     if left_button_down || right_button_down {
       let draw_color = if left_button_down {
-        line_hue += mouse_position_previous.distance(Mouse::get_position()) / 3.0;
+        line_hue += mouse_position_previous.distance(Mouse::position()) / 3.0;
 
         while line_hue >= 360.0 {
           line_hue -= 360.0;
@@ -57,16 +57,15 @@ fn main() {
 
       canvas.texture_mode(|| {
         Circle::new(mouse_position_previous, line_thickness / 2.0).draw(draw_color);
-        Circle::new(Mouse::get_position(), line_thickness / 2.0).draw(draw_color);
-        Line::new(mouse_position_previous, Mouse::get_position())
-          .draw_ex(line_thickness, draw_color);
+        Circle::new(Mouse::position(), line_thickness / 2.0).draw(draw_color);
+        Line::new(mouse_position_previous, Mouse::position()).draw_ex(line_thickness, draw_color);
       });
     }
 
-    line_thickness += Mouse::get_wheel_move();
+    line_thickness += Mouse::wheel_move();
     line_thickness = line_thickness.clamp(1.0, 500.0);
 
-    mouse_position_previous = Mouse::get_position();
+    mouse_position_previous = Mouse::position();
 
     window.draw(|| {
       canvas.texture().draw_rec(
@@ -81,7 +80,7 @@ fn main() {
       );
 
       if !left_button_down {
-        Circle::new(Mouse::get_position(), line_thickness / 2.0)
+        Circle::new(Mouse::position(), line_thickness / 2.0)
           .draw_border(Color::new(127, 127, 127, 127));
       }
 

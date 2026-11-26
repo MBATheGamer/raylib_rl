@@ -25,8 +25,8 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mut iris_left_position = Mouse::get_position();
-    let mut iris_right_position = Mouse::get_position();
+    let mut iris_left_position = Mouse::position();
+    let mut iris_right_position = Mouse::position();
 
     let sclera_left = Circle::new(sclera_left_position, sclera_radius - iris_radius);
     if !sclera_left.contains(iris_left_position) {

@@ -91,7 +91,7 @@ fn main() {
 
   while !window.should_close() {
     for i in 0..NUM_PROCESSES {
-      if toggle_recs[i].contains(Mouse::get_position()) {
+      if toggle_recs[i].contains(Mouse::position()) {
         mouse_hover_rec = i as i32;
 
         if MouseButton::Left.is_released() {

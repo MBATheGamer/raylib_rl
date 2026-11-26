@@ -86,7 +86,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_delta = Mouse::get_delta();
+    let mouse_delta = Mouse::delta();
     state.look_rotation.x -= mouse_delta.x * SENSITIVITY.x;
     state.look_rotation.y += mouse_delta.y * SENSITIVITY.y;
 

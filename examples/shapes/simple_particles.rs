@@ -120,7 +120,7 @@ fn main() {
     }
 
     if MouseButton::Left.is_down() {
-      emitter_position = Mouse::get_position();
+      emitter_position = Mouse::position();
     }
 
     window.draw(|| {

@@ -57,7 +57,7 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let mouse_position = Mouse::get_position();
+    let mouse_position = Mouse::position();
 
     dst_rec1.width = mouse_position.x - dst_rec1.x;
     dst_rec1.height = mouse_position.y - dst_rec1.y;
