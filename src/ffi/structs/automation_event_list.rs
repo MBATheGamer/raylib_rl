@@ -17,14 +17,16 @@ impl AutomationEventList {
     return self.count;
   }
 
+  /// Export automation events list as text file
   pub fn export(&self, file_name: &str) -> bool {
     let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
-    unsafe { crate::ffi::ExportAutomationEventList(*self, file_name.as_ptr()) }
+    return unsafe { crate::ffi::ExportAutomationEventList(*self, file_name.as_ptr()) };
   }
 
+  /// Set automation event list to record to
   pub fn set(&mut self) {
-    unsafe { crate::ffi::SetAutomationEventList(self) }
+    unsafe { crate::ffi::SetAutomationEventList(self) };
   }
 }
 

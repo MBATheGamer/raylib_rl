@@ -4,6 +4,7 @@ pub struct AutomationEventList {
 }
 
 impl AutomationEventList {
+  /// Load automation events list from file
   pub fn load(file_name: &str) -> AutomationEventList {
     let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
@@ -14,6 +15,7 @@ impl AutomationEventList {
 }
 
 impl Drop for AutomationEventList {
+  /// Unload automation events list from file
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadAutomationEventList(self.raw) }
   }
