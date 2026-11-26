@@ -23,6 +23,11 @@ impl Mouse {
     return unsafe { crate::ffi::GetMouseDelta() };
   }
 
+  /// Set mouse position XY
+  pub fn set_position(x: i32, y: i32) {
+    unsafe { crate::ffi::SetMousePosition(x, y) };
+  }
+
   /// Get mouse wheel movement for X or Y, whichever is larger
   pub fn wheel_move() -> f32 {
     return unsafe { crate::ffi::GetMouseWheelMove() };

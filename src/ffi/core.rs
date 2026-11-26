@@ -220,7 +220,7 @@ unsafe extern "C" {
   pub fn GetMouseY() -> i32;
   pub fn GetMousePosition() -> crate::prelude::Vector2;
   pub fn GetMouseDelta() -> crate::prelude::Vector2;
-  // pub fn SetMousePosition(x: i32, y: i32);
+  pub fn SetMousePosition(x: i32, y: i32);
   // pub fn SetMouseOffset(offset_x: i32, offset_y: i32);
   // pub fn SetMouseScale(scale_x: f32, scale_y: f32);
   pub fn GetMouseWheelMove() -> f32;
