@@ -224,7 +224,7 @@ unsafe extern "C" {
   pub fn SetMouseOffset(offset_x: i32, offset_y: i32);
   pub fn SetMouseScale(scale_x: f32, scale_y: f32);
   pub fn GetMouseWheelMove() -> f32;
-  // pub fn GetMouseWheelMoveV() -> Vector2;
+  pub fn GetMouseWheelMoveV() -> crate::prelude::Vector2;
   pub fn SetMouseCursor(cursor: crate::prelude::MouseCursor);
 
   // Input-related functions: touch

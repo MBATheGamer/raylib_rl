@@ -43,6 +43,11 @@ impl Mouse {
     return unsafe { crate::ffi::GetMouseWheelMove() };
   }
 
+  /// Get mouse wheel movement for both X and Y
+  pub fn wheel_move_v() -> crate::prelude::Vector2 {
+    return unsafe { crate::ffi::GetMouseWheelMoveV() };
+  }
+
   /// Set mouse cursor
   pub fn set_cursor(cursor: MouseCursor) {
     unsafe { crate::ffi::SetMouseCursor(cursor) };
