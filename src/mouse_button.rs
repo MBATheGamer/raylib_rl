@@ -39,4 +39,9 @@ impl MouseButton {
   pub fn is_released(&self) -> bool {
     return unsafe { crate::ffi::IsMouseButtonReleased(*self) };
   }
+
+  /// Check if mouse button is NOT being pressed
+  pub fn is_up(&self) -> bool {
+    return unsafe { crate::ffi::IsMouseButtonUp(*self) };
+  }
 }

@@ -215,7 +215,7 @@ unsafe extern "C" {
   pub fn IsMouseButtonPressed(button: crate::prelude::MouseButton) -> bool;
   pub fn IsMouseButtonDown(button: crate::prelude::MouseButton) -> bool;
   pub fn IsMouseButtonReleased(button: crate::prelude::MouseButton) -> bool;
-  // pub fn IsMouseButtonUp(button: i32) -> bool;
+  pub fn IsMouseButtonUp(button: crate::prelude::MouseButton) -> bool;
   pub fn GetMouseX() -> i32;
   pub fn GetMouseY() -> i32;
   pub fn GetMousePosition() -> crate::prelude::Vector2;
