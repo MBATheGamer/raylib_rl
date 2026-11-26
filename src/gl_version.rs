@@ -23,3 +23,19 @@ pub enum GlVersion {
   /// OpenGL ES 3.0 (GLSL 300 es)
   OpenglEs30,
 }
+
+impl GlVersion {
+  pub fn get() -> GlVersion {
+    let version = unsafe { crate::ffi::rlGetVersion() };
+
+    return match version {
+      1 => GlVersion::Opengl11,
+      2 => GlVersion::Opengl21,
+      3 => GlVersion::Opengl33,
+      4 => GlVersion::Opengl43,
+      5 => GlVersion::OpenglEs20,
+      6 => GlVersion::OpenglEs30,
+      _ => GlVersion::OpenglSoftware,
+    };
+  }
+}
