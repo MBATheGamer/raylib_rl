@@ -84,6 +84,7 @@ mod gamepad_button;
 mod gesture;
 mod gl_shader;
 mod gl_version;
+mod hash;
 mod keyboard_key;
 mod material_map_index;
 mod matrix_mode;

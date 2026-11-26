@@ -65,6 +65,7 @@ pub use crate::font_type::FontType;
 pub use crate::gamepad_axis::GamepadAxis;
 pub use crate::gamepad_button::GamepadButton;
 pub use crate::gesture::Gesture;
+pub use crate::hash::Hash;
 pub use crate::keyboard_key::KeyboardKey;
 pub use crate::material_map_index::MaterialMapIndex;
 pub use crate::matrix_mode::MatrixMode;
