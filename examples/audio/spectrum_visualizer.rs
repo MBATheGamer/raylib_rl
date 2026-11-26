@@ -64,8 +64,8 @@ fn main() {
     &format!("resources/shaders/glsl{}/fft.fs", glsl_version),
   );
 
-  let i_resolution_location = shader.get_location("iResolution");
-  let i_channel0_location = shader.get_location("iChannel0");
+  let i_resolution_location = shader.location("iResolution");
+  let i_channel0_location = shader.location("iChannel0");
   shader.set_value(
     i_resolution_location,
     &[i_resolution.x, i_resolution.y],

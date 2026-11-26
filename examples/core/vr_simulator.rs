@@ -35,43 +35,43 @@ fn main() {
   );
 
   distortion.set_value(
-    distortion.get_location("leftLensCenter"),
+    distortion.location("leftLensCenter"),
     config.left_lens_center(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
-    distortion.get_location("rightLensCenter"),
+    distortion.location("rightLensCenter"),
     config.right_lens_center(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
-    distortion.get_location("leftScreenCenter"),
+    distortion.location("leftScreenCenter"),
     config.left_screen_center(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
-    distortion.get_location("rightScreenCenter"),
+    distortion.location("rightScreenCenter"),
     config.right_screen_center(),
     ShaderUniformDataType::Vec2,
   );
 
   distortion.set_value(
-    distortion.get_location("scale"),
+    distortion.location("scale"),
     config.scale(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
-    distortion.get_location("scaleIn"),
+    distortion.location("scaleIn"),
     config.scale_in(),
     ShaderUniformDataType::Vec2,
   );
   distortion.set_value(
-    distortion.get_location("deviceWarpParam"),
+    distortion.location("deviceWarpParam"),
     &device.lens_distortion_values,
     ShaderUniformDataType::Vec4,
   );
   distortion.set_value(
-    distortion.get_location("chromaAbParam"),
+    distortion.location("chromaAbParam"),
     &device.chroma_ab_correction,
     ShaderUniformDataType::Vec4,
   );

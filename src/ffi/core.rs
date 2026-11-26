@@ -88,13 +88,13 @@ unsafe extern "C" {
   pub fn IsShaderValid(shader: super::Shader) -> bool;
   pub fn GetShaderLocation(shader: super::Shader, uniform_name: *const i8) -> i32;
   pub fn GetShaderLocationAttrib(shader: super::Shader, attrib_name: *const i8) -> i32;
-  pub fn SetShaderValue(
+  pub fn SetShaderValueV(
     shader: super::Shader,
     loc_index: i32,
     value: *const std::ffi::c_void,
     uniform_type: crate::prelude::ShaderUniformDataType,
+    count: i32,
   );
-  // pub fn SetShaderValueV(shader: Shader, loc_index: i32, value: *const c_void, uniform_type: i32, count: i32);
   // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
   pub fn SetShaderValueTexture(shader: super::Shader, loc_index: i32, texture: super::Texture);
   pub fn UnloadShader(shader: super::Shader);
