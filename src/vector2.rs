@@ -25,38 +25,6 @@ impl Vector2 {
     return Vector2 { x: 1.0, y: 1.0 };
   }
 
-  /// Add two vectors (v1 + v2)
-  pub const fn add(self, other_vector: Vector2) -> Vector2 {
-    return Vector2 {
-      x: self.x + other_vector.x,
-      y: self.y + other_vector.y,
-    };
-  }
-
-  /// Add vector and float value
-  pub fn add_value(self, add: f32) -> Vector2 {
-    return Vector2 {
-      x: self.x + add,
-      y: self.y + add,
-    };
-  }
-
-  /// Subtract two vectors (v1 - v2)
-  pub const fn subtract(self, other_vector: Vector2) -> Vector2 {
-    return Vector2 {
-      x: self.x - other_vector.x,
-      y: self.y - other_vector.y,
-    };
-  }
-
-  /// Subtract vector by float value
-  pub fn subtract_value(self, sub: f32) -> Vector2 {
-    return Vector2 {
-      x: self.x - sub,
-      y: self.y - sub,
-    };
-  }
-
   /// Calculate vector length
   pub fn length(self) -> f32 {
     return (self.x * self.x + self.y * self.y).sqrt();
@@ -109,30 +77,6 @@ impl Vector2 {
     return Vector2 {
       x: self.x * scaler,
       y: self.y * scaler,
-    };
-  }
-
-  /// Multiply vector by vector
-  pub fn multiply(self, v2: Vector2) -> Vector2 {
-    return Vector2 {
-      x: self.x * v2.x,
-      y: self.y * v2.y,
-    };
-  }
-
-  /// Negate vector
-  pub fn negate(self) -> Vector2 {
-    return Vector2 {
-      x: -self.x,
-      y: -self.y,
-    };
-  }
-
-  /// Divide vector by vector
-  pub fn divide(self, v2: Vector2) -> Vector2 {
-    return Vector2 {
-      x: self.x / v2.x,
-      y: self.y / v2.y,
     };
   }
 

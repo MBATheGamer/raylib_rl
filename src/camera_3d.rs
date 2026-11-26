@@ -68,9 +68,9 @@ impl Camera3D {
 
     if move_in_world_plane {
       // Project vector onto world plane (the plane defined by the up vector)
-      if self.up.z.abs() > 0.7071 {
+      if self.up.z.abs() > std::f32::consts::FRAC_1_SQRT_2 {
         forward.z = 0.0;
-      } else if self.up.x.abs() > 0.7071 {
+      } else if self.up.x.abs() > std::f32::consts::FRAC_1_SQRT_2 {
         forward.x = 0.0;
       } else {
         forward.y = 0.0;
@@ -105,9 +105,9 @@ impl Camera3D {
 
     if move_in_world_plane {
       // Project vector onto world plane (the plane defined by the up vector)
-      if self.up.z.abs() > 0.7071 {
+      if self.up.z.abs() > std::f32::consts::FRAC_1_SQRT_2 {
         right.z = 0.0;
-      } else if self.up.x.abs() > 0.7071 {
+      } else if self.up.x.abs() > std::f32::consts::FRAC_1_SQRT_2 {
         right.x = 0.0;
       } else {
         right.y = 0.0;
@@ -169,6 +169,7 @@ impl Camera3D {
   ///  - lockView prevents camera overrotation (aka "somersaults")
   ///  - rotateAroundTarget defines if rotation is around target or around its position
   ///  - rotateUp rotates the up direction as well (typically only useful in CameraMode::Free)
+  ///
   /// NOTE: [angle] must be provided in radians
   pub fn pitch(
     &mut self,

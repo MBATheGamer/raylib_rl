@@ -19,8 +19,8 @@ pub struct Texture {
 }
 
 impl Texture {
-  pub fn to_image(&self) -> crate::prelude::Image {
-    let raw = unsafe { crate::ffi::LoadImageFromTexture(*self) };
+  pub fn to_image(self) -> crate::prelude::Image {
+    let raw = unsafe { crate::ffi::LoadImageFromTexture(self) };
 
     return crate::prelude::Image { raw };
   }

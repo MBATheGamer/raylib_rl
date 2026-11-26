@@ -350,10 +350,10 @@ impl Quaternion {
       let length = (self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w).sqrt();
       let ilength = if length == 0.0 { 1.0 } else { 1.0 / length };
 
-      self.x = self.x * ilength;
-      self.y = self.y * ilength;
-      self.z = self.z * ilength;
-      self.w = self.w * ilength;
+      self.x *= ilength;
+      self.y *= ilength;
+      self.z *= ilength;
+      self.w *= ilength;
     }
 
     let mut res_axis = crate::vector3::Vector3 {

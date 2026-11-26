@@ -36,57 +36,12 @@ impl Vector3 {
     };
   }
 
-  /// Add two vectors
-  pub fn add(self, rhs: Vector3) -> Vector3 {
-    return Vector3 {
-      x: self.x + rhs.x,
-      y: self.y + rhs.y,
-      z: self.z + rhs.z,
-    };
-  }
-
-  /// Add vector and float value
-  pub fn add_value(self, add: f32) -> Vector3 {
-    return Vector3 {
-      x: self.x + add,
-      y: self.y + add,
-      z: self.z + add,
-    };
-  }
-
-  /// Subtract two vectors
-  pub fn subtract(self, rhs: Vector3) -> Vector3 {
-    return Vector3 {
-      x: self.x - rhs.x,
-      y: self.y - rhs.y,
-      z: self.z - rhs.z,
-    };
-  }
-
-  /// Subtract vector by float value
-  pub fn subtract_value(self, sub: f32) -> Vector3 {
-    return Vector3 {
-      x: self.x - sub,
-      y: self.y - sub,
-      z: self.z - sub,
-    };
-  }
-
   /// Multiply vector by scalar
   pub fn scale(self, scalar: f32) -> Vector3 {
     return Vector3 {
       x: self.x * scalar,
       y: self.y * scalar,
       z: self.z * scalar,
-    };
-  }
-
-  /// Multiply vector by vector
-  pub fn multiply(self, v2: Vector3) -> Vector3 {
-    return Vector3 {
-      x: self.x * v2.x,
-      y: self.y * v2.y,
-      z: self.z * v2.z,
     };
   }
 
@@ -179,24 +134,6 @@ impl Vector3 {
     let dot = self.x * other.x + self.y * other.y + self.z * other.z;
 
     return len.atan2(dot);
-  }
-
-  /// Negate provided vector (invert direction)
-  pub fn negate(self) -> Vector3 {
-    return Vector3 {
-      x: -self.x,
-      y: -self.y,
-      z: -self.z,
-    };
-  }
-
-  /// Divide vector by vector
-  pub fn divide(self, v2: Vector3) -> Vector3 {
-    return Vector3 {
-      x: self.x / v2.x,
-      y: self.y / v2.y,
-      z: self.z / v2.z,
-    };
   }
 
   /// Normalize provided vector

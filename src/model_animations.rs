@@ -33,6 +33,10 @@ impl ModelAnimations {
   pub fn len(&self) -> usize {
     return self.len;
   }
+
+  pub fn is_empty(&self) -> bool {
+    return self.len == 0 || self.ptr.is_null();
+  }
 }
 
 impl Drop for ModelAnimations {

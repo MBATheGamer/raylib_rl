@@ -177,7 +177,7 @@ impl Image {
   pub fn copy(&self) -> Image {
     let raw = unsafe { crate::ffi::ImageCopy(self.raw) };
 
-    return Self { raw };
+    return Image { raw };
   }
 
   pub fn format(&mut self, new_format: PixelFormat) {

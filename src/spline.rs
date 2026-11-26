@@ -64,7 +64,7 @@ impl Spline {
 
   /// Get spline point for a given t [0.0 .. 1.0], Catmull-Rom
   pub fn get_point_catmull_rom(points: [Vector2; 4], t: f32) -> Vector2 {
-    let q0 = (-1.0 * t * t * t) + (2.0 * t * t) + (-1.0 * t);
+    let q0 = (-t * t * t) + (2.0 * t * t) + (-t);
     let q1 = (3.0 * t * t * t) + (-5.0 * t * t) + 2.0;
     let q2 = (-3.0 * t * t * t) + (4.0 * t * t) + t;
     let q3 = t * t * t - t * t;

@@ -41,46 +41,6 @@ impl Vector4 {
     };
   }
 
-  /// Add two vectors
-  pub fn add(self, rhs: Vector4) -> Vector4 {
-    return Vector4 {
-      x: self.x + rhs.x,
-      y: self.y + rhs.y,
-      z: self.z + rhs.z,
-      w: self.w + rhs.w,
-    };
-  }
-
-  /// Add value to vector components
-  pub fn add_value(self, rhs: f32) -> Vector4 {
-    return Vector4 {
-      x: self.x + rhs,
-      y: self.y + rhs,
-      z: self.z + rhs,
-      w: self.w + rhs,
-    };
-  }
-
-  /// Substract vectors
-  pub fn subtract(self, rhs: Vector4) -> Vector4 {
-    return Vector4 {
-      x: self.x - rhs.x,
-      y: self.y - rhs.y,
-      z: self.z - rhs.z,
-      w: self.w - rhs.w,
-    };
-  }
-
-  /// Substract value from vector components
-  pub fn subtract_value(self, rhs: f32) -> Vector4 {
-    return Vector4 {
-      x: self.x - rhs,
-      y: self.y - rhs,
-      z: self.z - rhs,
-      w: self.w - rhs,
-    };
-  }
-
   /// Vector length
   pub fn length(v: Vector4) -> f32 {
     return (v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w).sqrt();
@@ -120,36 +80,6 @@ impl Vector4 {
       y: self.y * scale,
       z: self.z * scale,
       w: self.w * scale,
-    };
-  }
-
-  /// Multiply vector by vector
-  pub fn multiply(v1: Vector4, v2: Vector4) -> Vector4 {
-    return Vector4 {
-      x: v1.x * v2.x,
-      y: v1.y * v2.y,
-      z: v1.z * v2.z,
-      w: v1.w * v2.w,
-    };
-  }
-
-  /// Negate vector
-  pub fn negate(self) -> Vector4 {
-    return Vector4 {
-      x: -self.x,
-      y: -self.y,
-      z: -self.z,
-      w: -self.w,
-    };
-  }
-
-  /// Divide vector by vector
-  pub fn divide(self, rhs: Vector4) -> Vector4 {
-    return Vector4 {
-      x: self.x / rhs.x,
-      y: self.y / rhs.y,
-      z: self.z / rhs.z,
-      w: self.w / rhs.w,
     };
   }
 

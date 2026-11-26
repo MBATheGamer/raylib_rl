@@ -1,5 +1,5 @@
 #[repr(C)]
-#[derive(Copy)]
+#[derive(Clone, Copy)]
 /// Image, pixel data stored in CPU memory (RAM)
 pub struct Image {
   /// Image raw data
@@ -16,10 +16,4 @@ pub struct Image {
 
   /// Data format (PixelFormat type)
   pub(crate) format: crate::pixel_format::PixelFormat,
-}
-
-impl Clone for Image {
-  fn clone(&self) -> Self {
-    return unsafe { crate::ffi::ImageCopy(*self) };
-  }
 }

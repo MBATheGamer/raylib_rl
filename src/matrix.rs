@@ -168,183 +168,6 @@ impl Matrix {
     };
   }
 
-  /// Add two matrices
-  pub fn add(self, right: Matrix) -> Matrix {
-    return Matrix {
-      rows: [
-        [
-          self.rows[0][0] + right[0][0],
-          self.rows[0][1] + right[0][1],
-          self.rows[0][2] + right[0][2],
-          self.rows[0][3] + right[0][3],
-        ],
-        [
-          self.rows[1][0] + right[1][0],
-          self.rows[1][1] + right[1][1],
-          self.rows[1][2] + right[1][2],
-          self.rows[1][3] + right[1][3],
-        ],
-        [
-          self.rows[2][0] + right[2][0],
-          self.rows[2][1] + right[2][1],
-          self.rows[2][2] + right[2][2],
-          self.rows[2][3] + right[2][3],
-        ],
-        [
-          self.rows[3][0] + right[3][0],
-          self.rows[3][1] + right[3][1],
-          self.rows[3][2] + right[3][2],
-          self.rows[3][3] + right[3][3],
-        ],
-      ],
-    };
-  }
-
-  /// Subtract two matrices (left - right)
-  pub fn subtract(self, right: Matrix) -> Matrix {
-    return Matrix {
-      rows: [
-        [
-          self.rows[0][0] - right[0][0],
-          self.rows[0][1] - right[0][1],
-          self.rows[0][2] - right[0][2],
-          self.rows[0][3] - right[0][3],
-        ],
-        [
-          self.rows[1][0] - right[1][0],
-          self.rows[1][1] - right[1][1],
-          self.rows[1][2] - right[1][2],
-          self.rows[1][3] - right[1][3],
-        ],
-        [
-          self.rows[2][0] - right[2][0],
-          self.rows[2][1] - right[2][1],
-          self.rows[2][2] - right[2][2],
-          self.rows[2][3] - right[2][3],
-        ],
-        [
-          self.rows[3][0] - right[3][0],
-          self.rows[3][1] - right[3][1],
-          self.rows[3][2] - right[3][2],
-          self.rows[3][3] - right[3][3],
-        ],
-      ],
-    };
-  }
-
-  /// Get two matrix multiplication
-  /// NOTE: When multiplying matrices... the order matters!
-  pub fn multiply(self, right: Matrix) -> Matrix {
-    return Matrix {
-      rows: [
-        [
-          self.rows[0][0] * right.rows[0][0]
-            + self.rows[1][0] * right.rows[0][1]
-            + self.rows[2][0] * right.rows[0][2]
-            + self.rows[3][0] * right.rows[0][3],
-          self.rows[0][1] * right.rows[0][0]
-            + self.rows[1][1] * right.rows[0][1]
-            + self.rows[2][1] * right.rows[0][2]
-            + self.rows[3][1] * right.rows[0][3],
-          self.rows[0][2] * right.rows[0][0]
-            + self.rows[1][2] * right.rows[0][1]
-            + self.rows[2][2] * right.rows[0][2]
-            + self.rows[3][2] * right.rows[0][3],
-          self.rows[0][3] * right.rows[0][0]
-            + self.rows[1][3] * right.rows[0][1]
-            + self.rows[2][3] * right.rows[0][2]
-            + self.rows[3][3] * right.rows[0][3],
-        ],
-        [
-          self.rows[0][0] * right.rows[1][0]
-            + self.rows[1][0] * right.rows[1][1]
-            + self.rows[2][0] * right.rows[1][2]
-            + self.rows[3][0] * right.rows[1][3],
-          self.rows[0][1] * right.rows[1][0]
-            + self.rows[1][1] * right.rows[1][1]
-            + self.rows[2][1] * right.rows[1][2]
-            + self.rows[3][1] * right.rows[1][3],
-          self.rows[0][2] * right.rows[1][0]
-            + self.rows[1][2] * right.rows[1][1]
-            + self.rows[2][2] * right.rows[1][2]
-            + self.rows[3][2] * right.rows[1][3],
-          self.rows[0][3] * right.rows[1][0]
-            + self.rows[1][3] * right.rows[1][1]
-            + self.rows[2][3] * right.rows[1][2]
-            + self.rows[3][3] * right.rows[1][3],
-        ],
-        [
-          self.rows[0][0] * right.rows[2][0]
-            + self.rows[1][0] * right.rows[2][1]
-            + self.rows[2][0] * right.rows[2][2]
-            + self.rows[3][0] * right.rows[2][3],
-          self.rows[0][1] * right.rows[2][0]
-            + self.rows[1][1] * right.rows[2][1]
-            + self.rows[2][1] * right.rows[2][2]
-            + self.rows[3][1] * right.rows[2][3],
-          self.rows[0][2] * right.rows[2][0]
-            + self.rows[1][2] * right.rows[2][1]
-            + self.rows[2][2] * right.rows[2][2]
-            + self.rows[3][2] * right.rows[2][3],
-          self.rows[0][3] * right.rows[2][0]
-            + self.rows[1][3] * right.rows[2][1]
-            + self.rows[2][3] * right.rows[2][2]
-            + self.rows[3][3] * right.rows[2][3],
-        ],
-        [
-          self.rows[0][0] * right.rows[3][0]
-            + self.rows[1][0] * right.rows[3][1]
-            + self.rows[2][0] * right.rows[3][2]
-            + self.rows[3][0] * right.rows[3][3],
-          self.rows[0][1] * right.rows[3][0]
-            + self.rows[1][1] * right.rows[3][1]
-            + self.rows[2][1] * right.rows[3][2]
-            + self.rows[3][1] * right.rows[3][3],
-          self.rows[0][2] * right.rows[3][0]
-            + self.rows[1][2] * right.rows[3][1]
-            + self.rows[2][2] * right.rows[3][2]
-            + self.rows[3][2] * right.rows[3][3],
-          self.rows[0][3] * right.rows[3][0]
-            + self.rows[1][3] * right.rows[3][1]
-            + self.rows[2][3] * right.rows[3][2]
-            + self.rows[3][3] * right.rows[3][3],
-        ],
-      ],
-    };
-  }
-
-  /// Multiply matrix components by value
-  pub fn multiply_value(self, value: f32) -> Matrix {
-    return Matrix {
-      rows: [
-        [
-          self.rows[0][0] * value,
-          self.rows[0][1] * value,
-          self.rows[0][2] * value,
-          self.rows[0][3] * value,
-        ],
-        [
-          self.rows[1][0] * value,
-          self.rows[1][1] * value,
-          self.rows[1][2] * value,
-          self.rows[1][3] * value,
-        ],
-        [
-          self.rows[2][0] * value,
-          self.rows[2][1] * value,
-          self.rows[2][2] * value,
-          self.rows[2][3] * value,
-        ],
-        [
-          self.rows[3][0] * value,
-          self.rows[3][1] * value,
-          self.rows[3][2] * value,
-          self.rows[3][3] * value,
-        ],
-      ],
-    };
-  }
-
   /// Get translation matrix
   pub fn translate(x: f32, y: f32, z: f32) -> Matrix {
     return Matrix {
@@ -895,7 +718,7 @@ impl Matrix {
     crate::quaternion::Quaternion,
     crate::vector3::Vector3,
   ) {
-    let eps = 1e-9 as f32;
+    let eps = 1e-9f32;
 
     // Extract Translation
     let translation = crate::vector3::Vector3 {
@@ -935,42 +758,42 @@ impl Matrix {
 
     // Max-Normalizing helps numerical stability
     let mut stabilizer = eps;
-    for i in 0..3 {
-      stabilizer = stabilizer.max(mat_columns[i].x.abs());
-      stabilizer = stabilizer.max(mat_columns[i].y.abs());
-      stabilizer = stabilizer.max(mat_columns[i].z.abs());
+    for mat_column in &mat_columns {
+      stabilizer = stabilizer.max(mat_column.x.abs());
+      stabilizer = stabilizer.max(mat_column.y.abs());
+      stabilizer = stabilizer.max(mat_column.z.abs());
     }
-    mat_columns[0] = mat_columns[0] * (1.0 / stabilizer);
-    mat_columns[1] = mat_columns[1] * (1.0 / stabilizer);
-    mat_columns[2] = mat_columns[2] * (1.0 / stabilizer);
+    mat_columns[0] *= 1.0 / stabilizer;
+    mat_columns[1] *= 1.0 / stabilizer;
+    mat_columns[2] *= 1.0 / stabilizer;
 
     // X Scale
     scl.x = mat_columns[0].length();
     if scl.x > eps {
-      mat_columns[0] = mat_columns[0] * (1.0 / scl.x);
+      mat_columns[0] *= 1.0 / scl.x;
     }
 
     // Compute XY shear and make col2 orthogonal
     shear[0] = mat_columns[0].dot_product(mat_columns[1]);
-    mat_columns[1] = mat_columns[1] - (mat_columns[0] * shear[0]);
+    mat_columns[1] -= mat_columns[0] * shear[0];
 
     // Y Scale
     scl.y = mat_columns[1].length();
     if scl.y > eps {
-      mat_columns[1] = mat_columns[1] * (1.0 / scl.y);
+      mat_columns[1] *= 1.0 / scl.y;
       shear[0] /= scl.y; // Correct XY shear
     }
 
     // Compute XZ and YZ shears and make col3 orthogonal
     shear[1] = mat_columns[0].dot_product(mat_columns[2]);
-    mat_columns[2] = mat_columns[2] - (mat_columns[0] * shear[1]);
+    mat_columns[2] -= mat_columns[0] * shear[1];
     shear[2] = mat_columns[1].dot_product(mat_columns[2]);
-    mat_columns[2] = mat_columns[2] - (mat_columns[1] * shear[2]);
+    mat_columns[2] -= mat_columns[1] * shear[2];
 
     // Z Scale
     scl.z = mat_columns[2].length();
     if scl.z > eps {
-      mat_columns[2] = mat_columns[2] * (1.0 / scl.z);
+      mat_columns[2] *= 1.0 / scl.z;
       // shear[1] /= scl.z; // Correct XZ shear
       // shear[2] /= scl.z; // Correct YZ shear
     }
