@@ -53,21 +53,21 @@ fn main() {
       let gamepad = Gamepad::new(gamepad_id);
 
       if gamepad.is_available() {
-        vibrate_button.y = 70.0 + 20.0 * gamepad.get_axis_count() as f32 + 20.0;
+        vibrate_button.y = 70.0 + 20.0 * gamepad.axis_count() as f32 + 20.0;
 
         if MouseButton::Left.is_pressed() && vibrate_button.contains(mouse_position) {
           gamepad.set_vibration(1.0, 1.0, 1.0);
         }
 
-        hint_detected.set_content(&format!("GP{}: {}", gamepad_id, gamepad.get_name()));
+        hint_detected.set_content(&format!("GP{}: {}", gamepad_id, gamepad.name()));
         hint_detected.draw(10, 10, BLACK);
 
-        left_stick.x = gamepad.get_axis_movement(GamepadAxis::LeftX);
-        left_stick.y = gamepad.get_axis_movement(GamepadAxis::LeftY);
-        right_stick.x = gamepad.get_axis_movement(GamepadAxis::RightX);
-        right_stick.y = gamepad.get_axis_movement(GamepadAxis::RightY);
-        let mut left_trigger = gamepad.get_axis_movement(GamepadAxis::LeftTrigger);
-        let mut right_trigger = gamepad.get_axis_movement(GamepadAxis::RightTrigger);
+        left_stick.x = gamepad.axis_movement(GamepadAxis::LeftX);
+        left_stick.y = gamepad.axis_movement(GamepadAxis::LeftY);
+        right_stick.x = gamepad.axis_movement(GamepadAxis::RightX);
+        right_stick.y = gamepad.axis_movement(GamepadAxis::RightY);
+        let mut left_trigger = gamepad.axis_movement(GamepadAxis::LeftTrigger);
+        let mut right_trigger = gamepad.axis_movement(GamepadAxis::RightTrigger);
 
         if left_stick.x > -LEFT_STICK_DEADZONE.x && left_stick.x < LEFT_STICK_DEADZONE.x {
           left_stick.x = 0.0;
@@ -88,8 +88,8 @@ fn main() {
           right_trigger = -1.0;
         }
 
-        if gamepad.get_name().to_lowercase().find(XBOX_ALIAS_1) != None
-          || gamepad.get_name().to_lowercase().find(XBOX_ALIAS_2) != None
+        if gamepad.name().to_lowercase().find(XBOX_ALIAS_1) != None
+          || gamepad.name().to_lowercase().find(XBOX_ALIAS_2) != None
         {
           xbox_pad_texture.draw(0, 0, DARKGRAY);
 
@@ -169,8 +169,8 @@ fn main() {
           Rectangle::new(604.0, 30.0, 15.0, 70.0).draw(GRAY);
           Rectangle::new(170.0, 30.0, 15.0, ((1.0 + left_trigger) / 2.0) * 70.0).draw(RED);
           Rectangle::new(604.0, 30.0, 15.0, ((1.0 + right_trigger) / 2.0) * 70.0).draw(RED);
-        } else if gamepad.get_name().to_lowercase().find(PS_ALIAS_1) != None
-          || gamepad.get_name().to_lowercase().find(PS_ALIAS_2) != None
+        } else if gamepad.name().to_lowercase().find(PS_ALIAS_1) != None
+          || gamepad.name().to_lowercase().find(PS_ALIAS_2) != None
         {
           ps3_pad_texture.draw(0, 0, DARKGRAY);
 
@@ -346,12 +346,12 @@ fn main() {
 
         Text::new("DETECTED AXIS 0:", 10).draw(10, 50, MAROON);
 
-        for i in 0..gamepad.get_axis_count() {
+        for i in 0..gamepad.axis_count() {
           Text::new(
             &format!(
               "AXIS {}: {:.02}",
               i,
-              gamepad.get_axis_movement(gamepad.get_axis(i as i32))
+              gamepad.axis_movement(gamepad.axis(i as i32))
             ),
             10,
           )
@@ -366,10 +366,10 @@ fn main() {
           DARKGRAY,
         );
 
-        if gamepad.get_button_pressed() != GamepadButton::Unknown {
+        if gamepad.button_pressed() != GamepadButton::Unknown {
           hint_button_detected.set_content(&format!(
             "DETECTED BUTTON: {}",
-            gamepad.get_button_pressed() as i32
+            gamepad.button_pressed() as i32
           ));
         } else {
           hint_button_detected.set_content("DETECTED BUTTON: NONE");
@@ -377,7 +377,7 @@ fn main() {
         hint_button_detected.draw(
           10,
           430,
-          if gamepad.get_button_pressed() != GamepadButton::Unknown {
+          if gamepad.button_pressed() != GamepadButton::Unknown {
             RED
           } else {
             GRAY

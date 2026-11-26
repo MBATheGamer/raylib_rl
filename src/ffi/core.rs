@@ -173,8 +173,8 @@ unsafe extern "C" {
   // pub fn EncodeDataBase64(data: *const u8, data_size: i32, output_size: *mut i32) -> *mut i8;
   // pub fn DecodeDataBase64(text: *const i8, output_size: *mut i32) -> *mut u8;
   pub fn ComputeCRC32(data: *const u8, data_size: i32) -> u32;
-  pub fn ComputeMD5(data: *const u8, data_size: i32) -> *const u32;
-  pub fn ComputeSHA1(data: *const u8, data_size: i32) -> *const u32;
+  pub fn ComputeMD5(data: *const u8, data_size: i32) -> *mut u32;
+  pub fn ComputeSHA1(data: *const u8, data_size: i32) -> *mut u32;
   pub fn ComputeSHA256(data: *const u8, data_size: i32) -> *mut u32;
 
   // Automation events functionality

@@ -375,28 +375,28 @@ impl Camera3D {
       if gamepad.is_available() {
         // Gamepad controller support
         self.yaw(
-          -(gamepad.get_axis_movement(GamepadAxis::RightX) * 2.0)
+          -(gamepad.axis_movement(GamepadAxis::RightX) * 2.0)
             * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           rotate_around_target,
         );
         self.pitch(
-          -(gamepad.get_axis_movement(GamepadAxis::RightY) * 2.0)
+          -(gamepad.axis_movement(GamepadAxis::RightY) * 2.0)
             * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           lock_view,
           rotate_around_target,
           rotate_up,
         );
 
-        if gamepad.get_axis_movement(GamepadAxis::LeftY) <= -0.25 {
+        if gamepad.axis_movement(GamepadAxis::LeftY) <= -0.25 {
           self.move_forward(camera_move_speed, move_in_world_plane);
         }
-        if gamepad.get_axis_movement(GamepadAxis::LeftX) <= -0.25 {
+        if gamepad.axis_movement(GamepadAxis::LeftX) <= -0.25 {
           self.move_right(-camera_move_speed, move_in_world_plane);
         }
-        if gamepad.get_axis_movement(GamepadAxis::LeftY) >= 0.25 {
+        if gamepad.axis_movement(GamepadAxis::LeftY) >= 0.25 {
           self.move_forward(-camera_move_speed, move_in_world_plane);
         }
-        if gamepad.get_axis_movement(GamepadAxis::LeftX) >= 0.25 {
+        if gamepad.axis_movement(GamepadAxis::LeftX) >= 0.25 {
           self.move_right(camera_move_speed, move_in_world_plane);
         }
       }
