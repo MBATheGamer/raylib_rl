@@ -36,6 +36,11 @@ impl Shader {
 
     return Shader { raw };
   }
+
+  /// Check if shader is valid (loaded on GPU)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsShaderValid(self.raw) };
+  }
 }
 
 impl Drop for Shader {
