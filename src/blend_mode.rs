@@ -30,9 +30,13 @@ pub enum BlendMode {
 impl BlendMode {
   /// Begin blending mode (alpha, additive, multiplied, subtract, custom)
   pub fn blend_mode<Fn: FnOnce()>(&self, fun: Fn) {
-    unsafe { crate::ffi::BeginBlendMode(*self) }
+    // BeginBlendMode(self)
+    unsafe { crate::ffi::rlSetBlendMode(*self) };
+
     fun();
-    unsafe { crate::ffi::EndBlendMode() }
+
+    // EndBlendMode()
+    unsafe { crate::ffi::rlSetBlendMode(BlendMode::Alpha) };
   }
 
   /// Get next enum value

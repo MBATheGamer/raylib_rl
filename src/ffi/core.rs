@@ -68,8 +68,6 @@ unsafe extern "C" {
   pub fn EndMode3D();
   pub fn BeginTextureMode(target: super::RenderTexture);
   pub fn EndTextureMode();
-  pub fn BeginBlendMode(mode: crate::prelude::BlendMode);
-  pub fn EndBlendMode();
   pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
   pub fn EndScissorMode();
 
