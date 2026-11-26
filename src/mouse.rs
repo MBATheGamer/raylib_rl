@@ -33,6 +33,11 @@ impl Mouse {
     unsafe { crate::ffi::SetMouseOffset(offset_x, offset_y) };
   }
 
+  /// Set mouse scaling
+  pub fn set_scale(scale_x: f32, scale_y: f32) {
+    unsafe { crate::ffi::SetMouseScale(scale_x, scale_y) }
+  }
+
   /// Get mouse wheel movement for X or Y, whichever is larger
   pub fn wheel_move() -> f32 {
     return unsafe { crate::ffi::GetMouseWheelMove() };
