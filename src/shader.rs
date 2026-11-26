@@ -5,24 +5,13 @@ pub struct Shader {
 impl Shader {
   /// Load shader from files and bind default locations
   pub fn load(vs_file_name: &str, fs_file_name: &str) -> Shader {
-    let vs_file_name =
-      std::ffi::CString::new(vs_file_name).expect("[ERROR] Expecting a valid string");
-    let fs_file_name =
-      std::ffi::CString::new(fs_file_name).expect("[ERROR] Expecting a valid string");
+    let vs_file = std::fs::read_to_string(vs_file_name).expect("[ERROR] Expecting a valid file");
+    let fs_file = std::fs::read_to_string(fs_file_name).expect("[ERROR] Expecting a valid file");
 
-    let vs_file_name = if vs_file_name.is_empty() {
-      std::ptr::null()
-    } else {
-      vs_file_name.as_ptr()
-    };
+    let vs_code = std::ffi::CString::new(vs_file).expect("[ERROR] Expecting a valid string");
+    let fs_code = std::ffi::CString::new(fs_file).expect("[ERROR] Expecting a valid string");
 
-    let fs_file_name = if fs_file_name.is_empty() {
-      std::ptr::null()
-    } else {
-      fs_file_name.as_ptr()
-    };
-
-    let raw = unsafe { crate::ffi::LoadShader(vs_file_name, fs_file_name) };
+    let raw = unsafe { crate::ffi::LoadShaderFromMemory(vs_code.as_ptr(), fs_code.as_ptr()) };
 
     return Shader { raw };
   }

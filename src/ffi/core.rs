@@ -75,7 +75,6 @@ unsafe extern "C" {
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1
-  pub fn LoadShader(vs_file_name: *const i8, fs_file_name: *const i8) -> super::Shader;
   pub fn LoadShaderFromMemory(vs_code: *const i8, fs_code: *const i8) -> super::Shader;
   pub fn UnloadShader(shader: super::Shader);
 
