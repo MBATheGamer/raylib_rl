@@ -378,6 +378,11 @@ impl KeyboardKey {
     return unsafe { crate::ffi::IsKeyReleased(*self) };
   }
 
+  /// Check if key is NOT being pressed
+  pub fn is_up(&self) -> bool {
+    return unsafe { crate::ffi::IsKeyUp(*self) };
+  }
+
   /// Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty
   pub fn pressed() -> KeyboardKey {
     let key = unsafe { crate::ffi::GetKeyPressed() };
