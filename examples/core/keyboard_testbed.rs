@@ -139,12 +139,12 @@ fn main() {
   window.set_target_fps(60);
 
   while !window.should_close() {
-    let key = KeyboardKey::get_key_pressed();
+    let key = KeyboardKey::pressed();
     if key > KeyboardKey::Null {
       println!("[INFO] KEYBOARD TESTBED: KEY PRESSED:    {}", key as i32);
     }
 
-    let ch = KeyboardKey::get_char_pressed();
+    let ch = KeyboardKey::char_pressed();
     if ch > 0 {
       println!(
         "[INFO] KEYBOARD TESTBED: CHAR PRESSED:   {} ({})",

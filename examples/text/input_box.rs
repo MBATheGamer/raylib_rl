@@ -26,14 +26,14 @@ fn main() {
     if mouse_on_text {
       Mouse::set_cursor(MouseCursor::IBeam);
 
-      let mut key = KeyboardKey::get_char_pressed();
+      let mut key = KeyboardKey::char_pressed();
 
       while key > 0 {
         if key >= 32 && key <= 125 && name.len() < MAX_INPUT_CHARS {
           name.push(char::from_u32(key as u32).expect("Expecting a valid char"));
         }
 
-        key = KeyboardKey::get_char_pressed();
+        key = KeyboardKey::char_pressed();
       }
 
       if KeyboardKey::Backspace.is_pressed() {
@@ -89,7 +89,7 @@ fn main() {
 #[allow(dead_code)]
 fn is_any_key_pressed() -> bool {
   let mut key_pressed = false;
-  let key = KeyboardKey::get_key_pressed();
+  let key = KeyboardKey::pressed();
 
   if key as usize >= 32 && key as usize <= 126 {
     key_pressed = true;
