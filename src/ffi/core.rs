@@ -191,7 +191,7 @@ unsafe extern "C" {
   pub fn IsKeyPressed(key: crate::prelude::KeyboardKey) -> bool;
   pub fn IsKeyPressedRepeat(key: crate::prelude::KeyboardKey) -> bool;
   pub fn IsKeyDown(key: crate::prelude::KeyboardKey) -> bool;
-  // pub fn IsKeyReleased(key: crate::prelude::KeyboardKey) -> bool;
+  pub fn IsKeyReleased(key: crate::prelude::KeyboardKey) -> bool;
   // pub fn IsKeyUp(key: crate::prelude::KeyboardKey) -> bool;
   pub fn GetKeyPressed() -> i32;
   pub fn GetCharPressed() -> i32;
