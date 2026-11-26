@@ -363,6 +363,11 @@ impl KeyboardKey {
     return unsafe { crate::ffi::IsKeyPressed(*self) };
   }
 
+  /// Check if key has been pressed again
+  pub fn is_pressed_repeat(&self) -> bool {
+    return unsafe { crate::ffi::IsKeyPressedRepeat(*self) };
+  }
+
   /// Check if key is being pressed
   pub fn is_down(&self) -> bool {
     return unsafe { crate::ffi::IsKeyDown(*self) };
