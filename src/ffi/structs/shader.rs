@@ -12,7 +12,7 @@ pub struct Shader {
 impl Shader {
   /// Check if shader is valid (loaded on GPU)
   pub fn is_valid(&self) -> bool {
-    return unsafe { crate::ffi::IsShaderValid(*self) };
+    return self.id > 0 && !self.locs.is_null();
   }
 
   /// Get shader uniform location
@@ -20,7 +20,7 @@ impl Shader {
     let uniform_name =
       std::ffi::CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
 
-    return unsafe { crate::ffi::GetShaderLocation(*self, uniform_name.as_ptr()) };
+    return unsafe { crate::ffi::rlGetLocationUniform(self.id, uniform_name.as_ptr()) };
   }
 
   /// Get shader attribute location
@@ -28,7 +28,7 @@ impl Shader {
     let attrib_name =
       std::ffi::CString::new(attrib_name).expect("[ERROR] Expecting a valid string");
 
-    return unsafe { crate::ffi::GetShaderLocationAttrib(*self, attrib_name.as_ptr()) };
+    return unsafe { crate::ffi::rlGetLocationAttrib(self.id, attrib_name.as_ptr()) };
   }
 
   /// Set shader uniform value
@@ -38,15 +38,17 @@ impl Shader {
     value: &[f32],
     uniform_type: crate::prelude::ShaderUniformDataType,
   ) {
-    unsafe {
-      crate::ffi::SetShaderValueV(
-        *self,
-        loc_index,
-        value.as_ptr() as *const std::ffi::c_void,
-        uniform_type,
-        1,
-      )
-    };
+    if loc_index > -1 {
+      unsafe { crate::ffi::rlEnableShader(self.id) };
+      unsafe {
+        crate::ffi::rlSetUniform(
+          loc_index,
+          value.as_ptr() as *const std::ffi::c_void,
+          uniform_type as i32,
+          1,
+        )
+      };
+    }
   }
 
   /// Set shader uniform value vector
@@ -56,26 +58,46 @@ impl Shader {
     value: &[f32],
     uniform_type: crate::prelude::ShaderUniformDataType,
   ) {
-    unsafe {
-      crate::ffi::SetShaderValueV(
-        *self,
-        loc_index,
-        value.as_ptr() as *const std::ffi::c_void,
-        uniform_type,
-        value.len() as i32,
-      )
+    if loc_index > -1 {
+      unsafe { crate::ffi::rlEnableShader(self.id) };
+      unsafe {
+        crate::ffi::rlSetUniform(
+          loc_index,
+          value.as_ptr() as *const std::ffi::c_void,
+          uniform_type as i32,
+          value.len() as i32,
+        )
+      };
+    }
+  }
+
+  /// Set shader uniform value (matrix 4x4)
+  pub fn set_value_matrix(&self, loc_index: i32, mat: crate::prelude::Matrix) {
+    if loc_index > -1 {
+      unsafe { crate::ffi::rlEnableShader(self.id) };
+      unsafe { crate::ffi::rlSetUniformMatrix(loc_index, mat) };
     }
   }
 
   /// Set shader uniform value and bind the texture (sampler2d)
   pub fn set_value_texture(&self, loc_index: i32, texture: &crate::prelude::Texture) {
-    unsafe { crate::ffi::SetShaderValueTexture(*self, loc_index, texture.raw) }
+    if loc_index > -1 {
+      unsafe { crate::ffi::rlEnableShader(self.id) };
+      unsafe { crate::ffi::rlSetUniformSampler(loc_index, texture.raw.id) };
+    }
   }
 
   /// Custom shader drawing
   pub fn shader_mode<Fn: FnOnce()>(&self, fun: Fn) {
-    unsafe { crate::ffi::BeginShaderMode(*self) };
+    // BeginShaderMode(self)
+    unsafe { crate::ffi::rlSetShader(self.id, self.locs) };
     fun();
-    unsafe { crate::ffi::EndShaderMode() };
+    // EndShaderMode()
+    unsafe {
+      crate::ffi::rlSetShader(
+        crate::ffi::rlGetShaderIdDefault(),
+        crate::ffi::rlGetShaderLocsDefault(),
+      );
+    }
   }
 }

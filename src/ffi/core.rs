@@ -68,8 +68,6 @@ unsafe extern "C" {
   pub fn EndMode3D();
   pub fn BeginTextureMode(target: super::RenderTexture);
   pub fn EndTextureMode();
-  pub fn BeginShaderMode(shader: super::Shader);
-  pub fn EndShaderMode();
   pub fn BeginBlendMode(mode: crate::prelude::BlendMode);
   pub fn EndBlendMode();
   pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
@@ -85,18 +83,6 @@ unsafe extern "C" {
   // NOTE: Shader functionality is not available on OpenGL 1.1
   pub fn LoadShader(vs_file_name: *const i8, fs_file_name: *const i8) -> super::Shader;
   pub fn LoadShaderFromMemory(vs_code: *const i8, fs_code: *const i8) -> super::Shader;
-  pub fn IsShaderValid(shader: super::Shader) -> bool;
-  pub fn GetShaderLocation(shader: super::Shader, uniform_name: *const i8) -> i32;
-  pub fn GetShaderLocationAttrib(shader: super::Shader, attrib_name: *const i8) -> i32;
-  pub fn SetShaderValueV(
-    shader: super::Shader,
-    loc_index: i32,
-    value: *const std::ffi::c_void,
-    uniform_type: crate::prelude::ShaderUniformDataType,
-    count: i32,
-  );
-  // pub fn SetShaderValueMatrix(shader: Shader, loc_index: i32, matrix: Matrix);
-  pub fn SetShaderValueTexture(shader: super::Shader, loc_index: i32, texture: super::Texture);
   pub fn UnloadShader(shader: super::Shader);
 
   // Screen-space-related functions
