@@ -26,6 +26,16 @@ impl Shader {
 
     return Shader { raw };
   }
+
+  /// Load shader from code strings and bind default locations
+  pub fn load_from_memory(vs_code: &str, fs_code: &str) -> Shader {
+    let vs_code = std::ffi::CString::new(vs_code).expect("[ERROR] Expecting a valid string");
+    let fs_code = std::ffi::CString::new(fs_code).expect("[ERROR] Expecting a valid string");
+
+    let raw = unsafe { crate::ffi::LoadShaderFromMemory(vs_code.as_ptr(), fs_code.as_ptr()) };
+
+    return Shader { raw };
+  }
 }
 
 impl Drop for Shader {
