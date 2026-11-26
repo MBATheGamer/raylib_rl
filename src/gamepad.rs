@@ -52,8 +52,13 @@ impl Gamepad {
   }
 
   /// Check if gamepad button has been released once
-  pub fn is_button_released(gamepad: i32, button: crate::prelude::GamepadButton) -> bool {
-    return unsafe { crate::ffi::IsGamepadButtonReleased(gamepad, button) };
+  pub fn is_button_released(&self, button: crate::prelude::GamepadButton) -> bool {
+    return unsafe { crate::ffi::IsGamepadButtonReleased(self.id, button) };
+  }
+
+  /// Check if gamepad button is NOT being pressed
+  pub fn is_button_up(&self, button: crate::prelude::GamepadButton) -> bool {
+    return unsafe { crate::ffi::IsGamepadButtonUp(self.id, button) };
   }
 
   /// Get the last gamepad button pressed
