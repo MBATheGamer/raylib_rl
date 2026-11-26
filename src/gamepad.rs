@@ -97,6 +97,13 @@ impl Gamepad {
     return unsafe { crate::ffi::GetGamepadAxisMovement(self.id, axis) };
   }
 
+  /// Set internal gamepad mappings (SDL_GameControllerDB)
+  pub fn set_mappings(mappings: &str) -> i32 {
+    let mappings = std::ffi::CString::new(mappings).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::SetGamepadMappings(mappings.as_ptr()) };
+  }
+
   /// Set gamepad vibration for both motors (duration in seconds)
   pub fn set_vibration(&self, left_motor: f32, right_motor: f32, duration: f32) {
     return unsafe { crate::ffi::SetGamepadVibration(self.id, left_motor, right_motor, duration) };
