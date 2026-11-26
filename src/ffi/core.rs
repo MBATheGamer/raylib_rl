@@ -69,7 +69,6 @@ unsafe extern "C" {
   pub fn BeginTextureMode(target: super::RenderTexture);
   pub fn EndTextureMode();
   pub fn BeginScissorMode(x: i32, y: i32, width: i32, height: i32);
-  pub fn EndScissorMode();
 
   // Shader management functions
   // NOTE: Shader functionality is not available on OpenGL 1.1

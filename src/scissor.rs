@@ -20,6 +20,9 @@ impl Scissor {
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginScissorMode(self.x, self.y, self.width, self.height) };
     fun();
-    unsafe { crate::ffi::EndScissorMode() };
+
+    // EndScissorMode()
+    unsafe { crate::ffi::rlDrawRenderBatchActive() };
+    unsafe { crate::ffi::rlDisableScissorTest() };
   }
 }
