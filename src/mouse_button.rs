@@ -25,15 +25,18 @@ pub enum MouseButton {
 }
 
 impl MouseButton {
+  /// Check if mouse button has been pressed once
   pub fn is_pressed(&self) -> bool {
-    unsafe { crate::ffi::IsMouseButtonPressed(*self) }
+    return unsafe { crate::ffi::IsMouseButtonPressed(*self) };
   }
 
+  /// Check if mouse button is being pressed
   pub fn is_down(&self) -> bool {
-    unsafe { crate::ffi::IsMouseButtonDown(*self) }
+    return unsafe { crate::ffi::IsMouseButtonDown(*self) };
   }
 
+  /// Check if mouse button has been released once
   pub fn is_released(&self) -> bool {
-    unsafe { crate::ffi::IsMouseButtonReleased(*self) }
+    return unsafe { crate::ffi::IsMouseButtonReleased(*self) };
   }
 }
