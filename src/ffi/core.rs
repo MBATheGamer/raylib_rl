@@ -195,7 +195,7 @@ unsafe extern "C" {
   pub fn IsKeyUp(key: crate::prelude::KeyboardKey) -> bool;
   pub fn GetKeyPressed() -> i32;
   pub fn GetCharPressed() -> i32;
-  // pub fn GetKeyName(key: crate::prelude::KeyboardKey) -> *const i8;
+  pub fn GetKeyName(key: crate::prelude::KeyboardKey) -> *const i8;
   pub fn SetExitKey(key: crate::prelude::KeyboardKey);
 
   // Input-related functions: gamepads

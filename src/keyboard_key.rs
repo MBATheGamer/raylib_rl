@@ -394,4 +394,11 @@ impl KeyboardKey {
   pub fn char_pressed() -> i32 {
     return unsafe { crate::ffi::GetCharPressed() };
   }
+
+  /// Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)
+  pub fn name(&self) -> &'static str {
+    let name = unsafe { std::ffi::CStr::from_ptr(crate::ffi::GetKeyName(*self)) };
+
+    return name.to_str().expect("[ERROR] Expecting valid string");
+  }
 }
