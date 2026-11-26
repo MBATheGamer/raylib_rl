@@ -62,7 +62,6 @@ unsafe extern "C" {
   pub fn ClearBackground(color: crate::prelude::Color);
   pub fn BeginDrawing();
   pub fn EndDrawing();
-  pub fn BeginMode2D(camera: crate::prelude::Camera2D);
   pub fn EndMode2D();
   pub fn BeginMode3D(camera: crate::prelude::Camera3D);
   pub fn EndMode3D();

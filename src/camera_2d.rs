@@ -33,8 +33,16 @@ impl Camera2D {
 
   /// 2D mode with custom camera (2D)
   pub fn draw_mode<Fn: FnOnce()>(&self, fun: Fn) {
-    unsafe { crate::ffi::BeginMode2D(*self) };
+    // BeginMode2D(self)
+    unsafe { crate::ffi::rlDrawRenderBatchActive() }; // Update and draw internal render batch
+
+    unsafe { crate::ffi::rlLoadIdentity() }; // Reset current matrix (modelview)
+
+    // Apply 2d camera transformation to modelview
+    unsafe { crate::ffi::rlMultMatrixf(self.matrix().to_array().as_ptr()) };
+
     fun();
+
     unsafe { crate::ffi::EndMode2D() };
   }
 
