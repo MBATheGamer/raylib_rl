@@ -175,7 +175,7 @@ impl Color {
   }
 
   /// Get color with brightness correction, brightness factor goes from -1.0 to 1.0
-  pub fn brightness(self, mut factor: f32) -> Color {
+  pub fn brightness(&self, mut factor: f32) -> Color {
     if factor > 1.0 {
       factor = 1.0;
     } else if factor < -1.0 {
@@ -202,6 +202,36 @@ impl Color {
       green: green as u8,
       blue: blue as u8,
       alpha: self.alpha,
+    };
+  }
+
+  /// Get color with contrast correction, contrast values between -1.0 and 1.0
+  pub fn contrast(color: Color, mut contrast: f32) -> Color {
+    // Color result = color;
+
+    if contrast < -1.0 {
+      contrast = -1.0;
+    } else if contrast > 1.0 {
+      contrast = 1.0;
+    }
+
+    contrast = 1.0 + contrast;
+    contrast *= contrast;
+
+    let mut red = ((color.red as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
+    red = red.clamp(0.0, 255.0);
+
+    let mut green = ((color.green as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
+    green = green.clamp(0.0, 255.0);
+
+    let mut blue = ((color.blue as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
+    blue = blue.clamp(0.0, 255.0);
+
+    return Color {
+      red: red as u8,
+      green: green as u8,
+      blue: blue as u8,
+      alpha: color.alpha,
     };
   }
 
