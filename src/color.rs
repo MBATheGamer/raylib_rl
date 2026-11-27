@@ -1,5 +1,3 @@
-use crate::vector4::Vector4;
-
 #[repr(C)]
 #[derive(Clone, Copy, PartialEq)]
 /// Color, 4 components, R8G8B8A8 (32bit)
@@ -58,8 +56,18 @@ impl Color {
       | color.alpha as u32) as i32;
   }
 
+  /// Get color normalized as float [0..1]
+  pub fn normalize(color: Color) -> crate::vector4::Vector4 {
+    return crate::vector4::Vector4 {
+      x: color.red as f32 / 255.0,
+      y: color.green as f32 / 255.0,
+      z: color.blue as f32 / 255.0,
+      w: color.alpha as f32 / 255.0,
+    };
+  }
+
   /// Get Color from normalized values [0..1]
-  pub const fn from_normalized(normalized: Vector4) -> Color {
+  pub const fn from_normalized(normalized: crate::vector4::Vector4) -> Color {
     return Color {
       red: (normalized.x * 255.0) as u8,
       green: (normalized.y * 255.0) as u8,
