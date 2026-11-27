@@ -50,6 +50,14 @@ impl Color {
     };
   }
 
+  /// Get hexadecimal value for a Color (0xRRGGBBAA)
+  pub fn to_int(color: &Color) -> i32 {
+    return ((color.red as u32) << 24
+      | (color.green as u32) << 16
+      | (color.blue as u32) << 8
+      | color.alpha as u32) as i32;
+  }
+
   /// Get Color from normalized values [0..1]
   pub const fn from_normalized(normalized: Vector4) -> Color {
     return Color {
