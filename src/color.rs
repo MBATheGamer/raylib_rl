@@ -49,20 +49,20 @@ impl Color {
   }
 
   /// Get hexadecimal value for a Color (0xRRGGBBAA)
-  pub fn to_int(color: &Color) -> i32 {
-    return ((color.red as u32) << 24
-      | (color.green as u32) << 16
-      | (color.blue as u32) << 8
-      | color.alpha as u32) as i32;
+  pub fn to_int(&self) -> i32 {
+    return ((self.red as u32) << 24
+      | (self.green as u32) << 16
+      | (self.blue as u32) << 8
+      | self.alpha as u32) as i32;
   }
 
   /// Get color normalized as float [0..1]
-  pub fn normalize(color: Color) -> crate::vector4::Vector4 {
+  pub fn normalize(&self) -> crate::vector4::Vector4 {
     return crate::vector4::Vector4 {
-      x: color.red as f32 / 255.0,
-      y: color.green as f32 / 255.0,
-      z: color.blue as f32 / 255.0,
-      w: color.alpha as f32 / 255.0,
+      x: self.red as f32 / 255.0,
+      y: self.green as f32 / 255.0,
+      z: self.blue as f32 / 255.0,
+      w: self.alpha as f32 / 255.0,
     };
   }
 
@@ -77,12 +77,12 @@ impl Color {
   }
 
   /// Get HSV values for a Color, hue [0..360], saturation/value [0..1]
-  pub fn to_hsv(color: Color) -> crate::vector3::Vector3 {
+  pub fn to_hsv(&self) -> crate::vector3::Vector3 {
     let mut hsv = crate::vector3::Vector3::zero();
     let rgb = crate::vector3::Vector3::new(
-      color.red as f32 / 255.0,
-      color.green as f32 / 255.0,
-      color.blue as f32 / 255.0,
+      self.red as f32 / 255.0,
+      self.green as f32 / 255.0,
+      self.blue as f32 / 255.0,
     );
 
     let min = rgb.x.min(rgb.y).min(rgb.z);
@@ -162,6 +162,16 @@ impl Color {
     color.blue = ((value - value * saturation * k) * 255.0) as u8;
 
     return color;
+  }
+
+  /// Get color multiplied with another color
+  pub fn tint(&self, tint: Color) -> Color {
+    return Color {
+      red: (self.red as i32 * tint.red as i32 / 255) as u8,
+      green: (self.green as i32 * tint.green as i32 / 255) as u8,
+      blue: (self.blue as i32 * tint.blue as i32 / 255) as u8,
+      alpha: (self.alpha as i32 * tint.alpha as i32 / 255) as u8,
+    };
   }
 
   /// Get color lerp interpolation between two colors, factor [0.0..1.0]
