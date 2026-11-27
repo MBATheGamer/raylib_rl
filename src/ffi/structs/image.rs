@@ -35,4 +35,9 @@ impl Image {
   pub fn pixel_color(&self, index: usize) -> crate::color::Color {
     return unsafe { crate::ffi::GetPixelColor(self.data.add(index), self.format) };
   }
+
+  /// Set color formatted into destination pixel pointer
+  pub fn set_pixel_color(&self, index: usize, color: crate::color::Color) {
+    unsafe { crate::ffi::SetPixelColor(self.data.add(index), color, self.format) }
+  }
 }

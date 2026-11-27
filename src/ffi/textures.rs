@@ -222,6 +222,10 @@ unsafe extern "C" {
     src_ptr: *const std::ffi::c_void,
     format: crate::pixel_format::PixelFormat,
   ) -> crate::color::Color;
-  // pub fn SetPixelColor(dstPtr: *mut c_void, color: Color, format: i32);
+  pub fn SetPixelColor(
+    dstPtr: *mut std::ffi::c_void,
+    color: crate::color::Color,
+    format: crate::pixel_format::PixelFormat,
+  );
   // pub fn GetPixelDataSize(width: i32, height: i32, format: i32) -> i32;
 }
