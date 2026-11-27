@@ -76,6 +76,58 @@ impl Color {
     };
   }
 
+  /// Get HSV values for a Color, hue [0..360], saturation/value [0..1]
+  pub fn to_hsv(color: Color) -> crate::vector3::Vector3 {
+    let mut hsv = crate::vector3::Vector3::zero();
+    let rgb = crate::vector3::Vector3::new(
+      color.red as f32 / 255.0,
+      color.green as f32 / 255.0,
+      color.blue as f32 / 255.0,
+    );
+
+    let min = rgb.x.min(rgb.y).min(rgb.z);
+
+    let max = rgb.x.max(rgb.y).max(rgb.z);
+
+    hsv.z = max; // Value
+    let delta = max - min;
+
+    if delta < 0.00001 {
+      hsv.y = 0.0;
+      hsv.x = 0.0; // Undefined, maybe NAN?
+      return hsv;
+    }
+
+    if max > 0.0 {
+      // NOTE: If max is 0, this divide would cause a crash
+      hsv.y = delta / max; // Saturation
+    } else {
+      // NOTE: If max is 0, then r = g = b = 0, s = 0, h is undefined
+      hsv.y = 0.0;
+      hsv.x = f32::NAN; // Undefined
+      return hsv;
+    }
+
+    // NOTE: Comparing float values could not work properly
+    if rgb.x >= max {
+      hsv.x = (rgb.y - rgb.z) / delta; // Between yellow & magenta
+    } else {
+      if rgb.y >= max {
+        hsv.x = 2.0 + (rgb.z - rgb.x) / delta; // Between cyan & yellow
+      } else {
+        hsv.x = 4.0 + (rgb.x - rgb.y) / delta; // Between magenta & cyan
+      }
+    }
+
+    hsv.x *= 60.0; // Convert to degrees
+
+    if hsv.x < 0.0 {
+      hsv.x += 360.0;
+    }
+
+    return hsv;
+  }
+
   /// Get a Color from HSV values, hue [0..360], saturation/value [0..1]
   pub fn from_hsv(hue: f32, saturation: f32, value: f32) -> Color {
     let mut color = Color {
