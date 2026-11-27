@@ -206,7 +206,7 @@ impl Color {
   }
 
   /// Get color with contrast correction, contrast values between -1.0 and 1.0
-  pub fn contrast(color: Color, mut contrast: f32) -> Color {
+  pub fn contrast(&self, mut contrast: f32) -> Color {
     // Color result = color;
 
     if contrast < -1.0 {
@@ -218,20 +218,30 @@ impl Color {
     contrast = 1.0 + contrast;
     contrast *= contrast;
 
-    let mut red = ((color.red as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
+    let mut red = ((self.red as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
     red = red.clamp(0.0, 255.0);
 
-    let mut green = ((color.green as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
+    let mut green = ((self.green as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
     green = green.clamp(0.0, 255.0);
 
-    let mut blue = ((color.blue as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
+    let mut blue = ((self.blue as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
     blue = blue.clamp(0.0, 255.0);
 
     return Color {
       red: red as u8,
       green: green as u8,
       blue: blue as u8,
-      alpha: color.alpha,
+      alpha: self.alpha,
+    };
+  }
+
+  /// Get color with alpha applied, alpha goes from 0.0 to 1.0
+  pub fn alpha(&self, alpha: f32) -> Color {
+    return Color {
+      red: self.red,
+      green: self.green,
+      blue: self.blue,
+      alpha: (255.0 * alpha.clamp(0.0, 1.0)) as u8,
     };
   }
 
