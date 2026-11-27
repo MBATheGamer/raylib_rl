@@ -227,5 +227,6 @@ unsafe extern "C" {
     color: crate::color::Color,
     format: crate::pixel_format::PixelFormat,
   );
-  // pub fn GetPixelDataSize(width: i32, height: i32, format: i32) -> i32;
+  pub fn GetPixelDataSize(width: i32, height: i32, format: crate::pixel_format::PixelFormat)
+    -> i32;
 }

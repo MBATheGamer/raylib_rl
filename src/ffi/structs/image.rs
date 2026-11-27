@@ -38,6 +38,11 @@ impl Image {
 
   /// Set color formatted into destination pixel pointer
   pub fn set_pixel_color(&self, index: usize, color: crate::color::Color) {
-    unsafe { crate::ffi::SetPixelColor(self.data.add(index), color, self.format) }
+    unsafe { crate::ffi::SetPixelColor(self.data.add(index), color, self.format) };
+  }
+
+  /// Get pixel data size in bytes for certain format
+  pub fn pixel_data_size(&self) -> i32 {
+    return unsafe { crate::ffi::GetPixelDataSize(self.width, self.height, self.format) };
   }
 }
