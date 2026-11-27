@@ -18,24 +18,49 @@ pub struct Color {
 }
 
 impl Color {
+  /// Color constructor
   pub const fn new(red: u8, green: u8, blue: u8, alpha: u8) -> Color {
-    Color {
+    return Color {
       red,
       green,
       blue,
       alpha,
-    }
+    };
   }
 
+  /// Get color from hex value
   pub const fn get(hex_value: u32) -> Color {
-    Color {
+    return Color {
       red: (hex_value >> 24 & 0xff) as u8,
       green: (hex_value >> 16 & 0xff) as u8,
       blue: (hex_value >> 8 & 0xff) as u8,
       alpha: (hex_value & 0xff) as u8,
-    }
+    };
   }
 
+  /// Get color with alpha applied, alpha goes from 0.0 to 1.0
+  pub fn fade(&self, alpha: f32) -> Color {
+    let alpha = alpha.clamp(0.0, 1.0);
+
+    return Color {
+      red: self.red,
+      green: self.green,
+      blue: self.blue,
+      alpha: (alpha * 255.0) as u8,
+    };
+  }
+
+  /// Get Color from normalized values [0..1]
+  pub const fn from_normalized(normalized: Vector4) -> Color {
+    return Color {
+      red: (normalized.x * 255.0) as u8,
+      green: (normalized.y * 255.0) as u8,
+      blue: (normalized.z * 255.0) as u8,
+      alpha: (normalized.w * 255.0) as u8,
+    };
+  }
+
+  /// Get a Color from HSV values, hue [0..360], saturation/value [0..1]
   pub fn from_hsv(hue: f32, saturation: f32, value: f32) -> Color {
     let mut color = Color {
       red: 0,
@@ -68,44 +93,18 @@ impl Color {
     k = if k > 0.0 { k } else { 0.0 };
     color.blue = ((value - value * saturation * k) * 255.0) as u8;
 
-    color
+    return color;
   }
 
-  pub const fn from_normalized(normalized: Vector4) -> Color {
-    Color {
-      red: (normalized.x * 255.0) as u8,
-      green: (normalized.y * 255.0) as u8,
-      blue: (normalized.z * 255.0) as u8,
-      alpha: (normalized.w * 255.0) as u8,
-    }
-  }
-
-  pub fn fade(&self, alpha: f32) -> Color {
-    let alpha = alpha.clamp(0.0, 1.0);
-
-    Color {
-      red: self.red,
-      green: self.green,
-      blue: self.blue,
-      alpha: (alpha * 255.0) as u8,
-    }
-  }
-
+  /// Get color lerp interpolation between two colors, factor [0.0..1.0]
   pub fn lerp(&self, color2: Color, factor: f32) -> Color {
-    let mut color = Color {
-      red: 0,
-      green: 0,
-      blue: 0,
-      alpha: 0,
-    };
-
     let factor = factor.clamp(0.0, 1.0);
 
-    color.red = ((1.0 - factor) * self.red as f32 + factor * color2.red as f32) as u8;
-    color.green = ((1.0 - factor) * self.green as f32 + factor * color2.green as f32) as u8;
-    color.blue = ((1.0 - factor) * self.blue as f32 + factor * color2.blue as f32) as u8;
-    color.alpha = ((1.0 - factor) * self.alpha as f32 + factor * color2.alpha as f32) as u8;
-
-    color
+    return Color {
+      red: ((1.0 - factor) * self.red as f32 + factor * color2.red as f32) as u8,
+      green: ((1.0 - factor) * self.green as f32 + factor * color2.green as f32) as u8,
+      blue: ((1.0 - factor) * self.blue as f32 + factor * color2.blue as f32) as u8,
+      alpha: ((1.0 - factor) * self.alpha as f32 + factor * color2.alpha as f32) as u8,
+    };
   }
 }
