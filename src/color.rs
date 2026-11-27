@@ -245,6 +245,43 @@ impl Color {
     };
   }
 
+  /// Get src alpha-blended into dst color with tint
+  pub fn alpha_blend(&self, mut src: Color, tint: Color) -> Color {
+    let mut result = crate::colors::WHITE;
+
+    // Apply color tint to source color
+    src.red = ((src.red as u32 * (tint.red as u32 + 1)) >> 8) as u8;
+    src.green = ((src.green as u32 * (tint.green as u32 + 1)) >> 8) as u8;
+    src.blue = ((src.blue as u32 * (tint.blue as u32 + 1)) >> 8) as u8;
+    src.alpha = ((src.alpha as u32 * (tint.alpha as u32 + 1)) >> 8) as u8;
+
+    if src.alpha == 0 {
+      return *self;
+    } else if src.alpha == 255 {
+      return src;
+    } else {
+      let alpha = src.alpha as u32 + 1; // Shifting by 8 (dividing by 256), so need to take that excess into account
+      result.alpha = ((alpha * 256 + self.alpha as u32 * (256 - alpha)) >> 8) as u8;
+
+      if result.alpha > 0 {
+        result.red = (((src.red as u32 * alpha * 256
+          + self.red as u32 * self.alpha as u32 * (256 - alpha))
+          / result.alpha as u32)
+          >> 8) as u8;
+        result.green = (((src.green as u32 * alpha * 256
+          + self.green as u32 * self.alpha as u32 * (256 - alpha))
+          / result.alpha as u32)
+          >> 8) as u8;
+        result.blue = (((src.blue as u32 * alpha * 256
+          + self.blue as u32 * self.alpha as u32 * (256 - alpha))
+          / result.alpha as u32)
+          >> 8) as u8;
+      }
+    }
+
+    return result;
+  }
+
   /// Get color lerp interpolation between two colors, factor [0.0..1.0]
   pub fn lerp(&self, color2: Color, factor: f32) -> Color {
     let factor = factor.clamp(0.0, 1.0);
