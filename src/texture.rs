@@ -9,6 +9,7 @@ pub struct Texture {
 }
 
 impl Texture {
+  /// Load texture from file into GPU memory (VRAM)
   pub fn load(file_name: &str) -> Texture {
     let file_name = CString::new(file_name).expect("[ERROR]: Expecting a valid path");
 
@@ -19,6 +20,7 @@ impl Texture {
 }
 
 impl Drop for Texture {
+  /// Unload texture from GPU memory (VRAM)
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadTexture(self.raw) };
   }
