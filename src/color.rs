@@ -174,6 +174,37 @@ impl Color {
     };
   }
 
+  /// Get color with brightness correction, brightness factor goes from -1.0 to 1.0
+  pub fn brightness(self, mut factor: f32) -> Color {
+    if factor > 1.0 {
+      factor = 1.0;
+    } else if factor < -1.0 {
+      factor = -1.0;
+    }
+
+    let mut red = self.red as f32;
+    let mut green = self.green as f32;
+    let mut blue = self.blue as f32;
+
+    if factor < 0.0 {
+      factor = 1.0 + factor;
+      red *= factor;
+      green *= factor;
+      blue *= factor;
+    } else {
+      red = (255.0 - red) * factor + red;
+      green = (255.0 - green) * factor + green;
+      blue = (255.0 - blue) * factor + blue;
+    }
+
+    return Color {
+      red: red as u8,
+      green: green as u8,
+      blue: blue as u8,
+      alpha: self.alpha,
+    };
+  }
+
   /// Get color lerp interpolation between two colors, factor [0.0..1.0]
   pub fn lerp(&self, color2: Color, factor: f32) -> Color {
     let factor = factor.clamp(0.0, 1.0);
