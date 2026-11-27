@@ -19,15 +19,15 @@ const LINES_UPDATED_PER_FRAME: i32 = 4;
 
 fn compute_line(image: &mut Image, line: i32, rule: i32) {
   for i in 1..(IMAGE_WIDTH - 1) {
-    let prev_value = if image.get_color(i - 1, line - 1).red < 5 {
+    let prev_value = if image.color(i - 1, line - 1).red < 5 {
       4
     } else {
       0
-    } + if image.get_color(i, line - 1).red < 5 {
+    } + if image.color(i, line - 1).red < 5 {
       2
     } else {
       0
-    } + if image.get_color(i + 1, line - 1).red < 5 {
+    } + if image.color(i + 1, line - 1).red < 5 {
       1
     } else {
       0

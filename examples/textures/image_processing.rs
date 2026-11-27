@@ -119,7 +119,7 @@ fn main() {
         ImageProcess::ColorGrayscale => im_copy.color_grayscale(),
         ImageProcess::ColorTint => im_copy.color_tint(GREEN),
         ImageProcess::ColorInvert => im_copy.color_invert(),
-        ImageProcess::ColorContrast => im_copy.color_contrast(-40.0),
+        ImageProcess::ColorContrast => im_copy.color_contrast(-40),
         ImageProcess::ColorBrightness => im_copy.color_brightness(-80),
         ImageProcess::GaussianBlur => im_copy.blur_gaussian(10),
         ImageProcess::FlipVertical => im_copy.flip_vertical(),

@@ -17,3 +17,17 @@ pub struct Image {
   /// Data format (PixelFormat type)
   pub(crate) format: crate::pixel_format::PixelFormat,
 }
+
+impl Image {
+  pub fn data(&self, count: usize) -> *const std::ffi::c_void {
+    return unsafe { self.data.add(count) };
+  }
+
+  pub fn width(&self) -> i32 {
+    return self.width;
+  }
+
+  pub fn height(&self) -> i32 {
+    return self.height;
+  }
+}
