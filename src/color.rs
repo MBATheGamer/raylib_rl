@@ -26,16 +26,6 @@ impl Color {
     };
   }
 
-  /// Get color from hex value
-  pub const fn get(hex_value: u32) -> Color {
-    return Color {
-      red: (hex_value >> 24 & 0xff) as u8,
-      green: (hex_value >> 16 & 0xff) as u8,
-      blue: (hex_value >> 8 & 0xff) as u8,
-      alpha: (hex_value & 0xff) as u8,
-    };
-  }
-
   /// Get color with alpha applied, alpha goes from 0.0 to 1.0
   pub fn fade(&self, alpha: f32) -> Color {
     let alpha = alpha.clamp(0.0, 1.0);
@@ -291,6 +281,16 @@ impl Color {
       green: ((1.0 - factor) * self.green as f32 + factor * color2.green as f32) as u8,
       blue: ((1.0 - factor) * self.blue as f32 + factor * color2.blue as f32) as u8,
       alpha: ((1.0 - factor) * self.alpha as f32 + factor * color2.alpha as f32) as u8,
+    };
+  }
+
+  // Get Color structure from hexadecimal value
+  pub const fn get(hex_value: u32) -> Color {
+    return Color {
+      red: (hex_value >> 24) as u8 & 0xff,
+      green: (hex_value >> 16) as u8 & 0xff,
+      blue: (hex_value >> 8) as u8 & 0xff,
+      alpha: hex_value as u8 & 0xff,
     };
   }
 }

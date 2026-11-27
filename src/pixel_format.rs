@@ -18,7 +18,7 @@ pub enum PixelFormat {
   UncompressedR8G8B8,
 
   /// 16 bpp (1 bit alpha)
-  UncompressedR5g5B5A1,
+  UncompressedR5G5B5A1,
 
   /// 16 bpp (4 bit alpha)
   UncompressedR4G4B4A4,

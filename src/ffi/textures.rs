@@ -218,7 +218,10 @@ unsafe extern "C" {
   // pub fn ColorAlphaBlend(dst: Color, src: Color, tint: Color) -> Color;
   // pub fn ColorLerp(color1: Color, color2: Color, factor: f32) -> Color;
   // pub fn GetColor(hexValue: u32) -> Color;
-  // pub fn GetPixelColor(srcPtr: *const c_void, format: i32) -> Color;
+  pub fn GetPixelColor(
+    src_ptr: *const std::ffi::c_void,
+    format: crate::pixel_format::PixelFormat,
+  ) -> crate::color::Color;
   // pub fn SetPixelColor(dstPtr: *mut c_void, color: Color, format: i32);
   // pub fn GetPixelDataSize(width: i32, height: i32, format: i32) -> i32;
 }

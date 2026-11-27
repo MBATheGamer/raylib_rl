@@ -30,4 +30,9 @@ impl Image {
   pub fn height(&self) -> i32 {
     return self.height;
   }
+
+  /// Get Color from a source pixel pointer of certain format
+  pub fn pixel_color(&self, index: usize) -> crate::color::Color {
+    return unsafe { crate::ffi::GetPixelColor(self.data.add(index), self.format) };
+  }
 }
