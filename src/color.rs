@@ -166,18 +166,12 @@ impl Color {
 
   /// Get color with brightness correction, brightness factor goes from -1.0 to 1.0
   pub fn brightness(&self, mut factor: f32) -> Color {
-    if factor > 1.0 {
-      factor = 1.0;
-    } else if factor < -1.0 {
-      factor = -1.0;
-    }
-
     let mut red = self.red as f32;
     let mut green = self.green as f32;
     let mut blue = self.blue as f32;
 
     if factor < 0.0 {
-      factor = 1.0 + factor;
+      factor = factor.clamp(-1.0, 1.0) + 1.0;
       red *= factor;
       green *= factor;
       blue *= factor;
@@ -197,16 +191,7 @@ impl Color {
 
   /// Get color with contrast correction, contrast values between -1.0 and 1.0
   pub fn contrast(&self, mut contrast: f32) -> Color {
-    // Color result = color;
-
-    if contrast < -1.0 {
-      contrast = -1.0;
-    } else if contrast > 1.0 {
-      contrast = 1.0;
-    }
-
-    contrast = 1.0 + contrast;
-    contrast *= contrast;
+    contrast = (contrast.clamp(-1.0, 1.0) + 1.0).powi(2);
 
     let mut red = ((self.red as f32 / 255.0 - 0.5) * contrast + 0.5) * 255.0;
     red = red.clamp(0.0, 255.0);
@@ -287,10 +272,10 @@ impl Color {
   // Get Color structure from hexadecimal value
   pub const fn get(hex_value: u32) -> Color {
     return Color {
-      red: (hex_value >> 24) as u8 & 0xff,
-      green: (hex_value >> 16) as u8 & 0xff,
-      blue: (hex_value >> 8) as u8 & 0xff,
-      alpha: hex_value as u8 & 0xff,
+      red: (hex_value >> 24) as u8,
+      green: (hex_value >> 16) as u8,
+      blue: (hex_value >> 8) as u8,
+      alpha: hex_value as u8,
     };
   }
 }
