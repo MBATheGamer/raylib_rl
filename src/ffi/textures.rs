@@ -162,7 +162,6 @@ unsafe extern "C" {
   pub fn UnloadTexture(texture: super::Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
   pub fn UnloadRenderTexture(target: super::RenderTexture);
-  pub fn UpdateTexture(texture: super::Texture, pixels: *const std::ffi::c_void);
   // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 
   // Texture configuration functions
@@ -171,21 +170,6 @@ unsafe extern "C" {
   pub fn SetTextureWrap(texture: super::Texture, wrap: crate::texture_wrap::TextureWrap);
 
   // Texture drawing functions
-  pub fn DrawTexture(texture: super::Texture, pos_x: i32, pos_y: i32, tint: crate::color::Color);
-  // pub fn DrawTextureV(texture: Texture, position: Vector2, tint: Color);
-  pub fn DrawTextureEx(
-    texture: super::Texture,
-    position: crate::vector2::Vector2,
-    rotation: f32,
-    scale: f32,
-    tint: crate::color::Color,
-  );
-  pub fn DrawTextureRec(
-    texture: super::Texture,
-    rec: crate::rectangle::Rectangle,
-    position: crate::vector2::Vector2,
-    tint: crate::color::Color,
-  );
   pub fn DrawTexturePro(
     texture: super::Texture,
     source: crate::rectangle::Rectangle,

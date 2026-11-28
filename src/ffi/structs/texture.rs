@@ -47,8 +47,18 @@ impl Texture {
   }
 
   /// Update GPU texture with new data (pixels should be able to fill texture)
-  pub fn update<T>(&self, data: *const T) {
-    unsafe { crate::ffi::UpdateTexture(*self, data as *const std::ffi::c_void) };
+  pub fn update<T>(&self, pixels: *const T) {
+    unsafe {
+      crate::ffi::rlUpdateTexture(
+        self.id,
+        0,
+        0,
+        self.width,
+        self.height,
+        self.format as i32,
+        pixels as *const std::ffi::c_void,
+      )
+    };
   }
 
   /// Generate GPU mipmaps for a texture
@@ -68,7 +78,21 @@ impl Texture {
 
   /// Draw a Texture
   pub fn draw(&self, x: i32, y: i32, tint: crate::prelude::Color) {
-    unsafe { crate::ffi::DrawTexture(*self, x, y, tint) };
+    let srcrec = crate::rectangle::Rectangle {
+      x: 0.0,
+      y: 0.0,
+      width: self.width as f32,
+      height: self.height as f32,
+    };
+    let dstrec = crate::rectangle::Rectangle {
+      x: x as f32,
+      y: y as f32,
+      width: self.width as f32,
+      height: self.height as f32,
+    };
+    let origin = crate::vector2::Vector2 { x: 0.0, y: 0.0 };
+
+    unsafe { crate::ffi::DrawTexturePro(*self, srcrec, dstrec, origin, 0.0, tint) };
   }
 
   /// Draw a Texture with rotation and scale
@@ -79,17 +103,39 @@ impl Texture {
     scale: f32,
     tint: crate::prelude::Color,
   ) {
-    unsafe { crate::ffi::DrawTextureEx(*self, position, rotation, scale, tint) };
+    let srcrec = crate::rectangle::Rectangle {
+      x: 0.0,
+      y: 0.0,
+      width: self.width as f32,
+      height: self.height as f32,
+    };
+    let dstrec = crate::rectangle::Rectangle {
+      x: position.x,
+      y: position.y,
+      width: self.width as f32 * scale,
+      height: self.height as f32 * scale,
+    };
+    let origin = crate::vector2::Vector2 { x: 0.0, y: 0.0 };
+
+    unsafe { crate::ffi::DrawTexturePro(*self, srcrec, dstrec, origin, rotation, tint) };
   }
 
   /// Draw a part of a texture defined by a rectangle
   pub fn draw_rec(
     &self,
-    source: crate::prelude::Rectangle,
+    rec: crate::prelude::Rectangle,
     position: crate::prelude::Vector2,
     tint: crate::prelude::Color,
   ) {
-    unsafe { crate::ffi::DrawTextureRec(*self, source, position, tint) };
+    let dstrec = crate::rectangle::Rectangle {
+      x: position.x,
+      y: position.y,
+      width: rec.width.abs(),
+      height: rec.height.abs(),
+    };
+    let origin = crate::vector2::Vector2 { x: 0.0, y: 0.0 };
+
+    unsafe { crate::ffi::DrawTexturePro(*self, rec, dstrec, origin, 0.0, tint) };
   }
 
   /// Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation
