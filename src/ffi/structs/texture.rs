@@ -61,6 +61,21 @@ impl Texture {
     };
   }
 
+  /// Update GPU texture rectangle with new data (pixels and rec should fit in texture)
+  pub fn update_rec<T>(&self, rec: crate::rectangle::Rectangle, pixels: *const T) {
+    unsafe {
+      crate::ffi::rlUpdateTexture(
+        self.id,
+        rec.x as i32,
+        rec.y as i32,
+        rec.width as i32,
+        rec.height as i32,
+        self.format as i32,
+        pixels as *const std::ffi::c_void,
+      )
+    };
+  }
+
   /// Generate GPU mipmaps for a texture
   pub fn gen_mipmaps(&mut self) {
     unsafe { crate::ffi::GenTextureMipmaps(self) };

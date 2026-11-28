@@ -162,7 +162,6 @@ unsafe extern "C" {
   pub fn UnloadTexture(texture: super::Texture);
   // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
   pub fn UnloadRenderTexture(target: super::RenderTexture);
-  // pub fn UpdateTextureRec(texture: Texture, rec: Rectangle, pixels: *const c_void);
 
   // Texture configuration functions
   pub fn GenTextureMipmaps(texture: *mut super::Texture);
