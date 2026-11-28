@@ -6,7 +6,24 @@ pub struct RenderTexture {
 impl RenderTexture {
   /// Load texture for rendering (framebuffer)
   pub fn load(width: i32, height: i32) -> RenderTexture {
-    let raw = unsafe { crate::ffi::LoadRenderTexture(width, height) };
+    let raw = unsafe {
+      crate::ffi::LoadRenderTextureEx(
+        width,
+        height,
+        crate::pixel_format::PixelFormat::UncompressedR8G8B8A8,
+      )
+    };
+
+    return RenderTexture { raw };
+  }
+
+  /// Load texture for rendering (framebuffer), with specific format
+  pub fn load_ex(
+    width: i32,
+    height: i32,
+    format: crate::pixel_format::PixelFormat,
+  ) -> RenderTexture {
+    let raw = unsafe { crate::ffi::LoadRenderTextureEx(width, height, format) };
 
     return RenderTexture { raw };
   }

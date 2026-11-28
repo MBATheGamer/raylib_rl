@@ -156,8 +156,11 @@ unsafe extern "C" {
   pub fn LoadTexture(file_name: *const i8) -> super::Texture;
   pub fn LoadTextureFromImage(image: super::Image) -> super::Texture;
   // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
-  pub fn LoadRenderTexture(width: i32, height: i32) -> super::RenderTexture;
-  // pub fn LoadRenderTextureEx(width: i32, height: i32, format: i32) -> RenderTexture;
+  pub fn LoadRenderTextureEx(
+    width: i32,
+    height: i32,
+    format: crate::pixel_format::PixelFormat,
+  ) -> super::RenderTexture;
   pub fn IsTextureValid(texture: super::Texture) -> bool;
   pub fn UnloadTexture(texture: super::Texture);
   pub fn UnloadRenderTexture(target: super::RenderTexture);
