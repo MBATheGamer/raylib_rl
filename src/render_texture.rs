@@ -11,6 +11,16 @@ impl RenderTexture {
     return RenderTexture { raw };
   }
 
+  /// Check if render texture is valid (loaded in GPU)
+  pub fn is_valid(&self) -> bool {
+    // Validate OpenGL id (loaded on GPU) and FBO depth texture/renderbuffer attachment
+    if self.id > 0 && self.depth.is_valid() && self.texture.is_valid() {
+      return true; // Validate FBO texture attachment
+    }
+
+    return false;
+  }
+
   /// draw to render texture
   pub fn texture_mode<Fn: FnOnce()>(&self, fun: Fn) {
     unsafe { crate::ffi::BeginTextureMode(self.raw) };

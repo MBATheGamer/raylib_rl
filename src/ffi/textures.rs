@@ -160,7 +160,6 @@ unsafe extern "C" {
   // pub fn LoadRenderTextureEx(width: i32, height: i32, format: i32) -> RenderTexture;
   pub fn IsTextureValid(texture: super::Texture) -> bool;
   pub fn UnloadTexture(texture: super::Texture);
-  // pub fn IsRenderTextureValid(target: RenderTexture) -> bool;
   pub fn UnloadRenderTexture(target: super::RenderTexture);
 
   // Texture configuration functions
