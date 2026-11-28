@@ -68,6 +68,16 @@ impl Image {
     return crate::texture::Texture { raw };
   }
 
+  /// Load cubemap from image, multiple image cubemap layouts supported
+  pub fn to_texture_cubemap(
+    &self,
+    layout: crate::cubemap_layout::CubemapLayout,
+  ) -> crate::texture::Texture {
+    let raw = unsafe { crate::ffi::LoadTextureCubemap(self.raw, layout) };
+
+    return crate::texture::Texture { raw };
+  }
+
   /// Check if an image is valid (data and parameters)
   pub fn is_valid(&self) -> bool {
     return unsafe { crate::ffi::IsImageValid(self.raw) };

@@ -155,7 +155,10 @@ unsafe extern "C" {
   // NOTE: These functions require GPU access
   pub fn LoadTexture(file_name: *const i8) -> super::Texture;
   pub fn LoadTextureFromImage(image: super::Image) -> super::Texture;
-  // pub fn LoadTextureCubemap(image: Image, layout: i32) -> Texture;
+  pub fn LoadTextureCubemap(
+    image: super::Image,
+    layout: crate::cubemap_layout::CubemapLayout,
+  ) -> super::Texture;
   pub fn LoadRenderTextureEx(
     width: i32,
     height: i32,
@@ -189,20 +192,6 @@ unsafe extern "C" {
   );
 
   // Color/pixel related functions
-  // pub fn ColorIsEqual(col1: Color, col2: Color) -> bool;
-  // pub fn Fade(color: Color, alpha: f32) -> Color;
-  // pub fn ColorToInt(color: Color) -> i32;
-  // pub fn ColorNormalize(color: Color) -> Vector4;
-  // pub fn ColorFromNormalized(normalized: Vector4) -> Color;
-  // pub fn ColorToHSV(color: Color) -> Vector3;
-  // pub fn ColorFromHSV(hue: f32, saturation: f32, value: f32) -> Color;
-  // pub fn ColorTint(color: Color, tint: Color) -> Color;
-  // pub fn ColorBrightness(color: Color, factor: f32) -> Color;
-  // pub fn ColorContrast(color: Color, contrast: f32) -> Color;
-  // pub fn ColorAlpha(color: Color, alpha: f32) -> Color;
-  // pub fn ColorAlphaBlend(dst: Color, src: Color, tint: Color) -> Color;
-  // pub fn ColorLerp(color1: Color, color2: Color, factor: f32) -> Color;
-  // pub fn GetColor(hexValue: u32) -> Color;
   pub fn GetPixelColor(
     src_ptr: *const std::ffi::c_void,
     format: crate::pixel_format::PixelFormat,
