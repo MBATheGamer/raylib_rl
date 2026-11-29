@@ -430,6 +430,11 @@ impl Image {
     return unsafe { Vec::from_raw_parts(ptr, color_count as usize, color_count as usize) };
   }
 
+  /// Get image alpha border rectangle
+  pub fn alpha_border(&self, threshold: f32) -> crate::rectangle::Rectangle {
+    return unsafe { crate::ffi::GetImageAlphaBorder(self.raw, threshold) };
+  }
+
   /// Get image pixel color at (x, y) position
   pub fn color(&self, x: i32, y: i32) -> crate::color::Color {
     return unsafe { crate::ffi::GetImageColor(self.raw, x, y) };

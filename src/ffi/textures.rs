@@ -124,9 +124,7 @@ unsafe extern "C" {
     max_palette_size: i32,
     color_count: *mut i32,
   ) -> *mut crate::color::Color;
-  // pub fn UnloadImageColors(colors: *mut Color);
-  // pub fn UnloadImagePalette(colors: *mut Color);
-  // pub fn GetImageAlphaBorder(image: Image, threshold: f32) -> Rectangle;
+  pub fn GetImageAlphaBorder(image: super::Image, threshold: f32) -> crate::rectangle::Rectangle;
   pub fn GetImageColor(image: super::Image, x: i32, y: i32) -> crate::color::Color;
 
   // Image drawing functions
