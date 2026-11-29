@@ -526,6 +526,46 @@ impl Image {
     unsafe { crate::ffi::ImageDrawTriangleGradient(&mut self.raw, v1, v2, v3, c1, c2, c3) };
   }
 
+  /// Draw triangle outline within an image
+  pub fn draw_triangle_lines(
+    &mut self,
+    v1: crate::vector2::Vector2,
+    v2: crate::vector2::Vector2,
+    v3: crate::vector2::Vector2,
+    color: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawLine(
+        &mut self.raw,
+        v1.x as i32,
+        v1.y as i32,
+        v2.x as i32,
+        v2.y as i32,
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawLine(
+        &mut self.raw,
+        v2.x as i32,
+        v2.y as i32,
+        v3.x as i32,
+        v3.y as i32,
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawLine(
+        &mut self.raw,
+        v3.x as i32,
+        v3.y as i32,
+        v1.x as i32,
+        v1.y as i32,
+        color,
+      )
+    };
+  }
+
   /// Draw rectangle within an image
   pub fn draw_rectangle(
     &mut self,
