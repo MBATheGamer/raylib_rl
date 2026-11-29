@@ -17,6 +17,10 @@ impl Triangle {
     self.points.push(point);
   }
 
+  pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
+    return self.points.pop();
+  }
+
   pub fn draw(&self, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawTriangleGradient(
