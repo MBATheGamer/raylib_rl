@@ -40,7 +40,7 @@ fn main() {
   for i in 0..MAX_FONTS {
     positions[i].x = SCREEN_WIDTH as f32 / 2.0
       - Text::new(messages[i], fonts[i].base_size() * 2)
-        .measure_ex(fonts[i].clone(), spacings[i] as f32)
+        .measure_ex(&fonts[i], spacings[i] as f32)
         .x
         / 2.0;
     positions[i].y = 60.0 + fonts[i].base_size() as f32 + 45.0 * i as f32;

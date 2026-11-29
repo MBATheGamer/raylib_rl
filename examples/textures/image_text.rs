@@ -14,11 +14,10 @@ fn main() {
 
   let font = Font::load_ex("resources/KAISG.ttf", 64, &[], 0);
 
-  parrots.draw_text_ex(
-    font.clone(),
-    "[Parrots font drawing]",
+  Text::new("[Parrots font drawing]", font.base_size()).draw_to_image_ex(
+    &mut parrots,
+    &font,
     Vector2::new(20.0, 20.0),
-    font.base_size() as f32,
     0.0,
     RED,
   );

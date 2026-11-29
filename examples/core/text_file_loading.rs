@@ -56,7 +56,7 @@ fn main() {
   let mut text_height = 0;
 
   for i in 0..lines.len() {
-    let size = Text::new(&lines[i], font_size).measure_ex(Font::default(), 2.0);
+    let size = Text::new(&lines[i], font_size).measure_ex(&Font::default(), 2.0);
     text_height += size.y as i32 + 10;
   }
 
@@ -94,9 +94,9 @@ fn main() {
         let mut t = text_top;
         for line in &lines {
           let size = if line.is_empty() {
-            Text::new(&line, font_size).measure_ex(Font::default(), 2.0)
+            Text::new(&line, font_size).measure_ex(&Font::default(), 2.0)
           } else {
-            Text::new(" ", font_size).measure_ex(Font::default(), 2.0)
+            Text::new(" ", font_size).measure_ex(&Font::default(), 2.0)
           };
 
           Text::new(&line, font_size).draw(10, t, RED);

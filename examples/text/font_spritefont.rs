@@ -21,7 +21,7 @@ fn main() {
   let font_position1 = Vector2::new(
     SCREEN_WIDTH as f32 / 2.0
       - Text::new(msg1, font1.base_size())
-        .measure_ex(font1.clone(), -3.0)
+        .measure_ex(&font1, -3.0)
         .x
         / 2.0,
     SCREEN_HEIGHT as f32 / 2.0 - font1.base_size() as f32 / 2.0 - 80.0,
@@ -30,18 +30,14 @@ fn main() {
   let font_position2 = Vector2::new(
     SCREEN_WIDTH as f32 / 2.0
       - Text::new(msg2, font2.base_size())
-        .measure_ex(font2.clone(), -2.0)
+        .measure_ex(&font2, -2.0)
         .x
         / 2.0,
     SCREEN_HEIGHT as f32 / 2.0 - font2.base_size() as f32 / 2.0 - 10.0,
   );
 
   let font_position3 = Vector2::new(
-    SCREEN_WIDTH as f32 / 2.0
-      - Text::new(msg3, font3.base_size())
-        .measure_ex(font3.clone(), 2.0)
-        .x
-        / 2.0,
+    SCREEN_WIDTH as f32 / 2.0 - Text::new(msg3, font3.base_size()).measure_ex(&font3, 2.0).x / 2.0,
     SCREEN_HEIGHT as f32 / 2.0 - font3.base_size() as f32 / 2.0 + 50.0,
   );
 

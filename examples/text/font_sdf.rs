@@ -68,9 +68,9 @@ fn main() {
     let current_font = if KeyboardKey::Space.is_down() { 1 } else { 0 };
 
     let text_size = if current_font == 0 {
-      Text::new(msg, font_size as i32).measure_ex(font_default.clone(), 0.0)
+      Text::new(msg, font_size as i32).measure_ex(&font_default, 0.0)
     } else {
-      Text::new(msg, font_size as i32).measure_ex(font_sdf.clone(), 0.0)
+      Text::new(msg, font_size as i32).measure_ex(&font_sdf, 0.0)
     };
 
     font_position.x = window.get_screen_width() as f32 / 2.0 - text_size.x / 2.0;

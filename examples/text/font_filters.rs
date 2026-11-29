@@ -38,7 +38,7 @@ fn main() {
       current_font_filter = 2;
     }
 
-    let text_size = Text::new(msg, font_size as i32).measure_ex(font.clone(), 0.0);
+    let text_size = Text::new(msg, font_size as i32).measure_ex(&font, 0.0);
 
     if KeyboardKey::Left.is_down() {
       font_position.x -= 10.0;

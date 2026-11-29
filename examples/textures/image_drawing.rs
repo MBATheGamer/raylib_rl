@@ -41,11 +41,10 @@ fn main() {
 
   let font = Font::load("resources/custom_jupiter_crash.png");
 
-  parrots.draw_text_ex(
-    font.clone(),
-    "PARROTS & CAT",
+  Text::new("PARROTS & CAT", font.base_size()).draw_to_image_ex(
+    &mut parrots,
+    &font,
     Vector2::new(300.0, 230.0),
-    font.base_size() as f32,
     -2.0,
     WHITE,
   );
