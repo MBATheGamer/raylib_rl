@@ -150,7 +150,7 @@ fn main() {
 
       if mouse_pos.y > 50.0 {
         if MouseButton::Right.is_down() {
-          Circle::new(mouse_pos, brush_size).draw_border(GRAY);
+          Circle::new(mouse_pos, brush_size).draw_outline(GRAY);
         } else {
           Circle::new(
             Vector2::new(Mouse::x() as f32, Mouse::y() as f32),

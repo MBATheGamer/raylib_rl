@@ -25,7 +25,7 @@ fn main() {
       Circle::new(Vector2::new(SCREEN_WIDTH as f32 / 5.0, 120.0), 35.0).draw(DARKBLUE);
       Circle::new(Vector2::new(SCREEN_WIDTH as f32 / 5.0, 220.0), 60.0)
         .draw_gradient(GREEN, SKYBLUE);
-      Circle::new(Vector2::new(SCREEN_WIDTH as f32 / 5.0, 340.0), 80.0).draw_border(DARKBLUE);
+      Circle::new(Vector2::new(SCREEN_WIDTH as f32 / 5.0, 340.0), 80.0).draw_outline(DARKBLUE);
       Ellipse::new(
         Vector2::new(SCREEN_WIDTH as f32 / 5.0, 120.0),
         Vector2::new(25.0, 20.0),

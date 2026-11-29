@@ -148,7 +148,7 @@ fn main() {
 
       for ball in &balls {
         Circle::new(ball.position, ball.radius).draw(ball.color);
-        Circle::new(ball.position, ball.radius).draw_border(BLACK);
+        Circle::new(ball.position, ball.radius).draw_outline(BLACK);
       }
 
       Text::new(

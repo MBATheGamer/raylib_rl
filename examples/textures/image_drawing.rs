@@ -39,7 +39,7 @@ fn main() {
   ));
 
   Pixel::new(10.0, 10.0).draw_to_image(&mut parrots, RAYWHITE);
-  parrots.draw_circle_border(Vector2::new(10.0, 10.0), 5, RAYWHITE);
+  Circle::new(Vector2::new(10.0, 10.0), 5.0).draw_outline_to_image(&mut parrots, RAYWHITE);
   Rectangle::new(5.0, 20.0, 10.0, 10.0).draw_to_image(&mut parrots, RAYWHITE);
 
   let font = Font::load("resources/custom_jupiter_crash.png");

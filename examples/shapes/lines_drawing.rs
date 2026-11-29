@@ -81,7 +81,7 @@ fn main() {
 
       if !left_button_down {
         Circle::new(Mouse::position(), line_thickness / 2.0)
-          .draw_border(Color::new(127, 127, 127, 127));
+          .draw_outline(Color::new(127, 127, 127, 127));
       }
 
       if start_text {

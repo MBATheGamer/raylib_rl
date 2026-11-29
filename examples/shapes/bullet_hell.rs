@@ -50,7 +50,7 @@ fn main() {
 
   bullet_texture.texture_mode(|| {
     Circle::new(Vector2::new(12.0, 12.0), bullet_radius as f32).draw(WHITE);
-    Circle::new(Vector2::new(12.0, 12.0), bullet_radius as f32).draw_border(BLACK);
+    Circle::new(Vector2::new(12.0, 12.0), bullet_radius as f32).draw_outline(BLACK);
   });
 
   let mut draw_in_performance_mode = true;
@@ -146,9 +146,9 @@ fn main() {
                 Vector2::new(60.0, 60.0), magic_circle_rotation, PURPLE);
             Rectangle::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0, 120.0, 120.0).draw_pro(
                 Vector2::new(60.0, 60.0), magic_circle_rotation + 45.0, PURPLE);
-            Circle::new(Vector2::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0), 70.0).draw_border(BLACK);
-            Circle::new(Vector2::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0), 50.0).draw_border(BLACK);
-            Circle::new(Vector2::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0), 30.0).draw_border(BLACK);
+            Circle::new(Vector2::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0), 70.0).draw_outline(BLACK);
+            Circle::new(Vector2::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0), 50.0).draw_outline(BLACK);
+            Circle::new(Vector2::new(SCREEN_WIDTH as f32/2.0, SCREEN_HEIGHT as f32/2.0), 30.0).draw_outline(BLACK);
 
 
             if draw_in_performance_mode
@@ -175,7 +175,7 @@ fn main() {
                     if !bullets[i].disabled
                     {
                         Circle::new(bullets[i].position, bullet_radius as f32).draw(bullets[i].color);
-                        Circle::new(bullets[i].position, bullet_radius as f32).draw_border(BLACK);
+                        Circle::new(bullets[i].position, bullet_radius as f32).draw_outline(BLACK);
                     }
                 }
             }

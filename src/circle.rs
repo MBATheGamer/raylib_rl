@@ -1,19 +1,17 @@
-use crate::{color::Color, prelude::Vector2, rectangle::Rectangle};
-
 #[derive(Clone, Copy)]
 pub struct Circle {
-  pub center: Vector2,
+  pub center: crate::vector2::Vector2,
   pub radius: f32,
 }
 
 impl Circle {
   /// Circle constructor
-  pub const fn new(center: Vector2, radius: f32) -> Circle {
+  pub const fn new(center: crate::vector2::Vector2, radius: f32) -> Circle {
     return Circle { center, radius };
   }
 
   /// Check if point is inside circle
-  pub fn contains(&self, point: Vector2) -> bool {
+  pub fn contains(&self, point: crate::vector2::Vector2) -> bool {
     let distance_squared = (point.x - self.center.x) * (point.x - self.center.x)
       + (point.y - self.center.y) * (point.y - self.center.y);
 
@@ -36,7 +34,7 @@ impl Circle {
   }
 
   /// Check collision between circle and rectangle
-  pub fn intersects_with_rect(&self, other: Rectangle) -> bool {
+  pub fn intersects_with_rect(&self, other: crate::rectangle::Rectangle) -> bool {
     let rec_center_x = other.x + other.width / 2.0;
     let rec_center_y = other.y + other.height / 2.0;
 
@@ -58,17 +56,48 @@ impl Circle {
   }
 
   /// Draw a color-filled circle
-  pub fn draw(&self, color: Color) {
+  pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawCircleSector(self.center, self.radius, 0.0, 360.0, 36, color) };
   }
 
+  /// Draw a filled circle within an image
+  pub fn draw_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::ImageDrawCircle(
+        &mut dest.raw,
+        self.center.x as i32,
+        self.center.y as i32,
+        self.radius as i32,
+        color,
+      )
+    };
+  }
+
   /// Draw a gradient-filled circle
-  pub fn draw_gradient(&self, inner: Color, outer: Color) {
+  pub fn draw_gradient(&self, inner: crate::color::Color, outer: crate::color::Color) {
     unsafe { crate::ffi::DrawCircleGradient(self.center, self.radius, inner, outer) };
   }
 
+  /// Draw a gradient-filled circle within an image
+  pub fn draw_gradient_to_image(
+    &self,
+    dest: &mut crate::image::Image,
+    inner: crate::color::Color,
+    outer: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawCircleGradient(&mut dest.raw, self.center, self.radius, inner, outer)
+    };
+  }
+
   /// Draw a piece of a circle
-  pub fn draw_sector(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {
+  pub fn draw_sector(
+    &self,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    color: crate::color::Color,
+  ) {
     unsafe {
       crate::ffi::DrawCircleSector(
         self.center,
@@ -82,7 +111,13 @@ impl Circle {
   }
 
   /// Draw a piece of a circle outlines
-  pub fn draw_sector_border(&self, start_angle: f32, end_angle: f32, segments: i32, color: Color) {
+  pub fn draw_sector_outline(
+    &self,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    color: crate::color::Color,
+  ) {
     unsafe {
       crate::ffi::DrawCircleSectorLines(
         self.center,
@@ -96,13 +131,13 @@ impl Circle {
   }
 
   /// Draw a piece of a circle outlines with thickness
-  pub fn draw_sector_border_ex(
+  pub fn draw_sector_outline_ex(
     &self,
     start_angle: f32,
     end_angle: f32,
     segments: i32,
     thick: f32,
-    color: Color,
+    color: crate::color::Color,
   ) {
     unsafe {
       crate::ffi::DrawCircleSectorLinesEx(
@@ -118,11 +153,24 @@ impl Circle {
   }
 
   /// Draw circle outline
-  pub fn draw_border(&self, color: Color) {
+  pub fn draw_outline(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawCircleLinesV(self.center, self.radius, color) };
   }
 
-  pub fn draw_border_ex(&self, thick: f32, color: Color) {
+  /// Draw circle outline within an image
+  pub fn draw_outline_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::ImageDrawCircleLines(
+        &mut dest.raw,
+        self.center.x as i32,
+        self.center.y as i32,
+        self.radius as i32,
+        color,
+      )
+    };
+  }
+
+  pub fn draw_outline_ex(&self, thick: f32, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawRing(
         self.center,

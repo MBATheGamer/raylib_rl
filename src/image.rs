@@ -448,48 +448,6 @@ impl Image {
     unsafe { crate::ffi::ImageClearBackground(&mut self.raw, color) };
   }
 
-  /// Draw a filled circle within an image
-  pub fn draw_circle(&mut self, circle: crate::circle::Circle, color: crate::color::Color) {
-    unsafe {
-      crate::ffi::ImageDrawCircle(
-        &mut self.raw,
-        circle.center.x as i32,
-        circle.center.y as i32,
-        circle.radius as i32,
-        color,
-      )
-    };
-  }
-
-  /// Draw circle outline within an image
-  pub fn draw_circle_border(
-    &mut self,
-    center: crate::vector2::Vector2,
-    radius: i32,
-    color: crate::color::Color,
-  ) {
-    unsafe {
-      crate::ffi::ImageDrawCircleLines(
-        &mut self.raw,
-        center.x as i32,
-        center.y as i32,
-        radius,
-        color,
-      )
-    };
-  }
-
-  /// Draw a gradient-filled circle within an image
-  pub fn draw_circle_gradient(
-    &mut self,
-    center: crate::vector2::Vector2,
-    radius: f32,
-    inner: crate::color::Color,
-    outer: crate::color::Color,
-  ) {
-    unsafe { crate::ffi::ImageDrawCircleGradient(&mut self.raw, center, radius, inner, outer) };
-  }
-
   /// Draw an image within an image
   pub fn draw_to_image(&self, dest: &mut Image, pos_x: f32, pos_y: f32, tint: crate::color::Color) {
     let src_rec = crate::rectangle::Rectangle {
