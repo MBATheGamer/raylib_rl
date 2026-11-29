@@ -280,6 +280,11 @@ impl Image {
     unsafe { super::ffi::ImageCrop(&mut self.raw, crop) };
   }
 
+  /// Crop image depending on alpha value
+  pub fn alpha_crop(&mut self, threshold: f32) {
+    unsafe { crate::ffi::ImageAlphaCrop(&mut self.raw, threshold) };
+  }
+
   /// Apply alpha mask to image
   pub fn alpha_mask(&mut self, alpha_mask: &Image) {
     unsafe { crate::ffi::ImageAlphaMask(&mut self.raw, alpha_mask.raw) };

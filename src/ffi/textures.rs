@@ -85,7 +85,7 @@ unsafe extern "C" {
   pub fn ImageFormat(image: *mut super::Image, new_format: crate::pixel_format::PixelFormat);
   pub fn ImageToPOT(image: *mut super::Image, fill: crate::color::Color);
   pub fn ImageCrop(image: *mut super::Image, crop: crate::rectangle::Rectangle);
-  // pub fn ImageAlphaCrop(image: *mut Image, threshold: f32);
+  pub fn ImageAlphaCrop(image: *mut super::Image, threshold: f32);
   // pub fn ImageAlphaClear(image: *mut Image, color: Color, threshold: f32);
   pub fn ImageAlphaMask(image: *mut super::Image, alpha_mask: super::Image);
   // pub fn ImageAlphaPremultiply(image: *mut Image);
