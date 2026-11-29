@@ -106,7 +106,7 @@ unsafe extern "C" {
   pub fn ImageFlipVertical(image: *mut super::Image);
   pub fn ImageFlipHorizontal(image: *mut super::Image);
   pub fn ImageRotate(image: *mut super::Image, degrees: i32);
-  // pub fn ImageRotateCW(image: *mut Image);
+  pub fn ImageRotateCW(image: *mut super::Image);
   // pub fn ImageRotateCCW(image: *mut Image);
   pub fn ImageColorTint(image: *mut super::Image, color: crate::color::Color);
   pub fn ImageColorInvert(image: *mut super::Image);

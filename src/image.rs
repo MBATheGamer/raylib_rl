@@ -368,6 +368,11 @@ impl Image {
     unsafe { crate::ffi::ImageRotate(&mut self.raw, degrees) };
   }
 
+  /// Rotate image clockwise 90deg
+  pub fn rotate_cw(&mut self) {
+    unsafe { crate::ffi::ImageRotateCW(&mut self.raw) };
+  }
+
   /// Modify image color: tint
   pub fn color_tint(&mut self, color: crate::color::Color) {
     unsafe { crate::ffi::ImageColorTint(&mut self.raw, color) };
