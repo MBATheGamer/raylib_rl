@@ -783,6 +783,20 @@ impl Image {
     };
   }
 
+  /// Draw an image with scaling and rotation within an image
+  pub fn draw_image_ex(
+    &mut self,
+    src: Image,
+    position: crate::vector2::Vector2,
+    rotation: f32,
+    scale: f32,
+    tint: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawImageEx(&mut self.raw, src.raw, position, rotation, scale, tint)
+    };
+  }
+
   /// Draw a part of an image defined by a rectangle within an image
   pub fn draw_image_rec(
     &mut self,
