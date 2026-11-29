@@ -68,7 +68,7 @@ unsafe extern "C" {
     scale: f32,
   ) -> super::Image;
   pub fn GenImageCellular(width: i32, height: i32, tile_size: i32) -> super::Image;
-  // pub fn GenImageText(width: i32, height: i32, text: *const i8) -> Image;
+  pub fn GenImageText(width: i32, height: i32, text: *const i8) -> super::Image;
 
   // Image manipulation functions
   pub fn ImageCopy(image: super::Image) -> super::Image;

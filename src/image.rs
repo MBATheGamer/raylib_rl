@@ -211,6 +211,15 @@ impl Image {
     return Self { raw };
   }
 
+  /// Generate image: grayscale image from text data
+  pub fn gen_text(width: i32, height: i32, text: &str) -> Image {
+    let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid string");
+
+    let raw = unsafe { crate::ffi::GenImageText(width, height, text.as_ptr()) };
+
+    return Image { raw };
+  }
+
   /// Create an image duplicate (useful for transformations)
   pub fn copy(&self) -> Image {
     let raw = unsafe { crate::ffi::ImageCopy(self.raw) };
