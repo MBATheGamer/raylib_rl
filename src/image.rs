@@ -697,6 +697,19 @@ impl Image {
     unsafe { crate::ffi::ImageDrawRectangleGradientEx(&mut dst.raw, rec, col1, col2, col3, col4) };
   }
 
+  /// Draw a filled circle within an image
+  pub fn draw_circle(dst: &mut Image, circle: crate::circle::Circle, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::ImageDrawCircle(
+        &mut dst.raw,
+        circle.center.x as i32,
+        circle.center.y as i32,
+        circle.radius as i32,
+        color,
+      )
+    };
+  }
+
   /// Draw circle outline within an image
   pub fn draw_circle_border(
     &mut self,

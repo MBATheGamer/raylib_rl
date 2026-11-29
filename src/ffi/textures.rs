@@ -181,8 +181,13 @@ unsafe extern "C" {
     col3: crate::color::Color,
     col4: crate::color::Color,
   );
-  // pub fn ImageDrawCircle(dst: *mut Image, centerX: i32, centerY: i32, radius: i32, color: Color);
-  // pub fn ImageDrawCircleV(dst: *mut Image, center: Vector2, radius: i32, color: Color);
+  pub fn ImageDrawCircle(
+    dst: *mut super::Image,
+    center_x: i32,
+    center_y: i32,
+    radius: i32,
+    color: crate::color::Color,
+  );
   pub fn ImageDrawCircleLines(
     dst: *mut super::Image,
     centerX: i32,
