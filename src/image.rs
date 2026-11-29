@@ -87,6 +87,13 @@ impl Image {
     return Image { raw };
   }
 
+  /// Load image from screen buffer (screenshot)
+  pub fn load_from_screen() -> Image {
+    let raw = unsafe { crate::ffi::LoadImageFromScreen() };
+
+    return Image { raw };
+  }
+
   /// Load texture from image data
   pub fn to_texture(&self) -> crate::texture::Texture {
     let raw = unsafe { crate::ffi::LoadTextureFromImage(self.raw) };

@@ -21,7 +21,7 @@ unsafe extern "C" {
     data_size: i32,
   ) -> super::Image;
   pub fn LoadImageFromTexture(texture: super::Texture) -> super::Image;
-  // pub fn LoadImageFromScreen() -> Image;
+  pub fn LoadImageFromScreen() -> super::Image;
   pub fn IsImageValid(image: super::Image) -> bool;
   pub fn UnloadImage(image: super::Image);
   pub fn ExportImage(image: super::Image, file_name: *const i8) -> bool;
