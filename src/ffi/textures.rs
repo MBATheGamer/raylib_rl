@@ -152,7 +152,15 @@ unsafe extern "C" {
     v3: crate::vector2::Vector2,
     color: crate::color::Color,
   );
-  // pub fn ImageDrawTriangleGradient(dst: *mut Image, v1: Vector2, v2: Vector2, v3: Vector2, c1: Color, c2: Color, c3: Color);
+  pub fn ImageDrawTriangleGradient(
+    dst: *mut super::Image,
+    v1: crate::vector2::Vector2,
+    v2: crate::vector2::Vector2,
+    v3: crate::vector2::Vector2,
+    c1: crate::color::Color,
+    c2: crate::color::Color,
+    c3: crate::color::Color,
+  );
   // pub fn ImageDrawTriangleLines(dst: *mut Image, v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
   // pub fn ImageDrawTriangleFan(dst: *mut Image, points: *const Vector2, point_count: i32, color: Color);
   // pub fn ImageDrawTriangleStrip(dst: *mut Image, points: *const Vector2, point_count: i32, color: Color);

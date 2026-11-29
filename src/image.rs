@@ -513,6 +513,19 @@ impl Image {
     unsafe { crate::ffi::ImageDrawTriangle(&mut self.raw, v1, v2, v3, color) };
   }
 
+  /// Draw triangle with interpolated colors within an image
+  pub fn draw_triangle_gradient(
+    &mut self,
+    v1: crate::vector2::Vector2,
+    v2: crate::vector2::Vector2,
+    v3: crate::vector2::Vector2,
+    c1: crate::color::Color,
+    c2: crate::color::Color,
+    c3: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::ImageDrawTriangleGradient(&mut self.raw, v1, v2, v3, c1, c2, c3) };
+  }
+
   /// Draw rectangle within an image
   pub fn draw_rectangle(
     &mut self,
