@@ -207,7 +207,6 @@ unsafe extern "C" {
   // pub fn ImageDrawImageEx(dst: *mut Image, src: Image, position: Vector2, rotation: f32, scale: f32, tint: Color);
   // pub fn ImageDrawImageRec(dst: *mut Image, src: Image, srcRec: Rectangle, position: Vector2, tint: Color);
   // pub fn ImageDrawImagePro(dst: *mut Image, src: Image, srcRec: Rectangle, dstRec: Rectangle, origin: Vector2, rotation: f32, tint: Color);
-  // pub fn ImageDrawText(dst: *mut Image, text: *const i8, posX: i32, posY: i32, font_size: i32, color: Color);
   pub fn ImageDrawTextEx(
     dst: *mut super::Image,
     font: super::Font,

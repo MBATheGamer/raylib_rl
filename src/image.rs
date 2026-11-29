@@ -739,6 +739,30 @@ impl Image {
     unsafe { crate::ffi::ImageDrawCircleGradient(&mut self.raw, center, radius, inner, outer) };
   }
 
+  /// Draw text (using default font) within an image (destination)
+  pub fn draw_text(
+    &mut self,
+    text: &str,
+    pos_x: f32,
+    pos_y: f32,
+    font_size: f32,
+    color: crate::color::Color,
+  ) {
+    let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid string");
+
+    unsafe {
+      crate::ffi::ImageDrawTextEx(
+        &mut self.raw,
+        crate::ffi::GetFontDefault(),
+        text.as_ptr(),
+        crate::vector2::Vector2 { x: pos_x, y: pos_y },
+        font_size,
+        1.0,
+        color,
+      )
+    };
+  }
+
   /// Draw text (custom sprite font) within an image (destination)
   pub fn draw_text_ex(
     &mut self,
