@@ -227,6 +227,13 @@ impl Image {
     return Image { raw };
   }
 
+  /// Create an image from another image piece
+  pub fn from_image(image: Image, rec: crate::rectangle::Rectangle) -> Image {
+    let raw = unsafe { crate::ffi::ImageFromImage(image.raw, rec) };
+
+    return Image { raw };
+  }
+
   /// Create an image from a selected channel of another image (GRAYSCALE)
   pub fn channel(&self, selected_channel: i32) -> Image {
     let raw = unsafe { crate::ffi::ImageFromChannel(self.raw, selected_channel) };

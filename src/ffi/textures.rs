@@ -72,7 +72,7 @@ unsafe extern "C" {
 
   // Image manipulation functions
   pub fn ImageCopy(image: super::Image) -> super::Image;
-  // pub fn ImageFromImage(image: Image, rec: Rectangle) -> Image;
+  pub fn ImageFromImage(image: super::Image, rec: crate::rectangle::Rectangle) -> super::Image;
   pub fn ImageFromChannel(image: super::Image, selected_channel: i32) -> super::Image;
   // pub fn ImageText(text: *const i8, font_size: i32, color: Color) -> Image;
   // pub fn ImageTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32, tint: Color) -> Image;
