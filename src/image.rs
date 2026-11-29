@@ -285,6 +285,11 @@ impl Image {
     unsafe { crate::ffi::ImageAlphaCrop(&mut self.raw, threshold) };
   }
 
+  /// Clear alpha channel to desired color
+  pub fn alpha_clear(&mut self, color: crate::color::Color, threshold: f32) {
+    unsafe { crate::ffi::ImageAlphaClear(&mut self.raw, color, threshold) };
+  }
+
   /// Apply alpha mask to image
   pub fn alpha_mask(&mut self, alpha_mask: &Image) {
     unsafe { crate::ffi::ImageAlphaMask(&mut self.raw, alpha_mask.raw) };

@@ -86,7 +86,7 @@ unsafe extern "C" {
   pub fn ImageToPOT(image: *mut super::Image, fill: crate::color::Color);
   pub fn ImageCrop(image: *mut super::Image, crop: crate::rectangle::Rectangle);
   pub fn ImageAlphaCrop(image: *mut super::Image, threshold: f32);
-  // pub fn ImageAlphaClear(image: *mut Image, color: Color, threshold: f32);
+  pub fn ImageAlphaClear(image: *mut super::Image, color: crate::color::Color, threshold: f32);
   pub fn ImageAlphaMask(image: *mut super::Image, alpha_mask: super::Image);
   // pub fn ImageAlphaPremultiply(image: *mut Image);
   pub fn ImageBlurGaussian(image: *mut super::Image, blur_size: i32);
