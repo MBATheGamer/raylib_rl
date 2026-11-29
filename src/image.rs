@@ -234,6 +234,15 @@ impl Image {
     return Image { raw };
   }
 
+  /// Create an image from text (default font)
+  pub fn text(text: &str, font_size: i32, color: crate::color::Color) -> Image {
+    let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid string");
+
+    let raw = unsafe { crate::ffi::ImageText(text.as_ptr(), font_size, color) };
+
+    return Image { raw };
+  }
+
   /// Create an image from a selected channel of another image (GRAYSCALE)
   pub fn channel(&self, selected_channel: i32) -> Image {
     let raw = unsafe { crate::ffi::ImageFromChannel(self.raw, selected_channel) };
