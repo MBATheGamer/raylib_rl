@@ -421,6 +421,15 @@ impl Image {
     };
   }
 
+  /// Load colors palette from image as a Color array (RGBA - 32bit)
+  pub fn to_color_palette(&self, max_palette_size: i32) -> Vec<crate::color::Color> {
+    let mut color_count = 0;
+
+    let ptr = unsafe { crate::ffi::LoadImagePalette(self.raw, max_palette_size, &mut color_count) };
+
+    return unsafe { Vec::from_raw_parts(ptr, color_count as usize, color_count as usize) };
+  }
+
   /// Get image pixel color at (x, y) position
   pub fn color(&self, x: i32, y: i32) -> crate::color::Color {
     return unsafe { crate::ffi::GetImageColor(self.raw, x, y) };

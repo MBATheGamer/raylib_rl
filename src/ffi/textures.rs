@@ -119,7 +119,11 @@ unsafe extern "C" {
     replace: crate::color::Color,
   );
   pub fn LoadImageColors(image: super::Image) -> *mut crate::color::Color;
-  // pub fn LoadImagePalette(image: Image, maxPaletteSize: i32, color_count: *mut i32) -> *mut Color;
+  pub fn LoadImagePalette(
+    image: super::Image,
+    max_palette_size: i32,
+    color_count: *mut i32,
+  ) -> *mut crate::color::Color;
   // pub fn UnloadImageColors(colors: *mut Color);
   // pub fn UnloadImagePalette(colors: *mut Color);
   // pub fn GetImageAlphaBorder(image: Image, threshold: f32) -> Rectangle;
