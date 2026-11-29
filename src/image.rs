@@ -581,6 +581,39 @@ impl Image {
     }
   }
 
+  /// Draw a triangle strip defined by points within an image
+  pub fn draw_triangle_strip(
+    &mut self,
+    points: &[crate::vector2::Vector2],
+    color: crate::color::Color,
+  ) {
+    if points.len() >= 3 {
+      for i in 2..points.len() {
+        if i % 2 == 0 {
+          unsafe {
+            crate::ffi::ImageDrawTriangle(
+              &mut self.raw,
+              points[i],
+              points[i - 2],
+              points[i - 1],
+              color,
+            )
+          };
+        } else {
+          unsafe {
+            crate::ffi::ImageDrawTriangle(
+              &mut self.raw,
+              points[i],
+              points[i - 1],
+              points[i - 2],
+              color,
+            )
+          };
+        }
+      }
+    }
+  }
+
   /// Draw rectangle within an image
   pub fn draw_rectangle(
     &mut self,

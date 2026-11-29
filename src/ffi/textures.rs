@@ -161,7 +161,6 @@ unsafe extern "C" {
     c2: crate::color::Color,
     c3: crate::color::Color,
   );
-  // pub fn ImageDrawTriangleStrip(dst: *mut Image, points: *const Vector2, point_count: i32, color: Color);
   // pub fn ImageDrawRectangle(dst: *mut Image, posX: i32, posY: i32, width: i32, height: i32, color: Color);
   // pub fn ImageDrawRectangleV(dst: *mut Image, position: Vector2, size: Vector2, color: Color);
   pub fn ImageDrawRectangleRec(
