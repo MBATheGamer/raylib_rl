@@ -488,7 +488,7 @@ impl Image {
     points: &[crate::vector2::Vector2],
     color: crate::color::Color,
   ) {
-    for i in 0..(points.len() - 1) {
+    for i in 0..points.len() - 1 {
       unsafe {
         crate::ffi::ImageDrawLine(
           &mut self.raw,
@@ -564,6 +564,21 @@ impl Image {
         color,
       )
     };
+  }
+
+  /// Draw a triangle fan defined by points within an image (first vertex is the center)
+  pub fn draw_triangle_fan(
+    &mut self,
+    points: &[crate::vector2::Vector2],
+    color: crate::color::Color,
+  ) {
+    if points.len() >= 3 {
+      for i in 1..points.len() - 1 {
+        unsafe {
+          crate::ffi::ImageDrawTriangle(&mut self.raw, points[0], points[i], points[i + 1], color)
+        };
+      }
+    }
   }
 
   /// Draw rectangle within an image
