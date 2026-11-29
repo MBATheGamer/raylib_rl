@@ -491,12 +491,12 @@ impl Image {
   }
 
   /// Draw an image within an image
-  pub fn draw_image(&mut self, src: Image, pos_x: f32, pos_y: f32, tint: crate::color::Color) {
+  pub fn draw_to_image(&self, dest: &mut Image, pos_x: f32, pos_y: f32, tint: crate::color::Color) {
     let src_rec = crate::rectangle::Rectangle {
       x: 0.0,
       y: 0.0,
-      width: src.width as f32,
-      height: src.height as f32,
+      width: self.width as f32,
+      height: self.height as f32,
     };
 
     let dst_rec = crate::rectangle::Rectangle {
@@ -508,8 +508,8 @@ impl Image {
 
     unsafe {
       crate::ffi::ImageDrawImagePro(
-        &mut self.raw,
-        src.raw,
+        &mut dest.raw,
+        self.raw,
         src_rec,
         dst_rec,
         crate::vector2::Vector2 { x: 0.0, y: 0.0 },
@@ -520,23 +520,23 @@ impl Image {
   }
 
   /// Draw an image with scaling and rotation within an image
-  pub fn draw_image_ex(
-    &mut self,
-    src: Image,
+  pub fn draw_to_image_ex(
+    &self,
+    dest: &mut Image,
     position: crate::vector2::Vector2,
     rotation: f32,
     scale: f32,
     tint: crate::color::Color,
   ) {
     unsafe {
-      crate::ffi::ImageDrawImageEx(&mut self.raw, src.raw, position, rotation, scale, tint)
+      crate::ffi::ImageDrawImageEx(&mut dest.raw, self.raw, position, rotation, scale, tint)
     };
   }
 
   /// Draw a part of an image defined by a rectangle within an image
-  pub fn draw_image_rec(
-    &mut self,
-    src: Image,
+  pub fn draw_to_image_rec(
+    &self,
+    dest: &mut Image,
     src_rec: crate::rectangle::Rectangle,
     position: crate::vector2::Vector2,
     tint: crate::color::Color,
@@ -550,8 +550,8 @@ impl Image {
 
     unsafe {
       crate::ffi::ImageDrawImagePro(
-        &mut self.raw,
-        src.raw,
+        &mut dest.raw,
+        self.raw,
         src_rec,
         dst_rec,
         crate::vector2::Vector2 { x: 0.0, y: 0.0 },
@@ -562,9 +562,9 @@ impl Image {
   }
 
   /// Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image
-  pub fn draw_image_pro(
-    &mut self,
-    src: Image,
+  pub fn draw_to_image_pro(
+    &self,
+    dest: &mut Image,
     src_rec: crate::rectangle::Rectangle,
     dst_rec: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
@@ -573,8 +573,8 @@ impl Image {
   ) {
     unsafe {
       crate::ffi::ImageDrawImagePro(
-        &mut self.raw,
-        src.raw,
+        &mut dest.raw,
+        self.raw,
         src_rec,
         dst_rec,
         origin,

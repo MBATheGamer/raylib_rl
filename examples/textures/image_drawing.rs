@@ -17,8 +17,8 @@ fn main() {
 
   let mut parrots = Image::load("resources/parrots.png");
 
-  parrots.draw(
-    cat.clone(),
+  cat.draw_to_image_pro(
+    &mut parrots,
     Rectangle::new(0.0, 0.0, cat.width() as f32, cat.height() as f32),
     Rectangle::new(
       30.0,
@@ -26,8 +26,11 @@ fn main() {
       cat.width() as f32 * 1.5,
       cat.height() as f32 * 1.5,
     ),
+    Vector2::zero(),
+    0.0,
     WHITE,
   );
+
   parrots.crop(Rectangle::new(
     0.0,
     50.0,
