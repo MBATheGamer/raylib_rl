@@ -1,17 +1,15 @@
-use crate::{color::Color, ffi::DrawLineStrip, vector2::Vector2};
-
 pub struct Line {
-  points: Vec<Vector2>,
+  points: Vec<crate::vector2::Vector2>,
 }
 
 impl Line {
-  pub fn new(start_pos: Vector2, end_pos: Vector2) -> Line {
+  pub fn new(start_pos: crate::vector2::Vector2, end_pos: crate::vector2::Vector2) -> Line {
     Line {
       points: vec![start_pos, end_pos],
     }
   }
 
-  pub fn contains(&self, point: Vector2, threshold: i32) -> bool {
+  pub fn contains(&self, point: crate::vector2::Vector2, threshold: i32) -> bool {
     let dxc = point.x - self.points[0].x;
     let dyc = point.y - self.points[0].y;
     let dxl = self.points[1].x - self.points[0].x;
@@ -37,12 +35,28 @@ impl Line {
     return false;
   }
 
-  pub fn draw(&self, color: Color) {
+  pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawLineV(self.points[0], self.points[1], color) };
   }
 
-  pub fn draw_ex(&self, thick: f32, color: Color) {
-    let delta = Vector2::new(
+  /// Draw line within an image
+  pub fn draw_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
+    if self.points.len() > 1 {
+      unsafe {
+        crate::ffi::ImageDrawLine(
+          &mut dest.raw,
+          self.points[0].x as i32,
+          self.points[0].y as i32,
+          self.points[1].x as i32,
+          self.points[1].y as i32,
+          color,
+        )
+      };
+    }
+  }
+
+  pub fn draw_ex(&self, thick: f32, color: crate::color::Color) {
+    let delta = crate::vector2::Vector2::new(
       self.points[1].x - self.points[0].x,
       self.points[1].y - self.points[0].y,
     );
@@ -51,35 +65,65 @@ impl Line {
     if length > 0.0 && thick > 0.0 {
       let scale = thick / (2.0 * length);
 
-      let radius = Vector2::new(-scale * delta.y, scale * delta.x);
+      let radius = crate::vector2::Vector2::new(-scale * delta.y, scale * delta.x);
       let strip = [
-        Vector2::new(self.points[0].x - radius.x, self.points[0].y - radius.y),
-        Vector2::new(self.points[0].x + radius.x, self.points[0].y + radius.y),
-        Vector2::new(self.points[1].x - radius.x, self.points[1].y - radius.y),
-        Vector2::new(self.points[1].x + radius.x, self.points[1].y + radius.y),
+        crate::vector2::Vector2::new(self.points[0].x - radius.x, self.points[0].y - radius.y),
+        crate::vector2::Vector2::new(self.points[0].x + radius.x, self.points[0].y + radius.y),
+        crate::vector2::Vector2::new(self.points[1].x - radius.x, self.points[1].y - radius.y),
+        crate::vector2::Vector2::new(self.points[1].x + radius.x, self.points[1].y + radius.y),
       ];
 
       unsafe { crate::ffi::DrawTriangleStrip(strip.as_ptr(), 4, color) }
     }
   }
 
-  pub fn push(&mut self, point: Vector2) {
+  /// Draw a line defining thickness within an image
+  pub fn draw_to_image_ex(
+    &self,
+    dest: &mut crate::image::Image,
+    thick: i32,
+    color: crate::color::Color,
+  ) {
+    if self.points.len() > 1 {
+      unsafe {
+        crate::ffi::ImageDrawLineEx(&mut dest.raw, self.points[0], self.points[1], thick, color)
+      };
+    }
+  }
+
+  pub fn push(&mut self, point: crate::vector2::Vector2) {
     self.points.push(point);
   }
 
-  pub fn pop(&mut self) -> Option<Vector2> {
+  pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
     self.points.pop()
   }
 
-  pub fn draw_strip(&self, color: Color) {
-    unsafe { DrawLineStrip(self.points.as_ptr(), self.points.len() as i32, color) }
+  pub fn draw_strip(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawLineStrip(self.points.as_ptr(), self.points.len() as i32, color) }
   }
 
-  pub fn draw_bezier(&self, thick: f32, color: Color) {
-    let mut previous = self.points[0];
-    let mut current = Vector2::zero();
+  /// Draw a lines sequence within an image
+  pub fn draw_to_image_strip(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
+    for i in 0..self.points.len() - 1 {
+      unsafe {
+        crate::ffi::ImageDrawLine(
+          &mut dest.raw,
+          self.points[i].x as i32,
+          self.points[i].y as i32,
+          self.points[i + 1].x as i32,
+          self.points[i + 1].y as i32,
+          color,
+        )
+      };
+    }
+  }
 
-    let mut points = [Vector2::zero(); 2 * crate::SPLINE_SEGMENT_DIVISIONS + 2];
+  pub fn draw_bezier(&self, thick: f32, color: crate::color::Color) {
+    let mut previous = self.points[0];
+    let mut current = crate::vector2::Vector2::zero();
+
+    let mut points = [crate::vector2::Vector2::zero(); 2 * crate::SPLINE_SEGMENT_DIVISIONS + 2];
 
     for i in 1..crate::SPLINE_SEGMENT_DIVISIONS {
       // Cubic easing in-out
@@ -121,10 +165,10 @@ impl Line {
     };
   }
 
-  pub fn draw_dashed(&self, dash_size: i32, space_size: i32, color: Color) {
+  pub fn draw_dashed(&self, dash_size: i32, space_size: i32, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawLineDashed(self.points[0], self.points[1], dash_size, space_size, color)
-    }
+    };
   }
 
   // Cubic easing in-out

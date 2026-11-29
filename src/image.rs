@@ -450,58 +450,6 @@ impl Image {
     unsafe { crate::ffi::ImageDrawPixel(&mut self.raw, pos_x, pos_y, color) };
   }
 
-  /// Draw line within an image
-  pub fn draw_line(
-    &mut self,
-    start_pos_x: i32,
-    start_pos_y: i32,
-    end_pos_x: i32,
-    end_pos_y: i32,
-    color: crate::color::Color,
-  ) {
-    unsafe {
-      crate::ffi::ImageDrawLine(
-        &mut self.raw,
-        start_pos_x,
-        start_pos_y,
-        end_pos_x,
-        end_pos_y,
-        color,
-      )
-    };
-  }
-
-  /// Draw a line defining thickness within an image
-  pub fn draw_line_ex(
-    &mut self,
-    start: crate::vector2::Vector2,
-    end: crate::vector2::Vector2,
-    thick: i32,
-    color: crate::color::Color,
-  ) {
-    unsafe { crate::ffi::ImageDrawLineEx(&mut self.raw, start, end, thick, color) };
-  }
-
-  /// Draw a lines sequence within an image
-  pub fn draw_line_strip(
-    &mut self,
-    points: &[crate::vector2::Vector2],
-    color: crate::color::Color,
-  ) {
-    for i in 0..points.len() - 1 {
-      unsafe {
-        crate::ffi::ImageDrawLine(
-          &mut self.raw,
-          points[i].x as i32,
-          points[i].y as i32,
-          points[i + 1].x as i32,
-          points[i + 1].y as i32,
-          color,
-        )
-      };
-    }
-  }
-
   /// Draw triangle within an image
   pub fn draw_triangle(
     &mut self,
