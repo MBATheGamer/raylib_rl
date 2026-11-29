@@ -685,6 +685,18 @@ impl Image {
     };
   }
 
+  /// Draw rectangle with gradient colors within an image, counter-clockwise color order
+  pub fn draw_rectangle_gradient_ex(
+    dst: &mut Image,
+    rec: crate::rectangle::Rectangle,
+    col1: crate::color::Color,
+    col2: crate::color::Color,
+    col3: crate::color::Color,
+    col4: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::ImageDrawRectangleGradientEx(&mut dst.raw, rec, col1, col2, col3, col4) };
+  }
+
   /// Draw circle outline within an image
   pub fn draw_circle_border(
     &mut self,
