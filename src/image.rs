@@ -62,27 +62,30 @@ impl Image {
   }
 
   /// Load image sequence from memory buffer
-  pub fn load_anim_from_memory(
-    file_type: &str,
-    file_data: *const u8,
-    data_size: i32,
-  ) -> (Image, i32) {
+  pub fn load_anim_from_memory(file_type: &str, data: &[u8]) -> (Image, i32) {
     let file_type = std::ffi::CString::new(file_type).expect("[ERROR] Expecting a valid string");
 
     let mut frames = 0;
 
     let raw = unsafe {
-      crate::ffi::LoadImageAnimFromMemory(file_type.as_ptr(), file_data, data_size, &mut frames)
+      crate::ffi::LoadImageAnimFromMemory(
+        file_type.as_ptr(),
+        data.as_ptr(),
+        data.len() as i32,
+        &mut frames,
+      )
     };
 
     return (Image { raw }, frames);
   }
 
   /// Load image from memory buffer, fileType refers to extension: i.e. '.png'
-  pub fn load_from_memory(file_type: &str, file_data: *const u8, data_size: i32) -> Image {
+  pub fn load_from_memory(file_type: &str, data: &[u8]) -> Image {
     let file_type = std::ffi::CString::new(file_type).expect("[ERROR] Expecting a valid string");
 
-    let raw = unsafe { crate::ffi::LoadImageFromMemory(file_type.as_ptr(), file_data, data_size) };
+    let raw = unsafe {
+      crate::ffi::LoadImageFromMemory(file_type.as_ptr(), data.as_ptr(), data.len() as i32)
+    };
 
     return Image { raw };
   }
