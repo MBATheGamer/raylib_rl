@@ -634,23 +634,33 @@ impl Image {
     unsafe { crate::ffi::ImageDrawRectanglePro(&mut self.raw, rec, origin, rotation, color) };
   }
 
-  // Draw rectangle lines within an image
+  /// Draw rectangle lines within an image
   pub fn draw_rectangle_lines(
     dst: &mut Image,
     rec: crate::rectangle::Rectangle,
     color: crate::color::Color,
   ) {
+    Self::draw_rectangle_lines_ex(dst, rec, 1.0, color);
+  }
+
+  /// Draw rectangle lines within an image with line thickness
+  pub fn draw_rectangle_lines_ex(
+    dst: &mut Image,
+    rec: crate::rectangle::Rectangle,
+    thick: f32,
+    color: crate::color::Color,
+  ) {
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut dst.raw,
-        crate::rectangle::Rectangle::new(rec.x, rec.y, rec.width, 1.0),
+        crate::rectangle::Rectangle::new(rec.x, rec.y, rec.width, thick),
         color,
       )
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut dst.raw,
-        crate::rectangle::Rectangle::new(rec.x, rec.y + 1.0, 1.0, rec.height - 1.0 * 2.0),
+        crate::rectangle::Rectangle::new(rec.x, rec.y + thick, thick, rec.height - thick * 2.0),
         color,
       )
     };
@@ -658,10 +668,10 @@ impl Image {
       crate::ffi::ImageDrawRectangleRec(
         &mut dst.raw,
         crate::rectangle::Rectangle::new(
-          rec.x + rec.width - 1.0,
-          rec.y + 1.0,
-          1.0,
-          rec.height - 1.0 * 2.0,
+          rec.x + rec.width - thick,
+          rec.y + thick,
+          thick,
+          rec.height - thick * 2.0,
         ),
         color,
       )
@@ -669,7 +679,7 @@ impl Image {
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut dst.raw,
-        crate::rectangle::Rectangle::new(rec.x, rec.y + rec.height - 1.0, rec.width, 1.0),
+        crate::rectangle::Rectangle::new(rec.x, rec.y + rec.height - thick, rec.width, thick),
         color,
       )
     };

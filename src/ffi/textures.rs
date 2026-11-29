@@ -173,7 +173,6 @@ unsafe extern "C" {
     rotation: f32,
     color: crate::color::Color,
   );
-  // pub fn ImageDrawRectangleLinesEx(dst: *mut Image, rec: Rectangle, thick: i32, color: Color);
   // pub fn ImageDrawRectangleGradientEx(dst: *mut Image, rec: Rectangle, col1: Color, col2: Color, col3: Color, col4: Color);
   // pub fn ImageDrawCircle(dst: *mut Image, centerX: i32, centerY: i32, radius: i32, color: Color);
   // pub fn ImageDrawCircleV(dst: *mut Image, center: Vector2, radius: i32, color: Color);
