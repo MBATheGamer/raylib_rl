@@ -273,9 +273,8 @@ impl FFTData {
 
     let amplitude = self.fft_history[history_position as usize];
     for bin in 0..BUFFER_SIZE as usize {
-      fft_image.draw_pixel(
-        bin as i32,
-        FFT_ROW,
+      Pixel::new(bin as f32, FFT_ROW as f32).draw_to_image(
+        fft_image,
         Color::from_normalized(Vector4::new(
           amplitude[bin],
           UNUSED_CHANNEL,

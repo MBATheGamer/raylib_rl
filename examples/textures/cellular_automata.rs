@@ -35,7 +35,8 @@ fn compute_line(image: &mut Image, line: i32, rule: i32) {
 
     let curr_value = rule & (1 << prev_value);
 
-    image.draw_pixel(i, line, if curr_value != 0 { BLACK } else { RAYWHITE });
+    Pixel::new(i as f32, line as f32)
+      .draw_to_image(image, if curr_value != 0 { BLACK } else { RAYWHITE });
   }
 }
 
@@ -48,7 +49,7 @@ fn main() {
 
   let mut image = Image::gen_color(IMAGE_WIDTH, IMAGE_HEIGHT, RAYWHITE);
 
-  image.draw_pixel(IMAGE_WIDTH / 2, 0, BLACK);
+  Pixel::new(IMAGE_WIDTH as f32 / 2.0, 0.0).draw_to_image(&mut image, BLACK);
 
   let texture = image.to_texture();
 
@@ -99,7 +100,7 @@ fn main() {
       }
 
       image.clear_background(RAYWHITE);
-      image.draw_pixel(IMAGE_WIDTH / 2, 0, BLACK);
+      Pixel::new(IMAGE_WIDTH as f32 / 2.0, 0.0).draw_to_image(&mut image, BLACK);
       line = 1;
     }
 

@@ -35,11 +35,9 @@ fn main() {
     (parrots.height() - 100) as f32,
   ));
 
-  parrots.draw_pixel(10, 10, RAYWHITE);
+  Pixel::new(10.0, 10.0).draw_to_image(&mut parrots, RAYWHITE);
   parrots.draw_circle_border(Vector2::new(10.0, 10.0), 5, RAYWHITE);
   parrots.draw_rectangle(Rectangle::new(5.0, 20.0, 10.0, 10.0), RAYWHITE);
-
-  // UnloadImage(cat);
 
   let font = Font::load("resources/custom_jupiter_crash.png");
 
@@ -52,10 +50,7 @@ fn main() {
     WHITE,
   );
 
-  // UnloadFont(font);
-
   let texture = parrots.to_texture();
-  // UnloadImage(parrots);
 
   window.set_target_fps(60);
 

@@ -445,11 +445,6 @@ impl Image {
     unsafe { crate::ffi::ImageClearBackground(&mut self.raw, color) };
   }
 
-  /// Draw pixel within an image
-  pub fn draw_pixel(&mut self, pos_x: i32, pos_y: i32, color: crate::color::Color) {
-    unsafe { crate::ffi::ImageDrawPixel(&mut self.raw, pos_x, pos_y, color) };
-  }
-
   /// Draw triangle within an image
   pub fn draw_triangle(
     &mut self,
