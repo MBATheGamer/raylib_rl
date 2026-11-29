@@ -13,6 +13,10 @@ impl Triangle {
     };
   }
 
+  pub fn push(&mut self, point: crate::vector2::Vector2) {
+    self.points.push(point);
+  }
+
   pub fn draw(&self, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawTriangleGradient(
