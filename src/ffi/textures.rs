@@ -113,7 +113,11 @@ unsafe extern "C" {
   pub fn ImageColorGrayscale(image: *mut super::Image);
   pub fn ImageColorContrast(image: *mut super::Image, contrast: i32);
   pub fn ImageColorBrightness(image: *mut super::Image, brightness: i32);
-  // pub fn ImageColorReplace(image: *mut Image, color: Color, replace: Color);
+  pub fn ImageColorReplace(
+    image: *mut super::Image,
+    color: crate::color::Color,
+    replace: crate::color::Color,
+  );
   pub fn LoadImageColors(image: super::Image) -> *mut crate::color::Color;
   // pub fn LoadImagePalette(image: Image, maxPaletteSize: i32, color_count: *mut i32) -> *mut Color;
   // pub fn UnloadImageColors(colors: *mut Color);

@@ -403,6 +403,11 @@ impl Image {
     unsafe { crate::ffi::ImageColorBrightness(&mut self.raw, brightness) };
   }
 
+  /// Modify image color: replace color
+  pub fn color_replace(&mut self, color: crate::color::Color, replace: crate::color::Color) {
+    unsafe { crate::ffi::ImageColorReplace(&mut self.raw, color, replace) };
+  }
+
   /// Load color data from image as a Color array (RGBA - 32bit)
   pub fn to_colors(&self) -> Vec<crate::color::Color> {
     let ptr = unsafe { crate::ffi::LoadImageColors(self.raw) };
