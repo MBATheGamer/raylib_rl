@@ -101,7 +101,7 @@ unsafe extern "C" {
     offset_y: i32,
     fill: crate::color::Color,
   );
-  // pub fn ImageMipmaps(image: *mut Image);
+  pub fn ImageMipmaps(image: *mut super::Image);
   // pub fn ImageDither(image: *mut Image, rBpp: i32, gBpp: i32, bBpp: i32, aBpp: i32);
   pub fn ImageFlipVertical(image: *mut super::Image);
   pub fn ImageFlipHorizontal(image: *mut super::Image);

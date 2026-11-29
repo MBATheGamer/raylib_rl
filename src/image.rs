@@ -343,6 +343,11 @@ impl Image {
     };
   }
 
+  /// Compute all mipmap levels for a provided image
+  pub fn mipmaps(&mut self) {
+    unsafe { crate::ffi::ImageMipmaps(&mut self.raw) };
+  }
+
   /// Flip image vertically
   pub fn flip_vertical(&mut self) {
     unsafe { super::ffi::ImageFlipVertical(&mut self.raw) };
