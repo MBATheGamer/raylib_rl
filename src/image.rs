@@ -295,6 +295,11 @@ impl Image {
     unsafe { crate::ffi::ImageAlphaMask(&mut self.raw, alpha_mask.raw) };
   }
 
+  /// Premultiply alpha channel
+  pub fn alpha_premultiply(&mut self) {
+    unsafe { crate::ffi::ImageAlphaPremultiply(&mut self.raw) };
+  }
+
   /// Apply Gaussian blur using a box blur approximation
   pub fn blur_gaussian(&mut self, blur_size: i32) {
     unsafe { crate::ffi::ImageBlurGaussian(&mut self.raw, blur_size) };

@@ -88,7 +88,7 @@ unsafe extern "C" {
   pub fn ImageAlphaCrop(image: *mut super::Image, threshold: f32);
   pub fn ImageAlphaClear(image: *mut super::Image, color: crate::color::Color, threshold: f32);
   pub fn ImageAlphaMask(image: *mut super::Image, alpha_mask: super::Image);
-  // pub fn ImageAlphaPremultiply(image: *mut Image);
+  pub fn ImageAlphaPremultiply(image: *mut super::Image);
   pub fn ImageBlurGaussian(image: *mut super::Image, blur_size: i32);
   pub fn ImageKernelConvolution(image: *mut super::Image, kernel: *const f32, kernelSize: i32);
   pub fn ImageResize(image: *mut super::Image, new_width: i32, new_height: i32);
