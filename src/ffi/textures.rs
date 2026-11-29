@@ -203,10 +203,17 @@ unsafe extern "C" {
     outer: crate::color::Color,
   );
 
-  // pub fn ImageDrawImage(dst: *mut Image, src: Image, posX: i32, posY: i32, tint: Color);
   // pub fn ImageDrawImageEx(dst: *mut Image, src: Image, position: Vector2, rotation: f32, scale: f32, tint: Color);
   // pub fn ImageDrawImageRec(dst: *mut Image, src: Image, srcRec: Rectangle, position: Vector2, tint: Color);
-  // pub fn ImageDrawImagePro(dst: *mut Image, src: Image, srcRec: Rectangle, dstRec: Rectangle, origin: Vector2, rotation: f32, tint: Color);
+  pub fn ImageDrawImagePro(
+    dst: *mut super::Image,
+    src: super::Image,
+    src_rec: crate::rectangle::Rectangle,
+    dst_rec: crate::rectangle::Rectangle,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    tint: crate::color::Color,
+  );
   pub fn ImageDrawTextEx(
     dst: *mut super::Image,
     font: super::Font,

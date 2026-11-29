@@ -653,33 +653,48 @@ impl Image {
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut self.raw,
-        crate::rectangle::Rectangle::new(rec.x, rec.y, rec.width, thick),
+        crate::rectangle::Rectangle {
+          x: rec.x,
+          y: rec.y,
+          width: rec.width,
+          height: thick,
+        },
         color,
       )
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut self.raw,
-        crate::rectangle::Rectangle::new(rec.x, rec.y + thick, thick, rec.height - thick * 2.0),
+        crate::rectangle::Rectangle {
+          x: rec.x,
+          y: rec.y + thick,
+          width: thick,
+          height: rec.height - thick * 2.0,
+        },
         color,
       )
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut self.raw,
-        crate::rectangle::Rectangle::new(
-          rec.x + rec.width - thick,
-          rec.y + thick,
-          thick,
-          rec.height - thick * 2.0,
-        ),
+        crate::rectangle::Rectangle {
+          x: rec.x + rec.width - thick,
+          y: rec.y + thick,
+          width: thick,
+          height: rec.height - thick * 2.0,
+        },
         color,
       )
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
         &mut self.raw,
-        crate::rectangle::Rectangle::new(rec.x, rec.y + rec.height - thick, rec.width, thick),
+        crate::rectangle::Rectangle {
+          x: rec.x,
+          y: rec.y + rec.height - thick,
+          width: rec.width,
+          height: thick,
+        },
         color,
       )
     };
@@ -737,6 +752,35 @@ impl Image {
     outer: crate::color::Color,
   ) {
     unsafe { crate::ffi::ImageDrawCircleGradient(&mut self.raw, center, radius, inner, outer) };
+  }
+
+  /// Draw an image within an image
+  pub fn draw_image(&mut self, src: Image, pos_x: f32, pos_y: f32, tint: crate::color::Color) {
+    let src_rec = crate::rectangle::Rectangle {
+      x: 0.0,
+      y: 0.0,
+      width: src.width as f32,
+      height: src.height as f32,
+    };
+
+    let dst_rec = crate::rectangle::Rectangle {
+      x: pos_x,
+      y: pos_y,
+      width: src_rec.width,
+      height: src_rec.height,
+    };
+
+    unsafe {
+      crate::ffi::ImageDrawImagePro(
+        &mut self.raw,
+        src.raw,
+        src_rec,
+        dst_rec,
+        crate::vector2::Vector2 { x: 0.0, y: 0.0 },
+        0.0,
+        tint,
+      )
+    };
   }
 
   /// Draw text (using default font) within an image (destination)
