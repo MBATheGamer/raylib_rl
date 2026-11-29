@@ -75,7 +75,13 @@ unsafe extern "C" {
   pub fn ImageFromImage(image: super::Image, rec: crate::rectangle::Rectangle) -> super::Image;
   pub fn ImageFromChannel(image: super::Image, selected_channel: i32) -> super::Image;
   pub fn ImageText(text: *const i8, font_size: i32, color: crate::color::Color) -> super::Image;
-  // pub fn ImageTextEx(font: Font, text: *const i8, font_size: f32, spacing: f32, tint: Color) -> Image;
+  pub fn ImageTextEx(
+    font: super::Font,
+    text: *const i8,
+    font_size: f32,
+    spacing: f32,
+    tint: crate::color::Color,
+  ) -> super::Image;
   pub fn ImageFormat(image: *mut super::Image, new_format: crate::pixel_format::PixelFormat);
   // pub fn ImageToPOT(image: *mut Image, fill: Color);
   pub fn ImageCrop(image: *mut super::Image, crop: crate::rectangle::Rectangle);
