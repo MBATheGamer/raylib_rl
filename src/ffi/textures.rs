@@ -217,7 +217,17 @@ unsafe extern "C" {
     spacing: f32,
     tint: crate::color::Color,
   );
-  // pub fn ImageDrawTextPro(dst: *mut Image, font: Font, text: *const i8, position: Vector2, origin: Vector2, rotation: f32, font_size: f32, spacing: f32, tint: Color);
+  pub fn ImageDrawTextPro(
+    dst: *mut super::Image,
+    font: super::Font,
+    text: *const i8,
+    position: crate::vector2::Vector2,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    font_size: f32,
+    spacing: f32,
+    tint: crate::color::Color,
+  );
 
   // Texture loading functions
   // NOTE: These functions require GPU access

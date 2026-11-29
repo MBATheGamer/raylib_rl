@@ -763,6 +763,35 @@ impl Image {
       )
     };
   }
+
+  /// Draw text using and: Font pro parameters (rotation)
+  pub fn draw_text_pro(
+    &mut self,
+    font: crate::font::Font,
+    text: &str,
+    position: crate::vector2::Vector2,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    font_size: f32,
+    spacing: f32,
+    tint: crate::color::Color,
+  ) {
+    let text = std::ffi::CString::new(text).expect("[ERROR] Expecting a valid string");
+
+    unsafe {
+      crate::ffi::ImageDrawTextPro(
+        &mut self.raw,
+        font.raw,
+        text.as_ptr(),
+        position,
+        origin,
+        rotation,
+        font_size,
+        spacing,
+        tint,
+      )
+    };
+  }
 }
 
 impl Drop for Image {
