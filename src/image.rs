@@ -482,6 +482,26 @@ impl Image {
     unsafe { crate::ffi::ImageDrawLineEx(&mut self.raw, start, end, thick, color) };
   }
 
+  /// Draw a lines sequence within an image
+  pub fn draw_line_strip(
+    &mut self,
+    points: &[crate::vector2::Vector2],
+    color: crate::color::Color,
+  ) {
+    for i in 0..(points.len() - 1) {
+      unsafe {
+        crate::ffi::ImageDrawLine(
+          &mut self.raw,
+          points[i].x as i32,
+          points[i].y as i32,
+          points[i + 1].x as i32,
+          points[i + 1].y as i32,
+          color,
+        )
+      };
+    }
+  }
+
   /// Draw rectangle within an image
   pub fn draw_rectangle(
     &mut self,
