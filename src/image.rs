@@ -450,6 +450,27 @@ impl Image {
     unsafe { crate::ffi::ImageDrawPixel(&mut self.raw, pos_x, pos_y, color) };
   }
 
+  /// Draw line within an image
+  pub fn draw_line(
+    &mut self,
+    start_pos_x: i32,
+    start_pos_y: i32,
+    end_pos_x: i32,
+    end_pos_y: i32,
+    color: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawLine(
+        &mut self.raw,
+        start_pos_x,
+        start_pos_y,
+        end_pos_x,
+        end_pos_y,
+        color,
+      )
+    };
+  }
+
   /// Draw rectangle within an image
   pub fn draw_rectangle(
     &mut self,

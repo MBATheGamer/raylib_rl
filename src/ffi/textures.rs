@@ -130,9 +130,14 @@ unsafe extern "C" {
   // Image drawing functions
   pub fn ImageClearBackground(dst: *mut super::Image, color: crate::color::Color);
   pub fn ImageDrawPixel(dst: *mut super::Image, pos_x: i32, pos_y: i32, color: crate::color::Color);
-  // pub fn ImageDrawPixelV(dst: *mut Image, position: Vector2, color: Color);
-  // pub fn ImageDrawLine(dst: *mut Image, start_pos_x: i32, start_pos_y: i32, end_pos_x: i32, end_pos_y: i32, color: Color);
-  // pub fn ImageDrawLineV(dst: *mut Image, start: Vector2, end: Vector2, color: Color);
+  pub fn ImageDrawLine(
+    dst: *mut super::Image,
+    start_pos_x: i32,
+    start_pos_y: i32,
+    end_pos_x: i32,
+    end_pos_y: i32,
+    color: crate::color::Color,
+  );
   // pub fn ImageDrawLineEx(dst: *mut Image, start: Vector2, end: Vector2, thick: i32, color: Color);
   // pub fn ImageDrawLineStrip(dst: *mut Image, points: *const Vector2, pointCount: i32, color: Color);
   // pub fn ImageDrawTriangle(dst: *mut Image, v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
