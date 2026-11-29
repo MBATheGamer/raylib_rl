@@ -623,6 +623,17 @@ impl Image {
     unsafe { crate::ffi::ImageDrawRectangleRec(&mut self.raw, rectangle, color) };
   }
 
+  /// Draw a color-filled rectangle with pro parameters within and image
+  pub fn draw_rectangle_pro(
+    &mut self,
+    rec: crate::rectangle::Rectangle,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    color: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::ImageDrawRectanglePro(&mut self.raw, rec, origin, rotation, color) };
+  }
+
   /// Draw circle outline within an image
   pub fn draw_circle_border(
     &mut self,

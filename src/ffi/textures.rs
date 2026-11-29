@@ -161,14 +161,18 @@ unsafe extern "C" {
     c2: crate::color::Color,
     c3: crate::color::Color,
   );
-  // pub fn ImageDrawRectangle(dst: *mut Image, posX: i32, posY: i32, width: i32, height: i32, color: Color);
-  // pub fn ImageDrawRectangleV(dst: *mut Image, position: Vector2, size: Vector2, color: Color);
   pub fn ImageDrawRectangleRec(
     dst: *mut super::Image,
     rec: crate::rectangle::Rectangle,
     color: crate::color::Color,
   );
-  // pub fn ImageDrawRectanglePro(dst: *mut Image, rec: Rectangle, origin: Vector2, rotation: f32, color: Color);
+  pub fn ImageDrawRectanglePro(
+    dst: *mut super::Image,
+    rec: crate::rectangle::Rectangle,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    color: crate::color::Color,
+  );
   // pub fn ImageDrawRectangleLines(dst: *mut Image, posX: i32, posY: i32, width: i32, height: i32, color: Color);
   // pub fn ImageDrawRectangleLinesEx(dst: *mut Image, rec: Rectangle, thick: i32, color: Color);
   // pub fn ImageDrawRectangleGradientEx(dst: *mut Image, rec: Rectangle, col1: Color, col2: Color, col3: Color, col4: Color);
