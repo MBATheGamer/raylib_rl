@@ -348,6 +348,11 @@ impl Image {
     unsafe { crate::ffi::ImageMipmaps(&mut self.raw) };
   }
 
+  /// Dither image data to 16bpp or lower (Floyd-Steinberg dithering)
+  pub fn dither(&mut self, r_bpp: i32, g_bpp: i32, b_bpp: i32, a_bpp: i32) {
+    unsafe { crate::ffi::ImageDither(&mut self.raw, r_bpp, g_bpp, b_bpp, a_bpp) };
+  }
+
   /// Flip image vertically
   pub fn flip_vertical(&mut self) {
     unsafe { super::ffi::ImageFlipVertical(&mut self.raw) };
