@@ -9,7 +9,12 @@ unsafe extern "C" {
     header_size: i32,
   ) -> super::Image;
   pub fn LoadImageAnim(file_name: *const i8, frames: *mut i32) -> super::Image;
-  // pub fn LoadImageAnimFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, frames: *mut i32) -> Image;
+  pub fn LoadImageAnimFromMemory(
+    file_type: *const i8,
+    file_data: *const u8,
+    data_size: i32,
+    frames: *mut i32,
+  ) -> super::Image;
   // pub fn LoadImageFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Image;
   pub fn LoadImageFromTexture(texture: super::Texture) -> super::Image;
   // pub fn LoadImageFromScreen() -> Image;
