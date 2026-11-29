@@ -53,7 +53,7 @@ fn main() {
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0 - 20.0, 230.0),
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0 + 20.0, 230.0),
       )
-      .draw_border(DARKBLUE);
+      .draw_outline(DARKBLUE);
 
       Poly::new(
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0, 330.0),
