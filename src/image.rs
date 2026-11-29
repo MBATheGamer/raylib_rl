@@ -317,6 +317,11 @@ impl Image {
     unsafe { super::ffi::ImageResize(&mut self.raw, new_width, new_height) };
   }
 
+  /// Resize image (Nearest-Neighbor scaling algorithm)
+  pub fn resize_nn(&mut self, new_width: i32, new_height: i32) {
+    unsafe { crate::ffi::ImageResizeNN(&mut self.raw, new_width, new_height) };
+  }
+
   /// Flip image vertically
   pub fn flip_vertical(&mut self) {
     unsafe { super::ffi::ImageFlipVertical(&mut self.raw) };
