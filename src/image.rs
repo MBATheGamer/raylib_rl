@@ -78,6 +78,15 @@ impl Image {
     return (Image { raw }, frames);
   }
 
+  /// Load image from memory buffer, fileType refers to extension: i.e. '.png'
+  pub fn load_from_memory(file_type: &str, file_data: *const u8, data_size: i32) -> Image {
+    let file_type = std::ffi::CString::new(file_type).expect("[ERROR] Expecting a valid string");
+
+    let raw = unsafe { crate::ffi::LoadImageFromMemory(file_type.as_ptr(), file_data, data_size) };
+
+    return Image { raw };
+  }
+
   /// Load texture from image data
   pub fn to_texture(&self) -> crate::texture::Texture {
     let raw = unsafe { crate::ffi::LoadTextureFromImage(self.raw) };

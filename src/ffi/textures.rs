@@ -15,7 +15,11 @@ unsafe extern "C" {
     data_size: i32,
     frames: *mut i32,
   ) -> super::Image;
-  // pub fn LoadImageFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Image;
+  pub fn LoadImageFromMemory(
+    file_type: *const i8,
+    file_data: *const u8,
+    data_size: i32,
+  ) -> super::Image;
   pub fn LoadImageFromTexture(texture: super::Texture) -> super::Image;
   // pub fn LoadImageFromScreen() -> Image;
   pub fn IsImageValid(image: super::Image) -> bool;
