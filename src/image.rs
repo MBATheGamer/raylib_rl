@@ -634,6 +634,47 @@ impl Image {
     unsafe { crate::ffi::ImageDrawRectanglePro(&mut self.raw, rec, origin, rotation, color) };
   }
 
+  // Draw rectangle lines within an image
+  pub fn draw_rectangle_lines(
+    dst: &mut Image,
+    rec: crate::rectangle::Rectangle,
+    color: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dst.raw,
+        crate::rectangle::Rectangle::new(rec.x, rec.y, rec.width, 1.0),
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dst.raw,
+        crate::rectangle::Rectangle::new(rec.x, rec.y + 1.0, 1.0, rec.height - 1.0 * 2.0),
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dst.raw,
+        crate::rectangle::Rectangle::new(
+          rec.x + rec.width - 1.0,
+          rec.y + 1.0,
+          1.0,
+          rec.height - 1.0 * 2.0,
+        ),
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dst.raw,
+        crate::rectangle::Rectangle::new(rec.x, rec.y + rec.height - 1.0, rec.width, 1.0),
+        color,
+      )
+    };
+  }
+
   /// Draw circle outline within an image
   pub fn draw_circle_border(
     &mut self,
