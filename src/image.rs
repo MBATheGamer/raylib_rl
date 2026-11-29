@@ -783,6 +783,34 @@ impl Image {
     };
   }
 
+  /// Draw a part of an image defined by a rectangle within an image
+  pub fn draw_image_rec(
+    &mut self,
+    src: Image,
+    src_rec: crate::rectangle::Rectangle,
+    position: crate::vector2::Vector2,
+    tint: crate::color::Color,
+  ) {
+    let dst_rec = crate::rectangle::Rectangle {
+      x: position.x,
+      y: position.y,
+      width: src_rec.width,
+      height: src_rec.height,
+    };
+
+    unsafe {
+      crate::ffi::ImageDrawImagePro(
+        &mut self.raw,
+        src.raw,
+        src_rec,
+        dst_rec,
+        crate::vector2::Vector2 { x: 0.0, y: 0.0 },
+        0.0,
+        tint,
+      )
+    };
+  }
+
   /// Draw text (using default font) within an image (destination)
   pub fn draw_text(
     &mut self,
