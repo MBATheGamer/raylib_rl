@@ -825,6 +825,29 @@ impl Image {
     };
   }
 
+  /// Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image
+  pub fn draw_image_pro(
+    &mut self,
+    src: Image,
+    src_rec: crate::rectangle::Rectangle,
+    dst_rec: crate::rectangle::Rectangle,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    tint: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawImagePro(
+        &mut self.raw,
+        src.raw,
+        src_rec,
+        dst_rec,
+        origin,
+        rotation,
+        tint,
+      )
+    };
+  }
+
   /// Draw text (using default font) within an image (destination)
   pub fn draw_text(
     &mut self,
