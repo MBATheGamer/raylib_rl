@@ -145,7 +145,7 @@ fn main() {
         window.get_screen_width() as f32,
         window.get_screen_height() as f32,
       )
-      .draw_border_ex(4.0, RAYWHITE);
+      .draw_outline_ex(4.0, RAYWHITE);
 
       Circle::new(Mouse::position(), 10.0).draw(DARKBLUE);
 

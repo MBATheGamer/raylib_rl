@@ -250,7 +250,7 @@ fn draw_undo_buffer(
     8.0,
     8.0,
   )
-  .draw_border(BLACK);
+  .draw_outline(BLACK);
   Rectangle::new(
     position.x + 14.0 + (slot_size * last_undo_index) as f32,
     position.y + 27.0,
@@ -273,7 +273,7 @@ fn draw_undo_buffer(
       slot_size as f32,
       slot_size as f32,
     )
-    .draw_border(GRAY);
+    .draw_outline(GRAY);
   }
 
   if first_undo_index <= last_undo_index {
@@ -291,7 +291,7 @@ fn draw_undo_buffer(
         slot_size as f32,
         slot_size as f32,
       )
-      .draw_border(BLUE);
+      .draw_outline(BLUE);
     }
   } else if last_undo_index < first_undo_index {
     for i in first_undo_index..MAX_UNDO_STATES {
@@ -308,7 +308,7 @@ fn draw_undo_buffer(
         slot_size as f32,
         slot_size as f32,
       )
-      .draw_border(BLUE);
+      .draw_outline(BLUE);
     }
 
     for i in 0..last_undo_index + 1 {
@@ -325,7 +325,7 @@ fn draw_undo_buffer(
         slot_size as f32,
         slot_size as f32,
       )
-      .draw_border(BLUE);
+      .draw_outline(BLUE);
     }
   }
 
@@ -344,7 +344,7 @@ fn draw_undo_buffer(
         slot_size as f32,
         slot_size as f32,
       )
-      .draw_border(LIME);
+      .draw_outline(LIME);
     }
   } else if current_undo_index < first_undo_index {
     for i in first_undo_index..MAX_UNDO_STATES {
@@ -361,7 +361,7 @@ fn draw_undo_buffer(
         slot_size as f32,
         slot_size as f32,
       )
-      .draw_border(LIME);
+      .draw_outline(LIME);
     }
 
     for i in 0..current_undo_index {
@@ -378,7 +378,7 @@ fn draw_undo_buffer(
         slot_size as f32,
         slot_size as f32,
       )
-      .draw_border(LIME);
+      .draw_outline(LIME);
     }
   }
 
@@ -395,5 +395,5 @@ fn draw_undo_buffer(
     slot_size as f32,
     slot_size as f32,
   )
-  .draw_border(ORANGE);
+  .draw_outline(ORANGE);
 }

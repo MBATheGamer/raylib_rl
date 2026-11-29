@@ -56,9 +56,9 @@ fn main() {
 
       text_box.draw(LIGHTGRAY);
       if mouse_on_text {
-        text_box.draw_border(RED);
+        text_box.draw_outline(RED);
       } else {
-        text_box.draw_border(DARKGRAY);
+        text_box.draw_outline(DARKGRAY);
       }
 
       Text::new(&name, 40).draw(text_box.x as i32 + 5, text_box.y as i32 + 8, MAROON);

@@ -117,7 +117,7 @@ fn main() {
       Rectangle::new(0.0, SCREEN_HEIGHT as f32 - 5.0, SCREEN_WIDTH as f32, 5.0).draw(RED);
 
       Rectangle::new(10.0, 10.0, 250.0, 113.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(10.0, 10.0, 250.0, 113.0).draw_border(BLUE);
+      Rectangle::new(10.0, 10.0, 250.0, 113.0).draw_outline(BLUE);
 
       Text::new("Free 2D camera controls:", 10).draw(20, 20, BLACK);
       Text::new("- Right/Left to move player", 10).draw(40, 40, DARKGRAY);

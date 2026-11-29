@@ -42,7 +42,7 @@ fn main() {
       });
 
       Rectangle::new(10.0, 10.0, 320.0, 93.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(10.0, 10.0, 320.0, 93.0).draw_border(BLUE);
+      Rectangle::new(10.0, 10.0, 320.0, 93.0).draw_outline(BLUE);
 
       Text::new("Free camera default controls:", 10).draw(20, 20, BLACK);
       Text::new("- Mouse Wheel to Zoom in-out", 10).draw(40, 40, DARKGRAY);

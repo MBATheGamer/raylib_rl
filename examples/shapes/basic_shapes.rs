@@ -40,7 +40,8 @@ fn main() {
       Rectangle::new(SCREEN_WIDTH as f32 / 4.0 * 2.0 - 60.0, 100.0, 120.0, 60.0).draw(RED);
       Rectangle::new(SCREEN_WIDTH as f32 / 4.0 * 2.0 - 90.0, 170.0, 180.0, 130.0)
         .draw_gradient_h(MAROON, GOLD);
-      Rectangle::new(SCREEN_WIDTH as f32 / 4.0 * 2.0 - 40.0, 320.0, 80.0, 60.0).draw_border(ORANGE);
+      Rectangle::new(SCREEN_WIDTH as f32 / 4.0 * 2.0 - 40.0, 320.0, 80.0, 60.0)
+        .draw_outline(ORANGE);
 
       Triangle::new(
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0, 80.0),

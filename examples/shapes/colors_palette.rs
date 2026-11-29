@@ -86,7 +86,7 @@ fn main() {
             20.0,
           )
           .draw(BLACK);
-          colors_recs[i].draw_border_ex(6.0, BLACK.fade(0.3));
+          colors_recs[i].draw_outline_ex(6.0, BLACK.fade(0.3));
           Text::new(color_names[i], 10).draw(
             (colors_recs[i].x + colors_recs[i].width
               - Text::new(color_names[i], 10).measure() as f32

@@ -151,7 +151,7 @@ fn main() {
       for i in 0..colors.len() {
         color_rec[i].draw(colors[i]);
         if active_col == i {
-          color_rec[i].draw_border_ex(3.0, WHITE.fade(0.5));
+          color_rec[i].draw_outline_ex(3.0, WHITE.fade(0.5));
         }
       }
 

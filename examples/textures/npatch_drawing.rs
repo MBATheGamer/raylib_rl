@@ -99,7 +99,7 @@ fn main() {
       n_patch_texture.draw_n_patch(h3_patch_info, dst_rec_h, origin, 0.0, WHITE);
       n_patch_texture.draw_n_patch(v3_patch_info, dst_rec_v, origin, 0.0, WHITE);
 
-      Rectangle::new(5.0, 88.0, 74.0, 266.0).draw_border(BLUE);
+      Rectangle::new(5.0, 88.0, 74.0, 266.0).draw_outline(BLUE);
       n_patch_texture.draw(10, 93, WHITE);
       Text::new("TEXTURE", 10).draw(15, 360, DARKGRAY);
 

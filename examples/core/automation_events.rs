@@ -267,7 +267,7 @@ fn main() {
       });
 
       Rectangle::new(10.0, 10.0, 290.0, 145.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(10.0, 10.0, 290.0, 145.0).draw_border(BLUE.fade(0.8));
+      Rectangle::new(10.0, 10.0, 290.0, 145.0).draw_outline(BLUE.fade(0.8));
 
       Text::new("Controls:", 10).draw(20, 20, BLACK);
       Text::new("- RIGHT | LEFT: Player movement", 10).draw(30, 40, DARKGRAY);
@@ -279,7 +279,7 @@ fn main() {
 
       if event_recording {
         Rectangle::new(10.0, 160.0, 290.0, 30.0).draw(RED.fade(0.3));
-        Rectangle::new(10.0, 160.0, 290.0, 30.0).draw_border(MAROON.fade(0.8));
+        Rectangle::new(10.0, 160.0, 290.0, 30.0).draw_outline(MAROON.fade(0.8));
         Circle::new(Vector2::new(30.0, 175.0), 10.0).draw(MAROON);
 
         if (frame_counter / 15) % 2 == 1 {
@@ -291,7 +291,7 @@ fn main() {
         }
       } else if event_playing {
         Rectangle::new(10.0, 160.0, 290.0, 30.0).draw(LIME.fade(0.3));
-        Rectangle::new(10.0, 160.0, 290.0, 30.0).draw_border(DARKGREEN.fade(0.8));
+        Rectangle::new(10.0, 160.0, 290.0, 30.0).draw_outline(DARKGREEN.fade(0.8));
         Triangle::new(
           Vector2::new(20.0, 155.0 + 10.0),
           Vector2::new(20.0, 155.0 + 30.0),

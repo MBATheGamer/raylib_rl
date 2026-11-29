@@ -129,7 +129,7 @@ fn main() {
             MAP_TILE_SIZE as f32,
             MAP_TILE_SIZE as f32,
           )
-          .draw_border(DARKBLUE.fade(0.5));
+          .draw_outline(DARKBLUE.fade(0.5));
         }
       }
 

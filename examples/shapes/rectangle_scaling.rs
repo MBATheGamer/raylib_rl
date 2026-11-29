@@ -71,7 +71,7 @@ fn main() {
       rec.draw(GREEN.fade(0.5));
 
       if mouse_scale_ready {
-        rec.draw_border_ex(1.0, RED);
+        rec.draw_outline_ex(1.0, RED);
         Triangle::new(
           Vector2::new(
             rec.x + rec.width - MOUSE_SCALE_MARK_SIZE as f32,

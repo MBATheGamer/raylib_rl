@@ -134,7 +134,7 @@ fn main() {
           PRESETS_SIZE_X as f32,
           PRESETS_SIZE_Y as f32,
         )
-        .draw_border(BLUE);
+        .draw_outline(BLUE);
 
         if mouse_in_cell == i as i32 + 8 {
           Rectangle::new(
@@ -143,7 +143,7 @@ fn main() {
             PRESETS_SIZE_X as f32 + 4.0,
             PRESETS_SIZE_Y as f32 + 4.0,
           )
-          .draw_border_ex(3.0, RED);
+          .draw_outline_ex(3.0, RED);
         }
       }
 
@@ -155,7 +155,7 @@ fn main() {
             DRAW_RULE_SIZE as f32,
             DRAW_RULE_SIZE as f32,
           )
-          .draw_border(GRAY);
+          .draw_outline(GRAY);
           if (i & (4 >> j)) != 0 {
             Rectangle::new(
               (DRAW_RULE_START_X + 2 - DRAW_RULE_GROUP_SPACING * i + DRAW_RULE_SPACING * j) as f32,
@@ -173,7 +173,7 @@ fn main() {
           DRAW_RULE_SIZE as f32,
           DRAW_RULE_SIZE as f32,
         )
-        .draw_border(BLUE);
+        .draw_outline(BLUE);
         if (rule & (1 << i)) != 0 {
           Rectangle::new(
             (DRAW_RULE_START_X + 2 - DRAW_RULE_GROUP_SPACING * i + DRAW_RULE_SPACING) as f32,
@@ -191,7 +191,7 @@ fn main() {
             DRAW_RULE_SIZE as f32 + 4.0,
             DRAW_RULE_SIZE as f32 + 4.0,
           )
-          .draw_border_ex(3.0, RED);
+          .draw_outline_ex(3.0, RED);
         }
       }
 

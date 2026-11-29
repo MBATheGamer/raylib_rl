@@ -97,7 +97,7 @@ fn main() {
           },
         );
       }
-      detected_gesture_rect.draw_border(GRAY);
+      detected_gesture_rect.draw_outline(GRAY);
       detected_gesture_hint.draw(50, 15, GRAY);
 
       if current_gesture != Gesture::None {

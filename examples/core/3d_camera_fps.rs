@@ -152,7 +152,7 @@ fn main() {
       });
 
       Rectangle::new(5.0, 5.0, 330.0, 75.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(5.0, 5.0, 330.0, 75.0).draw_border(BLUE);
+      Rectangle::new(5.0, 5.0, 330.0, 75.0).draw_outline(BLUE);
 
       Text::new("Camera controls:", 10).draw(15, 15, BLACK);
       Text::new("- Move keys: W, A, S, D, Space, Left-Ctrl", 10).draw(15, 30, BLACK);

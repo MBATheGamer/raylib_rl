@@ -357,19 +357,19 @@ fn get_key_text(key: KeyboardKey) -> &'static str {
 
 fn gui_keyboard_key(bounds: Rectangle, key: KeyboardKey) {
   if key == KeyboardKey::Null {
-    bounds.draw_border_ex(2.0, LIGHTGRAY);
+    bounds.draw_outline_ex(2.0, LIGHTGRAY);
   } else {
     if key.is_down() {
-      bounds.draw_border_ex(2.0, MAROON);
+      bounds.draw_outline_ex(2.0, MAROON);
       Text::new(get_key_text(key), 10).draw(bounds.x as i32 + 4, bounds.y as i32 + 4, MAROON);
     } else {
-      bounds.draw_border_ex(2.0, DARKGRAY);
+      bounds.draw_outline_ex(2.0, DARKGRAY);
       Text::new(get_key_text(key), 10).draw(bounds.x as i32 + 4, bounds.y as i32 + 4, DARKGRAY);
     }
   }
 
   if bounds.contains(Mouse::position()) {
     bounds.draw(RED.fade(0.2));
-    bounds.draw_border_ex(3.0, RED);
+    bounds.draw_outline_ex(3.0, RED);
   }
 }

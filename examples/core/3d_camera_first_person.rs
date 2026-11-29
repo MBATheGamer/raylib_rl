@@ -110,7 +110,7 @@ fn main() {
       });
 
       Rectangle::new(5.0, 5.0, 330.0, 100.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(5.0, 5.0, 330.0, 100.0).draw_border(BLUE);
+      Rectangle::new(5.0, 5.0, 330.0, 100.0).draw_outline(BLUE);
 
       Text::new("Camera controls:", 10).draw(15, 15, BLACK);
       Text::new("- Move keys: W, A, S, D, Space, Left-Ctrl", 10).draw(15, 30, BLACK);
@@ -120,7 +120,7 @@ fn main() {
       Text::new("- Camera projection key: P", 10).draw(15, 90, BLACK);
 
       Rectangle::new(600.0, 5.0, 195.0, 100.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(600.0, 5.0, 195.0, 100.0).draw_border(BLUE);
+      Rectangle::new(600.0, 5.0, 195.0, 100.0).draw_outline(BLUE);
 
       Text::new("Camera status:", 10).draw(610, 15, BLACK);
       Text::new(

@@ -59,7 +59,7 @@ fn main() {
       textures[current_texture].draw(0, 0, WHITE);
 
       Rectangle::new(30.0, 400.0, 325.0, 30.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(30.0, 400.0, 325.0, 30.0).draw_border(WHITE.fade(0.5));
+      Rectangle::new(30.0, 400.0, 325.0, 30.0).draw_outline(WHITE.fade(0.5));
       Text::new("MOUSE LEFT BUTTON to CYCLE PROCEDURAL TEXTURES", 10).draw(40, 410, WHITE);
 
       match current_texture {

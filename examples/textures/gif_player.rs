@@ -75,7 +75,7 @@ fn main() {
         if i < frame_delay {
           Rectangle::new((190 + 21 * i) as f32, 300.0, 20.0, 20.0).draw(RED);
         }
-        Rectangle::new((190 + 21 * i) as f32, 300.0, 20.0, 20.0).draw_border(MAROON);
+        Rectangle::new((190 + 21 * i) as f32, 300.0, 20.0, 20.0).draw_outline(MAROON);
       }
 
       tex_scarfy_anim.draw(

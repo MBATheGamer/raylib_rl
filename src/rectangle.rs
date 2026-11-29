@@ -1,5 +1,3 @@
-use crate::{circle::Circle, color::Color, vector2::Vector2};
-
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 /// Rectangle, 4 components
@@ -29,7 +27,7 @@ impl Rectangle {
   }
 
   /// Check if point is inside rectangle
-  pub fn contains(&self, point: Vector2) -> bool {
+  pub fn contains(&self, point: crate::vector2::Vector2) -> bool {
     return (point.x >= self.x)
       && (point.x < (self.x + self.width))
       && (point.y >= self.y)
@@ -43,7 +41,7 @@ impl Rectangle {
   }
 
   /// Check collision between circle and rectangle
-  pub fn intersects_with_circle(&self, other: Circle) -> bool {
+  pub fn intersects_with_circle(&self, other: crate::circle::Circle) -> bool {
     let rec_center_x = self.x + self.width / 2.0;
     let rec_center_y = self.y + self.height / 2.0;
 
@@ -92,31 +90,56 @@ impl Rectangle {
     };
   }
 
-  pub fn draw(&self, color: Color) {
-    unsafe { crate::ffi::DrawRectanglePro(*self, Vector2::zero(), 0.0, color) };
+  pub fn draw(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawRectanglePro(*self, crate::vector2::Vector2::zero(), 0.0, color) };
   }
 
-  pub fn draw_gradient_v(&self, top: Color, bottom: Color) {
+  /// Draw rectangle within an image
+  pub fn draw_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
+    unsafe { crate::ffi::ImageDrawRectangleRec(&mut dest.raw, *self, color) };
+  }
+
+  pub fn draw_gradient_v(&self, top: crate::color::Color, bottom: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleGradientEx(*self, top, bottom, bottom, top) };
   }
 
-  pub fn draw_gradient_h(&self, left: Color, right: Color) {
+  pub fn draw_gradient_h(&self, left: crate::color::Color, right: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleGradientEx(*self, left, left, right, right) };
   }
 
   pub fn draw_gradient_ex(
     &self,
-    top_left: Color,
-    bottom_left: Color,
-    bottom_right: Color,
-    top_right: Color,
+    top_left: crate::color::Color,
+    bottom_left: crate::color::Color,
+    bottom_right: crate::color::Color,
+    top_right: crate::color::Color,
   ) {
     unsafe {
       crate::ffi::DrawRectangleGradientEx(*self, top_left, bottom_left, bottom_right, top_right)
     };
   }
 
-  pub fn draw_border(&self, color: Color) {
+  /// Draw rectangle with gradient colors within an image, counter-clockwise color order
+  pub fn draw_gradient_to_image_ex(
+    self,
+    dest: &mut crate::image::Image,
+    colors: &[crate::color::Color],
+  ) {
+    if colors.len() == 2 || colors.len() == 4 {
+      unsafe {
+        crate::ffi::ImageDrawRectangleGradientEx(
+          &mut dest.raw,
+          self,
+          colors[0],
+          colors[1],
+          colors[2],
+          colors[4],
+        )
+      };
+    }
+  }
+
+  pub fn draw_outline(&self, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawRectangleLines(
         self.x as i32,
@@ -128,31 +151,109 @@ impl Rectangle {
     };
   }
 
-  pub fn draw_border_ex(&self, line_thick: f32, color: Color) {
+  /// Draw rectangle lines within an image
+  pub fn draw_outline_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
+    self.draw_outline_to_image_ex(dest, 1.0, color);
+  }
+
+  pub fn draw_outline_ex(&self, line_thick: f32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleLinesEx(*self, line_thick, color) };
   }
 
-  pub fn draw_rounded(&self, roundness: f32, segments: i32, color: Color) {
+  /// Draw rectangle lines within an image with line thickness
+  pub fn draw_outline_to_image_ex(
+    &self,
+    dest: &mut crate::image::Image,
+    thick: f32,
+    color: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dest.raw,
+        crate::rectangle::Rectangle {
+          x: self.x,
+          y: self.y,
+          width: self.width,
+          height: thick,
+        },
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dest.raw,
+        crate::rectangle::Rectangle {
+          x: self.x,
+          y: self.y + thick,
+          width: thick,
+          height: self.height - thick * 2.0,
+        },
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dest.raw,
+        crate::rectangle::Rectangle {
+          x: self.x + self.width - thick,
+          y: self.y + thick,
+          width: thick,
+          height: self.height - thick * 2.0,
+        },
+        color,
+      )
+    };
+    unsafe {
+      crate::ffi::ImageDrawRectangleRec(
+        &mut dest.raw,
+        crate::rectangle::Rectangle {
+          x: self.x,
+          y: self.y + self.height - thick,
+          width: self.width,
+          height: thick,
+        },
+        color,
+      )
+    };
+  }
+
+  pub fn draw_rounded(&self, roundness: f32, segments: i32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleRounded(*self, roundness, segments, color) };
   }
 
-  pub fn draw_rounded_border(&self, roundness: f32, segments: i32, color: Color) {
+  pub fn draw_rounded_outline(&self, roundness: f32, segments: i32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleRoundedLines(*self, roundness, segments, color) };
   }
 
-  pub fn draw_rounded_border_ex(
+  pub fn draw_rounded_outline_ex(
     &self,
     roundness: f32,
     segments: i32,
     line_thick: f32,
-    color: Color,
+    color: crate::color::Color,
   ) {
     unsafe {
       crate::ffi::DrawRectangleRoundedLinesEx(*self, roundness, segments, line_thick, color)
     };
   }
 
-  pub fn draw_pro(&self, origin: Vector2, rotation: f32, color: Color) {
+  pub fn draw_pro(
+    &self,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    color: crate::color::Color,
+  ) {
     unsafe { crate::ffi::DrawRectanglePro(*self, origin, rotation, color) };
+  }
+
+  /// Draw a color-filled rectangle with pro parameters within and image
+  pub fn draw_to_image_pro(
+    &self,
+    dest: &mut crate::image::Image,
+    origin: crate::vector2::Vector2,
+    rotation: f32,
+    color: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::ImageDrawRectanglePro(&mut dest.raw, *self, origin, rotation, color) };
   }
 }

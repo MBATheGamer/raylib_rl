@@ -50,7 +50,7 @@ fn main() {
         hint.draw(190, 200, LIGHTGRAY);
       }
 
-      scissor_area.draw_border_ex(1.0, BLACK);
+      scissor_area.draw_outline_ex(1.0, BLACK);
       Text::new("Press S to toggle scissor test", 20).draw(10, 10, BLACK);
     });
   }

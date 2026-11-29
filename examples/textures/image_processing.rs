@@ -146,7 +146,7 @@ fn main() {
             LIGHTGRAY
           },
         );
-        toggle_recs[i].draw_border(
+        toggle_recs[i].draw_outline(
           if i == current_process as usize || i == mouse_hover_rec as usize {
             BLUE
           } else {
@@ -176,7 +176,7 @@ fn main() {
         texture.width() as f32,
         texture.height() as f32,
       )
-      .draw_border(BLACK);
+      .draw_outline(BLACK);
     });
   }
 }

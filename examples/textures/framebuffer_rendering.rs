@@ -103,7 +103,7 @@ fn main() {
         capture_size,
         capture_size,
       )
-      .draw_border(GREEN);
+      .draw_outline(GREEN);
       Text::new("Subject View", 20).draw(10, subject_target.texture().height() - 30, BLACK);
     });
 
@@ -125,7 +125,7 @@ fn main() {
       subject_target
         .texture()
         .draw_pro(crop_source, crop_dest, Vector2::zero(), 0.0, WHITE);
-      crop_dest.draw_border_ex(2.0, BLACK);
+      crop_dest.draw_outline_ex(2.0, BLACK);
 
       Line::new(
         Vector2::new(SPLIT_WIDTH as f32, 0.0),

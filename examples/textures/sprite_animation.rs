@@ -59,14 +59,14 @@ fn main() {
       window.clear_background(RAYWHITE);
 
       scarfy.draw(15, 40, WHITE);
-      Rectangle::new(15.0, 40.0, scarfy.width() as f32, scarfy.height() as f32).draw_border(LIME);
+      Rectangle::new(15.0, 40.0, scarfy.width() as f32, scarfy.height() as f32).draw_outline(LIME);
       Rectangle::new(
         15.0 + frame_rec.x.trunc(),
         40.0 + frame_rec.y.trunc(),
         frame_rec.width.trunc(),
         frame_rec.height.trunc(),
       )
-      .draw_border(RED);
+      .draw_outline(RED);
 
       Text::new("FRAME SPEED: ", 10).draw(165, 210, DARKGRAY);
       Text::new(&format!("{:02} FPS", frames_speed), 10).draw(575, 210, DARKGRAY);
@@ -76,7 +76,7 @@ fn main() {
         if i < frames_speed {
           Rectangle::new((250 + 21 * i) as f32, 205.0, 20.0, 20.0).draw(RED);
         }
-        Rectangle::new((250 + 21 * i) as f32, 205.0, 20.0, 20.0).draw_border(MAROON);
+        Rectangle::new((250 + 21 * i) as f32, 205.0, 20.0, 20.0).draw_outline(MAROON);
       }
 
       scarfy.draw_rec(frame_rec, position, WHITE);

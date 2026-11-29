@@ -85,19 +85,19 @@ fn main() {
 
       Text::new("LEFT-RIGHT for PAN CONTROL", 10).draw(320, 74, DARKBLUE);
       Rectangle::new(300.0, 100.0, 200.0, 12.0).draw(LIGHTGRAY);
-      Rectangle::new(300.0, 100.0, 200.0, 12.0).draw_border(GRAY);
+      Rectangle::new(300.0, 100.0, 200.0, 12.0).draw_outline(GRAY);
       Rectangle::new(300.0 + (pan + 1.0) / 2.0 * 200.0 - 5.0, 92.0, 10.0, 28.0).draw(DARKGRAY);
 
       Rectangle::new(200.0, 200.0, 400.0, 12.0).draw(LIGHTGRAY);
       Rectangle::new(200.0, 200.0, time_played * 400.0, 12.0).draw(MAROON);
-      Rectangle::new(200.0, 200.0, 400.0, 12.0).draw_border(GRAY);
+      Rectangle::new(200.0, 200.0, 400.0, 12.0).draw_outline(GRAY);
 
       Text::new("PRESS SPACE TO RESTART MUSIC", 20).draw(215, 250, LIGHTGRAY);
       Text::new("PRESS P TO PAUSE/RESUME MUSIC", 20).draw(208, 280, LIGHTGRAY);
 
       Text::new("UP-DOWN for VOLUME CONTROL", 10).draw(320, 334, DARKGREEN);
       Rectangle::new(300.0, 360.0, 200.0, 12.0).draw(LIGHTGRAY);
-      Rectangle::new(300.0, 360.0, 200.0, 12.0).draw_border(GRAY);
+      Rectangle::new(300.0, 360.0, 200.0, 12.0).draw_outline(GRAY);
       Rectangle::new(300.0 + volume * 200.0 - 5.0, 352.0, 10.0, 28.0).draw(DARKGRAY);
     });
   }

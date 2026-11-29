@@ -173,7 +173,7 @@ fn main() {
 
       let info_rect = Rectangle::new(5.0, 5.0, 330.0, 105.0);
       info_rect.draw(LIGHTGRAY.fade(0.7));
-      info_rect.draw_border(BLUE);
+      info_rect.draw_outline(BLUE);
 
       Text::new(
         &format!(

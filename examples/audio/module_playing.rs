@@ -149,10 +149,10 @@ fn main() {
         SCREEN_WIDTH as f32 - 40.0,
         12.0,
       )
-      .draw_border(GRAY);
+      .draw_outline(GRAY);
 
       Rectangle::new(20.0, 20.0, 425.0, 145.0).draw(WHITE);
-      Rectangle::new(20.0, 20.0, 425.0, 145.0).draw_border(GRAY);
+      Rectangle::new(20.0, 20.0, 425.0, 145.0).draw_outline(GRAY);
       Text::new("PRESS SPACE TO RESTART MUSIC", 20).draw(40, 40, BLACK);
       Text::new("PRESS P TO PAUSE/RESUME", 20).draw(40, 70, BLACK);
       Text::new("PRESS UP/DOWN TO CHANGE SPEED", 20).draw(40, 100, BLACK);

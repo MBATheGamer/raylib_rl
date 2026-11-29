@@ -129,7 +129,7 @@ fn main() {
       circular_buffer.draw_particles();
 
       Rectangle::new(5.0, 5.0, 315.0, 75.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(5.0, 5.0, 315.0, 75.0).draw_border(BLUE);
+      Rectangle::new(5.0, 5.0, 315.0, 75.0).draw_outline(BLUE);
 
       Text::new("CONTROLS:", 10).draw(15, 15, BLACK);
       Text::new("UP/DOWN: Change Particle Emission Rate", 10).draw(15, 35, BLACK);

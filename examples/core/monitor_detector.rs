@@ -108,7 +108,7 @@ fn main() {
         SCREEN_WIDTH as f32 - 40.0,
         SCREEN_HEIGHT as f32- 100.0,
       )
-      .draw_border(DARKGRAY,);
+      .draw_outline(DARKGRAY,);
 
       for i in 0..monitor_count as usize {
         let rec = Rectangle::new(
@@ -135,7 +135,7 @@ fn main() {
         .draw(rec.x as i32 + 10, (rec.y + (200.0 * monitor_scale)) as i32,DARKGRAY);
 
         if i == current_monitor_index as usize {
-          rec.draw_border_ex( 5.0, RED);
+          rec.draw_outline_ex( 5.0, RED);
           let window_position = Vector2::new(
             (window.get_position().x + monitor_offset_x as f32) * monitor_scale + 140.0,
             window.get_position().y * monitor_scale + 80.0,
@@ -149,7 +149,7 @@ fn main() {
           )
           .draw(GREEN.fade(0.5));
         } else {
-          rec.draw_border_ex( 5.0, GRAY);
+          rec.draw_outline_ex( 5.0, GRAY);
         }
       }
     });

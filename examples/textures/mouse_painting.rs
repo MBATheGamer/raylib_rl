@@ -170,7 +170,7 @@ fn main() {
       for i in 0..MAX_COLORS_COUNT {
         colors_recs[i].draw(colors[i]);
       }
-      Rectangle::new(10.0, 10.0, 30.0, 30.0).draw_border(LIGHTGRAY);
+      Rectangle::new(10.0, 10.0, 30.0, 30.0).draw_outline(LIGHTGRAY);
 
       if color_mouse_hover >= 0 {
         colors_recs[color_mouse_hover as usize].draw(WHITE.fade(0.6));
@@ -182,9 +182,9 @@ fn main() {
         colors_recs[color_selected as usize].width + 4.0,
         colors_recs[color_selected as usize].height + 4.0,
       )
-      .draw_border_ex(2.0, BLACK);
+      .draw_outline_ex(2.0, BLACK);
 
-      btn_save_rec.draw_border_ex(2.0, if btn_save_mouse_hover { RED } else { BLACK });
+      btn_save_rec.draw_outline_ex(2.0, if btn_save_mouse_hover { RED } else { BLACK });
       Text::new("SAVE!", 10).draw(755, 20, if btn_save_mouse_hover { RED } else { BLACK });
 
       if show_save_message {

@@ -37,7 +37,7 @@ fn main() {
 
   Pixel::new(10.0, 10.0).draw_to_image(&mut parrots, RAYWHITE);
   parrots.draw_circle_border(Vector2::new(10.0, 10.0), 5, RAYWHITE);
-  parrots.draw_rectangle(Rectangle::new(5.0, 20.0, 10.0, 10.0), RAYWHITE);
+  Rectangle::new(5.0, 20.0, 10.0, 10.0).draw_to_image(&mut parrots, RAYWHITE);
 
   let font = Font::load("resources/custom_jupiter_crash.png");
 
@@ -69,7 +69,7 @@ fn main() {
         texture.width() as f32,
         texture.height() as f32,
       )
-      .draw_border(DARKGRAY);
+      .draw_outline(DARKGRAY);
 
       Text::new(
         "We are drawing only one texture from various images composed!",

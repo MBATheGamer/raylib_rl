@@ -51,7 +51,7 @@ fn main() {
       );
 
       Rectangle::new(5.0, 5.0, 265.0, 95.0).draw(SKYBLUE.fade(0.5));
-      Rectangle::new(5.0, 5.0, 265.0, 95.0).draw_border(BLUE);
+      Rectangle::new(5.0, 5.0, 265.0, 95.0).draw_outline(BLUE);
 
       Text::new("CONTROLS:", 10).draw(15, 15, BLACK);
       Text::new("UP/DOWN: Change Dash Length", 10).draw(15, 35, BLACK);
