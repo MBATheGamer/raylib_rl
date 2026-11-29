@@ -228,8 +228,8 @@ impl Image {
   }
 
   /// Create an image from another image piece
-  pub fn from_image(image: Image, rec: crate::rectangle::Rectangle) -> Image {
-    let raw = unsafe { crate::ffi::ImageFromImage(image.raw, rec) };
+  pub fn from_image(&self, rec: crate::rectangle::Rectangle) -> Image {
+    let raw = unsafe { crate::ffi::ImageFromImage(self.raw, rec) };
 
     return Image { raw };
   }
@@ -268,6 +268,11 @@ impl Image {
   /// Convert image data to desired format
   pub fn format(&mut self, new_format: crate::pixel_format::PixelFormat) {
     unsafe { crate::ffi::ImageFormat(&mut self.raw, new_format) };
+  }
+
+  /// Convert image to POT (power-of-two)
+  pub fn to_pot(&mut self, fill: crate::color::Color) {
+    unsafe { crate::ffi::ImageToPOT(&mut self.raw, fill) };
   }
 
   /// Crop an image to a defined rectangle

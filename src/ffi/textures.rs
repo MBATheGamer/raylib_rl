@@ -83,7 +83,7 @@ unsafe extern "C" {
     tint: crate::color::Color,
   ) -> super::Image;
   pub fn ImageFormat(image: *mut super::Image, new_format: crate::pixel_format::PixelFormat);
-  // pub fn ImageToPOT(image: *mut Image, fill: Color);
+  pub fn ImageToPOT(image: *mut super::Image, fill: crate::color::Color);
   pub fn ImageCrop(image: *mut super::Image, crop: crate::rectangle::Rectangle);
   // pub fn ImageAlphaCrop(image: *mut Image, threshold: f32);
   // pub fn ImageAlphaClear(image: *mut Image, color: Color, threshold: f32);
