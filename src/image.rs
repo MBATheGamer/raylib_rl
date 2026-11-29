@@ -322,6 +322,27 @@ impl Image {
     unsafe { crate::ffi::ImageResizeNN(&mut self.raw, new_width, new_height) };
   }
 
+  /// Resize canvas and fill with color
+  pub fn resize_canvas(
+    &mut self,
+    new_width: i32,
+    new_height: i32,
+    offset_x: i32,
+    offset_y: i32,
+    fill: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::ImageResizeCanvas(
+        &mut self.raw,
+        new_width,
+        new_height,
+        offset_x,
+        offset_y,
+        fill,
+      )
+    };
+  }
+
   /// Flip image vertically
   pub fn flip_vertical(&mut self) {
     unsafe { super::ffi::ImageFlipVertical(&mut self.raw) };

@@ -93,7 +93,14 @@ unsafe extern "C" {
   pub fn ImageKernelConvolution(image: *mut super::Image, kernel: *const f32, kernel_size: i32);
   pub fn ImageResize(image: *mut super::Image, new_width: i32, new_height: i32);
   pub fn ImageResizeNN(image: *mut super::Image, new_width: i32, new_height: i32);
-  // pub fn ImageResizeCanvas(image: *mut Image, newWidth: i32, newHeight: i32, offsetX: i32, offsetY: i32, fill: Color);
+  pub fn ImageResizeCanvas(
+    image: *mut super::Image,
+    new_width: i32,
+    new_height: i32,
+    offset_x: i32,
+    offset_y: i32,
+    fill: crate::color::Color,
+  );
   // pub fn ImageMipmaps(image: *mut Image);
   // pub fn ImageDither(image: *mut Image, rBpp: i32, gBpp: i32, bBpp: i32, aBpp: i32);
   pub fn ImageFlipVertical(image: *mut super::Image);
