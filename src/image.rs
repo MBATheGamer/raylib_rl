@@ -636,37 +636,37 @@ impl Image {
 
   /// Draw rectangle lines within an image
   pub fn draw_rectangle_lines(
-    dst: &mut Image,
+    &mut self,
     rec: crate::rectangle::Rectangle,
     color: crate::color::Color,
   ) {
-    Self::draw_rectangle_lines_ex(dst, rec, 1.0, color);
+    self.draw_rectangle_lines_ex(rec, 1.0, color);
   }
 
   /// Draw rectangle lines within an image with line thickness
   pub fn draw_rectangle_lines_ex(
-    dst: &mut Image,
+    &mut self,
     rec: crate::rectangle::Rectangle,
     thick: f32,
     color: crate::color::Color,
   ) {
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
-        &mut dst.raw,
+        &mut self.raw,
         crate::rectangle::Rectangle::new(rec.x, rec.y, rec.width, thick),
         color,
       )
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
-        &mut dst.raw,
+        &mut self.raw,
         crate::rectangle::Rectangle::new(rec.x, rec.y + thick, thick, rec.height - thick * 2.0),
         color,
       )
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
-        &mut dst.raw,
+        &mut self.raw,
         crate::rectangle::Rectangle::new(
           rec.x + rec.width - thick,
           rec.y + thick,
@@ -678,7 +678,7 @@ impl Image {
     };
     unsafe {
       crate::ffi::ImageDrawRectangleRec(
-        &mut dst.raw,
+        &mut self.raw,
         crate::rectangle::Rectangle::new(rec.x, rec.y + rec.height - thick, rec.width, thick),
         color,
       )
@@ -687,21 +687,21 @@ impl Image {
 
   /// Draw rectangle with gradient colors within an image, counter-clockwise color order
   pub fn draw_rectangle_gradient_ex(
-    dst: &mut Image,
+    &mut self,
     rec: crate::rectangle::Rectangle,
     col1: crate::color::Color,
     col2: crate::color::Color,
     col3: crate::color::Color,
     col4: crate::color::Color,
   ) {
-    unsafe { crate::ffi::ImageDrawRectangleGradientEx(&mut dst.raw, rec, col1, col2, col3, col4) };
+    unsafe { crate::ffi::ImageDrawRectangleGradientEx(&mut self.raw, rec, col1, col2, col3, col4) };
   }
 
   /// Draw a filled circle within an image
-  pub fn draw_circle(dst: &mut Image, circle: crate::circle::Circle, color: crate::color::Color) {
+  pub fn draw_circle(&mut self, circle: crate::circle::Circle, color: crate::color::Color) {
     unsafe {
       crate::ffi::ImageDrawCircle(
-        &mut dst.raw,
+        &mut self.raw,
         circle.center.x as i32,
         circle.center.y as i32,
         circle.radius as i32,
@@ -726,6 +726,17 @@ impl Image {
         color,
       )
     };
+  }
+
+  /// Draw a gradient-filled circle within an image
+  pub fn draw_circle_gradient(
+    &mut self,
+    center: crate::vector2::Vector2,
+    radius: f32,
+    inner: crate::color::Color,
+    outer: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::ImageDrawCircleGradient(&mut self.raw, center, radius, inner, outer) };
   }
 
   /// Draw text (custom sprite font) within an image (destination)

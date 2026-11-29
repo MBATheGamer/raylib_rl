@@ -195,8 +195,13 @@ unsafe extern "C" {
     radius: i32,
     color: crate::color::Color,
   );
-  // pub fn ImageDrawCircleLinesV(dst: *mut Image, center: Vector2, radius: i32, color: Color);
-  // pub fn ImageDrawCircleGradient(dst: *mut Image, center: Vector2, radius: f32, inner: Color, outer: Color);
+  pub fn ImageDrawCircleGradient(
+    dst: *mut super::Image,
+    center: crate::vector2::Vector2,
+    radius: f32,
+    inner: crate::color::Color,
+    outer: crate::color::Color,
+  );
 
   // pub fn ImageDrawImage(dst: *mut Image, src: Image, posX: i32, posY: i32, tint: Color);
   // pub fn ImageDrawImageEx(dst: *mut Image, src: Image, position: Vector2, rotation: f32, scale: f32, tint: Color);
