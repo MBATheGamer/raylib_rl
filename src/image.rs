@@ -471,6 +471,17 @@ impl Image {
     };
   }
 
+  /// Draw a line defining thickness within an image
+  pub fn draw_line_ex(
+    &mut self,
+    start: crate::vector2::Vector2,
+    end: crate::vector2::Vector2,
+    thick: i32,
+    color: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::ImageDrawLineEx(&mut self.raw, start, end, thick, color) };
+  }
+
   /// Draw rectangle within an image
   pub fn draw_rectangle(
     &mut self,

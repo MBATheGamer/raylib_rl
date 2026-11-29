@@ -138,7 +138,13 @@ unsafe extern "C" {
     end_pos_y: i32,
     color: crate::color::Color,
   );
-  // pub fn ImageDrawLineEx(dst: *mut Image, start: Vector2, end: Vector2, thick: i32, color: Color);
+  pub fn ImageDrawLineEx(
+    dst: *mut super::Image,
+    start: crate::vector2::Vector2,
+    end: crate::vector2::Vector2,
+    thick: i32,
+    color: crate::color::Color,
+  );
   // pub fn ImageDrawLineStrip(dst: *mut Image, points: *const Vector2, pointCount: i32, color: Color);
   // pub fn ImageDrawTriangle(dst: *mut Image, v1: Vector2, v2: Vector2, v3: Vector2, color: Color);
   // pub fn ImageDrawTriangleGradient(dst: *mut Image, v1: Vector2, v2: Vector2, v3: Vector2, c1: Color, c2: Color, c3: Color);
