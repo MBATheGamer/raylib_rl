@@ -28,6 +28,13 @@ impl Wave {
 
     return Wave { raw };
   }
+
+  /// Copy a wave to a new wave
+  pub fn copy(&self) -> Wave {
+    let raw = unsafe { crate::ffi::WaveCopy(self.raw) };
+
+    return Wave { raw };
+  }
 }
 
 impl Drop for Wave {
