@@ -41,6 +41,11 @@ impl Sound {
     unsafe { crate::ffi::PauseSound(*self) };
   }
 
+  /// Resume a paused sound
+  pub fn resume(&self) {
+    unsafe { crate::ffi::ResumeSound(*self) };
+  }
+
   /// Check if sound is currently playing
   pub fn is_playing(&self) -> bool {
     return unsafe { crate::ffi::IsSoundPlaying(*self) };

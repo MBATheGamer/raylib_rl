@@ -29,7 +29,7 @@ unsafe extern "C" {
   pub fn PlaySound(sound: super::Sound);
   pub fn StopSound(sound: super::Sound);
   pub fn PauseSound(sound: super::Sound);
-  // pub fn ResumeSound(sound: Sound);
+  pub fn ResumeSound(sound: super::Sound);
   pub fn IsSoundPlaying(sound: super::Sound) -> bool;
   pub fn SetSoundVolume(sound: super::Sound, volume: f32);
   // pub fn SetSoundPitch(sound: Sound, pitch: f32);
