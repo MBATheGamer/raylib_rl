@@ -59,7 +59,6 @@ unsafe extern "C" {
   pub fn IsCursorOnScreen() -> bool;
 
   // Drawing-related functions
-  pub fn ClearBackground(color: crate::prelude::Color);
   pub fn BeginDrawing();
   pub fn EndDrawing();
   pub fn EndMode2D();

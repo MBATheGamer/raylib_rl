@@ -20,6 +20,11 @@ impl Window {
     Window
   }
 
+  /// Set texture and rectangle to be used on shapes drawing
+  pub fn set_shapes_texture(texture: crate::texture::Texture, rec: crate::rectangle::Rectangle) {
+    unsafe { crate::ffi::SetShapesTexture(texture.raw, rec) };
+  }
+
   /// Check if application should close (Keyboard::Escape pressed or windows close icon clicked)
   pub fn should_close(&self) -> bool {
     unsafe { crate::ffi::WindowShouldClose() }
@@ -314,7 +319,10 @@ impl Window {
 
   /// Clear background (framebuffer) to color
   pub fn clear_background(&self, color: crate::color::Color) {
-    unsafe { crate::ffi::ClearBackground(color) };
+    // Set clear color
+    unsafe { crate::ffi::rlClearColor(color.red, color.green, color.blue, color.alpha) };
+    // Clear current framebuffers
+    unsafe { crate::ffi::rlClearScreenBuffers() };
   }
 
   /// Draw canvas (framebuffer) and swap buffer (double buffering)
