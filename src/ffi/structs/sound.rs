@@ -10,6 +10,11 @@ pub struct Sound {
 }
 
 impl Sound {
+  // Check if sound is valid (data loaded and buffers initialized)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsSoundValid(*self) };
+  }
+
   /// Check if sound is currently playing
   pub fn is_playing(&self) -> bool {
     return unsafe { crate::ffi::IsSoundPlaying(*self) };
