@@ -33,20 +33,22 @@ pub struct AudioStream {
 }
 
 impl AudioStream {
+  /// Check if any audio stream buffers requires refill
   pub fn is_processed(&self) -> bool {
     return unsafe { crate::ffi::IsAudioStreamProcessed(*self) };
   }
 
+  /// Play audio stream
   pub fn play(&self) {
     unsafe { crate::ffi::PlayAudioStream(*self) };
   }
 
+  /// Update audio stream buffers with data
   pub fn update<T>(&self, data: &[T], frame_count: i32) {
-    unsafe {
-      crate::ffi::UpdateAudioStream(*self, data.as_ptr() as *const std::ffi::c_void, frame_count)
-    };
+    unsafe { crate::ffi::UpdateAudioStream(*self, data.as_ptr().cast(), frame_count) };
   }
 
+  /// Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)
   pub fn set_pan(&self, pan: f32) {
     unsafe { crate::ffi::SetAudioStreamPan(*self, pan) };
   }

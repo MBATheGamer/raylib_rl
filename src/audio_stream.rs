@@ -5,10 +5,12 @@ pub struct AudioStream {
 }
 
 impl AudioStream {
+  /// Default size for new audio streams
   pub fn set_buffer_default_size(size: i32) {
-    unsafe { crate::ffi::SetAudioStreamBufferSizeDefault(size) }
+    unsafe { crate::ffi::SetAudioStreamBufferSizeDefault(size) };
   }
 
+  /// Load audio stream (to stream raw audio pcm data)
   pub fn load(sample_rate: u32, sample_size: u32, channels: u32) -> AudioStream {
     let raw = unsafe { crate::ffi::LoadAudioStream(sample_rate, sample_size, channels) };
 
@@ -17,6 +19,7 @@ impl AudioStream {
 }
 
 impl Drop for AudioStream {
+  /// Unload audio stream and free memory
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadAudioStream(self.raw) };
   }
