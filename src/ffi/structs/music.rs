@@ -27,43 +27,53 @@ impl Music {
     self.looping = false;
   }
 
+  /// Start music playing
   pub fn play(&self) {
-    unsafe { crate::ffi::PlayMusicStream(*self) }
+    unsafe { crate::ffi::PlayMusicStream(*self) };
   }
 
+  /// Update buffers for music streaming
   pub fn update(&self) {
-    unsafe { crate::ffi::UpdateMusicStream(*self) }
+    unsafe { crate::ffi::UpdateMusicStream(*self) };
   }
 
+  /// Stop music playing
   pub fn stop(&self) {
-    unsafe { crate::ffi::StopMusicStream(*self) }
+    unsafe { crate::ffi::StopMusicStream(*self) };
   }
 
+  /// Pause music playing
   pub fn pause(&self) {
-    unsafe { crate::ffi::PauseMusicStream(*self) }
+    unsafe { crate::ffi::PauseMusicStream(*self) };
   }
 
+  /// Resume playing paused music
   pub fn resume(&self) {
-    unsafe { crate::ffi::ResumeMusicStream(*self) }
+    unsafe { crate::ffi::ResumeMusicStream(*self) };
   }
 
-  pub fn set_pitch(&self, pitch: f32) {
-    unsafe { crate::ffi::SetMusicPitch(*self, pitch) }
-  }
-
-  pub fn set_pan(&self, pan: f32) {
-    unsafe { crate::ffi::SetMusicPan(*self, pan) }
-  }
-
+  /// Set volume for music (1.0 is max level)
   pub fn set_volume(&self, volume: f32) {
-    unsafe { crate::ffi::SetMusicVolume(*self, volume) }
+    unsafe { crate::ffi::SetMusicVolume(*self, volume) };
   }
 
-  pub fn get_time_played(&self) -> f32 {
-    unsafe { crate::ffi::GetMusicTimePlayed(*self) }
+  /// Set pitch for music (1.0 is base level)
+  pub fn set_pitch(&self, pitch: f32) {
+    unsafe { crate::ffi::SetMusicPitch(*self, pitch) };
   }
 
-  pub fn get_time_length(&self) -> f32 {
-    unsafe { crate::ffi::GetMusicTimeLength(*self) }
+  /// Set pan for music (-1.0 left, 0.0 center, 1.0 right)
+  pub fn set_pan(&self, pan: f32) {
+    unsafe { crate::ffi::SetMusicPan(*self, pan) };
+  }
+
+  /// Get music time length (in seconds)
+  pub fn time_played(&self) -> f32 {
+    return unsafe { crate::ffi::GetMusicTimePlayed(*self) };
+  }
+
+  /// Get current music time played (in seconds)
+  pub fn time_length(&self) -> f32 {
+    return unsafe { crate::ffi::GetMusicTimeLength(*self) };
   }
 }

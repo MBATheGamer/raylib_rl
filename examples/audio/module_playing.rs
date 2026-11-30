@@ -97,7 +97,7 @@ fn main() {
 
     music.set_pitch(pitch);
 
-    time_played = music.get_time_played() / music.get_time_length() * (SCREEN_WIDTH as f32 - 40.0);
+    time_played = music.time_played() / music.time_length() * (SCREEN_WIDTH as f32 - 40.0);
 
     for i in (0..MAX_CIRCLES).rev() {
       if pause {

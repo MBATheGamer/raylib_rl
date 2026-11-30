@@ -72,7 +72,7 @@ fn main() {
       music.set_volume(volume);
     }
 
-    let mut time_played = music.get_time_played() / music.get_time_length();
+    let mut time_played = music.time_played() / music.time_length();
 
     if time_played > 1.0 {
       time_played = 1.0;
