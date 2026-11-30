@@ -80,6 +80,11 @@ impl Font {
     };
   }
 
+  /// Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found
+  pub fn glyph_index(&self, codepoint: i32) -> i32 {
+    return unsafe { crate::ffi::GetGlyphIndex(*self, codepoint) };
+  }
+
   /// Draw one character (codepoint)
   pub fn draw_codepoint(
     &self,

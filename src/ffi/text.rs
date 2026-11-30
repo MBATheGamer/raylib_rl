@@ -103,7 +103,7 @@ unsafe extern "C" {
     font_size: f32,
     spacing: f32,
   ) -> crate::vector2::Vector2;
-  // pub fn GetGlyphIndex(font: Font, codepoint: i32) -> i32;
+  pub fn GetGlyphIndex(font: super::Font, codepoint: i32) -> i32;
   // pub fn GetGlyphInfo(font: Font, codepoint: i32) -> GlyphInfo;
   // pub fn GetGlyphAtlasRec(font: Font, codepoint: i32) -> Rectangle;
 
