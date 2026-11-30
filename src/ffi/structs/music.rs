@@ -62,6 +62,11 @@ impl Music {
     unsafe { crate::ffi::ResumeMusicStream(*self) };
   }
 
+  /// Seek music to a position (in seconds)
+  pub fn seek(&self, position: f32) {
+    unsafe { crate::ffi::SeekMusicStream(*self, position) };
+  }
+
   /// Set volume for music (1.0 is max level)
   pub fn set_volume(&self, volume: f32) {
     unsafe { crate::ffi::SetMusicVolume(*self, volume) };
