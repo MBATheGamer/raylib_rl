@@ -19,6 +19,7 @@ mod bounding_box;
 mod camera_2d;
 mod camera_3d;
 mod circle;
+mod codepoints;
 mod color;
 mod cube;
 mod draw_call;

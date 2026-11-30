@@ -10,6 +10,7 @@ pub use crate::bounding_box::BoundingBox;
 pub use crate::camera_2d::Camera2D;
 pub use crate::camera_3d::Camera3D;
 pub use crate::circle::Circle;
+pub use crate::codepoints::Codepoints;
 pub use crate::color::Color;
 pub use crate::cube::Cube;
 pub use crate::ellipse::Ellipse;
