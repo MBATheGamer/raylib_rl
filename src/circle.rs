@@ -1,3 +1,4 @@
+/// Circle struct
 #[derive(Clone, Copy)]
 pub struct Circle {
   pub center: crate::vector2::Vector2,
@@ -110,7 +111,7 @@ impl Circle {
     };
   }
 
-  /// Draw a piece of a circle outlines
+  /// Draw circle sector outline
   pub fn draw_sector_outline(
     &self,
     start_angle: f32,
@@ -130,7 +131,7 @@ impl Circle {
     };
   }
 
-  /// Draw a piece of a circle outlines with thickness
+  /// Draw circle sector outline with thickness
   pub fn draw_sector_outline_ex(
     &self,
     start_angle: f32,
@@ -170,6 +171,7 @@ impl Circle {
     };
   }
 
+  /// Draw circle outline with line thickness
   pub fn draw_outline_ex(&self, thick: f32, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawRing(

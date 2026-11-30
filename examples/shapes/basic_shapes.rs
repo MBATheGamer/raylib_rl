@@ -35,7 +35,7 @@ fn main() {
         Vector2::new(SCREEN_WIDTH as f32 / 5.0, 120.0),
         Vector2::new(30.0, 25.0),
       )
-      .draw_border(YELLOW);
+      .draw_outline(YELLOW);
 
       Rectangle::new(SCREEN_WIDTH as f32 / 4.0 * 2.0 - 60.0, 100.0, 120.0, 60.0).draw(RED);
       Rectangle::new(SCREEN_WIDTH as f32 / 4.0 * 2.0 - 90.0, 170.0, 180.0, 130.0)
