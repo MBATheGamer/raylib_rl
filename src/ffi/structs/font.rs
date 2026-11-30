@@ -66,4 +66,15 @@ impl Font {
   pub fn set_glyphs(&mut self, glyphs: *mut crate::glyph_info::GlyphInfo) {
     self.glyphs = glyphs;
   }
+
+  /// Draw one character (codepoint)
+  pub fn draw_codepoint(
+    &self,
+    codepoint: i32,
+    position: crate::vector2::Vector2,
+    font_size: f32,
+    tint: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::DrawTextCodepoint(*self, codepoint, position, font_size, tint) };
+  }
 }
