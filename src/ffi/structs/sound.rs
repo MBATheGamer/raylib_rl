@@ -56,6 +56,11 @@ impl Sound {
     unsafe { crate::ffi::SetSoundVolume(*self, volume) };
   }
 
+  /// Set pitch for a sound (1.0 is base level)
+  pub fn set_pitch(&self, pitch: f32) {
+    unsafe { crate::ffi::SetSoundPitch(*self, pitch) };
+  }
+
   /// Set pan for a sound (-1.0 left, 0.0 center, 1.0 right)
   pub fn set_pan(&self, pan: f32) {
     unsafe { crate::ffi::SetSoundPan(*self, pan) };

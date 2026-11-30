@@ -32,7 +32,7 @@ unsafe extern "C" {
   pub fn ResumeSound(sound: super::Sound);
   pub fn IsSoundPlaying(sound: super::Sound) -> bool;
   pub fn SetSoundVolume(sound: super::Sound, volume: f32);
-  // pub fn SetSoundPitch(sound: Sound, pitch: f32);
+  pub fn SetSoundPitch(sound: super::Sound, pitch: f32);
   pub fn SetSoundPan(sound: super::Sound, pan: f32);
   pub fn WaveCopy(wave: super::Wave) -> super::Wave;
   pub fn WaveCrop(wave: *mut super::Wave, init_frame: i32, final_frame: i32);
