@@ -7,6 +7,11 @@ impl AudioDevice {
 
     return AudioDevice;
   }
+
+  /// Check if audio device has been initialized successfully
+  pub fn is_ready(&self) -> bool {
+    return unsafe { crate::ffi::IsAudioDeviceReady() };
+  }
 }
 
 impl Default for AudioDevice {
