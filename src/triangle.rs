@@ -162,6 +162,11 @@ impl Triangle {
     }
   }
 
+  /// Draw a triangle strip defined by points
+  pub fn draw_strip(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawTriangleStrip(self.points.as_ptr(), self.points.len() as i32, color) };
+  }
+
   /// Draw a triangle strip defined by points within an image
   pub fn draw_strip_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
     if self.points.len() >= 3 {
