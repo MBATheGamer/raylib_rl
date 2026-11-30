@@ -140,6 +140,11 @@ impl Triangle {
     };
   }
 
+  /// Draw a triangle fan defined by points (first vertex is the center)
+  pub fn draw_fan(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawTriangleFan(self.points.as_ptr(), self.points.len() as i32, color) };
+  }
+
   /// Draw a triangle fan defined by points within an image (first vertex is the center)
   pub fn draw_fan_to_image(&self, dest: &mut crate::image::Image, color: crate::color::Color) {
     if self.points.len() >= 3 {
