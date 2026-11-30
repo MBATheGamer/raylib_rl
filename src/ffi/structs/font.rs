@@ -67,6 +67,19 @@ impl Font {
     self.glyphs = glyphs;
   }
 
+  /// Measure string size for an existing array of codepoints for Font
+  pub fn measure_codepoints(
+    &self,
+    codepoints: &[i32],
+    length: i32,
+    font_size: f32,
+    spacing: f32,
+  ) -> crate::vector2::Vector2 {
+    return unsafe {
+      crate::ffi::MesureTextCodepoints(*self, codepoints.as_ptr(), length, font_size, spacing)
+    };
+  }
+
   /// Draw one character (codepoint)
   pub fn draw_codepoint(
     &self,
