@@ -4,12 +4,14 @@ pub struct Text {
 }
 
 impl Text {
+  /// Text constructor
   pub fn new(content: &str, font_size: i32) -> Text {
     let content = std::ffi::CString::new(content).expect("[ERROR]: Expecting a valid string");
 
     return Text { content, font_size };
   }
 
+  /// Set vertical line spacing when drawing with line-breaks
   pub fn set_line_spacing(spacing: i32) {
     unsafe { crate::ffi::SetTextLineSpacing(spacing) };
   }
@@ -18,10 +20,12 @@ impl Text {
     self.content = std::ffi::CString::new(content).expect("[ERROR]: Expecting a valid string");
   }
 
+  /// Measure string width for default font
   pub fn measure(&self) -> i32 {
     return unsafe { crate::ffi::MeasureText(self.content.as_ptr(), self.font_size) };
   }
 
+  /// Measure string size for Font
   pub fn measure_ex(&self, font: &crate::font::Font, spacing: f32) -> crate::vector2::Vector2 {
     return unsafe {
       crate::ffi::MeasureTextEx(
@@ -33,10 +37,12 @@ impl Text {
     };
   }
 
+  /// Draw current FPS
   pub fn draw_fps(pos_x: i32, pos_y: i32) {
     unsafe { crate::ffi::DrawFPS(pos_x, pos_y) };
   }
 
+  /// Draw text (using default font)
   pub fn draw(&self, pos_x: i32, pos_y: i32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawText(self.content.as_ptr(), pos_x, pos_y, self.font_size, color) };
   }
@@ -61,6 +67,7 @@ impl Text {
     };
   }
 
+  /// Draw text using font and additional parameters
   pub fn draw_ex(
     &self,
     font: &crate::font::Font,
@@ -102,6 +109,7 @@ impl Text {
     };
   }
 
+  /// Draw text using Font and pro parameters (rotation)
   pub fn draw_pro(
     &self,
     font: &crate::font::Font,
