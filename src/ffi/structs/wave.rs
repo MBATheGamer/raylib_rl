@@ -50,6 +50,14 @@ impl Wave {
     return unsafe { crate::ffi::IsWaveValid(*self) };
   }
 
+  /// Export wave data to file, returns true on success
+  pub fn export(&self, file_name: &str) -> bool {
+    let file_name = std::ffi::CString::new(file_name)
+      .expect("[ERROR] `Wave::export`: Expecting a valid file name");
+
+    return unsafe { crate::ffi::ExportWave(*self, file_name.as_ptr()) };
+  }
+
   /// Convert wave data to desired format
   pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
     unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };

@@ -24,7 +24,7 @@ unsafe extern "C" {
   pub fn UnloadWave(wave: super::Wave);
   pub fn UnloadSound(sound: super::Sound);
   pub fn UnloadSoundAlias(alias: super::Sound);
-  // pub fn ExportWave(wave: Wave, file_name: *const i8) -> bool;
+  pub fn ExportWave(wave: super::Wave, file_name: *const i8) -> bool;
   // pub fn ExportWaveAsCode(wave: Wave, file_name: *const i8) -> bool;
 
   // Wave/Sound management functions
