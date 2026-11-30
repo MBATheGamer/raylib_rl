@@ -4,7 +4,7 @@ unsafe extern "C" {
   // Set texture and rectangle to be used on shapes drawing
   pub fn SetShapesTexture(texture: super::Texture, rec: crate::rectangle::Rectangle);
   pub fn GetShapesTexture() -> super::Texture;
-  // pub fn GetShapesTextureRectangle() -> Rectangle;
+  pub fn GetShapesTextureRectangle() -> crate::rectangle::Rectangle;
 
   // Basic shapes drawing functions
   pub fn DrawPixelV(position: Vector2, color: Color);

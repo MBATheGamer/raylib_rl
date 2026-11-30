@@ -32,6 +32,11 @@ impl Window {
     return crate::texture::Texture { raw };
   }
 
+  /// Get texture source rectangle that is used for shapes drawing
+  pub fn shapes_texture_rectangle() -> crate::rectangle::Rectangle {
+    return unsafe { crate::ffi::GetShapesTextureRectangle() };
+  }
+
   /// Check if application should close (Keyboard::Escape pressed or windows close icon clicked)
   pub fn should_close(&self) -> bool {
     unsafe { crate::ffi::WindowShouldClose() }
