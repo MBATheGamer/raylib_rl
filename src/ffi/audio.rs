@@ -1,5 +1,3 @@
-use std::ffi::c_void;
-
 unsafe extern "C" {
   // Audio device management functions
   pub fn InitAudioDevice();
@@ -20,7 +18,7 @@ unsafe extern "C" {
   pub fn LoadSoundFromWave(wave: super::Wave) -> super::Sound;
   pub fn LoadSoundAlias(source: super::Sound) -> super::Sound;
   pub fn IsSoundValid(sound: super::Sound) -> bool;
-  // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);
+  pub fn UpdateSound(sound: super::Sound, data: *const std::ffi::c_void, sample_count: i32);
   pub fn UnloadWave(wave: super::Wave);
   pub fn UnloadSound(sound: super::Sound);
   pub fn UnloadSoundAlias(alias: super::Sound);
@@ -64,7 +62,11 @@ unsafe extern "C" {
   pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> super::AudioStream;
   // pub fn IsAudioStreamValid(stream: AudioStream) -> bool;
   pub fn UnloadAudioStream(stream: super::AudioStream);
-  pub fn UpdateAudioStream(stream: super::AudioStream, data: *const c_void, frame_count: i32);
+  pub fn UpdateAudioStream(
+    stream: super::AudioStream,
+    data: *const std::ffi::c_void,
+    frame_count: i32,
+  );
   pub fn IsAudioStreamProcessed(stream: super::AudioStream) -> bool;
   pub fn PlayAudioStream(stream: super::AudioStream);
   // pub fn PauseAudioStream(stream: AudioStream);

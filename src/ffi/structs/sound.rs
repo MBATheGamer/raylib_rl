@@ -15,6 +15,17 @@ impl Sound {
     return unsafe { crate::ffi::IsSoundValid(*self) };
   }
 
+  /// Update sound buffer with new data (default data format: 32 bit float, stereo)
+  pub fn update(&self, data: &[f32]) {
+    unsafe {
+      crate::ffi::UpdateSound(
+        *self,
+        data.as_ptr().cast(),
+        (data.len() / self.stream.channels as usize) as i32,
+      )
+    };
+  }
+
   /// Check if sound is currently playing
   pub fn is_playing(&self) -> bool {
     return unsafe { crate::ffi::IsSoundPlaying(*self) };
