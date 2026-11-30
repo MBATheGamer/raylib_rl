@@ -13,6 +13,17 @@ impl Music {
 
     return Music { raw };
   }
+
+  /// Load music stream from data
+  pub fn load_from_memory(file_type: &str, data: &[u8]) -> Music {
+    let file_type = std::ffi::CString::new(file_type).expect("[ERROR] Expecting a valid path");
+
+    let raw = unsafe {
+      crate::ffi::LoadMusicStreamFromMemory(file_type.as_ptr(), data.as_ptr(), data.len() as i32)
+    };
+
+    return Music { raw };
+  }
 }
 
 impl Drop for Music {
