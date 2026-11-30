@@ -28,7 +28,7 @@ unsafe extern "C" {
   // Wave/Sound management functions
   pub fn PlaySound(sound: super::Sound);
   pub fn StopSound(sound: super::Sound);
-  // pub fn PauseSound(sound: Sound);
+  pub fn PauseSound(sound: super::Sound);
   // pub fn ResumeSound(sound: Sound);
   pub fn IsSoundPlaying(sound: super::Sound) -> bool;
   pub fn SetSoundVolume(sound: super::Sound, volume: f32);
