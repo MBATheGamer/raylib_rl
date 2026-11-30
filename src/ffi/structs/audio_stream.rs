@@ -38,6 +38,11 @@ impl AudioStream {
     return unsafe { crate::ffi::IsAudioStreamValid(*self) };
   }
 
+  /// Update audio stream buffers with data
+  pub fn update<T>(&self, data: &[T], frame_count: i32) {
+    unsafe { crate::ffi::UpdateAudioStream(*self, data.as_ptr().cast(), frame_count) };
+  }
+
   /// Check if any audio stream buffers requires refill
   pub fn is_processed(&self) -> bool {
     return unsafe { crate::ffi::IsAudioStreamProcessed(*self) };
@@ -58,9 +63,9 @@ impl AudioStream {
     unsafe { crate::ffi::ResumeAudioStream(*self) };
   }
 
-  /// Update audio stream buffers with data
-  pub fn update<T>(&self, data: &[T], frame_count: i32) {
-    unsafe { crate::ffi::UpdateAudioStream(*self, data.as_ptr().cast(), frame_count) };
+  /// Check if audio stream is playing
+  pub fn is_playing(&self) -> bool {
+    return unsafe { crate::ffi::IsAudioStreamPlaying(*self) };
   }
 
   /// Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)
