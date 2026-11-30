@@ -1,7 +1,3 @@
-use crate::{
-  color::Color, font_type::FontType, glyph_info::GlyphInfo, rectangle::Rectangle, vector2::Vector2,
-};
-
 unsafe extern "C" {
   // Font loading/unloading functions
   pub fn GetFontDefault() -> super::Font;
@@ -12,7 +8,11 @@ unsafe extern "C" {
     codepoints: *const i32,
     codepoint_count: i32,
   ) -> super::Font;
-  // pub fn LoadFontFromImage(image: Image, key: Color, first_char: i32) -> Font;
+  pub fn LoadFontFromImage(
+    image: super::Image,
+    key: crate::color::Color,
+    first_char: i32,
+  ) -> super::Font;
   // pub fn LoadFontFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
   // pub fn IsFontValid(font: Font) -> bool;
   pub fn LoadFontData(
@@ -21,12 +21,12 @@ unsafe extern "C" {
     font_size: i32,
     codepoints: *const i32,
     codepoint_count: i32,
-    font_type: FontType,
+    font_type: crate::font_type::FontType,
     glyph_count: *mut i32,
-  ) -> *mut GlyphInfo;
+  ) -> *mut crate::glyph_info::GlyphInfo;
   pub fn GenImageFontAtlas(
-    glyphs: *const GlyphInfo,
-    glyph_recs: *mut *mut Rectangle,
+    glyphs: *const crate::glyph_info::GlyphInfo,
+    glyph_recs: *mut *mut crate::rectangle::Rectangle,
     glyph_count: i32,
     font_size: i32,
     padding: i32,
@@ -38,24 +38,30 @@ unsafe extern "C" {
 
   // Text drawing functions
   pub fn DrawFPS(pos_x: i32, pos_y: i32);
-  pub fn DrawText(text: *const i8, pos_x: i32, pos_y: i32, font_size: i32, color: Color);
+  pub fn DrawText(
+    text: *const i8,
+    pos_x: i32,
+    pos_y: i32,
+    font_size: i32,
+    color: crate::color::Color,
+  );
   pub fn DrawTextEx(
     font: super::Font,
     text: *const i8,
-    position: Vector2,
+    position: crate::vector2::Vector2,
     font_size: f32,
     spacing: f32,
-    tint: Color,
+    tint: crate::color::Color,
   );
   pub fn DrawTextPro(
     font: super::Font,
     text: *const i8,
-    position: Vector2,
-    origin: Vector2,
+    position: crate::vector2::Vector2,
+    origin: crate::vector2::Vector2,
     rotation: f32,
     font_size: f32,
     spacing: f32,
-    tint: Color,
+    tint: crate::color::Color,
   );
   // pub fn DrawTextCodepoint(font: Font, codepoint: i32, position: Vector2, font_size: f32, tint: Color);
   // pub fn DrawTextCodepoints(font: Font, codepoints: *const i32, codepoint_count: i32, position: Vector2, font_size: f32, spacing: f32, tint: Color);
@@ -63,8 +69,12 @@ unsafe extern "C" {
   // Text font info functions
   pub fn SetTextLineSpacing(spacing: i32);
   pub fn MeasureText(text: *const i8, font_size: i32) -> i32;
-  pub fn MeasureTextEx(font: super::Font, text: *const i8, font_size: f32, spacing: f32)
-    -> Vector2;
+  pub fn MeasureTextEx(
+    font: super::Font,
+    text: *const i8,
+    font_size: f32,
+    spacing: f32,
+  ) -> crate::vector2::Vector2;
   // pub fn MesureTextCodepoints(font: Font, codepoints: *const i32, length: i32, font_size: f32, spacing: f32);
   // pub fn GetGlyphIndex(font: Font, codepoint: i32) -> i32;
   // pub fn GetGlyphInfo(font: Font, codepoint: i32) -> GlyphInfo;

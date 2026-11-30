@@ -114,6 +114,13 @@ impl Image {
     return crate::texture::Texture { raw };
   }
 
+  // Load font from Image (XNA style)
+  pub fn to_font(&self, key: crate::color::Color, first_char: i32) -> crate::font::Font {
+    let raw = unsafe { crate::ffi::LoadFontFromImage(self.raw, key, first_char) };
+
+    return crate::font::Font { raw };
+  }
+
   /// Check if an image is valid (data and parameters)
   pub fn is_valid(&self) -> bool {
     return unsafe { crate::ffi::IsImageValid(self.raw) };
