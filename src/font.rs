@@ -1,13 +1,10 @@
-use std::ffi::CString;
-
-use crate::{font_type::FontType, glyph_info::GlyphInfo};
-
 #[derive(Clone)]
 pub struct Font {
   pub(crate) raw: crate::ffi::Font,
 }
 
 impl Default for Font {
+  /// Get the default Font
   fn default() -> Font {
     let raw = unsafe { crate::ffi::GetFontDefault() };
 
@@ -16,6 +13,7 @@ impl Default for Font {
 }
 
 impl Font {
+  /// Font constructor
   pub fn new(base_size: i32, glyph_count: i32) -> Font {
     return Font {
       raw: crate::ffi::Font {
@@ -29,21 +27,24 @@ impl Font {
     };
   }
 
+  /// Load font from file into GPU memory (VRAM)
   pub fn load(file_name: &str) -> Font {
-    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
     let raw = unsafe { crate::ffi::LoadFont(file_name.as_ptr()) };
 
     return Font { raw };
   }
 
+  /// Load font from file with defined codepoints and generation size, use empty array for codepoints and 0 for codepoint_count to load the default character set, font size is provided in pixels height
+  /// Note: codepoints.len() and codepoint_count are not the same
   pub fn load_ex(
     file_name: &str,
     font_size: i32,
     codepoints: &[i32],
     codepoint_count: i32,
   ) -> Font {
-    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid string");
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid string");
 
     let ptr = if codepoints.is_empty() {
       std::ptr::null()
@@ -57,14 +58,15 @@ impl Font {
     return Font { raw };
   }
 
+  /// Load font data for further use
   pub fn load_data(
     file_data: &[u8],
     font_size: i32,
     codepoints: &[i32],
     codepoint_count: i32,
-    font_type: FontType,
+    font_type: crate::font_type::FontType,
     glyph_count: &mut i32,
-  ) -> *mut GlyphInfo {
+  ) -> *mut crate::glyph_info::GlyphInfo {
     let codepoints = if codepoints.is_empty() {
       std::ptr::null()
     } else {
@@ -86,6 +88,7 @@ impl Font {
 }
 
 impl Drop for Font {
+  /// Unload font from GPU memory (VRAM)
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadFont(self.raw) }
   }

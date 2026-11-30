@@ -22,6 +22,7 @@ pub struct Font {
 }
 
 impl Font {
+  /// Generate image font atlas using chars info
   pub fn gen_image_atlas(&mut self, padding: i32, pack_method: i32) -> crate::prelude::Image {
     let raw = unsafe {
       crate::ffi::GenImageFontAtlas(
