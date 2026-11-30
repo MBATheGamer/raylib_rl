@@ -35,10 +35,6 @@ impl Wave {
     return self.channels;
   }
 
-  pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
-    unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
-  }
-
   pub fn data<T>(&self) -> Vec<T> {
     unsafe {
       Vec::from_raw_parts(
@@ -47,5 +43,10 @@ impl Wave {
         self.frame_count as usize,
       )
     }
+  }
+
+  /// Convert wave data to desired format
+  pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
+    unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
   }
 }
