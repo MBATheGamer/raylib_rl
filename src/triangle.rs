@@ -21,7 +21,11 @@ impl Triangle {
   }
 
   pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
-    return self.points.pop();
+    if self.points.len() > 3 {
+      return self.points.pop();
+    } else {
+      return None;
+    }
   }
 
   /// Draw a color-filled triangle, counter-clockwise vertex order
@@ -87,6 +91,18 @@ impl Triangle {
         self.points[0].y as i32,
         color,
       )
+    };
+  }
+
+  /// Draw triangle with interpolated colors, counter-clockwise vertex/color order
+  pub fn draw_gradient(
+    &self,
+    c1: crate::color::Color,
+    c2: crate::color::Color,
+    c3: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawTriangleGradient(self.points[0], self.points[1], self.points[2], c1, c2, c3)
     };
   }
 
