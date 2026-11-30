@@ -1,8 +1,11 @@
+#[derive(Clone)]
+/// Triangle struct
 pub struct Triangle {
   points: Vec<crate::vector2::Vector2>,
 }
 
 impl Triangle {
+  /// Triangle constructor
   pub fn new(
     a: crate::vector2::Vector2,
     b: crate::vector2::Vector2,
@@ -21,6 +24,7 @@ impl Triangle {
     return self.points.pop();
   }
 
+  /// Draw a color-filled triangle, counter-clockwise vertex order
   pub fn draw(&self, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawTriangleGradient(
@@ -47,6 +51,7 @@ impl Triangle {
     };
   }
 
+  /// Draw triangle outline, counter-clockwise vertex order
   pub fn draw_outline(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawTriangleLines(self.points[0], self.points[1], self.points[2], color) };
   }
