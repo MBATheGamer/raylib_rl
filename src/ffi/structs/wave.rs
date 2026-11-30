@@ -45,6 +45,11 @@ impl Wave {
     }
   }
 
+  /// Check if wave data is valid (data loaded and parameters)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsWaveValid(*self) };
+  }
+
   /// Convert wave data to desired format
   pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
     unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };

@@ -10,8 +10,12 @@ unsafe extern "C" {
 
   // Wave/Sound loading/unloading functions
   pub fn LoadWave(file_name: *const i8) -> super::Wave;
-  pub fn LoadWaveFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32) -> Wave;
-  // pub fn IsWaveValid(wave: Wave) -> bool;
+  pub fn LoadWaveFromMemory(
+    file_type: *const i8,
+    file_data: *const u8,
+    data_size: i32,
+  ) -> super::Wave;
+  pub fn IsWaveValid(wave: super::Wave) -> bool;
   pub fn LoadSound(file_name: *const i8) -> super::Sound;
   // pub fn LoadSoundFromWave(wave: Wave) -> Sound;
   pub fn LoadSoundAlias(source: super::Sound) -> super::Sound;
