@@ -78,6 +78,11 @@ impl AudioStream {
     unsafe { crate::ffi::SetAudioStreamVolume(*self, volume) };
   }
 
+  // Set pitch for audio stream (1.0 is base level)
+  pub fn set_pitch(&self, pitch: f32) {
+    unsafe { crate::ffi::SetAudioStreamPitch(*self, pitch) };
+  }
+
   /// Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)
   pub fn set_pan(&self, pan: f32) {
     unsafe { crate::ffi::SetAudioStreamPan(*self, pan) };
