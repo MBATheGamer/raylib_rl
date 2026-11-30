@@ -7,6 +7,19 @@ impl Codepoints {
     return Codepoints(s.chars().collect());
   }
 
+  pub fn to_str(&self) -> String {
+    return self
+      .0
+      .iter()
+      .map(|&c| {
+        u32::try_from(c)
+          .ok()
+          .and_then(char::from_u32)
+          .unwrap_or(char::REPLACEMENT_CHARACTER)
+      })
+      .collect();
+  }
+
   /// Draw one character (codepoint)
   pub fn draw_codepoint(
     &self,
