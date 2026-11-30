@@ -26,14 +26,19 @@ impl Sound {
     };
   }
 
-  /// Check if sound is currently playing
-  pub fn is_playing(&self) -> bool {
-    return unsafe { crate::ffi::IsSoundPlaying(*self) };
-  }
-
   /// Play a sound
   pub fn play(&self) {
     unsafe { crate::ffi::PlaySound(*self) };
+  }
+
+  /// Stop playing a sound
+  pub fn stop(&self) {
+    unsafe { crate::ffi::StopSound(*self) };
+  }
+
+  /// Check if sound is currently playing
+  pub fn is_playing(&self) -> bool {
+    return unsafe { crate::ffi::IsSoundPlaying(*self) };
   }
 
   /// Set volume for a sound (1.0 is max level)
