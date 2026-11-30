@@ -32,6 +32,11 @@ impl Music {
     unsafe { crate::ffi::PlayMusicStream(*self) };
   }
 
+  /// Check if music is playing
+  pub fn is_playing(&self) -> bool {
+    return unsafe { crate::ffi::IsMusicStreamPlaying(*self) };
+  }
+
   /// Update buffers for music streaming
   pub fn update(&self) {
     unsafe { crate::ffi::UpdateMusicStream(*self) };
