@@ -231,11 +231,43 @@ unsafe extern "C" {
     thick: f32,
     color: crate::color::Color,
   );
-  // pub fn DrawSplineSegmentLinear(p1: Vector2, p2: Vector2, thick: f32, color: Color);
-  // pub fn DrawSplineSegmentBasis(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, thick: f32, color: Color);
-  // pub fn DrawSplineSegmentCatmullRom(p1: Vector2, p2: Vector2, p3: Vector2, p4: Vector2, thick: f32, color: Color);
-  // pub fn DrawSplineSegmentBezierQuadratic(p1: Vector2, c2: Vector2, p3: Vector2, thick: f32, color: Color);
-  // pub fn DrawSplineSegmentBezierCubic(p1: Vector2, c2: Vector2, c3: Vector2, p4: Vector2, thick: f32, color: Color);
+  pub fn DrawSplineSegmentLinear(
+    p1: crate::vector2::Vector2,
+    p2: crate::vector2::Vector2,
+    thick: f32,
+    color: crate::color::Color,
+  );
+  pub fn DrawSplineSegmentBasis(
+    p1: crate::vector2::Vector2,
+    p2: crate::vector2::Vector2,
+    p3: crate::vector2::Vector2,
+    p4: crate::vector2::Vector2,
+    thick: f32,
+    color: crate::color::Color,
+  );
+  pub fn DrawSplineSegmentCatmullRom(
+    p1: crate::vector2::Vector2,
+    p2: crate::vector2::Vector2,
+    p3: crate::vector2::Vector2,
+    p4: crate::vector2::Vector2,
+    thick: f32,
+    color: crate::color::Color,
+  );
+  pub fn DrawSplineSegmentBezierQuadratic(
+    p1: crate::vector2::Vector2,
+    c2: crate::vector2::Vector2,
+    p3: crate::vector2::Vector2,
+    thick: f32,
+    color: crate::color::Color,
+  );
+  pub fn DrawSplineSegmentBezierCubic(
+    p1: crate::vector2::Vector2,
+    c2: crate::vector2::Vector2,
+    c3: crate::vector2::Vector2,
+    p4: crate::vector2::Vector2,
+    thick: f32,
+    color: crate::color::Color,
+  );
 
   // Basic shapes collision detection functions
   // pub fn CheckCollisionCircleLine(center: Vector2, radius: f32, p1: Vector2, p2: Vector2) -> bool;

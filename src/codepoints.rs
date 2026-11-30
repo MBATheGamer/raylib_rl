@@ -2,22 +2,8 @@
 pub struct Codepoints(Vec<char>);
 
 impl Codepoints {
-  /// Get codepoints from string
-  pub fn from_str(s: &str) -> Codepoints {
-    return Codepoints(s.chars().collect());
-  }
-
   pub fn to_str(&self) -> String {
-    return self
-      .0
-      .iter()
-      .map(|&c| {
-        u32::try_from(c)
-          .ok()
-          .and_then(char::from_u32)
-          .unwrap_or(char::REPLACEMENT_CHARACTER)
-      })
-      .collect();
+    return self.0.iter().collect();
   }
 
   /// Draw one character (codepoint)
@@ -73,5 +59,14 @@ impl Codepoints {
         spacing,
       )
     };
+  }
+}
+
+impl std::str::FromStr for Codepoints {
+  type Err = std::str::Utf8Error;
+
+  /// Get codepoints from string
+  fn from_str(s: &str) -> Result<Codepoints, std::str::Utf8Error> {
+    return Ok(Codepoints(s.chars().collect()));
   }
 }

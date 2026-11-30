@@ -51,8 +51,8 @@ impl Wave {
   }
 
   /// Load sound from wave data
-  pub fn to_sound(&self) -> crate::sound::Sound {
-    let raw = unsafe { crate::ffi::LoadSoundFromWave(*self) };
+  pub fn to_sound(self) -> crate::sound::Sound {
+    let raw = unsafe { crate::ffi::LoadSoundFromWave(self) };
 
     return crate::sound::Sound {
       raw,

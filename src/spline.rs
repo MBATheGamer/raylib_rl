@@ -1,15 +1,17 @@
-use crate::{color::Color, spline_type::SplineType, vector2::Vector2};
-
 #[derive(Clone)]
 pub struct Spline {
-  spline_type: SplineType,
-  points: Vec<Vector2>,
+  spline_type: crate::spline_type::SplineType,
+  points: Vec<crate::vector2::Vector2>,
   thick: f32,
 }
 
 impl Spline {
   /// Spline constructor
-  pub fn new(spline_type: SplineType, points: &[Vector2], thick: f32) -> Spline {
+  pub fn new(
+    spline_type: crate::spline_type::SplineType,
+    points: &[crate::vector2::Vector2],
+    thick: f32,
+  ) -> Spline {
     Spline {
       points: points.to_vec(),
       spline_type,
@@ -18,30 +20,34 @@ impl Spline {
   }
 
   /// Add point to Spline
-  pub fn push(&mut self, point: Vector2) {
+  pub fn push(&mut self, point: crate::vector2::Vector2) {
     self.points.push(point);
   }
 
   /// Remove last point from Spline
-  pub fn pop(&mut self) -> Option<Vector2> {
+  pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
     return self.points.pop();
   }
 
   /// Remove point from Spline
-  pub fn remove(&mut self, index: usize) -> Vector2 {
+  pub fn remove(&mut self, index: usize) -> crate::vector2::Vector2 {
     return self.points.remove(index);
   }
 
   /// Get spline point for a given t [0.0 .. 1.0], Linear
-  pub fn get_point_linear(start_pos: Vector2, end_pos: Vector2, t: f32) -> Vector2 {
-    return Vector2::new(
+  pub fn get_point_linear(
+    start_pos: crate::vector2::Vector2,
+    end_pos: crate::vector2::Vector2,
+    t: f32,
+  ) -> crate::vector2::Vector2 {
+    return crate::vector2::Vector2::new(
       start_pos.x * (1.0 - t) + end_pos.x * t,
       start_pos.y * (1.0 - t) + end_pos.y * t,
     );
   }
 
   /// Get spline point for a given t [0.0 .. 1.0], B-Spline
-  pub fn get_point_basis(points: [Vector2; 4], t: f32) -> Vector2 {
+  pub fn get_point_basis(points: [crate::vector2::Vector2; 4], t: f32) -> crate::vector2::Vector2 {
     let a = [
       (-points[0].x + 3.0 * points[1].x - 3.0 * points[2].x + points[3].x) / 6.0,
       (3.0 * points[0].x - 6.0 * points[1].x + 3.0 * points[2].x) / 6.0,
@@ -56,20 +62,23 @@ impl Spline {
       (points[0].y + 4.0 * points[1].y + points[2].y) / 6.0,
     ];
 
-    return Vector2::new(
+    return crate::vector2::Vector2::new(
       a[3] + t * (a[2] + t * (a[1] + t * a[0])),
       b[3] + t * (b[2] + t * (b[1] + t * b[0])),
     );
   }
 
   /// Get spline point for a given t [0.0 .. 1.0], Catmull-Rom
-  pub fn get_point_catmull_rom(points: [Vector2; 4], t: f32) -> Vector2 {
+  pub fn get_point_catmull_rom(
+    points: [crate::vector2::Vector2; 4],
+    t: f32,
+  ) -> crate::vector2::Vector2 {
     let q0 = (-t * t * t) + (2.0 * t * t) + (-t);
     let q1 = (3.0 * t * t * t) + (-5.0 * t * t) + 2.0;
     let q2 = (-3.0 * t * t * t) + (4.0 * t * t) + t;
     let q3 = t * t * t - t * t;
 
-    return Vector2::new(
+    return crate::vector2::Vector2::new(
       0.5 * ((points[0].x * q0) + (points[1].x * q1) + (points[2].x * q2) + (points[3].x * q3)),
       0.5 * ((points[0].y * q0) + (points[1].y * q1) + (points[2].y * q2) + (points[3].y * q3)),
     );
@@ -77,16 +86,16 @@ impl Spline {
 
   /// Get spline point for a given t [0.0 .. 1.0], Quadratic Bezier
   pub fn get_point_bezier_quadratic(
-    start_pos: Vector2,
-    control_pos: Vector2,
-    end_pos: Vector2,
+    start_pos: crate::vector2::Vector2,
+    control_pos: crate::vector2::Vector2,
+    end_pos: crate::vector2::Vector2,
     t: f32,
-  ) -> Vector2 {
+  ) -> crate::vector2::Vector2 {
     let a = (1.0 - t).powi(2);
     let b = 2.0 * (1.0 - t) * t;
     let c = t.powi(2);
 
-    return Vector2::new(
+    return crate::vector2::Vector2::new(
       a * start_pos.y + b * control_pos.y + c * end_pos.y,
       a * start_pos.x + b * control_pos.x + c * end_pos.x,
     );
@@ -94,24 +103,24 @@ impl Spline {
 
   /// Get spline point for a given t [0.0 .. 1.0], Cubic Bezier
   pub fn get_point_bezier_cubic(
-    start_pos: Vector2,
-    start_control_pos: Vector2,
-    end_control_pos: Vector2,
-    end_pos: Vector2,
+    start_pos: crate::vector2::Vector2,
+    start_control_pos: crate::vector2::Vector2,
+    end_control_pos: crate::vector2::Vector2,
+    end_pos: crate::vector2::Vector2,
     t: f32,
-  ) -> Vector2 {
+  ) -> crate::vector2::Vector2 {
     let a = (1.0 - t).powi(3);
     let b = 3.0 * (1.0 - t).powi(2) * t;
     let c = 3.0 * (1.0 - t) * t.powi(2);
     let d = t.powi(3);
 
-    return Vector2::new(
+    return crate::vector2::Vector2::new(
       a * start_pos.y + b * start_control_pos.y + c * end_control_pos.y + d * end_pos.y,
       a * start_pos.x + b * start_control_pos.x + c * end_control_pos.x + d * end_pos.x,
     );
   }
 
-  fn dist_sq_point_segment(p: Vector2, segment: &[Vector2]) -> f32 {
+  fn dist_sq_point_segment(p: crate::vector2::Vector2, segment: &[crate::vector2::Vector2]) -> f32 {
     let (ab_x, ab_y, ap_x, ap_y) = (
       segment[1].x - segment[0].x,
       segment[1].y - segment[0].y,
@@ -133,7 +142,11 @@ impl Spline {
     return dx * dx + dy * dy;
   }
 
-  fn check_linear_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+  fn check_linear_collision(
+    point: crate::vector2::Vector2,
+    segment: &[crate::vector2::Vector2],
+    thick: f32,
+  ) -> bool {
     let r_sq = (thick * 0.5) * (thick * 0.5);
 
     let abx = segment[1].x - segment[0].x;
@@ -168,21 +181,25 @@ impl Spline {
     return false;
   }
 
-  fn check_basis_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+  fn check_basis_collision(
+    point: crate::vector2::Vector2,
+    segment: &[crate::vector2::Vector2],
+    thick: f32,
+  ) -> bool {
     // The same curve written as a cubic Bezier
-    let b0 = Vector2::new(
+    let b0 = crate::vector2::Vector2::new(
       (segment[0].x + 4.0 * segment[1].x + segment[2].x) / 6.0,
       (segment[0].y + 4.0 * segment[1].y + segment[2].y) / 6.0,
     );
-    let b1 = Vector2::new(
+    let b1 = crate::vector2::Vector2::new(
       (4.0 * segment[1].x + 2.0 * segment[2].x) / 6.0,
       (4.0 * segment[1].y + 2.0 * segment[2].y) / 6.0,
     );
-    let b2 = Vector2::new(
+    let b2 = crate::vector2::Vector2::new(
       (2.0 * segment[1].x + 4.0 * segment[2].x) / 6.0,
       (2.0 * segment[1].y + 4.0 * segment[2].y) / 6.0,
     );
-    let b3 = Vector2::new(
+    let b3 = crate::vector2::Vector2::new(
       (segment[1].x + 4.0 * segment[2].x + segment[3].x) / 6.0,
       (segment[1].y + 4.0 * segment[2].y + segment[3].y) / 6.0,
     );
@@ -190,14 +207,18 @@ impl Spline {
     return Self::check_bezier_cubic_collision(point, &[b0, b1, b2, b3], thick);
   }
 
-  fn check_catmull_rom_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+  fn check_catmull_rom_collision(
+    point: crate::vector2::Vector2,
+    segment: &[crate::vector2::Vector2],
+    thick: f32,
+  ) -> bool {
     // A uniform Catmull-Rom segment is exactly this cubic Bezier: start p1, end p2,
     // and control points taken from the tangents (p2 - p0)/2 and (p3 - p1)/2 divided by 3.
-    let c1 = Vector2::new(
+    let c1 = crate::vector2::Vector2::new(
       segment[1].x + (segment[2].x - segment[0].x) / 6.0,
       segment[1].y + (segment[2].y - segment[0].y) / 6.0,
     );
-    let c2 = Vector2::new(
+    let c2 = crate::vector2::Vector2::new(
       segment[2].x - (segment[3].x - segment[1].x) / 6.0,
       segment[2].y - (segment[3].y - segment[1].y) / 6.0,
     );
@@ -205,7 +226,11 @@ impl Spline {
     return Self::check_bezier_cubic_collision(point, &[segment[1], c1, c2, segment[2]], thick);
   }
 
-  fn check_bezier_quadratic_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+  fn check_bezier_quadratic_collision(
+    point: crate::vector2::Vector2,
+    segment: &[crate::vector2::Vector2],
+    thick: f32,
+  ) -> bool {
     let r = thick * 0.5;
 
     // Cheap reject: a Bezier curve stays inside the bounding box of its control points
@@ -225,7 +250,7 @@ impl Spline {
       let a = 1.0 - t;
 
       // B(t) = (1-t)^2*p0 + 2(1-t)t*c1 + t^2*p2
-      let current = Vector2::new(
+      let current = crate::vector2::Vector2::new(
         a * a * segment[0].x + 2.0 * a * t * segment[1].x + t * t * segment[2].x,
         a * a * segment[0].y + 2.0 * a * t * segment[1].y + t * t * segment[2].y,
       );
@@ -240,7 +265,11 @@ impl Spline {
     return false;
   }
 
-  fn check_bezier_cubic_collision(point: Vector2, segment: &[Vector2], thick: f32) -> bool {
+  fn check_bezier_cubic_collision(
+    point: crate::vector2::Vector2,
+    segment: &[crate::vector2::Vector2],
+    thick: f32,
+  ) -> bool {
     let r = thick * 0.5;
 
     // Cheap reject: a Bezier curve stays inside the bounding box of its control points
@@ -273,15 +302,15 @@ impl Spline {
     }
 
     // B(t) = ((a*t + b)*t + c)*t + p0  (the Bernstein form expanded into a polynomial: fewer operations per step)
-    let a = Vector2::new(
+    let a = crate::vector2::Vector2::new(
       -segment[0].x + 3.0 * (segment[1].x - segment[2].x) + segment[3].x,
       -segment[0].y + 3.0 * (segment[1].y - segment[2].y) + segment[3].y,
     );
-    let b = Vector2::new(
+    let b = crate::vector2::Vector2::new(
       3.0 * (segment[0].x - 2.0 * segment[1].x + segment[2].x),
       3.0 * (segment[0].y - 2.0 * segment[1].y + segment[2].y),
     );
-    let c = Vector2::new(
+    let c = crate::vector2::Vector2::new(
       3.0 * (segment[1].x - segment[0].x),
       3.0 * (segment[1].y - segment[0].y),
     );
@@ -294,7 +323,7 @@ impl Spline {
       let current = if i < crate::SPLINE_SEGMENT_DIVISIONS {
         let t = i as f32 / crate::SPLINE_SEGMENT_DIVISIONS as f32;
 
-        Vector2::new(
+        crate::vector2::Vector2::new(
           ((a.x * t + b.x) * t + c.x) * t + segment[0].x,
           ((a.y * t + b.y) * t + c.y) * t + segment[0].y,
         )
@@ -312,9 +341,9 @@ impl Spline {
   }
 
   /// Check if point belongs to spline with defined margin in pixels [threshold]
-  pub fn contains(&self, point: Vector2) -> bool {
+  pub fn contains(&self, point: crate::vector2::Vector2) -> bool {
     match self.spline_type {
-      SplineType::Linear => {
+      crate::spline_type::SplineType::Linear => {
         if self.points.len() < 2 {
           return false;
         }
@@ -325,7 +354,7 @@ impl Spline {
           }
         }
       }
-      SplineType::Basis => {
+      crate::spline_type::SplineType::Basis => {
         if self.points.len() < 4 {
           return false;
         }
@@ -337,7 +366,7 @@ impl Spline {
           }
         }
       }
-      SplineType::CatmullRom => {
+      crate::spline_type::SplineType::CatmullRom => {
         if self.points.len() < 4 {
           return false;
         }
@@ -349,7 +378,7 @@ impl Spline {
           }
         }
       }
-      SplineType::BezierQuadratic => {
+      crate::spline_type::SplineType::BezierQuadratic => {
         if self.points.len() < 3 {
           return false;
         }
@@ -361,7 +390,7 @@ impl Spline {
           }
         }
       }
-      SplineType::BezierCubic => {
+      crate::spline_type::SplineType::BezierCubic => {
         if self.points.len() < 4 {
           return false;
         }
@@ -379,9 +408,10 @@ impl Spline {
   }
 
   /// Draw spline
-  pub fn draw(&self, color: Color) {
+  pub fn draw(&self, color: crate::color::Color) {
     match self.spline_type {
-      SplineType::Linear => {
+      // Draw spline: Linear, minimum 2 points
+      crate::spline_type::SplineType::Linear => {
         if self.points.len() >= 2 {
           unsafe {
             crate::ffi::DrawSplineLinear(
@@ -393,7 +423,9 @@ impl Spline {
           }
         }
       }
-      SplineType::Basis => {
+
+      // Draw spline: B-Spline, minimum 4 points
+      crate::spline_type::SplineType::Basis => {
         if self.points.len() >= 4 {
           unsafe {
             crate::ffi::DrawSplineBasis(
@@ -405,7 +437,9 @@ impl Spline {
           }
         }
       }
-      SplineType::CatmullRom => {
+
+      // Draw spline: Catmull-Rom, minimum 4 points
+      crate::spline_type::SplineType::CatmullRom => {
         if self.points.len() >= 4 {
           unsafe {
             crate::ffi::DrawSplineCatmullRom(
@@ -417,7 +451,9 @@ impl Spline {
           }
         }
       }
-      SplineType::BezierQuadratic => {
+
+      // Draw spline: Quadratic Bezier, minimum 3 points (1 control point)
+      crate::spline_type::SplineType::BezierQuadratic => {
         if self.points.len() >= 3 {
           unsafe {
             crate::ffi::DrawSplineBezierQuadratic(
@@ -429,7 +465,9 @@ impl Spline {
           }
         }
       }
-      SplineType::BezierCubic => {
+
+      // Draw spline: Cubic Bezier, minimum 4 points (2 control points)
+      crate::spline_type::SplineType::BezierCubic => {
         if self.points.len() >= 4 {
           unsafe {
             crate::ffi::DrawSplineBezierCubic(
@@ -440,6 +478,73 @@ impl Spline {
             );
           }
         }
+      }
+    }
+  }
+
+  /// Draw spline segment
+  pub fn draw_spline(&self, color: crate::color::Color) {
+    match self.spline_type {
+      // Draw spline segment: Linear, 2 points
+      crate::spline_type::SplineType::Linear => {
+        unsafe {
+          crate::ffi::DrawSplineSegmentLinear(self.points[0], self.points[1], self.thick, color)
+        };
+      }
+
+      // Draw spline segment: B-Spline, 4 points
+      crate::spline_type::SplineType::Basis => {
+        unsafe {
+          crate::ffi::DrawSplineSegmentBasis(
+            self.points[0],
+            self.points[1],
+            self.points[2],
+            self.points[3],
+            self.thick,
+            color,
+          )
+        };
+      }
+
+      // Draw spline segment: Catmull-Rom, 4 points
+      crate::spline_type::SplineType::CatmullRom => {
+        unsafe {
+          crate::ffi::DrawSplineSegmentCatmullRom(
+            self.points[0],
+            self.points[1],
+            self.points[2],
+            self.points[3],
+            self.thick,
+            color,
+          )
+        };
+      }
+
+      // Draw spline segment: Quadratic Bezier, 2 points, 1 control point
+      crate::spline_type::SplineType::BezierQuadratic => {
+        unsafe {
+          crate::ffi::DrawSplineSegmentBezierQuadratic(
+            self.points[0],
+            self.points[1],
+            self.points[2],
+            self.thick,
+            color,
+          )
+        };
+      }
+
+      // Draw spline segment: Cubic Bezier, 2 points, 2 control points
+      crate::spline_type::SplineType::BezierCubic => {
+        unsafe {
+          crate::ffi::DrawSplineSegmentBezierCubic(
+            self.points[0],
+            self.points[1],
+            self.points[2],
+            self.points[3],
+            self.thick,
+            color,
+          )
+        };
       }
     }
   }
