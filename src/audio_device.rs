@@ -12,6 +12,11 @@ impl AudioDevice {
   pub fn is_ready(&self) -> bool {
     return unsafe { crate::ffi::IsAudioDeviceReady() };
   }
+
+  /// Set master volume (listener)
+  pub fn set_master_volume(&self, volume: f32) {
+    unsafe { crate::ffi::SetMasterVolume(volume) };
+  }
 }
 
 impl Default for AudioDevice {
