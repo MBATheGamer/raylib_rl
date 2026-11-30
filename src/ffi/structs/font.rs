@@ -77,4 +77,27 @@ impl Font {
   ) {
     unsafe { crate::ffi::DrawTextCodepoint(*self, codepoint, position, font_size, tint) };
   }
+
+  /// Draw multiple characters (codepoint)
+  pub fn draw_codepoints(
+    &self,
+    codepoints: &[i32],
+    codepoint_count: i32,
+    position: crate::vector2::Vector2,
+    font_size: f32,
+    spacing: f32,
+    tint: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawTextCodepoints(
+        *self,
+        codepoints.as_ptr(),
+        codepoint_count,
+        position,
+        font_size,
+        spacing,
+        tint,
+      )
+    };
+  }
 }

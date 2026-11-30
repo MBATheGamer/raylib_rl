@@ -77,7 +77,15 @@ unsafe extern "C" {
     font_size: f32,
     tint: crate::color::Color,
   );
-  // pub fn DrawTextCodepoints(font: Font, codepoints: *const i32, codepoint_count: i32, position: Vector2, font_size: f32, spacing: f32, tint: Color);
+  pub fn DrawTextCodepoints(
+    font: super::Font,
+    codepoints: *const i32,
+    codepoint_count: i32,
+    position: crate::vector2::Vector2,
+    font_size: f32,
+    spacing: f32,
+    tint: crate::color::Color,
+  );
 
   // Text font info functions
   pub fn SetTextLineSpacing(spacing: i32);
