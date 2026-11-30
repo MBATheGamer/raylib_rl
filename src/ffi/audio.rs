@@ -6,7 +6,7 @@ unsafe extern "C" {
   pub fn CloseAudioDevice();
   pub fn IsAudioDeviceReady() -> bool;
   pub fn SetMasterVolume(volume: f32);
-  // pub fn GetMasterVolume() -> f32;
+  pub fn GetMasterVolume() -> f32;
 
   // Wave/Sound loading/unloading functions
   pub fn LoadWave(file_name: *const i8) -> super::Wave;
