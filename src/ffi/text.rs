@@ -105,7 +105,7 @@ unsafe extern "C" {
   ) -> crate::vector2::Vector2;
   pub fn GetGlyphIndex(font: super::Font, codepoint: i32) -> i32;
   pub fn GetGlyphInfo(font: super::Font, codepoint: i32) -> crate::glyph_info::GlyphInfo;
-  // pub fn GetGlyphAtlasRec(font: Font, codepoint: i32) -> Rectangle;
+  pub fn GetGlyphAtlasRec(font: super::Font, codepoint: i32) -> crate::rectangle::Rectangle;
 
   // Text codepoints management functions (unicode characters)
   // pub fn LoadUTF8(codepoints: *const i32, length: i32) -> *mut i8;

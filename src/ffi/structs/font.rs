@@ -90,6 +90,11 @@ impl Font {
     return unsafe { crate::ffi::GetGlyphInfo(*self, codepoint) };
   }
 
+  /// Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found
+  pub fn glyph_atlas_rec(&self, codepoint: i32) -> crate::rectangle::Rectangle {
+    return unsafe { crate::ffi::GetGlyphAtlasRec(*self, codepoint) };
+  }
+
   /// Draw one character (codepoint)
   pub fn draw_codepoint(
     &self,
