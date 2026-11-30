@@ -37,7 +37,7 @@ unsafe extern "C" {
   // pub fn SetSoundPitch(sound: Sound, pitch: f32);
   pub fn SetSoundPan(sound: super::Sound, pan: f32);
   pub fn WaveCopy(wave: super::Wave) -> super::Wave;
-  // pub fn WaveCrop(wave: *mut Wave, init_frame: i32, final_frame: i32);
+  pub fn WaveCrop(wave: *mut super::Wave, init_frame: i32, final_frame: i32);
   pub fn WaveFormat(wave: *mut super::Wave, sample_rate: i32, sample_size: i32, channels: i32);
   // pub fn LoadWaveSamples(wave: Wave) -> *mut f32;
   // pub fn UnloadWaveSamples(samples: *mut f32);

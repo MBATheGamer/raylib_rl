@@ -58,6 +58,11 @@ impl Wave {
     return unsafe { crate::ffi::ExportWave(*self, file_name.as_ptr()) };
   }
 
+  /// Crop a wave to defined frames range
+  pub fn crop(&mut self, init_frame: i32, final_frame: i32) {
+    unsafe { crate::ffi::WaveCrop(self, init_frame, final_frame) };
+  }
+
   /// Convert wave data to desired format
   pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
     unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
