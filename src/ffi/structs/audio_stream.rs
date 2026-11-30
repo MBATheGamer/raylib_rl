@@ -48,6 +48,11 @@ impl AudioStream {
     unsafe { crate::ffi::PlayAudioStream(*self) };
   }
 
+  /// Pause audio stream
+  pub fn pause(&self) {
+    unsafe { crate::ffi::PauseAudioStream(*self) };
+  }
+
   /// Update audio stream buffers with data
   pub fn update<T>(&self, data: &[T], frame_count: i32) {
     unsafe { crate::ffi::UpdateAudioStream(*self, data.as_ptr().cast(), frame_count) };
