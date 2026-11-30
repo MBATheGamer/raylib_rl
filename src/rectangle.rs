@@ -90,6 +90,7 @@ impl Rectangle {
     };
   }
 
+  /// Draw a color-filled rectangle
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectanglePro(*self, crate::vector2::Vector2::zero(), 0.0, color) };
   }
@@ -99,14 +100,17 @@ impl Rectangle {
     unsafe { crate::ffi::ImageDrawRectangleRec(&mut dest.raw, *self, color) };
   }
 
+  /// Draw a vertical-gradient-filled rectangle
   pub fn draw_gradient_v(&self, top: crate::color::Color, bottom: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleGradientEx(*self, top, bottom, bottom, top) };
   }
 
+  /// Draw a horizontal-gradient-filled rectangle
   pub fn draw_gradient_h(&self, left: crate::color::Color, right: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleGradientEx(*self, left, left, right, right) };
   }
 
+  /// Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order
   pub fn draw_gradient_ex(
     &self,
     top_left: crate::color::Color,
@@ -139,6 +143,7 @@ impl Rectangle {
     }
   }
 
+  /// Draw rectangle outline
   pub fn draw_outline(&self, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawRectangleLines(
@@ -156,6 +161,7 @@ impl Rectangle {
     self.draw_outline_to_image_ex(dest, 1.0, color);
   }
 
+  /// Draw rectangle outline with line thickness
   pub fn draw_outline_ex(&self, line_thick: f32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleLinesEx(*self, line_thick, color) };
   }
@@ -217,14 +223,17 @@ impl Rectangle {
     };
   }
 
+  /// Draw rectangle with rounded edges
   pub fn draw_rounded(&self, roundness: f32, segments: i32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleRounded(*self, roundness, segments, color) };
   }
 
+  /// Draw rectangle lines with rounded edges
   pub fn draw_rounded_outline(&self, roundness: f32, segments: i32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRectangleRoundedLines(*self, roundness, segments, color) };
   }
 
+  /// Draw rectangle lines with rounded edges outline and line thickness
   pub fn draw_rounded_outline_ex(
     &self,
     roundness: f32,
@@ -237,6 +246,7 @@ impl Rectangle {
     };
   }
 
+  /// Draw a color-filled rectangle with pro parameters
   pub fn draw_pro(
     &self,
     origin: crate::vector2::Vector2,
