@@ -51,4 +51,27 @@ impl Ring {
       )
     };
   }
+
+  /// Draw ring outline with line thickness
+  pub fn draw_outline_ex(
+    &self,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    thick: f32,
+    color: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawRingLinesEx(
+        self.center,
+        self.inner_radius,
+        self.outer_radius,
+        start_angle,
+        end_angle,
+        segments,
+        thick,
+        color,
+      )
+    };
+  }
 }

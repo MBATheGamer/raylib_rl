@@ -92,7 +92,16 @@ unsafe extern "C" {
     segments: i32,
     color: crate::color::Color,
   );
-  // pub fn DrawRingLinesEx(center: Vector2, innerRadius: f32, outerRadius: f32, startAngle: f32, endAngle: f32, segments: i32, thick: f32, color: Color);
+  pub fn DrawRingLinesEx(
+    center: crate::vector2::Vector2,
+    inner_radius: f32,
+    outer_radius: f32,
+    start_angle: f32,
+    end_angle: f32,
+    segments: i32,
+    thick: f32,
+    color: crate::color::Color,
+  );
   pub fn DrawRectanglePro(
     rec: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
