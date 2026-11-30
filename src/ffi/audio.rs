@@ -64,7 +64,7 @@ unsafe extern "C" {
 
   // AudioStream management functions
   pub fn LoadAudioStream(sample_rate: u32, sample_size: u32, channels: u32) -> super::AudioStream;
-  // pub fn IsAudioStreamValid(stream: AudioStream) -> bool;
+  pub fn IsAudioStreamValid(stream: super::AudioStream) -> bool;
   pub fn UnloadAudioStream(stream: super::AudioStream);
   pub fn UpdateAudioStream(
     stream: super::AudioStream,

@@ -33,6 +33,11 @@ pub struct AudioStream {
 }
 
 impl AudioStream {
+  /// Check if an audio stream is valid (buffers initialized)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsAudioStreamValid(*self) };
+  }
+
   /// Check if any audio stream buffers requires refill
   pub fn is_processed(&self) -> bool {
     return unsafe { crate::ffi::IsAudioStreamProcessed(*self) };
