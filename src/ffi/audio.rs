@@ -76,7 +76,7 @@ unsafe extern "C" {
   pub fn PauseAudioStream(stream: super::AudioStream);
   pub fn ResumeAudioStream(stream: super::AudioStream);
   pub fn IsAudioStreamPlaying(stream: super::AudioStream) -> bool;
-  // pub fn StopAudioStream(stream: AudioStream);
+  pub fn StopAudioStream(stream: super::AudioStream);
   // pub fn SetAudioStreamVolume(stream: AudioStream, volume: f32);
   // pub fn SetAudioStreamPitch(stream: AudioStream, pitch: f32);
   pub fn SetAudioStreamPan(stream: super::AudioStream, pan: f32);

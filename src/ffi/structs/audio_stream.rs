@@ -68,6 +68,11 @@ impl AudioStream {
     return unsafe { crate::ffi::IsAudioStreamPlaying(*self) };
   }
 
+  /// Stop audio stream
+  pub fn stop(&self) {
+    unsafe { crate::ffi::StopAudioStream(*self) };
+  }
+
   /// Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)
   pub fn set_pan(&self, pan: f32) {
     unsafe { crate::ffi::SetAudioStreamPan(*self, pan) };
