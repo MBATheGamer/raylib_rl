@@ -22,6 +22,11 @@ pub struct Font {
 }
 
 impl Font {
+  /// Check if font is valid (font data loaded, WARNING: GPU texture not checked)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsFontValid(*self) };
+  }
+
   /// Generate image font atlas using chars info
   pub fn gen_image_atlas(&mut self, padding: i32, pack_method: i32) -> crate::prelude::Image {
     let raw = unsafe {

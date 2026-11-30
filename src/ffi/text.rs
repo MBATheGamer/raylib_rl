@@ -21,7 +21,7 @@ unsafe extern "C" {
     codepoints: *const i32,
     codepoint_count: i32,
   ) -> super::Font;
-  // pub fn IsFontValid(font: Font) -> bool;
+  pub fn IsFontValid(font: super::Font) -> bool;
   pub fn LoadFontData(
     file_data: *const u8,
     data_size: i32,
