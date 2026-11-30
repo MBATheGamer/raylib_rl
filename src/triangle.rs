@@ -94,6 +94,19 @@ impl Triangle {
     };
   }
 
+  /// Draw triangle outline with line thickness, counter-clockwise vertex order
+  pub fn draw_outline_ex(&self, line_thick: f32, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawTriangleLinesEx(
+        self.points[0],
+        self.points[1],
+        self.points[2],
+        line_thick,
+        color,
+      )
+    };
+  }
+
   /// Draw triangle with interpolated colors, counter-clockwise vertex/color order
   pub fn draw_gradient(
     &self,
