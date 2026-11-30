@@ -104,7 +104,7 @@ unsafe extern "C" {
     spacing: f32,
   ) -> crate::vector2::Vector2;
   pub fn GetGlyphIndex(font: super::Font, codepoint: i32) -> i32;
-  // pub fn GetGlyphInfo(font: Font, codepoint: i32) -> GlyphInfo;
+  pub fn GetGlyphInfo(font: super::Font, codepoint: i32) -> crate::glyph_info::GlyphInfo;
   // pub fn GetGlyphAtlasRec(font: Font, codepoint: i32) -> Rectangle;
 
   // Text codepoints management functions (unicode characters)

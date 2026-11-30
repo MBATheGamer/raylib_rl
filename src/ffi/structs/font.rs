@@ -85,6 +85,11 @@ impl Font {
     return unsafe { crate::ffi::GetGlyphIndex(*self, codepoint) };
   }
 
+  /// Get glyph font info data for a codepoint (unicode character), fallback to '?' if not found
+  pub fn glyph_info(&self, codepoint: i32) -> crate::glyph_info::GlyphInfo {
+    return unsafe { crate::ffi::GetGlyphInfo(*self, codepoint) };
+  }
+
   /// Draw one character (codepoint)
   pub fn draw_codepoint(
     &self,
