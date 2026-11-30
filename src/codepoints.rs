@@ -2,6 +2,11 @@
 pub struct Codepoints(Vec<char>);
 
 impl Codepoints {
+  /// Get codepoints from string
+  pub fn from_str(s: &str) -> Codepoints {
+    return Codepoints(s.chars().collect());
+  }
+
   /// Draw one character (codepoint)
   pub fn draw_codepoint(
     &self,
@@ -18,7 +23,7 @@ impl Codepoints {
 
   /// Draw multiple characters (codepoint)
   pub fn draw_codepoints(
-    codepoints: Codepoints,
+    self,
     font: &crate::font::Font,
     codepoint_count: i32,
     position: crate::vector2::Vector2,
@@ -29,7 +34,7 @@ impl Codepoints {
     unsafe {
       crate::ffi::DrawTextCodepoints(
         font.raw,
-        codepoints.0.as_ptr() as *const i32,
+        self.0.as_ptr() as *const i32,
         codepoint_count,
         position,
         font_size,
@@ -43,7 +48,6 @@ impl Codepoints {
   pub fn measure(
     &self,
     font: &crate::font::Font,
-    length: i32,
     font_size: f32,
     spacing: f32,
   ) -> crate::vector2::Vector2 {
@@ -51,7 +55,7 @@ impl Codepoints {
       crate::ffi::MesureTextCodepoints(
         font.raw,
         self.0.as_ptr() as *const i32,
-        length,
+        self.0.len() as i32,
         font_size,
         spacing,
       )
