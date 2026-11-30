@@ -1,8 +1,4 @@
-use std::{
-  ffi::CString,
-  ops::{Deref, DerefMut},
-};
-
+/// Sound struct
 #[derive(Clone)]
 pub struct Sound {
   pub(crate) raw: crate::ffi::Sound,
@@ -10,8 +6,9 @@ pub struct Sound {
 }
 
 impl Sound {
+  /// Load sound from file
   pub fn load(file_name: &str) -> Sound {
-    let file_name = CString::new(file_name).expect("[ERROR] Expecting a valid file name");
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid file name");
     let raw = unsafe { crate::ffi::LoadSound(file_name.as_ptr()) };
 
     return Sound {
@@ -20,6 +17,7 @@ impl Sound {
     };
   }
 
+  /// Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data
   pub fn load_alias(&self) -> Sound {
     let raw = unsafe { crate::ffi::LoadSoundAlias(self.raw) };
 
@@ -31,6 +29,7 @@ impl Sound {
 }
 
 impl Drop for Sound {
+  // Unload sound
   fn drop(&mut self) {
     if self.is_alias {
       unsafe { crate::ffi::UnloadSoundAlias(self.raw) };
@@ -40,7 +39,7 @@ impl Drop for Sound {
   }
 }
 
-impl Deref for Sound {
+impl std::ops::Deref for Sound {
   type Target = crate::ffi::Sound;
 
   fn deref(&self) -> &crate::ffi::Sound {
@@ -48,7 +47,7 @@ impl Deref for Sound {
   }
 }
 
-impl DerefMut for Sound {
+impl std::ops::DerefMut for Sound {
   fn deref_mut(&mut self) -> &mut crate::ffi::Sound {
     return &mut self.raw;
   }

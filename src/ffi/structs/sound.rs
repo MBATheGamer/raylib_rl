@@ -1,5 +1,5 @@
 #[repr(C)]
-/// Sound
+/// Sound struct
 #[derive(Clone, Copy)]
 pub struct Sound {
   /// Audio stream
@@ -10,19 +10,23 @@ pub struct Sound {
 }
 
 impl Sound {
+  /// Check if sound is currently playing
   pub fn is_playing(&self) -> bool {
-    unsafe { crate::ffi::IsSoundPlaying(*self) }
+    return unsafe { crate::ffi::IsSoundPlaying(*self) };
   }
 
+  /// Play a sound
   pub fn play(&self) {
-    unsafe { crate::ffi::PlaySound(*self) }
+    unsafe { crate::ffi::PlaySound(*self) };
   }
 
+  /// Set volume for a sound (1.0 is max level)
   pub fn set_volume(&self, volume: f32) {
-    unsafe { crate::ffi::SetSoundVolume(*self, volume) }
+    unsafe { crate::ffi::SetSoundVolume(*self, volume) };
   }
 
+  /// Set pan for a sound (-1.0 left, 0.0 center, 1.0 right)
   pub fn set_pan(&self, pan: f32) {
-    unsafe { crate::ffi::SetSoundPan(*self, pan) }
+    unsafe { crate::ffi::SetSoundPan(*self, pan) };
   }
 }
