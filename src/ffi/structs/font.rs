@@ -67,19 +67,6 @@ impl Font {
     self.glyphs = glyphs;
   }
 
-  /// Measure string size for an existing array of codepoints for Font
-  pub fn measure_codepoints(
-    &self,
-    codepoints: &[i32],
-    length: i32,
-    font_size: f32,
-    spacing: f32,
-  ) -> crate::vector2::Vector2 {
-    return unsafe {
-      crate::ffi::MesureTextCodepoints(*self, codepoints.as_ptr(), length, font_size, spacing)
-    };
-  }
-
   /// Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found
   pub fn glyph_index(&self, codepoint: i32) -> i32 {
     return unsafe { crate::ffi::GetGlyphIndex(*self, codepoint) };
@@ -93,39 +80,5 @@ impl Font {
   /// Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found
   pub fn glyph_atlas_rec(&self, codepoint: i32) -> crate::rectangle::Rectangle {
     return unsafe { crate::ffi::GetGlyphAtlasRec(*self, codepoint) };
-  }
-
-  /// Draw one character (codepoint)
-  pub fn draw_codepoint(
-    &self,
-    codepoint: i32,
-    position: crate::vector2::Vector2,
-    font_size: f32,
-    tint: crate::color::Color,
-  ) {
-    unsafe { crate::ffi::DrawTextCodepoint(*self, codepoint, position, font_size, tint) };
-  }
-
-  /// Draw multiple characters (codepoint)
-  pub fn draw_codepoints(
-    &self,
-    codepoints: &[i32],
-    codepoint_count: i32,
-    position: crate::vector2::Vector2,
-    font_size: f32,
-    spacing: f32,
-    tint: crate::color::Color,
-  ) {
-    unsafe {
-      crate::ffi::DrawTextCodepoints(
-        *self,
-        codepoints.as_ptr(),
-        codepoint_count,
-        position,
-        font_size,
-        spacing,
-        tint,
-      )
-    };
   }
 }
