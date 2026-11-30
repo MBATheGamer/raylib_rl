@@ -3,7 +3,7 @@ use crate::{color::Color, prelude::Vector2, rectangle::Rectangle};
 unsafe extern "C" {
   // Set texture and rectangle to be used on shapes drawing
   pub fn SetShapesTexture(texture: super::Texture, rec: crate::rectangle::Rectangle);
-  // pub fn GetShapesTexture() -> Texture;
+  pub fn GetShapesTexture() -> super::Texture;
   // pub fn GetShapesTextureRectangle() -> Rectangle;
 
   // Basic shapes drawing functions

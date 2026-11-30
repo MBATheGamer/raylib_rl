@@ -25,6 +25,13 @@ impl Window {
     unsafe { crate::ffi::SetShapesTexture(texture.raw, rec) };
   }
 
+  /// Get texture that is used for shapes drawing
+  pub fn shapes_texture() -> crate::texture::Texture {
+    let raw = unsafe { crate::ffi::GetShapesTexture() };
+
+    return crate::texture::Texture { raw };
+  }
+
   /// Check if application should close (Keyboard::Escape pressed or windows close icon clicked)
   pub fn should_close(&self) -> bool {
     unsafe { crate::ffi::WindowShouldClose() }
