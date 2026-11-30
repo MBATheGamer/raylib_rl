@@ -58,6 +58,36 @@ impl Font {
     return Font { raw };
   }
 
+  /// Load font from memory buffer, fileType refers to extension: i.e. '.ttf'
+  pub fn load_from_memory(
+    file_type: &str,
+    file_data: &[u8],
+    font_size: i32,
+    codepoints: &[i32],
+    codepoint_count: i32,
+  ) -> Font {
+    let file_type = std::ffi::CString::new(file_type).expect("[ERROR] Expecting a valid string");
+
+    let codepoints = if codepoints.is_empty() {
+      std::ptr::null()
+    } else {
+      codepoints.as_ptr()
+    };
+
+    let raw = unsafe {
+      crate::ffi::LoadFontFromMemory(
+        file_type.as_ptr(),
+        file_data.as_ptr(),
+        file_data.len() as i32,
+        font_size,
+        codepoints,
+        codepoint_count,
+      )
+    };
+
+    return Font { raw };
+  }
+
   /// Load font data for further use
   pub fn load_data(
     file_data: &[u8],

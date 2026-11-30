@@ -13,7 +13,14 @@ unsafe extern "C" {
     key: crate::color::Color,
     first_char: i32,
   ) -> super::Font;
-  // pub fn LoadFontFromMemory(file_type: *const i8, file_data: *const u8, data_size: i32, font_size: i32, codepoints: *const i32, codepoint_count: i32) -> Font;
+  pub fn LoadFontFromMemory(
+    file_type: *const i8,
+    file_data: *const u8,
+    data_size: i32,
+    font_size: i32,
+    codepoints: *const i32,
+    codepoint_count: i32,
+  ) -> super::Font;
   // pub fn IsFontValid(font: Font) -> bool;
   pub fn LoadFontData(
     file_data: *const u8,
