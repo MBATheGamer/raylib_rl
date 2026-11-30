@@ -27,6 +27,11 @@ impl Music {
     self.looping = false;
   }
 
+  /// Check if music stream is valid (context and buffers initialized)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsMusicValid(*self) };
+  }
+
   /// Start music playing
   pub fn play(&self) {
     unsafe { crate::ffi::PlayMusicStream(*self) };

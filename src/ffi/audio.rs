@@ -43,7 +43,7 @@ unsafe extern "C" {
   // Music management functions
   pub fn LoadMusicStream(file_name: *const i8) -> super::Music;
   // pub fn LoadMusicStreamFromMemory(file_type: *const i8, data: *const u8, data_size: i32) -> Music;
-  // pub fn IsMusicValid(music: Music) -> bool;
+  pub fn IsMusicValid(music: super::Music) -> bool;
   pub fn UnloadMusicStream(music: super::Music);
   pub fn PlayMusicStream(music: super::Music);
   pub fn IsMusicStreamPlaying(music: super::Music) -> bool;
