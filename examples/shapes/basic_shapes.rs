@@ -56,27 +56,27 @@ fn main() {
       )
       .draw_outline(DARKBLUE);
 
-      Poly::new(
+      Polygon::new(
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0, 330.0),
         6,
         80.0,
         rotation,
       )
       .draw(BROWN);
-      Poly::new(
+      Polygon::new(
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0, 330.0),
         6,
         90.0,
         rotation,
       )
-      .draw_border(BROWN);
-      Poly::new(
+      .draw_outline(BROWN);
+      Polygon::new(
         Vector2::new(SCREEN_WIDTH as f32 / 4.0 * 3.0, 330.0),
         6,
         85.0,
         rotation,
       )
-      .draw_border_ex(6.0, BEIGE);
+      .draw_outline_ex(6.0, BEIGE);
 
       Line::new(
         Vector2::new(18.0, 42.0),
