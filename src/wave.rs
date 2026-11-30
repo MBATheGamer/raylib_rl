@@ -12,6 +12,20 @@ impl Wave {
 
     return Wave { raw };
   }
+
+  // Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
+  pub fn load_from_memory(file_type: &str, file_data: &[u8]) -> Wave {
+    let file_type = std::ffi::CString::new(file_type)
+      .expect("[ERROR] `Wave::load_from_memory`: Expecting a valid file type");
+
+    return unsafe {
+      crate::ffi::LoadWaveFromMemory(
+        file_type.as_ptr(),
+        file_data.as_ptr(),
+        file_data.len() as i32,
+      )
+    };
+  }
 }
 
 impl Drop for Wave {
