@@ -17,7 +17,7 @@ unsafe extern "C" {
   ) -> super::Wave;
   pub fn IsWaveValid(wave: super::Wave) -> bool;
   pub fn LoadSound(file_name: *const i8) -> super::Sound;
-  // pub fn LoadSoundFromWave(wave: Wave) -> Sound;
+  pub fn LoadSoundFromWave(wave: super::Wave) -> super::Sound;
   pub fn LoadSoundAlias(source: super::Sound) -> super::Sound;
   // pub fn IsSoundValid(sound: Sound) -> bool;
   // pub fn UpdateSound(sound: Sound, data: *const c_void, sample_count: i32);

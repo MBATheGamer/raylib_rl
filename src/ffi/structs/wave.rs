@@ -50,6 +50,16 @@ impl Wave {
     return unsafe { crate::ffi::IsWaveValid(*self) };
   }
 
+  /// Load sound from wave data
+  pub fn to_sound(&self) -> crate::sound::Sound {
+    let raw = unsafe { crate::ffi::LoadSoundFromWave(*self) };
+
+    return crate::sound::Sound {
+      raw,
+      is_alias: false,
+    };
+  }
+
   /// Export wave data to file, returns true on success
   pub fn export(&self, file_name: &str) -> bool {
     let file_name = std::ffi::CString::new(file_name)
