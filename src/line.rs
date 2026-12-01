@@ -1,14 +1,18 @@
+/// Line struct
+#[derive(Clone)]
 pub struct Line {
-  points: Vec<crate::vector2::Vector2>,
+  pub(crate) points: Vec<crate::vector2::Vector2>,
 }
 
 impl Line {
+  /// Line constructor
   pub fn new(start_pos: crate::vector2::Vector2, end_pos: crate::vector2::Vector2) -> Line {
     Line {
       points: vec![start_pos, end_pos],
     }
   }
 
+  /// Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]
   pub fn contains(&self, point: crate::vector2::Vector2, threshold: i32) -> bool {
     let dxc = point.x - self.points[0].x;
     let dyc = point.y - self.points[0].y;
@@ -35,6 +39,7 @@ impl Line {
     return false;
   }
 
+  /// Draw a line
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawLineV(self.points[0], self.points[1], color) };
   }
@@ -55,6 +60,7 @@ impl Line {
     }
   }
 
+  /// Draw a line (using triangles/quads)
   pub fn draw_ex(&self, thick: f32, color: crate::color::Color) {
     let delta = crate::vector2::Vector2::new(
       self.points[1].x - self.points[0].x,
@@ -91,14 +97,17 @@ impl Line {
     }
   }
 
+  /// Add point to line
   pub fn push(&mut self, point: crate::vector2::Vector2) {
     self.points.push(point);
   }
 
+  /// Remove point from line
   pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
     self.points.pop()
   }
 
+  /// Draw lines sequence (using gl lines)
   pub fn draw_strip(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawLineStrip(self.points.as_ptr(), self.points.len() as i32, color) }
   }
@@ -119,6 +128,7 @@ impl Line {
     }
   }
 
+  /// Draw line segment cubic-bezier in-out interpolation
   pub fn draw_bezier(&self, thick: f32, color: crate::color::Color) {
     let mut previous = self.points[0];
     let mut current = crate::vector2::Vector2::zero();
@@ -165,6 +175,7 @@ impl Line {
     };
   }
 
+  /// Draw a dashed line
   pub fn draw_dashed(&self, dash_size: i32, space_size: i32, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawLineDashed(self.points[0], self.points[1], dash_size, space_size, color)
