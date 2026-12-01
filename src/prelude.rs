@@ -29,6 +29,7 @@ pub use crate::music::Music;
 pub use crate::n_patch_info::NPatchInfo;
 pub use crate::pixel::Pixel;
 pub use crate::plane::Plane;
+pub use crate::point_3d::Point3D;
 pub use crate::polygon::Polygon;
 pub use crate::random::Random;
 pub use crate::ray::Ray;

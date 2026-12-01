@@ -41,6 +41,7 @@ mod music;
 mod n_patch_info;
 mod pixel;
 mod plane;
+mod point_3d;
 mod polygon;
 mod random;
 mod ray;
