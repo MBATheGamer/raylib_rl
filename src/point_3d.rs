@@ -5,6 +5,13 @@ pub struct Point3D {
 }
 
 impl Point3D {
+  /// Point3D constructor
+  pub const fn new(x: f32, y: f32, z: f32) -> Point3D {
+    return Point3D {
+      position: crate::vector3::Vector3 { x, y, z },
+    };
+  }
+
   /// Draw a point in 3D space, actually a small line
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawPoint3D(self.position, color) };
