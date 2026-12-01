@@ -17,3 +17,17 @@ impl Point3D {
     unsafe { crate::ffi::DrawPoint3D(self.position, color) };
   }
 }
+
+impl std::ops::Deref for Point3D {
+  type Target = crate::vector3::Vector3;
+
+  fn deref(&self) -> &crate::vector3::Vector3 {
+    return &self.position;
+  }
+}
+
+impl std::ops::DerefMut for Point3D {
+  fn deref_mut(&mut self) -> &mut crate::vector3::Vector3 {
+    return &mut self.position;
+  }
+}
