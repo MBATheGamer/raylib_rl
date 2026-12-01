@@ -5,7 +5,7 @@ unsafe extern "C" {
     end_pos: crate::vector3::Vector3,
     color: crate::color::Color,
   );
-  // pub fn DrawPoint3D(position: Vector3, color: Color);
+  pub fn DrawPoint3D(position: crate::vector3::Vector3, color: crate::color::Color);
   // pub fn DrawCircle3D(center: Vector3, radius: f32, rotation_axis: Vector3, rotation_angle: f32, color: Color);
   // pub fn DrawTriangle3D(v1: Vector3, v2: Vector3, v3: Vector3, color: Color);
   // pub fn DrawTriangleStrip3D(points: *const Vector3, point_count: i32, color: Color);
