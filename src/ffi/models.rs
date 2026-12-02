@@ -165,7 +165,6 @@ unsafe extern "C" {
   // pub fn CheckCollisionSpheres(center1: Vector3, radius1: f32, center2: Vector3, radius2: f32) -> bool;
   // pub fn CheckCollisionBoxes(box1: BoundingBox, box2: BoundingBox) -> bool;
   // pub fn CheckCollisionBoxSphere(bounding_box: BoundingBox, center: Vector3, radius: f32) -> bool;
-  // pub fn GetRayCollisionSphere(ray: Ray, center: Vector3, radius: f32) -> RayCollision;
   // pub fn GetRayCollisionMesh(ray: Ray, mesh: Mesh, transform: Matrix) -> RayCollision;
   // pub fn GetRayCollisionTriangle(ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3) -> RayCollision;
   // pub fn GetRayCollisionQuad(ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3, p4: Vector3) -> RayCollision;

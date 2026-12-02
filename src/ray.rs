@@ -86,6 +86,55 @@ impl Ray {
     return collision;
   }
 
+  /// Get collision info between ray and sphere
+  pub fn intersect_sphere(
+    self,
+    sphere: crate::sphere::Sphere,
+  ) -> crate::ray_collision::RayCollision {
+    let ray_sphere_pos = sphere.center_pos - self.position;
+    let vector = ray_sphere_pos.dot_product(self.direction);
+    let distance_to_center = ray_sphere_pos.length();
+    let d =
+      sphere.radius * sphere.radius - (distance_to_center * distance_to_center - vector * vector);
+
+    // Check if the ray's line intersects with the sphere
+    if d >= 0.0 {
+      let point: crate::vector3::Vector3;
+      let normal: crate::vector3::Vector3;
+      let hit_distance: f32;
+
+      // Check if ray origin is inside the sphere to calculate the correct collision point
+      if distance_to_center < sphere.radius {
+        hit_distance = vector + d.sqrt();
+
+        // Calculate collision point
+        point = self.position + self.direction * hit_distance;
+
+        // Calculate collision normal (pointing outwards)
+        normal = -(point - sphere.center_pos).normalize();
+      } else {
+        hit_distance = vector - d.sqrt();
+
+        // Calculate collision point
+        point = self.position + self.direction * hit_distance;
+
+        // Calculate collision normal (pointing inwards)
+        normal = (point - sphere.center_pos).normalize();
+      }
+
+      if hit_distance >= 0.0 {
+        return crate::ray_collision::RayCollision {
+          hit: true,
+          point: point,
+          normal: normal,
+          distance: hit_distance,
+        };
+      }
+    }
+
+    return crate::ray_collision::RayCollision::default();
+  }
+
   /// Draw a ray line
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRay(*self, color) };
