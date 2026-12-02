@@ -39,8 +39,8 @@ unsafe extern "C" {
   );
   pub fn DrawCylinder(
     position: crate::vector3::Vector3,
-    radius_top: f32,
-    radius_bottom: f32,
+    top_radius: f32,
+    bottom_radius: f32,
     height: f32,
     sides: i32,
     color: crate::color::Color,
@@ -53,7 +53,14 @@ unsafe extern "C" {
     sides: i32,
     color: crate::color::Color,
   );
-  // pub fn DrawCylinderWires(position: Vector3, radius_top: f32, radius_bottom: f32, height: f32, slices: i32, color: Color);
+  pub fn DrawCylinderWires(
+    position: crate::vector3::Vector3,
+    top_radius: f32,
+    bottom_radius: f32,
+    height: f32,
+    sides: i32,
+    color: crate::color::Color,
+  );
   // pub fn DrawCylinderWiresEx(start_pos: Vector3, end_pos: Vector3, start_radius: f32, end_radius: f32, sides: i32, color: Color);
   // pub fn DrawCapsule(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
   // pub fn DrawCapsuleWires(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);

@@ -53,4 +53,18 @@ impl Cylinder {
       )
     };
   }
+
+  /// Draw a cylinder/cone wires
+  pub fn draw_wires(&self, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawCylinderWires(
+        self.position,
+        self.top_radius,
+        self.bottom_radius,
+        self.height,
+        self.sides,
+        color,
+      )
+    };
+  }
 }
