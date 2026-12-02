@@ -1,27 +1,30 @@
-use crate::{color::Color, vector3::Vector3};
-
+/// Cube struct
+#[derive(Clone, Copy)]
 pub struct Cube {
-  pub position: Vector3,
-  width: f32,
-  height: f32,
-  length: f32,
+  pub position: crate::vector3::Vector3,
+  pub(crate) width: f32,
+  pub(crate) height: f32,
+  pub(crate) length: f32,
 }
 
 impl Cube {
-  pub fn new(position: Vector3, width: f32, height: f32, length: f32) -> Cube {
-    Cube {
+  /// Cube constructor
+  pub fn new(position: crate::vector3::Vector3, width: f32, height: f32, length: f32) -> Cube {
+    return Cube {
       position,
       width,
       height,
       length,
-    }
+    };
   }
 
-  pub fn draw(&self, color: Color) {
+  /// Draw cube
+  pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawCube(self.position, self.width, self.height, self.length, color) };
   }
 
-  pub fn draw_wires(&self, color: Color) {
+  /// Draw cube wires
+  pub fn draw_wires(&self, color: crate::color::Color) {
     unsafe {
       crate::ffi::DrawCubeWires(self.position, self.width, self.height, self.length, color)
     };
