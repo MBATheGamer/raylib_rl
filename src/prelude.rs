@@ -13,6 +13,7 @@ pub use crate::circle::Circle;
 pub use crate::codepoints::Codepoints;
 pub use crate::color::Color;
 pub use crate::cube::Cube;
+pub use crate::cylinder::Cylinder;
 pub use crate::ellipse::Ellipse;
 pub use crate::file::File;
 pub use crate::file_path_list::FilePathList;

@@ -22,6 +22,7 @@ mod circle;
 mod codepoints;
 mod color;
 mod cube;
+mod cylinder;
 mod draw_call;
 mod ellipse;
 mod file;
