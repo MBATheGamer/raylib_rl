@@ -1,6 +1,5 @@
 use crate::vector3::Vector3;
 
-#[repr(C)]
 #[derive(Clone, Copy)]
 /// RayCollision, ray hit information
 pub struct RayCollision {
