@@ -2,6 +2,7 @@
 #[derive(Clone, Copy)]
 pub struct Cylinder {
   pub(crate) position: crate::vector3::Vector3,
+  pub(crate) height: f32,
   pub(crate) top_radius: f32,
   pub(crate) bottom_radius: f32,
   pub(crate) sides: i32,
@@ -11,15 +12,31 @@ impl Cylinder {
   /// Cylinder constructor
   pub const fn new(
     position: crate::vector3::Vector3,
+    height: f32,
     top_radius: f32,
     bottom_radius: f32,
     sides: i32,
   ) -> Cylinder {
     return Cylinder {
       position,
+      height,
       top_radius,
       bottom_radius,
       sides,
+    };
+  }
+
+  /// Draw a cylinder/cone
+  pub fn draw(&self, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawCylinder(
+        self.position,
+        self.top_radius,
+        self.bottom_radius,
+        self.height,
+        self.sides,
+        color,
+      )
     };
   }
 }
