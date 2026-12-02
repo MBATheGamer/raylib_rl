@@ -20,4 +20,9 @@ impl Sphere {
   pub fn draw_ex(&self, rings: i32, slices: i32, color: crate::color::Color) {
     unsafe { crate::ffi::DrawSphereEx(self.center_pos, self.radius, rings, slices, color) };
   }
+
+  /// Draw sphere wires
+  pub fn draw_wires(&self, rings: i32, slices: i32, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawSphereWires(self.center_pos, self.radius, rings, slices, color) };
+  }
 }
