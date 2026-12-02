@@ -67,4 +67,18 @@ impl Cylinder {
       )
     };
   }
+
+  /// Draw a cylinder wires top at end_pos
+  pub fn draw_wires_ex(&self, end_pos: crate::vector3::Vector3, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawCylinderWiresEx(
+        self.position,
+        end_pos,
+        self.bottom_radius,
+        self.top_radius,
+        self.sides,
+        color,
+      )
+    };
+  }
 }
