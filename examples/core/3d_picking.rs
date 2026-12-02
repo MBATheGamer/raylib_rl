@@ -42,7 +42,7 @@ fn main() {
       if !collision.hit {
         ray = camera.screen_to_world_ray(Mouse::position());
 
-        collision = ray.get_collision_box(BoundingBox::new(
+        collision = ray.collision_box(BoundingBox::new(
           Vector3::new(
             cube_position.x - cube_size.x / 2.0,
             cube_position.y - cube_size.y / 2.0,
