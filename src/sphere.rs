@@ -13,6 +13,11 @@ impl Sphere {
 
   /// Draw sphere
   pub fn draw(&self, color: crate::color::Color) {
-    unsafe { crate::ffi::DrawSphere(self.center_pos, self.radius, color) };
+    unsafe { crate::ffi::DrawSphereEx(self.center_pos, self.radius, 16, 16, color) };
+  }
+
+  /// Draw sphere with defined rings and slices
+  pub fn draw_ex(&self, rings: i32, slices: i32, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawSphereEx(self.center_pos, self.radius, rings, slices, color) };
   }
 }
