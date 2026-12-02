@@ -1,16 +1,18 @@
-use crate::{color::Color, vector2::Vector2, vector3::Vector3};
-
+/// Plane struct
+#[derive(Clone, Copy)]
 pub struct Plane {
-  center_pos: Vector3,
-  size: Vector2,
+  pub(crate) center_pos: crate::vector3::Vector3,
+  pub(crate) size: crate::vector2::Vector2,
 }
 
 impl Plane {
-  pub const fn new(center_pos: Vector3, size: Vector2) -> Plane {
-    Plane { center_pos, size }
+  /// Plane constructor
+  pub const fn new(center_pos: crate::vector3::Vector3, size: crate::vector2::Vector2) -> Plane {
+    return Plane { center_pos, size };
   }
 
-  pub fn draw(&self, color: Color) {
+  /// Draw a plane XZ
+  pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawPlane(self.center_pos, self.size, color) };
   }
 }
