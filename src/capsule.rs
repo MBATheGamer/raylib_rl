@@ -7,3 +7,22 @@ pub struct Capsule {
   pub(crate) rings: i32,
   pub(crate) slices: i32,
 }
+
+impl Capsule {
+  /// Capsule constructor
+  pub const fn new(
+    start_pos: crate::vector3::Vector3,
+    end_pos: crate::vector3::Vector3,
+    radius: f32,
+    rings: i32,
+    slices: i32,
+  ) -> Capsule {
+    return Capsule {
+      start_pos,
+      end_pos,
+      radius,
+      rings,
+      slices,
+    };
+  }
+}
