@@ -15,4 +15,9 @@ impl Triangle3D {
       points: vec![a, b, c],
     };
   }
+
+  /// Add point to Triangle3D
+  pub fn push(&mut self, point: crate::vector3::Vector3) {
+    self.points.push(point);
+  }
 }
