@@ -25,4 +25,18 @@ impl Capsule {
       slices,
     };
   }
+
+  /// Draw a capsule with the center of its sphere caps at start_pos and end_pos
+  pub fn draw(&self, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawCapsule(
+        self.start_pos,
+        self.end_pos,
+        self.radius,
+        self.slices,
+        self.rings,
+        color,
+      )
+    };
+  }
 }
