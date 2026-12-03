@@ -34,4 +34,11 @@ impl Triangle3D {
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawTriangle3D(self.points[0], self.points[1], self.points[2], color) };
   }
+
+  /// Draw a triangle strip defined by points
+  pub fn draw_strip(&self, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawTriangleStrip3D(self.points.as_ptr(), self.points.len() as i32, color)
+    };
+  }
 }

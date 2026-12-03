@@ -19,7 +19,11 @@ unsafe extern "C" {
     v3: crate::vector3::Vector3,
     color: crate::color::Color,
   );
-  // pub fn DrawTriangleStrip3D(points: *const Vector3, point_count: i32, color: Color);
+  pub fn DrawTriangleStrip3D(
+    points: *const crate::vector3::Vector3,
+    point_count: i32,
+    color: crate::color::Color,
+  );
   pub fn DrawCube(
     position: crate::vector3::Vector3,
     width: f32,
