@@ -61,6 +61,7 @@ mod text;
 mod texture;
 mod touch;
 mod triangle;
+mod triangle_3d;
 mod utils;
 mod vertex_buffer;
 mod vr_device_info;
