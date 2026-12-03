@@ -3,3 +3,16 @@
 pub struct Triangle3D {
   pub(crate) points: Vec<crate::vector3::Vector3>,
 }
+
+impl Triangle3D {
+  /// Triangle3D constructor
+  pub fn new(
+    a: crate::vector3::Vector3,
+    b: crate::vector3::Vector3,
+    c: crate::vector3::Vector3,
+  ) -> Triangle3D {
+    return Triangle3D {
+      points: vec![a, b, c],
+    };
+  }
+}
