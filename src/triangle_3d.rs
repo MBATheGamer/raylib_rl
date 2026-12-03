@@ -20,4 +20,13 @@ impl Triangle3D {
   pub fn push(&mut self, point: crate::vector3::Vector3) {
     self.points.push(point);
   }
+
+  /// Remove point from Triangle3D
+  pub fn pop(&mut self) -> Option<crate::vector3::Vector3> {
+    if self.points.len() > 3 {
+      return self.points.pop();
+    }
+
+    return None;
+  }
 }
