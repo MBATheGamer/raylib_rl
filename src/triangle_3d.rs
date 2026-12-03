@@ -29,4 +29,9 @@ impl Triangle3D {
 
     return None;
   }
+
+  /// Draw a color-filled triangle, counter-clockwise vertex order
+  pub fn draw(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawTriangle3D(self.points[0], self.points[1], self.points[2], color) };
+  }
 }

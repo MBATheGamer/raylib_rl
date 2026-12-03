@@ -13,7 +13,12 @@ unsafe extern "C" {
     rotation_angle: f32,
     color: crate::color::Color,
   );
-  // pub fn DrawTriangle3D(v1: Vector3, v2: Vector3, v3: Vector3, color: Color);
+  pub fn DrawTriangle3D(
+    v1: crate::vector3::Vector3,
+    v2: crate::vector3::Vector3,
+    v3: crate::vector3::Vector3,
+    color: crate::color::Color,
+  );
   // pub fn DrawTriangleStrip3D(points: *const Vector3, point_count: i32, color: Color);
   pub fn DrawCube(
     position: crate::vector3::Vector3,
