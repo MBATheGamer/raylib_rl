@@ -9,6 +9,7 @@ pub use crate::automation_event_list::AutomationEventList;
 pub use crate::bounding_box::BoundingBox;
 pub use crate::camera_2d::Camera2D;
 pub use crate::camera_3d::Camera3D;
+pub use crate::capsule::Capsule;
 pub use crate::circle::Circle;
 pub use crate::circle_3d::Circle3D;
 pub use crate::codepoints::Codepoints;
