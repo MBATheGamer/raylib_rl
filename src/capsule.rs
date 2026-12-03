@@ -39,4 +39,18 @@ impl Capsule {
       )
     };
   }
+
+  /// Draw capsule wireframe with the center of its sphere caps at start_pos and end_pos
+  pub fn draw_wires(&self, color: crate::color::Color) {
+    unsafe {
+      crate::ffi::DrawCapsuleWires(
+        self.start_pos,
+        self.end_pos,
+        self.radius,
+        self.slices,
+        self.rings,
+        color,
+      )
+    };
+  }
 }

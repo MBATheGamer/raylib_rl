@@ -92,7 +92,14 @@ unsafe extern "C" {
     rings: i32,
     color: crate::color::Color,
   );
-  // pub fn DrawCapsuleWires(start_pos: Vector3, end_pos: Vector3, radius: f32, slices: i32, rings: i32, color: Color);
+  pub fn DrawCapsuleWires(
+    start_pos: crate::vector3::Vector3,
+    end_pos: crate::vector3::Vector3,
+    radius: f32,
+    slices: i32,
+    rings: i32,
+    color: crate::color::Color,
+  );
   pub fn DrawPlane(
     center_pos: crate::vector3::Vector3,
     size: crate::vector2::Vector2,
