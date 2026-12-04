@@ -65,8 +65,8 @@ impl Ray {
     collision.normal = collision.point - collision.normal;
     // Scale vector to unit cube
     // NOTE: Use an additional .01 to fix numerical errors
-    collision.normal = collision.normal * 2.01;
-    collision.normal = collision.normal / (bounding_box.max - bounding_box.min);
+    collision.normal *= 2.01;
+    collision.normal /= bounding_box.max - bounding_box.min;
     // The relevant elements of the vector are now slightly larger than 1.0f (or smaller than -1.0f)
     // and the others are somewhere between -1.0 and 1.0 casting to int is exactly our wanted normal!
     collision.normal.x = collision.normal.x as i32 as f32;
@@ -99,37 +99,100 @@ impl Ray {
 
     // Check if the ray's line intersects with the sphere
     if d >= 0.0 {
-      let point: crate::vector3::Vector3;
-      let normal: crate::vector3::Vector3;
-      let hit_distance: f32;
-
       // Check if ray origin is inside the sphere to calculate the correct collision point
-      if distance_to_center < sphere.radius {
-        hit_distance = vector + d.sqrt();
+      let (point, normal, hit_distance) = if distance_to_center < sphere.radius {
+        let hit_distance = vector + d.sqrt();
 
         // Calculate collision point
-        point = self.position + self.direction * hit_distance;
+        let point = self.position + self.direction * hit_distance;
 
         // Calculate collision normal (pointing outwards)
-        normal = -(point - sphere.center_pos).normalize();
+        let normal = -(point - sphere.center_pos).normalize();
+
+        (point, normal, hit_distance)
       } else {
-        hit_distance = vector - d.sqrt();
+        let hit_distance = vector - d.sqrt();
 
         // Calculate collision point
-        point = self.position + self.direction * hit_distance;
+        let point = self.position + self.direction * hit_distance;
 
         // Calculate collision normal (pointing inwards)
-        normal = (point - sphere.center_pos).normalize();
-      }
+        let normal = (point - sphere.center_pos).normalize();
+
+        (point, normal, hit_distance)
+      };
 
       if hit_distance >= 0.0 {
         return crate::ray_collision::RayCollision {
           hit: true,
-          point: point,
-          normal: normal,
+          point,
+          normal,
           distance: hit_distance,
         };
       }
+    }
+
+    return crate::ray_collision::RayCollision::default();
+  }
+
+  /// Get collision info between ray and triangle
+  pub fn intersect_triangle(
+    &self,
+    p1: crate::vector3::Vector3,
+    p2: crate::vector3::Vector3,
+    p3: crate::vector3::Vector3,
+  ) -> crate::ray_collision::RayCollision {
+    // let mut collision = crate::ray_collision::RayCollision::default();
+
+    // Find vectors for two edges sharing V1
+    let edge1 = p2 - p1;
+    let edge2 = p3 - p1;
+
+    // Begin calculating determinant - also used to calculate u parameter
+    let p = self.direction.cross_product(edge2);
+
+    // If determinant is near zero, ray lies in plane of triangle or ray is parallel to plane of triangle
+    let det = edge1.dot_product(p);
+
+    // Avoid culling!
+    if det > -f32::EPSILON && det < f32::EPSILON {
+      return crate::ray_collision::RayCollision::default();
+    }
+
+    let inv_det = 1.0 / det;
+
+    // Calculate distance from V1 to ray origin
+    let tv = self.position - p1;
+
+    // Calculate u parameter and test bound
+    let u = tv.dot_product(p) * inv_det;
+
+    // The intersection lies outside the triangle
+    if u < 0.0 || u > 1.0 {
+      return crate::ray_collision::RayCollision::default();
+    }
+
+    // Prepare to test v parameter
+    let q = tv.cross_product(edge1);
+
+    // Calculate V parameter and test bound
+    let v = self.direction.dot_product(q) * inv_det;
+
+    // The intersection lies outside the triangle
+    if v < 0.0 || u + v > 1.0 {
+      return crate::ray_collision::RayCollision::default();
+    }
+
+    let t = edge2.dot_product(q) * inv_det;
+
+    if t > f32::EPSILON {
+      // Ray hit, get hit point and normal
+      return crate::ray_collision::RayCollision {
+        hit: true,
+        distance: t,
+        normal: edge1.cross_product(edge2).normalize(),
+        point: self.position + self.direction.scale(t),
+      };
     }
 
     return crate::ray_collision::RayCollision::default();
