@@ -60,6 +60,11 @@ impl Model {
     unsafe { crate::ffi::UpdateModelAnimationEx(*self, anim_a, frame_a, anim_b, frame_b, blend) };
   }
 
+  /// Check model animation skeleton match
+  pub fn is_animation_valid(&self, anim: super::ModelAnimation) -> bool {
+    return unsafe { crate::ffi::IsModelAnimationValid(*self, anim) };
+  }
+
   /// Draw a model with custom transform
   pub fn draw_ex(
     &self,

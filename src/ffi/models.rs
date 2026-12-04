@@ -195,7 +195,7 @@ unsafe extern "C" {
     blend: f32,
   );
   pub fn UnloadModelAnimations(animations: *const super::ModelAnimation, anim_count: i32);
-  // pub fn IsModelAnimationValid(model: Model, anim: ModelAnimation) -> bool;
+  pub fn IsModelAnimationValid(model: super::Model, anim: super::ModelAnimation) -> bool;
 
   // Collision detection functions
   // pub fn CheckCollisionSpheres(center1: Vector3, radius1: f32, center2: Vector3, radius2: f32) -> bool;
