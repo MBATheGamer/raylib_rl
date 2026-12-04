@@ -246,6 +246,23 @@ impl Ray {
     return crate::ray_collision::RayCollision::default();
   }
 
+  /// Get collision info between ray and quad
+  pub fn intersect_quad(
+    self,
+    p1: crate::vector3::Vector3,
+    p2: crate::vector3::Vector3,
+    p3: crate::vector3::Vector3,
+    p4: crate::vector3::Vector3,
+  ) -> crate::ray_collision::RayCollision {
+    let mut collision = self.intersect_triangle(p1, p2, p4);
+
+    if !collision.hit {
+      collision = self.intersect_triangle(p2, p3, p4);
+    }
+
+    return collision;
+  }
+
   /// Draw a ray line
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawRay(*self, color) };
