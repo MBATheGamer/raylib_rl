@@ -186,7 +186,14 @@ unsafe extern "C" {
     anim_count: *mut i32,
   ) -> *mut super::ModelAnimation;
   pub fn UpdateModelAnimation(model: super::Model, anim: super::ModelAnimation, frame: f32);
-  // pub fn UpdateModelAnimationEx(model: Model, anim_a: ModelAnimation, frame_a: i32, anim_b: ModelAnimation, frame_b: i32, blend: f32);
+  pub fn UpdateModelAnimationEx(
+    model: super::Model,
+    anim_a: super::ModelAnimation,
+    frame_a: f32,
+    anim_b: super::ModelAnimation,
+    frame_b: f32,
+    blend: f32,
+  );
   pub fn UnloadModelAnimations(animations: *const super::ModelAnimation, anim_count: i32);
   // pub fn IsModelAnimationValid(model: Model, anim: ModelAnimation) -> bool;
 
