@@ -51,7 +51,7 @@ impl Codepoints {
     spacing: f32,
   ) -> crate::vector2::Vector2 {
     return unsafe {
-      crate::ffi::MesureTextCodepoints(
+      crate::ffi::MeasureTextCodepoints(
         font.raw,
         self.0.as_ptr() as *const i32,
         self.0.len() as i32,

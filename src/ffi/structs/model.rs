@@ -33,18 +33,22 @@ pub struct Model {
 }
 
 impl Model {
+  /// Get material by index
   pub fn material(&self, index: usize) -> &crate::ffi::Material {
     return unsafe { &*self.materials.add(index) };
   }
 
+  /// Get material by index as mutable
   pub fn mut_material(&mut self, index: usize) -> &mut crate::ffi::Material {
     return unsafe { &mut *self.materials.add(index) };
   }
 
-  pub fn update_animation(&self, anim: crate::ffi::ModelAnimation, frame: i32) {
+  /// Update model animation pose (vertex buffers and bone matrices)
+  pub fn update_animation(&self, anim: crate::ffi::ModelAnimation, frame: f32) {
     unsafe { crate::ffi::UpdateModelAnimation(*self, anim, frame) };
   }
 
+  /// Draw a model with custom transform
   pub fn draw_ex(
     &self,
     position: crate::prelude::Vector3,
