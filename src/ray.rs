@@ -135,9 +135,57 @@ impl Ray {
     return crate::ray_collision::RayCollision::default();
   }
 
+  /// Get collision info between ray and mesh
+  pub fn intersect_mesh(
+    self,
+    mesh: crate::ffi::Mesh,
+    transform: crate::matrix::Matrix,
+  ) -> crate::ray_collision::RayCollision {
+    let mut collision = crate::ray_collision::RayCollision::default();
+
+    // Check if mesh vertex data on CPU for testing
+    if !mesh.vertices.is_null() {
+      let triangle_count = mesh.triangle_count;
+
+      // Test against all triangles in mesh
+      let vertdata = mesh.vertices as *mut crate::vector3::Vector3;
+
+      for i in 0..triangle_count as usize {
+        let (mut a, mut b, mut c) = if !mesh.indices.is_null() {
+          (
+            unsafe { *vertdata.add(*mesh.indices.add(i * 3 + 0).cast()) },
+            unsafe { *vertdata.add(*mesh.indices.add(i * 3 + 1).cast()) },
+            unsafe { *vertdata.add(*mesh.indices.add(i * 3 + 2).cast()) },
+          )
+        } else {
+          (
+            unsafe { *vertdata.add(i * 3 + 0) },
+            unsafe { *vertdata.add(i * 3 + 1) },
+            unsafe { *vertdata.add(i * 3 + 2) },
+          )
+        };
+
+        a = a.transform(transform);
+        b = b.transform(transform);
+        c = c.transform(transform);
+
+        let tri_hit_info = self.intersect_triangle(a, b, c);
+
+        if tri_hit_info.hit {
+          // Save the closest hit triangle
+          if !collision.hit || collision.distance > tri_hit_info.distance {
+            collision = tri_hit_info;
+          }
+        }
+      }
+    }
+
+    return collision;
+  }
+
   /// Get collision info between ray and triangle
   pub fn intersect_triangle(
-    &self,
+    self,
     p1: crate::vector3::Vector3,
     p2: crate::vector3::Vector3,
     p3: crate::vector3::Vector3,
