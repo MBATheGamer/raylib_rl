@@ -11,6 +11,30 @@ impl Sphere {
     return Sphere { center_pos, radius };
   }
 
+  /// Check collision between box and sphere
+  pub fn intersects_with_box(self, bounding_box: crate::bounding_box::BoundingBox) -> bool {
+    let closest_point = crate::vector3::Vector3::new(
+      self
+        .center_pos
+        .x
+        .clamp(bounding_box.min.x, bounding_box.max.x),
+      self
+        .center_pos
+        .y
+        .clamp(bounding_box.min.y, bounding_box.max.y),
+      self
+        .center_pos
+        .z
+        .clamp(bounding_box.min.z, bounding_box.max.z),
+    );
+
+    if self.center_pos.distance_sqr(closest_point) <= self.radius * self.radius {
+      return true;
+    }
+
+    return false;
+  }
+
   /// Draw sphere
   pub fn draw(&self, color: crate::color::Color) {
     unsafe { crate::ffi::DrawSphereEx(self.center_pos, self.radius, 16, 16, color) };
