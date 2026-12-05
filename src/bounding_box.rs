@@ -12,7 +12,8 @@ pub struct BoundingBox {
 }
 
 impl BoundingBox {
+  /// BoundingBox constructor
   pub fn new(min: Vector3, max: Vector3) -> BoundingBox {
-    BoundingBox { min, max }
+    return BoundingBox { min, max };
   }
 }
