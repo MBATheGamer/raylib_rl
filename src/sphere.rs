@@ -11,21 +11,23 @@ impl Sphere {
     return Sphere { center_pos, radius };
   }
 
+  pub fn intersects_with_sphere(self, other: Sphere) -> bool {
+    // Check for distances squared to avoid sqrtf()
+    let rad_sum = self.radius + other.radius;
+
+    if self.center_pos.distance_sqr(other.center_pos) <= rad_sum * rad_sum {
+      return true;
+    }
+
+    return false;
+  }
+
   /// Check collision between box and sphere
-  pub fn intersects_with_box(self, bounding_box: crate::bounding_box::BoundingBox) -> bool {
+  pub fn intersects_with_box(self, other: crate::bounding_box::BoundingBox) -> bool {
     let closest_point = crate::vector3::Vector3::new(
-      self
-        .center_pos
-        .x
-        .clamp(bounding_box.min.x, bounding_box.max.x),
-      self
-        .center_pos
-        .y
-        .clamp(bounding_box.min.y, bounding_box.max.y),
-      self
-        .center_pos
-        .z
-        .clamp(bounding_box.min.z, bounding_box.max.z),
+      self.center_pos.x.clamp(other.min.x, other.max.x),
+      self.center_pos.y.clamp(other.min.y, other.max.y),
+      self.center_pos.z.clamp(other.min.z, other.max.z),
     );
 
     if self.center_pos.distance_sqr(closest_point) <= self.radius * self.radius {

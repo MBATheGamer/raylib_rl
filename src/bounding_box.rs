@@ -35,14 +35,14 @@ impl BoundingBox {
   }
 
   /// Check collision between box and sphere
-  pub fn intersects_with_sphere(self, sphere: crate::sphere::Sphere) -> bool {
+  pub fn intersects_with_sphere(self, other: crate::sphere::Sphere) -> bool {
     let closest_point = crate::vector3::Vector3::new(
-      sphere.center_pos.x.clamp(self.min.x, self.max.x),
-      sphere.center_pos.y.clamp(self.min.y, self.max.y),
-      sphere.center_pos.z.clamp(self.min.z, self.max.z),
+      other.center_pos.x.clamp(self.min.x, self.max.x),
+      other.center_pos.y.clamp(self.min.y, self.max.y),
+      other.center_pos.z.clamp(self.min.z, self.max.z),
     );
 
-    if sphere.center_pos.distance_sqr(closest_point) <= sphere.radius * sphere.radius {
+    if other.center_pos.distance_sqr(closest_point) <= other.radius * other.radius {
       return true;
     }
 
