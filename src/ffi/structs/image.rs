@@ -6,13 +6,13 @@ pub struct Image {
   pub(crate) data: *mut std::ffi::c_void,
 
   /// Image base width
-  pub(crate) width: i32,
+  pub(crate) width: std::ffi::c_int,
 
   /// Image base height
-  pub(crate) height: i32,
+  pub(crate) height: std::ffi::c_int,
 
   /// Mipmap levels, 1 by default
-  pub(crate) mipmaps: i32,
+  pub(crate) mipmaps: std::ffi::c_int,
 
   /// Data format (PixelFormat type)
   pub(crate) format: crate::pixel_format::PixelFormat,

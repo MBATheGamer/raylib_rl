@@ -23,13 +23,13 @@ pub struct AudioStream {
   processor: *mut AudioProcessor,
 
   /// Frequency (samples per second)
-  pub(crate) sample_rate: u32,
+  pub(crate) sample_rate: std::ffi::c_uint,
 
   /// Bit depth (bits per sample): 8, 16, 32 (24 not supported)
-  pub(crate) sample_size: u32,
+  pub(crate) sample_size: std::ffi::c_uint,
 
   /// Number of channels (1-mono, 2-stereo, ...)
-  pub(crate) channels: u32,
+  pub(crate) channels: std::ffi::c_uint,
 }
 
 impl AudioStream {

@@ -3,13 +3,13 @@
 /// Font, font texture and GlyphInfo array data
 pub struct Font {
   /// Base size (default chars height)
-  pub(crate) base_size: i32,
+  pub(crate) base_size: std::ffi::c_int,
 
   /// Number of glyph characters
-  pub(crate) glyph_count: i32,
+  pub(crate) glyph_count: std::ffi::c_int,
 
   /// Padding around the glyph characters
-  pub(crate) glyph_padding: i32,
+  pub(crate) glyph_padding: std::ffi::c_int,
 
   /// Texture atlas containing the glyphs
   pub(crate) texture: crate::ffi::Texture,

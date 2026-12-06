@@ -3,7 +3,7 @@
 /// RenderTexture, fbo for texture rendering
 pub struct RenderTexture {
   /// OpenGL framebuffer object id
-  pub(crate) id: u32,
+  pub(crate) id: std::ffi::c_uint,
 
   /// Color buffer attachment texture
   pub(crate) texture: crate::ffi::Texture,

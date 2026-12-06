@@ -3,13 +3,13 @@
 /// ModelAnimation, contains a full animation sequence
 pub struct ModelAnimation {
   /// Animation name
-  pub(crate) name: [i8; 32],
+  pub(crate) name: [std::ffi::c_char; 32],
 
   /// Number of bones (per pose)
-  pub(crate) bone_count: u32,
+  pub(crate) bone_count: std::ffi::c_uint,
 
   /// Number of animation key frames
-  pub(crate) keyframe_count: i32,
+  pub(crate) keyframe_count: std::ffi::c_int,
 
   /// Animation sequence keyframe poses [keyframe][pose]
   pub(crate) keyframe_poses: *mut *mut crate::ffi::Transform,

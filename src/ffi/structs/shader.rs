@@ -3,10 +3,10 @@
 #[derive(Clone, Copy)]
 pub struct Shader {
   /// Shader program id
-  pub(crate) id: u32,
+  pub(crate) id: std::ffi::c_uint,
 
   /// Shader locations array (RL_MAX_SHADER_LOCATIONS)
-  pub(crate) locs: *mut i32,
+  pub(crate) locs: *mut std::ffi::c_int,
 }
 
 impl Shader {

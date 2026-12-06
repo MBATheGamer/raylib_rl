@@ -9,7 +9,7 @@ pub struct Material {
   pub(crate) maps: *mut crate::material_map::MaterialMap,
 
   /// Material generic parameters (if required)
-  pub(crate) params: [f32; 4],
+  pub(crate) params: [std::ffi::c_float; 4],
 }
 
 impl Material {

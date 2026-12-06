@@ -3,10 +3,10 @@
 #[derive(Clone, Copy)]
 pub struct FilePathList {
   /// Filepaths entries count
-  pub(crate) count: u32,
+  pub(crate) count: std::ffi::c_uint,
 
   /// Filepaths entries
-  pub(crate) paths: *mut *mut i8,
+  pub(crate) paths: *mut *mut std::ffi::c_char,
 }
 
 impl FilePathList {

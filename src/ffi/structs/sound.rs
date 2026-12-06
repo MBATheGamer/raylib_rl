@@ -6,7 +6,7 @@ pub struct Sound {
   pub(crate) stream: super::AudioStream,
 
   /// Total number of frames (considering channels)
-  pub(crate) frame_count: u32,
+  pub(crate) frame_count: std::ffi::c_uint,
 }
 
 impl Sound {

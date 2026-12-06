@@ -3,7 +3,7 @@
 /// Skeleton, animation bones hierarchy
 pub struct ModelSkeleton {
   /// Number of bones
-  pub(crate) bone_count: u32,
+  pub(crate) bone_count: std::ffi::c_uint,
 
   /// Bones information (skeleton)
   pub(crate) bones: *mut super::BoneInfo,

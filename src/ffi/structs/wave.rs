@@ -3,16 +3,16 @@
 /// Wave, audio wave data
 pub struct Wave {
   /// Total number of frames (considering channels)
-  pub(crate) frame_count: u32,
+  pub(crate) frame_count: std::ffi::c_uint,
 
   /// Frequency (samples per second)
-  pub(crate) sample_rate: u32,
+  pub(crate) sample_rate: std::ffi::c_uint,
 
   /// Bit depth (bits per sample): 8, 16, 32 (24 not supported)
-  pub(crate) sample_size: u32,
+  pub(crate) sample_size: std::ffi::c_uint,
 
   /// Number of channels (1-mono, 2-stereo, ...)
-  pub(crate) channels: u32,
+  pub(crate) channels: std::ffi::c_uint,
 
   /// Buffer data pointer
   pub(crate) data: *mut std::ffi::c_void,

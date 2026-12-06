@@ -3,16 +3,16 @@
 /// Texture, tex data stored in GPU memory (VRAM)
 pub struct Texture {
   /// OpenGL texture id
-  pub(crate) id: u32,
+  pub(crate) id: std::ffi::c_uint,
 
   /// Texture base width
-  pub(crate) width: i32,
+  pub(crate) width: std::ffi::c_int,
 
   /// Texture base height
-  pub(crate) height: i32,
+  pub(crate) height: std::ffi::c_int,
 
   /// Mipmap levels, 1 by default
-  pub(crate) mipmaps: i32,
+  pub(crate) mipmaps: std::ffi::c_int,
 
   /// Data format
   pub(crate) format: crate::prelude::PixelFormat,

@@ -3,8 +3,8 @@
 /// Bone, skeletal animation bone
 pub struct BoneInfo {
   /// Bone name
-  pub(crate) name: [i8; 32],
+  pub(crate) name: [std::ffi::c_char; 32],
 
   /// Bone parent
-  pub(crate) parent: i32,
+  pub(crate) parent: std::ffi::c_int,
 }

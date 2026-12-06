@@ -6,13 +6,13 @@ pub struct Music {
   pub(crate) stream: super::AudioStream,
 
   /// Total number of frames (considering channels)
-  pub(crate) frame_count: u32,
+  pub(crate) frame_count: std::ffi::c_uint,
 
   /// Music looping enable
   pub(crate) looping: bool,
 
   /// Type of music context (audio filetype)
-  pub(crate) ctx_type: i32,
+  pub(crate) ctx_type: std::ffi::c_int,
 
   /// Audio context data, depends on type
   pub(crate) ctx_data: *mut std::ffi::c_void,

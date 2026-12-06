@@ -3,10 +3,10 @@
 /// Automation event list
 pub struct AutomationEventList {
   /// Events max entries
-  pub(crate) capacity: u32,
+  pub(crate) capacity: std::ffi::c_uint,
 
   /// Events entries count
-  pub(crate) count: u32,
+  pub(crate) count: std::ffi::c_uint,
 
   /// Events entries
   pub(crate) events: *mut crate::prelude::AutomationEvent,

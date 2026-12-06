@@ -6,10 +6,10 @@ pub struct Model {
   pub(crate) transform: crate::matrix::Matrix,
 
   /// Number of meshes
-  pub(crate) mesh_count: i32,
+  pub(crate) mesh_count: std::ffi::c_int,
 
   /// Number of materials
-  pub(crate) material_count: i32,
+  pub(crate) material_count: std::ffi::c_int,
 
   /// Meshes array
   pub(crate) meshes: *mut super::Mesh,
@@ -18,7 +18,7 @@ pub struct Model {
   pub(crate) materials: *mut super::Material,
 
   /// Mesh material number
-  pub(crate) mesh_material: *mut i32,
+  pub(crate) mesh_material: *mut std::ffi::c_int,
 
   // Animation data
   /// Skeleton for animation
