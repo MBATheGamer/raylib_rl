@@ -6,30 +6,64 @@ unsafe extern "C" {
   pub fn rlPushMatrix();
   pub fn rlPopMatrix();
   pub fn rlLoadIdentity();
-  pub fn rlTranslatef(x: f32, y: f32, z: f32);
-  pub fn rlRotatef(angle: f32, x: f32, y: f32, z: f32);
-  pub fn rlScalef(x: f32, y: f32, z: f32);
-  pub fn rlMultMatrixf(matf: *const f32);
-  pub fn rlFrustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
-  pub fn rlOrtho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64);
-  pub fn rlViewport(x: i32, y: i32, width: i32, height: i32);
-  pub fn rlSetClipPlanes(near_plane: f64, far_plane: f64);
-  pub fn rlGetCullDistanceNear() -> f64;
-  pub fn rlGetCullDistanceFar() -> f64;
+  pub fn rlTranslatef(x: std::ffi::c_float, y: std::ffi::c_float, z: std::ffi::c_float);
+  pub fn rlRotatef(
+    angle: std::ffi::c_float,
+    x: std::ffi::c_float,
+    y: std::ffi::c_float,
+    z: std::ffi::c_float,
+  );
+  pub fn rlScalef(x: std::ffi::c_float, y: std::ffi::c_float, z: std::ffi::c_float);
+  pub fn rlMultMatrixf(matf: *const std::ffi::c_float);
+  pub fn rlFrustum(
+    left: std::ffi::c_double,
+    right: std::ffi::c_double,
+    bottom: std::ffi::c_double,
+    top: std::ffi::c_double,
+    znear: std::ffi::c_double,
+    zfar: std::ffi::c_double,
+  );
+  pub fn rlOrtho(
+    left: std::ffi::c_double,
+    right: std::ffi::c_double,
+    bottom: std::ffi::c_double,
+    top: std::ffi::c_double,
+    znear: std::ffi::c_double,
+    zfar: std::ffi::c_double,
+  );
+  pub fn rlViewport(
+    x: std::ffi::c_int,
+    y: std::ffi::c_int,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+  );
+  pub fn rlSetClipPlanes(near_plane: std::ffi::c_double, far_plane: std::ffi::c_double);
+  pub fn rlGetCullDistanceNear() -> std::ffi::c_double;
+  pub fn rlGetCullDistanceFar() -> std::ffi::c_double;
 
   //------------------------------------------------------------------------------------
   // Functions Declaration - Vertex level operations
   //------------------------------------------------------------------------------------
   pub fn rlBegin(mode: crate::draw_mode::DrawMode);
   pub fn rlEnd();
-  pub fn rlVertex2i(x: i32, y: i32);
-  pub fn rlVertex2f(x: f32, y: f32);
-  pub fn rlVertex3f(x: f32, y: f32, z: f32);
-  pub fn rlTexCoord2f(x: f32, y: f32);
-  pub fn rlNormal3f(x: f32, y: f32, z: f32);
-  pub fn rlColor4ub(red: u8, green: u8, blue: u8, alpha: u8);
-  pub fn rlColor3f(x: f32, y: f32, z: f32);
-  pub fn rlColor4f(x: f32, y: f32, z: f32, w: f32);
+  pub fn rlVertex2i(x: std::ffi::c_int, y: std::ffi::c_int);
+  pub fn rlVertex2f(x: std::ffi::c_float, y: std::ffi::c_float);
+  pub fn rlVertex3f(x: std::ffi::c_float, y: std::ffi::c_float, z: std::ffi::c_float);
+  pub fn rlTexCoord2f(x: std::ffi::c_float, y: std::ffi::c_float);
+  pub fn rlNormal3f(x: std::ffi::c_float, y: std::ffi::c_float, z: std::ffi::c_float);
+  pub fn rlColor4ub(
+    red: std::ffi::c_uchar,
+    green: std::ffi::c_uchar,
+    blue: std::ffi::c_uchar,
+    alpha: std::ffi::c_uchar,
+  );
+  pub fn rlColor3f(x: std::ffi::c_float, y: std::ffi::c_float, z: std::ffi::c_float);
+  pub fn rlColor4f(
+    x: std::ffi::c_float,
+    y: std::ffi::c_float,
+    z: std::ffi::c_float,
+    w: std::ffi::c_float,
+  );
 
   //------------------------------------------------------------------------------------
   // Functions Declaration - OpenGL style functions (common to 1.1, 3.3+, ES2)
@@ -38,47 +72,47 @@ unsafe extern "C" {
   //------------------------------------------------------------------------------------
 
   // Vertex buffers state
-  pub fn rlEnableVertexArray(vao_id: u32) -> bool;
+  pub fn rlEnableVertexArray(vao_id: std::ffi::c_uint) -> bool;
   pub fn rlDisableVertexArray();
-  pub fn rlEnableVertexBuffer(id: u32);
+  pub fn rlEnableVertexBuffer(id: std::ffi::c_uint);
   pub fn rlDisableVertexBuffer();
-  pub fn rlEnableVertexBufferElement(id: u32);
+  pub fn rlEnableVertexBufferElement(id: std::ffi::c_uint);
   pub fn rlDisableVertexBufferElement();
-  pub fn rlEnableVertexAttribute(index: u32);
-  pub fn rlDisableVertexAttribute(index: u32);
-  pub fn rlEnableStatePointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void);
-  pub fn rlDisableStatePointer(vertex_attrib_type: i32);
+  pub fn rlEnableVertexAttribute(index: std::ffi::c_uint);
+  pub fn rlDisableVertexAttribute(index: std::ffi::c_uint);
+  pub fn rlEnableStatePointer(vertex_attrib_type: std::ffi::c_int, buffer: *mut std::ffi::c_void);
+  pub fn rlDisableStatePointer(vertex_attrib_type: std::ffi::c_int);
 
   // Textures state
-  pub fn rlActiveTextureSlot(slot: i32);
-  pub fn rlEnableTexture(id: u32);
+  pub fn rlActiveTextureSlot(slot: std::ffi::c_int);
+  pub fn rlEnableTexture(id: std::ffi::c_uint);
   pub fn rlDisableTexture();
-  pub fn rlEnableTextureCubemap(id: u32);
+  pub fn rlEnableTextureCubemap(id: std::ffi::c_uint);
   pub fn rlDisableTextureCubemap();
-  pub fn rlTextureParameters(id: u32, param: i32, value: i32);
-  pub fn rlCubemapParameters(id: u32, param: i32, value: i32);
+  pub fn rlTextureParameters(id: std::ffi::c_uint, param: std::ffi::c_int, value: std::ffi::c_int);
+  pub fn rlCubemapParameters(id: std::ffi::c_uint, param: std::ffi::c_int, value: std::ffi::c_int);
 
   // Shader state
-  pub fn rlEnableShader(id: u32);
+  pub fn rlEnableShader(id: std::ffi::c_uint);
   pub fn rlDisableShader();
 
   // Framebuffer state
-  pub fn rlEnableFramebuffer(id: u32);
+  pub fn rlEnableFramebuffer(id: std::ffi::c_uint);
   pub fn rlDisableFramebuffer();
-  pub fn rlGetActiveFramebuffer() -> u32;
-  pub fn rlActiveDrawBuffers(count: i32);
+  pub fn rlGetActiveFramebuffer() -> std::ffi::c_uint;
+  pub fn rlActiveDrawBuffers(count: std::ffi::c_int);
   pub fn rlBlitFramebuffer(
-    src_x: i32,
-    src_y: i32,
-    src_width: i32,
-    src_height: i32,
-    dst_x: i32,
-    dst_y: i32,
-    dst_width: i32,
-    dst_height: i32,
-    buffer_mask: i32,
+    src_x: std::ffi::c_int,
+    src_y: std::ffi::c_int,
+    src_width: std::ffi::c_int,
+    src_height: std::ffi::c_int,
+    dst_x: std::ffi::c_int,
+    dst_y: std::ffi::c_int,
+    dst_width: std::ffi::c_int,
+    dst_height: std::ffi::c_int,
+    buffer_mask: std::ffi::c_int,
   );
-  pub fn rlBindFramebuffer(target: u32, framebuffer: u32);
+  pub fn rlBindFramebuffer(target: std::ffi::c_uint, framebuffer: std::ffi::c_uint);
 
   // General render state
   pub fn rlEnableColorBlend();
@@ -93,33 +127,47 @@ unsafe extern "C" {
   pub fn rlSetCullFace(mode: crate::cull_mode::CullMode);
   pub fn rlEnableScissorTest();
   pub fn rlDisableScissorTest();
-  pub fn rlScissor(x: i32, y: i32, width: i32, height: i32);
+  pub fn rlScissor(
+    x: std::ffi::c_int,
+    y: std::ffi::c_int,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+  );
   pub fn rlEnablePointMode();
   pub fn rlDisablePointMode();
-  pub fn rlSetPointSize(size: f32);
-  pub fn rlGetPointSize() -> f32;
+  pub fn rlSetPointSize(size: std::ffi::c_float);
+  pub fn rlGetPointSize() -> std::ffi::c_float;
   pub fn rlEnableWireMode();
   pub fn rlDisableWireMode();
-  pub fn rlSetLineWidth(width: f32);
-  pub fn rlGetLineWidth() -> f32;
+  pub fn rlSetLineWidth(width: std::ffi::c_float);
+  pub fn rlGetLineWidth() -> std::ffi::c_float;
   pub fn rlEnableSmoothLines();
   pub fn rlDisableSmoothLines();
   pub fn rlEnableStereoRender();
   pub fn rlDisableStereoRender();
   pub fn rlIsStereoRenderEnabled() -> bool;
 
-  pub fn rlClearColor(red: u8, green: u8, blue: u8, alpha: u8);
+  pub fn rlClearColor(
+    red: std::ffi::c_uchar,
+    green: std::ffi::c_uchar,
+    blue: std::ffi::c_uchar,
+    alpha: std::ffi::c_uchar,
+  );
   pub fn rlClearScreenBuffers();
   pub fn rlCheckErrors();
   pub fn rlSetBlendMode(mode: crate::blend_mode::BlendMode);
-  pub fn rlSetBlendFactors(glSrcFactor: i32, glDstFactor: i32, glEquation: i32);
+  pub fn rlSetBlendFactors(
+    glSrcFactor: std::ffi::c_int,
+    glDstFactor: std::ffi::c_int,
+    glEquation: std::ffi::c_int,
+  );
   pub fn rlSetBlendFactorsSeparate(
-    gl_src_rgb: i32,
-    gl_dst_rgb: i32,
-    gl_src_alpha: i32,
-    gl_dst_alpha: i32,
-    gl_eq_rgb: i32,
-    gl_eq_alpha: i32,
+    gl_src_rgb: std::ffi::c_int,
+    gl_dst_rgb: std::ffi::c_int,
+    gl_src_alpha: std::ffi::c_int,
+    gl_dst_alpha: std::ffi::c_int,
+    gl_eq_rgb: std::ffi::c_int,
+    gl_eq_alpha: std::ffi::c_int,
   );
 
   //------------------------------------------------------------------------------------
@@ -127,186 +175,259 @@ unsafe extern "C" {
   //------------------------------------------------------------------------------------
 
   // rlgl initialization functions
-  pub fn rlglInit(width: i32, height: i32);
+  pub fn rlglInit(width: std::ffi::c_int, height: std::ffi::c_int);
   pub fn rlglClose();
   pub fn rlLoadExtensions(loader: *mut std::ffi::c_void);
-  pub fn rlGetProcAddress(proc_name: *const i8) -> *mut std::ffi::c_void;
-  pub fn rlGetVersion() -> i32;
-  pub fn rlSetFramebufferWidth(width: i32);
-  pub fn rlGetFramebufferWidth() -> i32;
-  pub fn rlSetFramebufferHeight(height: i32);
-  pub fn rlGetFramebufferHeight() -> i32;
+  pub fn rlGetProcAddress(proc_name: *const std::ffi::c_char) -> *mut std::ffi::c_void;
+  pub fn rlGetVersion() -> std::ffi::c_int;
+  pub fn rlSetFramebufferWidth(width: std::ffi::c_int);
+  pub fn rlGetFramebufferWidth() -> std::ffi::c_int;
+  pub fn rlSetFramebufferHeight(height: std::ffi::c_int);
+  pub fn rlGetFramebufferHeight() -> std::ffi::c_int;
 
-  pub fn rlGetTextureIdDefault() -> u32;
-  pub fn rlGetShaderIdDefault() -> u32;
-  pub fn rlGetShaderLocsDefault() -> *mut i32;
+  pub fn rlGetTextureIdDefault() -> std::ffi::c_uint;
+  pub fn rlGetShaderIdDefault() -> std::ffi::c_uint;
+  pub fn rlGetShaderLocsDefault() -> *mut std::ffi::c_int;
 
   // Render batch management
   // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode
   // but this render batch API is exposed in case of custom batches are required
   pub fn rlLoadRenderBatch(
-    num_buffers: i32,
-    buffer_elements: i32,
+    num_buffers: std::ffi::c_int,
+    buffer_elements: std::ffi::c_int,
   ) -> crate::render_batch::RenderBatch;
   pub fn rlUnloadRenderBatch(batch: crate::render_batch::RenderBatch);
   pub fn rlDrawRenderBatch(batch: *mut crate::render_batch::RenderBatch);
   pub fn rlSetRenderBatchActive(batch: *mut crate::render_batch::RenderBatch);
   pub fn rlDrawRenderBatchActive();
-  pub fn rlCheckRenderBatchLimit(v_count: i32) -> bool;
+  pub fn rlCheckRenderBatchLimit(v_count: std::ffi::c_int) -> bool;
 
-  pub fn rlSetTexture(id: u32);
+  pub fn rlSetTexture(id: std::ffi::c_uint);
 
   // Vertex buffers management
-  pub fn rlLoadVertexArray() -> u32;
-  pub fn rlLoadVertexBuffer(buffer: *const std::ffi::c_void, size: i32, dynamic: bool) -> u32;
+  pub fn rlLoadVertexArray() -> std::ffi::c_uint;
+  pub fn rlLoadVertexBuffer(
+    buffer: *const std::ffi::c_void,
+    size: std::ffi::c_int,
+    dynamic: bool,
+  ) -> std::ffi::c_uint;
   pub fn rlLoadVertexBufferElement(
     buffer: *const std::ffi::c_void,
-    size: i32,
+    size: std::ffi::c_int,
     dynamic: bool,
-  ) -> u32;
+  ) -> std::ffi::c_uint;
   pub fn rlUpdateVertexBuffer(
-    buffer_id: u32,
+    buffer_id: std::ffi::c_uint,
     data: *const std::ffi::c_void,
-    data_size: i32,
-    offset: i32,
+    data_size: std::ffi::c_int,
+    offset: std::ffi::c_int,
   );
   pub fn rlUpdateVertexBufferElements(
-    id: u32,
+    id: std::ffi::c_uint,
     data: *const std::ffi::c_void,
-    data_size: i32,
-    offset: i32,
+    data_size: std::ffi::c_int,
+    offset: std::ffi::c_int,
   );
-  pub fn rlUnloadVertexArray(vao_id: u32);
-  pub fn rlUnloadVertexBuffer(vbo_id: u32);
+  pub fn rlUnloadVertexArray(vao_id: std::ffi::c_uint);
+  pub fn rlUnloadVertexBuffer(vbo_id: std::ffi::c_uint);
   pub fn rlSetVertexAttribute(
-    index: u32,
-    comp_size: i32,
-    typ: i32,
+    index: std::ffi::c_uint,
+    comp_size: std::ffi::c_int,
+    typ: std::ffi::c_int,
     normalized: bool,
-    stride: i32,
-    offset: i32,
+    stride: std::ffi::c_int,
+    offset: std::ffi::c_int,
   );
-  pub fn rlSetVertexAttributeDivisor(index: u32, divisor: i32);
+  pub fn rlSetVertexAttributeDivisor(index: std::ffi::c_uint, divisor: std::ffi::c_int);
   pub fn rlSetVertexAttributeDefault(
-    loc_index: i32,
+    loc_index: std::ffi::c_int,
     value: *const std::ffi::c_void,
-    attrib_type: i32,
-    count: i32,
+    attrib_type: std::ffi::c_int,
+    count: std::ffi::c_int,
   );
-  pub fn rlDrawVertexArray(offset: i32, count: i32);
-  pub fn rlDrawVertexArrayElements(offset: i32, count: i32, buffer: *const std::ffi::c_void);
-  pub fn rlDrawVertexArrayInstanced(offset: i32, count: i32, instances: i32);
-  pub fn rlDrawVertexArrayElementsInstanced(
-    offset: i32,
-    count: i32,
+  pub fn rlDrawVertexArray(offset: std::ffi::c_int, count: std::ffi::c_int);
+  pub fn rlDrawVertexArrayElements(
+    offset: std::ffi::c_int,
+    count: std::ffi::c_int,
     buffer: *const std::ffi::c_void,
-    instances: i32,
+  );
+  pub fn rlDrawVertexArrayInstanced(
+    offset: std::ffi::c_int,
+    count: std::ffi::c_int,
+    instances: std::ffi::c_int,
+  );
+  pub fn rlDrawVertexArrayElementsInstanced(
+    offset: std::ffi::c_int,
+    count: std::ffi::c_int,
+    buffer: *const std::ffi::c_void,
+    instances: std::ffi::c_int,
   );
 
   // Textures management
   pub fn rlLoadTexture(
     data: *const std::ffi::c_void,
-    width: i32,
-    height: i32,
-    format: i32,
-    mipmap_count: i32,
-  ) -> u32;
-  pub fn rlLoadTextureDepth(width: i32, height: i32, use_render_buffer: bool) -> u32;
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    format: std::ffi::c_int,
+    mipmap_count: std::ffi::c_int,
+  ) -> std::ffi::c_uint;
+  pub fn rlLoadTextureDepth(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    use_render_buffer: bool,
+  ) -> std::ffi::c_uint;
   pub fn rlLoadTextureCubemap(
     data: *const std::ffi::c_void,
-    size: i32,
-    format: i32,
-    mipmap_count: i32,
-  ) -> u32;
+    size: std::ffi::c_int,
+    format: std::ffi::c_int,
+    mipmap_count: std::ffi::c_int,
+  ) -> std::ffi::c_uint;
   pub fn rlUpdateTexture(
-    id: u32,
-    offset_x: i32,
-    offset_y: i32,
-    width: i32,
-    height: i32,
-    format: i32,
+    id: std::ffi::c_uint,
+    offset_x: std::ffi::c_int,
+    offset_y: std::ffi::c_int,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    format: std::ffi::c_int,
     data: *const std::ffi::c_void,
   );
   pub fn rlGetGlTextureFormats(
-    format: i32,
-    gl_internal_format: *mut u32,
-    gl_format: *mut u32,
-    gl_type: *mut u32,
+    format: std::ffi::c_int,
+    gl_internal_format: *mut std::ffi::c_uint,
+    gl_format: *mut std::ffi::c_uint,
+    gl_type: *mut std::ffi::c_uint,
   );
-  pub fn rlGetPixelFormatName(format: crate::pixel_format::PixelFormat) -> *const i8;
-  pub fn rlUnloadTexture(id: u32);
-  pub fn rlGenTextureMipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: *mut i32);
+  pub fn rlGetPixelFormatName(format: crate::pixel_format::PixelFormat) -> *const std::ffi::c_char;
+  pub fn rlUnloadTexture(id: std::ffi::c_uint);
+  pub fn rlGenTextureMipmaps(
+    id: std::ffi::c_uint,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    format: std::ffi::c_int,
+    mipmaps: *mut std::ffi::c_int,
+  );
   pub fn rlReadTexturePixels(
-    id: u32,
-    width: i32,
-    height: i32,
-    format: i32,
+    id: std::ffi::c_uint,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    format: std::ffi::c_int,
   ) -> *mut std::ffi::c_void;
-  pub fn rlReadScreenPixels(width: i32, height: i32) -> *mut u8;
+  pub fn rlReadScreenPixels(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+  ) -> *mut std::ffi::c_uchar;
 
   // Buffer management
-  pub fn rlBindImageTexture(id: u32, index: u32, format: i32, readonly: bool);
+  pub fn rlBindImageTexture(
+    id: std::ffi::c_uint,
+    index: std::ffi::c_uint,
+    format: std::ffi::c_int,
+    readonly: bool,
+  );
 
   // Framebuffer management (fbo)
-  pub fn rlLoadFramebuffer() -> u32;
-  pub fn rlFramebufferAttach(id: u32, tex_id: u32, attach_type: i32, tex_type: i32, mip_level: i32);
-  pub fn rlFramebufferComplete(id: u32) -> bool;
-  pub fn rlUnloadFramebuffer(id: u32);
+  pub fn rlLoadFramebuffer() -> std::ffi::c_uint;
+  pub fn rlFramebufferAttach(
+    id: std::ffi::c_uint,
+    tex_id: std::ffi::c_uint,
+    attach_type: std::ffi::c_int,
+    tex_type: std::ffi::c_int,
+    mip_level: std::ffi::c_int,
+  );
+  pub fn rlFramebufferComplete(id: std::ffi::c_uint) -> bool;
+  pub fn rlUnloadFramebuffer(id: std::ffi::c_uint);
   // WARNING: Copy and resize framebuffer functionality only defined for software backend
   pub fn rlCopyFramebuffer(
-    x: i32,
-    y: i32,
-    width: i32,
-    height: i32,
-    format: i32,
+    x: std::ffi::c_int,
+    y: std::ffi::c_int,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    format: std::ffi::c_int,
     pixels: *mut std::ffi::c_void,
   );
-  pub fn rlResizeFramebuffer(width: i32, height: i32);
+  pub fn rlResizeFramebuffer(width: std::ffi::c_int, height: std::ffi::c_int);
 
   // Shaders management
-  pub fn rlLoadShader(code: *const i8, typ: crate::gl_shader::GlShader) -> u32;
-  pub fn rlLoadShaderProgram(vs_code: *const i8, fs_code: *const i8) -> u32;
-  pub fn rlLoadShaderProgramEx(vs_id: u32, fs_id: u32) -> u32;
-  pub fn rlLoadShaderProgramCompute(cs_id: u32) -> u32;
-  pub fn rlUnloadShader(id: u32);
-  pub fn rlUnloadShaderProgram(id: u32);
-  pub fn rlGetLocationUniform(id: u32, uniform_name: *const i8) -> i32;
-  pub fn rlGetLocationAttrib(id: u32, attrib_name: *const i8) -> i32;
+  pub fn rlLoadShader(
+    code: *const std::ffi::c_char,
+    typ: crate::gl_shader::GlShader,
+  ) -> std::ffi::c_uint;
+  pub fn rlLoadShaderProgram(
+    vs_code: *const std::ffi::c_char,
+    fs_code: *const std::ffi::c_char,
+  ) -> std::ffi::c_uint;
+  pub fn rlLoadShaderProgramEx(
+    vs_id: std::ffi::c_uint,
+    fs_id: std::ffi::c_uint,
+  ) -> std::ffi::c_uint;
+  pub fn rlLoadShaderProgramCompute(cs_id: std::ffi::c_uint) -> std::ffi::c_uint;
+  pub fn rlUnloadShader(id: std::ffi::c_uint);
+  pub fn rlUnloadShaderProgram(id: std::ffi::c_uint);
+  pub fn rlGetLocationUniform(
+    id: std::ffi::c_uint,
+    uniform_name: *const std::ffi::c_char,
+  ) -> std::ffi::c_int;
+  pub fn rlGetLocationAttrib(
+    id: std::ffi::c_uint,
+    attrib_name: *const std::ffi::c_char,
+  ) -> std::ffi::c_int;
   pub fn rlSetUniform(
-    loc_index: i32,
+    loc_index: std::ffi::c_int,
     value: *const std::ffi::c_void,
-    uniform_type: i32,
-    count: i32,
+    uniform_type: std::ffi::c_int,
+    count: std::ffi::c_int,
   );
-  pub fn rlSetUniformMatrix(loc_index: i32, mat: crate::matrix::Matrix);
-  pub fn rlSetUniformMatrices(loc_index: i32, mat: *const crate::matrix::Matrix, count: i32);
-  pub fn rlSetUniformSampler(loc_index: i32, texture_id: u32);
-  pub fn rlSetShader(id: u32, locs: *const i32);
+  pub fn rlSetUniformMatrix(loc_index: std::ffi::c_int, mat: crate::matrix::Matrix);
+  pub fn rlSetUniformMatrices(
+    loc_index: std::ffi::c_int,
+    mat: *const crate::matrix::Matrix,
+    count: std::ffi::c_int,
+  );
+  pub fn rlSetUniformSampler(loc_index: std::ffi::c_int, texture_id: std::ffi::c_uint);
+  pub fn rlSetShader(id: std::ffi::c_uint, locs: *const std::ffi::c_int);
 
   // Compute shader management
-  pub fn rlComputeShaderDispatch(group_x: u32, group_y: u32, group_z: u32);
+  pub fn rlComputeShaderDispatch(
+    group_x: std::ffi::c_uint,
+    group_y: std::ffi::c_uint,
+    group_z: std::ffi::c_uint,
+  );
 
   // Shader buffer storage object management (ssbo)
-  pub fn rlLoadShaderBuffer(size: u32, data: *const std::ffi::c_void, usage_hint: i32) -> u32;
-  pub fn rlUnloadShaderBuffer(ssboId: u32);
-  pub fn rlUpdateShaderBuffer(id: u32, data: *const std::ffi::c_void, data_size: u32, offset: u32);
-  pub fn rlBindShaderBuffer(id: u32, index: u32);
-  pub fn rlReadShaderBuffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32);
-  pub fn rlCopyShaderBuffer(
-    dest_id: u32,
-    src_id: u32,
-    dest_offset: u32,
-    src_offset: u32,
-    count: u32,
+  pub fn rlLoadShaderBuffer(
+    size: std::ffi::c_uint,
+    data: *const std::ffi::c_void,
+    usage_hint: std::ffi::c_int,
+  ) -> std::ffi::c_uint;
+  pub fn rlUnloadShaderBuffer(ssboId: std::ffi::c_uint);
+  pub fn rlUpdateShaderBuffer(
+    id: std::ffi::c_uint,
+    data: *const std::ffi::c_void,
+    data_size: std::ffi::c_uint,
+    offset: std::ffi::c_uint,
   );
-  pub fn rlGetShaderBufferSize(id: u32) -> u32;
+  pub fn rlBindShaderBuffer(id: std::ffi::c_uint, index: std::ffi::c_uint);
+  pub fn rlReadShaderBuffer(
+    id: std::ffi::c_uint,
+    dest: *mut std::ffi::c_void,
+    count: std::ffi::c_uint,
+    offset: std::ffi::c_uint,
+  );
+  pub fn rlCopyShaderBuffer(
+    dest_id: std::ffi::c_uint,
+    src_id: std::ffi::c_uint,
+    dest_offset: std::ffi::c_uint,
+    src_offset: std::ffi::c_uint,
+    count: std::ffi::c_uint,
+  );
+  pub fn rlGetShaderBufferSize(id: std::ffi::c_uint) -> std::ffi::c_uint;
 
   // Matrix state management
   pub fn rlGetMatrixModelview() -> crate::matrix::Matrix;
   pub fn rlGetMatrixProjection() -> crate::matrix::Matrix;
   pub fn rlGetMatrixTransform() -> crate::matrix::Matrix;
-  pub fn rlGetMatrixProjectionStereo(eye: i32) -> crate::matrix::Matrix;
-  pub fn rlGetMatrixViewOffsetStereo(eye: i32) -> crate::matrix::Matrix;
+  pub fn rlGetMatrixProjectionStereo(eye: std::ffi::c_int) -> crate::matrix::Matrix;
+  pub fn rlGetMatrixViewOffsetStereo(eye: std::ffi::c_int) -> crate::matrix::Matrix;
   pub fn rlSetMatrixProjection(proj: crate::matrix::Matrix);
   pub fn rlSetMatrixModelview(view: crate::matrix::Matrix);
   pub fn rlSetMatrixProjectionStereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix);
