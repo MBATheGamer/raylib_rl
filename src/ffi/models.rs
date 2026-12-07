@@ -8,9 +8,9 @@ unsafe extern "C" {
   pub fn DrawPoint3D(position: crate::vector3::Vector3, color: crate::color::Color);
   pub fn DrawCircle3D(
     center: crate::vector3::Vector3,
-    radius: f32,
+    radius: std::ffi::c_float,
     rotation_axis: crate::vector3::Vector3,
-    rotation_angle: f32,
+    rotation_angle: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawTriangle3D(
@@ -21,83 +21,83 @@ unsafe extern "C" {
   );
   pub fn DrawTriangleStrip3D(
     points: *const crate::vector3::Vector3,
-    point_count: i32,
+    point_count: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCube(
     position: crate::vector3::Vector3,
-    width: f32,
-    height: f32,
-    length: f32,
+    width: std::ffi::c_float,
+    height: std::ffi::c_float,
+    length: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawCubeWires(
     position: crate::vector3::Vector3,
-    width: f32,
-    height: f32,
-    length: f32,
+    width: std::ffi::c_float,
+    height: std::ffi::c_float,
+    length: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSphereEx(
     center_pos: crate::vector3::Vector3,
-    radius: f32,
-    rings: i32,
-    slices: i32,
+    radius: std::ffi::c_float,
+    rings: std::ffi::c_int,
+    slices: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawSphereWires(
     center_pos: crate::vector3::Vector3,
-    radius: f32,
-    rings: i32,
-    slices: i32,
+    radius: std::ffi::c_float,
+    rings: std::ffi::c_int,
+    slices: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCylinder(
     position: crate::vector3::Vector3,
-    top_radius: f32,
-    bottom_radius: f32,
-    height: f32,
-    sides: i32,
+    top_radius: std::ffi::c_float,
+    bottom_radius: std::ffi::c_float,
+    height: std::ffi::c_float,
+    sides: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCylinderEx(
     start_pos: crate::vector3::Vector3,
     end_pos: crate::vector3::Vector3,
-    start_radius: f32,
-    end_radius: f32,
-    sides: i32,
+    start_radius: std::ffi::c_float,
+    end_radius: std::ffi::c_float,
+    sides: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCylinderWires(
     position: crate::vector3::Vector3,
-    top_radius: f32,
-    bottom_radius: f32,
-    height: f32,
-    sides: i32,
+    top_radius: std::ffi::c_float,
+    bottom_radius: std::ffi::c_float,
+    height: std::ffi::c_float,
+    sides: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCylinderWiresEx(
     start_pos: crate::vector3::Vector3,
     end_pos: crate::vector3::Vector3,
-    start_radius: f32,
-    end_radius: f32,
-    sides: i32,
+    start_radius: std::ffi::c_float,
+    end_radius: std::ffi::c_float,
+    sides: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCapsule(
     start_pos: crate::vector3::Vector3,
     end_pos: crate::vector3::Vector3,
-    radius: f32,
-    slices: i32,
-    rings: i32,
+    radius: std::ffi::c_float,
+    slices: std::ffi::c_int,
+    rings: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCapsuleWires(
     start_pos: crate::vector3::Vector3,
     end_pos: crate::vector3::Vector3,
-    radius: f32,
-    slices: i32,
-    rings: i32,
+    radius: std::ffi::c_float,
+    slices: std::ffi::c_int,
+    rings: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawPlane(
@@ -106,10 +106,10 @@ unsafe extern "C" {
     color: crate::color::Color,
   );
   pub fn DrawRay(ray: crate::ray::Ray, color: crate::color::Color);
-  pub fn DrawGrid(slices: i32, spacing: f32);
+  pub fn DrawGrid(slices: std::ffi::c_int, spacing: std::ffi::c_float);
 
   // Model management functions
-  pub fn LoadModel(file_name: *const i8) -> super::Model;
+  pub fn LoadModel(file_name: *const std::ffi::c_char) -> super::Model;
   // pub fn LoadModelFromMesh(mesh: Mesh) -> Model;
   // pub fn IsModelValid(model: Model) -> bool;
   pub fn UnloadModel(model: super::Model);
@@ -123,7 +123,7 @@ unsafe extern "C" {
     model: super::Model,
     position: crate::vector3::Vector3,
     rotation_axis: crate::vector3::Vector3,
-    rotation_angle: f32,
+    rotation_angle: std::ffi::c_float,
     scale: crate::vector3::Vector3,
     tint: crate::color::Color,
   );
@@ -138,7 +138,7 @@ unsafe extern "C" {
     up: crate::vector3::Vector3,
     size: crate::vector2::Vector2,
     origin: crate::vector2::Vector2,
-    rotation: f32,
+    rotation: std::ffi::c_float,
     tint: crate::color::Color,
   );
 
@@ -182,26 +182,25 @@ unsafe extern "C" {
   //// pub fn UpdateModelAnimationBones(model: Model, anim: ModelAnimation, frame: i32);
   // pub fn UnloadModelAnimation(anim: crate::model_animation::ModelAnimation);
   pub fn LoadModelAnimations(
-    file_name: *const i8,
-    anim_count: *mut i32,
+    file_name: *const std::ffi::c_char,
+    anim_count: *mut std::ffi::c_int,
   ) -> *mut super::ModelAnimation;
-  pub fn UpdateModelAnimation(model: super::Model, anim: super::ModelAnimation, frame: f32);
+  pub fn UpdateModelAnimation(
+    model: super::Model,
+    anim: super::ModelAnimation,
+    frame: std::ffi::c_float,
+  );
   pub fn UpdateModelAnimationEx(
     model: super::Model,
     anim_a: super::ModelAnimation,
-    frame_a: f32,
+    frame_a: std::ffi::c_float,
     anim_b: super::ModelAnimation,
-    frame_b: f32,
-    blend: f32,
+    frame_b: std::ffi::c_float,
+    blend: std::ffi::c_float,
   );
-  pub fn UnloadModelAnimations(animations: *const super::ModelAnimation, anim_count: i32);
+  pub fn UnloadModelAnimations(
+    animations: *const super::ModelAnimation,
+    anim_count: std::ffi::c_int,
+  );
   pub fn IsModelAnimationValid(model: super::Model, anim: super::ModelAnimation) -> bool;
-
-  // Collision detection functions
-  // pub fn CheckCollisionSpheres(center1: Vector3, radius1: f32, center2: Vector3, radius2: f32) -> bool;
-  // pub fn CheckCollisionBoxes(box1: BoundingBox, box2: BoundingBox) -> bool;
-  // pub fn CheckCollisionBoxSphere(bounding_box: BoundingBox, center: Vector3, radius: f32) -> bool;
-  // pub fn GetRayCollisionMesh(ray: Ray, mesh: Mesh, transform: Matrix) -> RayCollision;
-  // pub fn GetRayCollisionTriangle(ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3) -> RayCollision;
-  // pub fn GetRayCollisionQuad(ray: Ray, p1: Vector3, p2: Vector3, p3: Vector3, p4: Vector3) -> RayCollision;
 }

@@ -133,6 +133,7 @@ impl Text {
     };
   }
 
+  #[allow(clippy::too_many_arguments)]
   /// Draw text using and: Font pro parameters (rotation)
   pub fn draw_to_image_pro(
     &self,

@@ -153,13 +153,13 @@ impl Ray {
       for i in 0..triangle_count as usize {
         let (mut a, mut b, mut c) = if !mesh.indices.is_null() {
           (
-            unsafe { *vertdata.add(*mesh.indices.add(i * 3 + 0).cast()) },
+            unsafe { *vertdata.add(*mesh.indices.add(i * 3).cast()) },
             unsafe { *vertdata.add(*mesh.indices.add(i * 3 + 1).cast()) },
             unsafe { *vertdata.add(*mesh.indices.add(i * 3 + 2).cast()) },
           )
         } else {
           (
-            unsafe { *vertdata.add(i * 3 + 0) },
+            unsafe { *vertdata.add(i * 3) },
             unsafe { *vertdata.add(i * 3 + 1) },
             unsafe { *vertdata.add(i * 3 + 2) },
           )
@@ -216,7 +216,7 @@ impl Ray {
     let u = tv.dot_product(p) * inv_det;
 
     // The intersection lies outside the triangle
-    if u < 0.0 || u > 1.0 {
+    if !(0.0..=1.0).contains(&u) {
       return crate::ray_collision::RayCollision::default();
     }
 
