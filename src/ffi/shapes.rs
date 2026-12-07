@@ -13,99 +13,103 @@ unsafe extern "C" {
   );
   pub fn DrawLineStrip(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
+    point_count: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawLineDashed(
     start_pos: crate::vector2::Vector2,
     end_pos: crate::vector2::Vector2,
-    dash_size: i32,
-    space_size: i32,
+    dash_size: std::ffi::c_int,
+    space_size: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCircleSector(
     center: crate::vector2::Vector2,
-    radius: f32,
-    start_angle: f32,
-    end_angle: f32,
-    segments: i32,
+    radius: std::ffi::c_float,
+    start_angle: std::ffi::c_float,
+    end_angle: std::ffi::c_float,
+    segments: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCircleSectorLines(
     center: crate::vector2::Vector2,
-    radius: f32,
-    start_angle: f32,
-    end_angle: f32,
-    segments: i32,
+    radius: std::ffi::c_float,
+    start_angle: std::ffi::c_float,
+    end_angle: std::ffi::c_float,
+    segments: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawCircleSectorLinesEx(
     center: crate::vector2::Vector2,
-    radius: f32,
-    start_angle: f32,
-    end_angle: f32,
-    segments: i32,
-    thick: f32,
+    radius: std::ffi::c_float,
+    start_angle: std::ffi::c_float,
+    end_angle: std::ffi::c_float,
+    segments: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawCircleGradient(
     center: crate::vector2::Vector2,
-    radius: f32,
+    radius: std::ffi::c_float,
     inner: crate::color::Color,
     outer: crate::color::Color,
   );
-  pub fn DrawCircleLinesV(center: crate::vector2::Vector2, radius: f32, color: crate::color::Color);
+  pub fn DrawCircleLinesV(
+    center: crate::vector2::Vector2,
+    radius: std::ffi::c_float,
+    color: crate::color::Color,
+  );
   pub fn DrawEllipseV(
     center: crate::vector2::Vector2,
-    radius_h: f32,
-    radius_v: f32,
+    radius_h: std::ffi::c_float,
+    radius_v: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawEllipseLinesV(
     center: crate::vector2::Vector2,
-    radius_h: f32,
-    radius_v: f32,
+    radius_h: std::ffi::c_float,
+    radius_v: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawEllipseLinesEx(
     center: crate::vector2::Vector2,
-    radiusH: f32,
-    radiusV: f32,
-    thick: f32,
+    radiusH: std::ffi::c_float,
+    radiusV: std::ffi::c_float,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawRing(
     center: crate::vector2::Vector2,
-    inner_radius: f32,
-    outer_radius: f32,
-    start_angle: f32,
-    end_angle: f32,
-    segments: i32,
+    inner_radius: std::ffi::c_float,
+    outer_radius: std::ffi::c_float,
+    start_angle: std::ffi::c_float,
+    end_angle: std::ffi::c_float,
+    segments: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawRingLines(
     center: crate::vector2::Vector2,
-    inner_radius: f32,
-    outer_radius: f32,
-    start_angle: f32,
-    end_angle: f32,
-    segments: i32,
+    inner_radius: std::ffi::c_float,
+    outer_radius: std::ffi::c_float,
+    start_angle: std::ffi::c_float,
+    end_angle: std::ffi::c_float,
+    segments: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawRingLinesEx(
     center: crate::vector2::Vector2,
-    inner_radius: f32,
-    outer_radius: f32,
-    start_angle: f32,
-    end_angle: f32,
-    segments: i32,
-    thick: f32,
+    inner_radius: std::ffi::c_float,
+    outer_radius: std::ffi::c_float,
+    start_angle: std::ffi::c_float,
+    end_angle: std::ffi::c_float,
+    segments: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawRectanglePro(
     rec: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
-    rotation: f32,
+    rotation: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawRectangleGradientEx(
@@ -116,34 +120,34 @@ unsafe extern "C" {
     top_right: crate::color::Color,
   );
   pub fn DrawRectangleLines(
-    pos_x: i32,
-    pos_y: i32,
-    width: i32,
-    height: i32,
+    pos_x: std::ffi::c_int,
+    pos_y: std::ffi::c_int,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawRectangleLinesEx(
     rec: crate::rectangle::Rectangle,
-    line_thick: f32,
+    line_thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawRectangleRounded(
     rec: crate::rectangle::Rectangle,
-    roundness: f32,
-    segments: i32,
+    roundness: std::ffi::c_float,
+    segments: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawRectangleRoundedLines(
     rec: crate::rectangle::Rectangle,
-    roundness: f32,
-    segments: i32,
+    roundness: std::ffi::c_float,
+    segments: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawRectangleRoundedLinesEx(
     rec: crate::rectangle::Rectangle,
-    roundness: f32,
-    segments: i32,
-    line_thick: f32,
+    roundness: std::ffi::c_float,
+    segments: std::ffi::c_int,
+    line_thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawTriangleGradient(
@@ -164,77 +168,77 @@ unsafe extern "C" {
     v1: crate::vector2::Vector2,
     v2: crate::vector2::Vector2,
     v3: crate::vector2::Vector2,
-    line_thick: f32,
+    line_thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawTriangleFan(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
+    point_count: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawTriangleStrip(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
+    point_count: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn DrawPoly(
     center: crate::vector2::Vector2,
-    sides: i32,
-    radius: f32,
-    rotation: f32,
+    sides: std::ffi::c_int,
+    radius: std::ffi::c_float,
+    rotation: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawPolyLines(
     center: crate::vector2::Vector2,
-    sides: i32,
-    radius: f32,
-    rotation: f32,
+    sides: std::ffi::c_int,
+    radius: std::ffi::c_float,
+    rotation: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawPolyLinesEx(
     center: crate::vector2::Vector2,
-    sides: i32,
-    radius: f32,
-    rotation: f32,
-    line_thick: f32,
+    sides: std::ffi::c_int,
+    radius: std::ffi::c_float,
+    rotation: std::ffi::c_float,
+    line_thick: std::ffi::c_float,
     color: crate::color::Color,
   );
 
   // Splines drawing functions
   pub fn DrawSplineLinear(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
-    thick: f32,
+    point_count: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineBasis(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
-    thick: f32,
+    point_count: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineCatmullRom(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
-    thick: f32,
+    point_count: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineBezierQuadratic(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
-    thick: f32,
+    point_count: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineBezierCubic(
     points: *const crate::vector2::Vector2,
-    point_count: i32,
-    thick: f32,
+    point_count: std::ffi::c_int,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineSegmentLinear(
     p1: crate::vector2::Vector2,
     p2: crate::vector2::Vector2,
-    thick: f32,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineSegmentBasis(
@@ -242,7 +246,7 @@ unsafe extern "C" {
     p2: crate::vector2::Vector2,
     p3: crate::vector2::Vector2,
     p4: crate::vector2::Vector2,
-    thick: f32,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineSegmentCatmullRom(
@@ -250,14 +254,14 @@ unsafe extern "C" {
     p2: crate::vector2::Vector2,
     p3: crate::vector2::Vector2,
     p4: crate::vector2::Vector2,
-    thick: f32,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineSegmentBezierQuadratic(
     p1: crate::vector2::Vector2,
     c2: crate::vector2::Vector2,
     p3: crate::vector2::Vector2,
-    thick: f32,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn DrawSplineSegmentBezierCubic(
@@ -265,7 +269,7 @@ unsafe extern "C" {
     c2: crate::vector2::Vector2,
     c3: crate::vector2::Vector2,
     p4: crate::vector2::Vector2,
-    thick: f32,
+    thick: std::ffi::c_float,
     color: crate::color::Color,
   );
 
