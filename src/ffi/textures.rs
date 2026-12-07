@@ -1,118 +1,163 @@
 unsafe extern "C" {
   // Image loading functions
-  pub fn LoadImage(file_name: *const i8) -> super::Image;
+  pub fn LoadImage(file_name: *const std::ffi::c_char) -> super::Image;
   pub fn LoadImageRaw(
-    file_name: *const i8,
-    width: i32,
-    height: i32,
+    file_name: *const std::ffi::c_char,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
     format: crate::pixel_format::PixelFormat,
-    header_size: i32,
+    header_size: std::ffi::c_int,
   ) -> super::Image;
-  pub fn LoadImageAnim(file_name: *const i8, frames: *mut i32) -> super::Image;
+  pub fn LoadImageAnim(
+    file_name: *const std::ffi::c_char,
+    frames: *mut std::ffi::c_int,
+  ) -> super::Image;
   pub fn LoadImageAnimFromMemory(
-    file_type: *const i8,
-    file_data: *const u8,
-    data_size: i32,
-    frames: *mut i32,
+    file_type: *const std::ffi::c_char,
+    file_data: *const std::ffi::c_uchar,
+    data_size: std::ffi::c_int,
+    frames: *mut std::ffi::c_int,
   ) -> super::Image;
   pub fn LoadImageFromMemory(
-    file_type: *const i8,
-    file_data: *const u8,
-    data_size: i32,
+    file_type: *const std::ffi::c_char,
+    file_data: *const std::ffi::c_uchar,
+    data_size: std::ffi::c_int,
   ) -> super::Image;
   pub fn LoadImageFromTexture(texture: super::Texture) -> super::Image;
   pub fn LoadImageFromScreen() -> super::Image;
   pub fn IsImageValid(image: super::Image) -> bool;
   pub fn UnloadImage(image: super::Image);
-  pub fn ExportImage(image: super::Image, file_name: *const i8) -> bool;
+  pub fn ExportImage(image: super::Image, file_name: *const std::ffi::c_char) -> bool;
   // pub fn ExportImageToMemory(image: Image, file_type: *const i8, file_size: *mut i32) -> *mut u8;
   // pub fn ExportImageAsCode(image: Image, file_name: *const i8) -> bool;
 
   // Image generation functions
-  pub fn GenImageColor(width: i32, height: i32, color: crate::color::Color) -> super::Image;
+  pub fn GenImageColor(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    color: crate::color::Color,
+  ) -> super::Image;
   pub fn GenImageGradientLinear(
-    width: i32,
-    height: i32,
-    direction: i32,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    direction: std::ffi::c_int,
     start: crate::color::Color,
     end: crate::color::Color,
   ) -> super::Image;
   pub fn GenImageGradientRadial(
-    width: i32,
-    height: i32,
-    density: f32,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    density: std::ffi::c_float,
     inner: crate::color::Color,
     outer: crate::color::Color,
   ) -> super::Image;
   pub fn GenImageGradientSquare(
-    width: i32,
-    height: i32,
-    density: f32,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    density: std::ffi::c_float,
     inner: crate::color::Color,
     outer: crate::color::Color,
   ) -> super::Image;
   pub fn GenImageChecked(
-    width: i32,
-    height: i32,
-    checks_x: i32,
-    checks_y: i32,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    checks_x: std::ffi::c_int,
+    checks_y: std::ffi::c_int,
     col_1: crate::color::Color,
     col_2: crate::color::Color,
   ) -> super::Image;
-  pub fn GenImageWhiteNoise(width: i32, height: i32, factor: f32) -> super::Image;
-  pub fn GenImagePerlinNoise(
-    width: i32,
-    height: i32,
-    offset_x: i32,
-    offset_y: i32,
-    scale: f32,
+  pub fn GenImageWhiteNoise(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    factor: std::ffi::c_float,
   ) -> super::Image;
-  pub fn GenImageCellular(width: i32, height: i32, tile_size: i32) -> super::Image;
-  pub fn GenImageText(width: i32, height: i32, text: *const i8) -> super::Image;
+  pub fn GenImagePerlinNoise(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    offset_x: std::ffi::c_int,
+    offset_y: std::ffi::c_int,
+    scale: std::ffi::c_float,
+  ) -> super::Image;
+  pub fn GenImageCellular(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    tile_size: std::ffi::c_int,
+  ) -> super::Image;
+  pub fn GenImageText(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    text: *const std::ffi::c_char,
+  ) -> super::Image;
 
   // Image manipulation functions
   pub fn ImageCopy(image: super::Image) -> super::Image;
   pub fn ImageFromImage(image: super::Image, rec: crate::rectangle::Rectangle) -> super::Image;
-  pub fn ImageFromChannel(image: super::Image, selected_channel: i32) -> super::Image;
-  pub fn ImageText(text: *const i8, font_size: i32, color: crate::color::Color) -> super::Image;
+  pub fn ImageFromChannel(image: super::Image, selected_channel: std::ffi::c_int) -> super::Image;
+  pub fn ImageText(
+    text: *const std::ffi::c_char,
+    font_size: std::ffi::c_int,
+    color: crate::color::Color,
+  ) -> super::Image;
   pub fn ImageTextEx(
     font: super::Font,
-    text: *const i8,
-    font_size: f32,
-    spacing: f32,
+    text: *const std::ffi::c_char,
+    font_size: std::ffi::c_float,
+    spacing: std::ffi::c_float,
     tint: crate::color::Color,
   ) -> super::Image;
   pub fn ImageFormat(image: *mut super::Image, new_format: crate::pixel_format::PixelFormat);
   pub fn ImageToPOT(image: *mut super::Image, fill: crate::color::Color);
   pub fn ImageCrop(image: *mut super::Image, crop: crate::rectangle::Rectangle);
-  pub fn ImageAlphaCrop(image: *mut super::Image, threshold: f32);
-  pub fn ImageAlphaClear(image: *mut super::Image, color: crate::color::Color, threshold: f32);
+  pub fn ImageAlphaCrop(image: *mut super::Image, threshold: std::ffi::c_float);
+  pub fn ImageAlphaClear(
+    image: *mut super::Image,
+    color: crate::color::Color,
+    threshold: std::ffi::c_float,
+  );
   pub fn ImageAlphaMask(image: *mut super::Image, alpha_mask: super::Image);
   pub fn ImageAlphaPremultiply(image: *mut super::Image);
-  pub fn ImageBlurGaussian(image: *mut super::Image, blur_size: i32);
-  pub fn ImageKernelConvolution(image: *mut super::Image, kernel: *const f32, kernel_size: i32);
-  pub fn ImageResize(image: *mut super::Image, new_width: i32, new_height: i32);
-  pub fn ImageResizeNN(image: *mut super::Image, new_width: i32, new_height: i32);
+  pub fn ImageBlurGaussian(image: *mut super::Image, blur_size: std::ffi::c_int);
+  pub fn ImageKernelConvolution(
+    image: *mut super::Image,
+    kernel: *const std::ffi::c_float,
+    kernel_size: std::ffi::c_int,
+  );
+  pub fn ImageResize(
+    image: *mut super::Image,
+    new_width: std::ffi::c_int,
+    new_height: std::ffi::c_int,
+  );
+  pub fn ImageResizeNN(
+    image: *mut super::Image,
+    new_width: std::ffi::c_int,
+    new_height: std::ffi::c_int,
+  );
   pub fn ImageResizeCanvas(
     image: *mut super::Image,
-    new_width: i32,
-    new_height: i32,
-    offset_x: i32,
-    offset_y: i32,
+    new_width: std::ffi::c_int,
+    new_height: std::ffi::c_int,
+    offset_x: std::ffi::c_int,
+    offset_y: std::ffi::c_int,
     fill: crate::color::Color,
   );
   pub fn ImageMipmaps(image: *mut super::Image);
-  pub fn ImageDither(image: *mut super::Image, r_bpp: i32, g_bpp: i32, b_bpp: i32, a_bpp: i32);
+  pub fn ImageDither(
+    image: *mut super::Image,
+    r_bpp: std::ffi::c_int,
+    g_bpp: std::ffi::c_int,
+    b_bpp: std::ffi::c_int,
+    a_bpp: std::ffi::c_int,
+  );
   pub fn ImageFlipVertical(image: *mut super::Image);
   pub fn ImageFlipHorizontal(image: *mut super::Image);
-  pub fn ImageRotate(image: *mut super::Image, degrees: i32);
+  pub fn ImageRotate(image: *mut super::Image, degrees: std::ffi::c_int);
   pub fn ImageRotateCW(image: *mut super::Image);
   pub fn ImageRotateCCW(image: *mut super::Image);
   pub fn ImageColorTint(image: *mut super::Image, color: crate::color::Color);
   pub fn ImageColorInvert(image: *mut super::Image);
   pub fn ImageColorGrayscale(image: *mut super::Image);
-  pub fn ImageColorContrast(image: *mut super::Image, contrast: i32);
-  pub fn ImageColorBrightness(image: *mut super::Image, brightness: i32);
+  pub fn ImageColorContrast(image: *mut super::Image, contrast: std::ffi::c_int);
+  pub fn ImageColorBrightness(image: *mut super::Image, brightness: std::ffi::c_int);
   pub fn ImageColorReplace(
     image: *mut super::Image,
     color: crate::color::Color,
@@ -121,28 +166,40 @@ unsafe extern "C" {
   pub fn LoadImageColors(image: super::Image) -> *mut crate::color::Color;
   pub fn LoadImagePalette(
     image: super::Image,
-    max_palette_size: i32,
-    color_count: *mut i32,
+    max_palette_size: std::ffi::c_int,
+    color_count: *mut std::ffi::c_int,
   ) -> *mut crate::color::Color;
-  pub fn GetImageAlphaBorder(image: super::Image, threshold: f32) -> crate::rectangle::Rectangle;
-  pub fn GetImageColor(image: super::Image, x: i32, y: i32) -> crate::color::Color;
+  pub fn GetImageAlphaBorder(
+    image: super::Image,
+    threshold: std::ffi::c_float,
+  ) -> crate::rectangle::Rectangle;
+  pub fn GetImageColor(
+    image: super::Image,
+    x: std::ffi::c_int,
+    y: std::ffi::c_int,
+  ) -> crate::color::Color;
 
   // Image drawing functions
   pub fn ImageClearBackground(dst: *mut super::Image, color: crate::color::Color);
-  pub fn ImageDrawPixel(dst: *mut super::Image, pos_x: i32, pos_y: i32, color: crate::color::Color);
+  pub fn ImageDrawPixel(
+    dst: *mut super::Image,
+    pos_x: std::ffi::c_int,
+    pos_y: std::ffi::c_int,
+    color: crate::color::Color,
+  );
   pub fn ImageDrawLine(
     dst: *mut super::Image,
-    start_pos_x: i32,
-    start_pos_y: i32,
-    end_pos_x: i32,
-    end_pos_y: i32,
+    start_pos_x: std::ffi::c_int,
+    start_pos_y: std::ffi::c_int,
+    end_pos_x: std::ffi::c_int,
+    end_pos_y: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn ImageDrawLineEx(
     dst: *mut super::Image,
     start: crate::vector2::Vector2,
     end: crate::vector2::Vector2,
-    thick: i32,
+    thick: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn ImageDrawTriangle(
@@ -170,7 +227,7 @@ unsafe extern "C" {
     dst: *mut super::Image,
     rec: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
-    rotation: f32,
+    rotation: std::ffi::c_float,
     color: crate::color::Color,
   );
   pub fn ImageDrawRectangleGradientEx(
@@ -183,22 +240,22 @@ unsafe extern "C" {
   );
   pub fn ImageDrawCircle(
     dst: *mut super::Image,
-    center_x: i32,
-    center_y: i32,
-    radius: i32,
+    center_x: std::ffi::c_int,
+    center_y: std::ffi::c_int,
+    radius: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn ImageDrawCircleLines(
     dst: *mut super::Image,
-    centerX: i32,
-    centerY: i32,
-    radius: i32,
+    centerX: std::ffi::c_int,
+    centerY: std::ffi::c_int,
+    radius: std::ffi::c_int,
     color: crate::color::Color,
   );
   pub fn ImageDrawCircleGradient(
     dst: *mut super::Image,
     center: crate::vector2::Vector2,
-    radius: f32,
+    radius: std::ffi::c_float,
     inner: crate::color::Color,
     outer: crate::color::Color,
   );
@@ -207,8 +264,8 @@ unsafe extern "C" {
     dst: *mut super::Image,
     src: super::Image,
     position: crate::vector2::Vector2,
-    rotation: f32,
-    scale: f32,
+    rotation: std::ffi::c_float,
+    scale: std::ffi::c_float,
     tint: crate::color::Color,
   );
   pub fn ImageDrawImagePro(
@@ -217,41 +274,41 @@ unsafe extern "C" {
     src_rec: crate::rectangle::Rectangle,
     dst_rec: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
-    rotation: f32,
+    rotation: std::ffi::c_float,
     tint: crate::color::Color,
   );
   pub fn ImageDrawTextEx(
     dst: *mut super::Image,
     font: super::Font,
-    text: *const i8,
+    text: *const std::ffi::c_char,
     position: crate::vector2::Vector2,
-    font_size: f32,
-    spacing: f32,
+    font_size: std::ffi::c_float,
+    spacing: std::ffi::c_float,
     tint: crate::color::Color,
   );
   pub fn ImageDrawTextPro(
     dst: *mut super::Image,
     font: super::Font,
-    text: *const i8,
+    text: *const std::ffi::c_char,
     position: crate::vector2::Vector2,
     origin: crate::vector2::Vector2,
-    rotation: f32,
-    font_size: f32,
-    spacing: f32,
+    rotation: std::ffi::c_float,
+    font_size: std::ffi::c_float,
+    spacing: std::ffi::c_float,
     tint: crate::color::Color,
   );
 
   // Texture loading functions
   // NOTE: These functions require GPU access
-  pub fn LoadTexture(file_name: *const i8) -> super::Texture;
+  pub fn LoadTexture(file_name: *const std::ffi::c_char) -> super::Texture;
   pub fn LoadTextureFromImage(image: super::Image) -> super::Texture;
   pub fn LoadTextureCubemap(
     image: super::Image,
     layout: crate::cubemap_layout::CubemapLayout,
   ) -> super::Texture;
   pub fn LoadRenderTextureEx(
-    width: i32,
-    height: i32,
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
     format: crate::pixel_format::PixelFormat,
   ) -> super::RenderTexture;
   pub fn IsTextureValid(texture: super::Texture) -> bool;
@@ -269,7 +326,7 @@ unsafe extern "C" {
     source: crate::rectangle::Rectangle,
     dest: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
-    rotation: f32,
+    rotation: std::ffi::c_float,
     tint: crate::color::Color,
   );
   pub fn DrawTextureNPatch(
@@ -277,7 +334,7 @@ unsafe extern "C" {
     n_patch_info: crate::n_patch_info::NPatchInfo,
     dest: crate::rectangle::Rectangle,
     origin: crate::vector2::Vector2,
-    rotation: f32,
+    rotation: std::ffi::c_float,
     tint: crate::color::Color,
   );
 
@@ -291,6 +348,9 @@ unsafe extern "C" {
     color: crate::color::Color,
     format: crate::pixel_format::PixelFormat,
   );
-  pub fn GetPixelDataSize(width: i32, height: i32, format: crate::pixel_format::PixelFormat)
-    -> i32;
+  pub fn GetPixelDataSize(
+    width: std::ffi::c_int,
+    height: std::ffi::c_int,
+    format: crate::pixel_format::PixelFormat,
+  ) -> std::ffi::c_int;
 }
