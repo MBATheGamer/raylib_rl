@@ -6,6 +6,7 @@ pub use crate::audio_device::AudioDevice;
 pub use crate::audio_stream::AudioStream;
 pub use crate::automation_event::AutomationEvent;
 pub use crate::automation_event_list::AutomationEventList;
+pub use crate::billboard::Billboard;
 pub use crate::bounding_box::BoundingBox;
 pub use crate::camera_2d::Camera2D;
 pub use crate::camera_3d::Camera3D;

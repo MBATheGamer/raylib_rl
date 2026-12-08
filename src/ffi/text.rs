@@ -15,7 +15,7 @@ unsafe extern "C" {
   ) -> super::Font;
   pub fn LoadFontFromMemory(
     file_type: *const std::ffi::c_char,
-    file_data: *const std::ffi::c_uint,
+    file_data: *const std::ffi::c_uchar,
     data_size: std::ffi::c_int,
     font_size: std::ffi::c_int,
     codepoints: *const std::ffi::c_int,
@@ -23,7 +23,7 @@ unsafe extern "C" {
   ) -> super::Font;
   pub fn IsFontValid(font: super::Font) -> bool;
   pub fn LoadFontData(
-    file_data: *const std::ffi::c_uint,
+    file_data: *const std::ffi::c_uchar,
     data_size: std::ffi::c_int,
     font_size: std::ffi::c_int,
     codepoints: *const std::ffi::c_int,

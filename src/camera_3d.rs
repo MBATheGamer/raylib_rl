@@ -1,38 +1,31 @@
-use crate::{
-  camera_mode::CameraMode, camera_projection::CameraProjection, color::Color, gamepad::Gamepad,
-  gamepad_axis::GamepadAxis, keyboard_key::KeyboardKey, matrix::Matrix, mouse::Mouse,
-  mouse_button::MouseButton, ray::Ray, rectangle::Rectangle, texture::Texture, vector2::Vector2,
-  vector3::Vector3,
-};
-
 #[repr(C)]
 #[derive(Clone, Copy)]
 /// Camera, defines position/orientation in 3d space
 pub struct Camera3D {
   /// Camera position
-  pub position: Vector3,
+  pub position: crate::vector3::Vector3,
 
   /// Camera target it looks-at
-  pub target: Vector3,
+  pub target: crate::vector3::Vector3,
 
   /// Camera up vector (rotation over its axis)
-  pub up: Vector3,
+  pub up: crate::vector3::Vector3,
 
   /// Camera field-of-view aperture in Y (degrees) in perspective, used as near plane height in world units in orthographic
-  pub fovy: f32,
+  pub fovy: std::ffi::c_float,
 
   /// Camera projection: CameraProjection::Perspective or CameraProjection::Orthographic
-  pub projection: CameraProjection,
+  pub projection: crate::camera_projection::CameraProjection,
 }
 
 impl Camera3D {
   /// Camera3D constructor
   pub const fn new(
-    position: Vector3,
-    target: Vector3,
-    up: Vector3,
+    position: crate::vector3::Vector3,
+    target: crate::vector3::Vector3,
+    up: crate::vector3::Vector3,
     fovy: f32,
-    projection: CameraProjection,
+    projection: crate::camera_projection::CameraProjection,
   ) -> Camera3D {
     return Camera3D {
       position,
@@ -44,18 +37,18 @@ impl Camera3D {
   }
 
   /// Returns the cameras forward vector (normalized)
-  pub fn forward(&self) -> Vector3 {
+  pub fn forward(&self) -> crate::vector3::Vector3 {
     return (self.target - self.position).normalize();
   }
 
   /// Returns the cameras up vector (normalized)
   /// Note: The up vector might not be perpendicular to the forward vector
-  pub fn up(&self) -> Vector3 {
+  pub fn up(&self) -> crate::vector3::Vector3 {
     return self.up.normalize();
   }
 
   /// Returns the cameras right vector (normalized)
-  pub fn right(&self) -> Vector3 {
+  pub fn right(&self) -> crate::vector3::Vector3 {
     let forward = (self.target - self.position).normalize();
     let up = self.up.normalize();
 
@@ -238,24 +231,24 @@ impl Camera3D {
   }
 
   /// Returns the camera view matrix
-  pub fn view_matrix(&self) -> Matrix {
-    return Matrix::look_at(self.position, self.target, self.up);
+  pub fn view_matrix(&self) -> crate::matrix::Matrix {
+    return crate::matrix::Matrix::look_at(self.position, self.target, self.up);
   }
 
   /// Returns the camera projection matrix
-  pub fn projection_matrix(&self, aspect: f64) -> Matrix {
-    if self.projection == CameraProjection::Perspective {
-      return Matrix::perspective(
+  pub fn projection_matrix(&self, aspect: f64) -> crate::matrix::Matrix {
+    if self.projection == crate::camera_projection::CameraProjection::Perspective {
+      return crate::matrix::Matrix::perspective(
         self.fovy.to_radians() as f64,
         aspect,
         crate::CAMERA_CULL_DISTANCE_NEAR,
         crate::CAMERA_CULL_DISTANCE_FAR,
       );
-    } else if self.projection == CameraProjection::Orthographic {
+    } else if self.projection == crate::camera_projection::CameraProjection::Orthographic {
       let top = self.fovy as f64 / 2.0;
       let right = top * aspect;
 
-      return Matrix::orthographic(
+      return crate::matrix::Matrix::orthographic(
         -right,
         right,
         -top,
@@ -265,20 +258,22 @@ impl Camera3D {
       );
     }
 
-    return Matrix::identity();
+    return crate::matrix::Matrix::identity();
   }
 
   /// Update camera position for selected mode
   /// Camera mode: Free, FirstPerson, ThirdPerson, Orbital or Custom
-  pub fn update(&mut self, mode: CameraMode) {
-    let mouse_position_delta = Mouse::delta();
+  pub fn update(&mut self, mode: crate::camera_mode::CameraMode) {
+    let mouse_position_delta = crate::mouse::Mouse::delta();
 
-    let move_in_world_plane = mode == CameraMode::FirstPerson || mode == CameraMode::ThirdPerson;
-    let rotate_around_target = mode == CameraMode::ThirdPerson || mode == CameraMode::Orbital;
-    let lock_view = mode == CameraMode::Free
-      || (mode == CameraMode::FirstPerson)
-      || mode == CameraMode::ThirdPerson
-      || mode == CameraMode::Orbital;
+    let move_in_world_plane = mode == crate::camera_mode::CameraMode::FirstPerson
+      || mode == crate::camera_mode::CameraMode::ThirdPerson;
+    let rotate_around_target = mode == crate::camera_mode::CameraMode::ThirdPerson
+      || mode == crate::camera_mode::CameraMode::Orbital;
+    let lock_view = mode == crate::camera_mode::CameraMode::Free
+      || mode == crate::camera_mode::CameraMode::FirstPerson
+      || mode == crate::camera_mode::CameraMode::ThirdPerson
+      || mode == crate::camera_mode::CameraMode::Orbital;
     let rotate_up = false;
 
     // Camera speeds based on frame time
@@ -289,15 +284,15 @@ impl Camera3D {
     let camera_pan_speed = crate::CAMERA_PAN_SPEED * frame_time;
     let camera_orbital_speed = crate::CAMERA_ORBITAL_SPEED * frame_time;
 
-    if mode == CameraMode::Custom {
-    } else if mode == CameraMode::Orbital {
-      let rotation = Matrix::rotate(self.up(), camera_orbital_speed);
+    if mode == crate::camera_mode::CameraMode::Custom {
+    } else if mode == crate::camera_mode::CameraMode::Orbital {
+      let rotation = crate::matrix::Matrix::rotate(self.up(), camera_orbital_speed);
       let mut view = self.position - self.target;
       view = view.transform(rotation);
       self.position = self.target + view;
     } else {
       // Camera rotation
-      if KeyboardKey::Down.is_down() {
+      if crate::keyboard_key::KeyboardKey::Down.is_down() {
         self.pitch(
           -camera_rotation_speed,
           lock_view,
@@ -305,7 +300,7 @@ impl Camera3D {
           rotate_up,
         );
       }
-      if KeyboardKey::Up.is_down() {
+      if crate::keyboard_key::KeyboardKey::Up.is_down() {
         self.pitch(
           camera_rotation_speed,
           lock_view,
@@ -313,23 +308,25 @@ impl Camera3D {
           rotate_up,
         );
       }
-      if KeyboardKey::Right.is_down() {
+      if crate::keyboard_key::KeyboardKey::Right.is_down() {
         self.yaw(-camera_rotation_speed, rotate_around_target);
       }
-      if KeyboardKey::Left.is_down() {
+      if crate::keyboard_key::KeyboardKey::Left.is_down() {
         self.yaw(camera_rotation_speed, rotate_around_target);
       }
-      if KeyboardKey::Q.is_down() {
+      if crate::keyboard_key::KeyboardKey::Q.is_down() {
         self.roll(-camera_rotation_speed);
       }
-      if KeyboardKey::E.is_down() {
+      if crate::keyboard_key::KeyboardKey::E.is_down() {
         self.roll(camera_rotation_speed);
       }
 
       // Camera movement
       // Camera pan (for CameraMode::Free)
-      if mode == CameraMode::Free && MouseButton::Middle.is_down() {
-        let mouse_delta = Mouse::delta();
+      if mode == crate::camera_mode::CameraMode::Free
+        && crate::mouse_button::MouseButton::Middle.is_down()
+      {
+        let mouse_delta = crate::mouse::Mouse::delta();
         if mouse_delta.x > 0.0 {
           self.move_right(camera_pan_speed, move_in_world_plane);
         }
@@ -357,74 +354,82 @@ impl Camera3D {
       }
 
       // Keyboard support
-      if KeyboardKey::W.is_down() {
+      if crate::keyboard_key::KeyboardKey::W.is_down() {
         self.move_forward(camera_move_speed, move_in_world_plane);
       }
-      if KeyboardKey::A.is_down() {
+      if crate::keyboard_key::KeyboardKey::A.is_down() {
         self.move_right(-camera_move_speed, move_in_world_plane);
       }
-      if KeyboardKey::S.is_down() {
+      if crate::keyboard_key::KeyboardKey::S.is_down() {
         self.move_forward(-camera_move_speed, move_in_world_plane);
       }
-      if KeyboardKey::D.is_down() {
+      if crate::keyboard_key::KeyboardKey::D.is_down() {
         self.move_right(camera_move_speed, move_in_world_plane);
       }
 
       // Gamepad movement
-      let gamepad = Gamepad::new(0);
+      let gamepad = crate::gamepad::Gamepad::new(0);
       if gamepad.is_available() {
         // Gamepad controller support
         self.yaw(
-          -(gamepad.axis_movement(GamepadAxis::RightX) * 2.0)
+          -(gamepad.axis_movement(crate::gamepad_axis::GamepadAxis::RightX) * 2.0)
             * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           rotate_around_target,
         );
         self.pitch(
-          -(gamepad.axis_movement(GamepadAxis::RightY) * 2.0)
+          -(gamepad.axis_movement(crate::gamepad_axis::GamepadAxis::RightY) * 2.0)
             * crate::CAMERA_MOUSE_MOVE_SENSITIVITY,
           lock_view,
           rotate_around_target,
           rotate_up,
         );
 
-        if gamepad.axis_movement(GamepadAxis::LeftY) <= -0.25 {
+        if gamepad.axis_movement(crate::gamepad_axis::GamepadAxis::LeftY) <= -0.25 {
           self.move_forward(camera_move_speed, move_in_world_plane);
         }
-        if gamepad.axis_movement(GamepadAxis::LeftX) <= -0.25 {
+        if gamepad.axis_movement(crate::gamepad_axis::GamepadAxis::LeftX) <= -0.25 {
           self.move_right(-camera_move_speed, move_in_world_plane);
         }
-        if gamepad.axis_movement(GamepadAxis::LeftY) >= 0.25 {
+        if gamepad.axis_movement(crate::gamepad_axis::GamepadAxis::LeftY) >= 0.25 {
           self.move_forward(-camera_move_speed, move_in_world_plane);
         }
-        if gamepad.axis_movement(GamepadAxis::LeftX) >= 0.25 {
+        if gamepad.axis_movement(crate::gamepad_axis::GamepadAxis::LeftX) >= 0.25 {
           self.move_right(camera_move_speed, move_in_world_plane);
         }
       }
 
-      if mode == CameraMode::Free {
-        if KeyboardKey::Space.is_down() {
+      if mode == crate::camera_mode::CameraMode::Free {
+        if crate::keyboard_key::KeyboardKey::Space.is_down() {
           self.move_up(camera_move_speed);
         }
-        if KeyboardKey::LeftControl.is_down() {
+        if crate::keyboard_key::KeyboardKey::LeftControl.is_down() {
           self.move_up(-camera_move_speed);
         }
       }
     }
 
-    if mode == CameraMode::ThirdPerson || mode == CameraMode::Orbital || mode == CameraMode::Free {
+    if mode == crate::camera_mode::CameraMode::ThirdPerson
+      || mode == crate::camera_mode::CameraMode::Orbital
+      || mode == crate::camera_mode::CameraMode::Free
+    {
       // Zoom target distance
-      self.move_to_target(-Mouse::wheel_move());
-      if KeyboardKey::KpSubtract.is_pressed() {
+      self.move_to_target(-crate::mouse::Mouse::wheel_move());
+      if crate::keyboard_key::KeyboardKey::KpSubtract.is_pressed() {
         self.move_to_target(2.0);
       }
-      if KeyboardKey::KpAdd.is_pressed() {
+      if crate::keyboard_key::KeyboardKey::KpAdd.is_pressed() {
         self.move_to_target(-2.0);
       }
     }
   }
 
   /// Update camera movement, movement/rotation values should be provided by user
-  pub fn update_pro(&mut self, movement: Vector3, rotation: Vector3, zoom: f32) {
+  pub fn update_pro(
+    &mut self,
+    movement: crate::vector3::Vector3,
+    rotation: crate::vector3::Vector3,
+    zoom: f32,
+  ) {
     // Required values
     // movement.x - Move forward/backward
     // movement.y - Move right/left
@@ -466,7 +471,7 @@ impl Camera3D {
   }
 
   /// Get a ray trace from screen position (i.e mouse)
-  pub fn screen_to_world_ray(&self, position: Vector2) -> Ray {
+  pub fn screen_to_world_ray(&self, position: crate::vector2::Vector2) -> crate::ray::Ray {
     return unsafe {
       crate::ffi::GetScreenToWorldRayEx(
         position,
@@ -478,12 +483,17 @@ impl Camera3D {
   }
 
   /// Get a ray trace from screen position (i.e mouse) in a viewport
-  pub fn screen_to_world_ray_ex(&self, position: Vector2, width: i32, height: i32) -> Ray {
+  pub fn screen_to_world_ray_ex(
+    &self,
+    position: crate::vector2::Vector2,
+    width: i32,
+    height: i32,
+  ) -> crate::ray::Ray {
     return unsafe { crate::ffi::GetScreenToWorldRayEx(position, *self, width, height) };
   }
 
   /// Get screen space position for a 3d world space position
-  pub fn world_to_screen(&self, position: Vector3) -> Vector2 {
+  pub fn world_to_screen(&self, position: crate::vector3::Vector3) -> crate::vector2::Vector2 {
     return unsafe {
       crate::ffi::GetWorldToScreenEx(
         position,
@@ -495,60 +505,17 @@ impl Camera3D {
   }
 
   /// Get sized screen space position for a 3d world space position
-  pub fn world_to_screen_ex(&self, position: Vector3, width: i32, height: i32) -> Vector2 {
+  pub fn world_to_screen_ex(
+    &self,
+    position: crate::vector3::Vector3,
+    width: i32,
+    height: i32,
+  ) -> crate::vector2::Vector2 {
     return unsafe { crate::ffi::GetWorldToScreenEx(position, *self, width, height) };
   }
 
   /// Get camera transform matrix
-  pub fn matrix(&self) -> Matrix {
-    return Matrix::look_at(self.position, self.target, self.up);
-  }
-
-  /// Draw a billboard texture
-  pub fn draw_billboard(&self, texture: Texture, position: Vector3, scale: f32, tint: Color) {
-    let rec = Rectangle::new(0.0, 0.0, texture.width() as f32, texture.height() as f32);
-    let size = Vector2::new(scale * (rec.width / rec.height).abs(), scale);
-    let up = Vector3::new(0.0, 1.0, 0.0);
-
-    unsafe {
-      crate::ffi::DrawBillboardPro(
-        *self,
-        texture.raw,
-        rec,
-        position,
-        up,
-        size,
-        size * 0.5,
-        0.0,
-        tint,
-      )
-    };
-  }
-
-  /// Draw a billboard texture defined by source rectangle with scaling and rotation
-  pub fn draw_billboard_pro(
-    &self,
-    texture: Texture,
-    source: Rectangle,
-    position: Vector3,
-    up: Vector3,
-    size: Vector2,
-    origin: Vector2,
-    rotation: f32,
-    tint: Color,
-  ) {
-    unsafe {
-      crate::ffi::DrawBillboardPro(
-        *self,
-        texture.raw,
-        source,
-        position,
-        up,
-        size,
-        origin,
-        rotation,
-        tint,
-      )
-    };
+  pub fn matrix(&self) -> crate::matrix::Matrix {
+    return crate::matrix::Matrix::look_at(self.position, self.target, self.up);
   }
 }

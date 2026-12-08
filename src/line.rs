@@ -7,9 +7,9 @@ pub struct Line {
 impl Line {
   /// Line constructor
   pub fn new(start_pos: crate::vector2::Vector2, end_pos: crate::vector2::Vector2) -> Line {
-    Line {
+    return Line {
       points: vec![start_pos, end_pos],
-    }
+    };
   }
 
   /// Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]
@@ -104,7 +104,7 @@ impl Line {
 
   /// Remove point from line
   pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
-    self.points.pop()
+    return self.points.pop();
   }
 
   /// Draw lines sequence (using gl lines)

@@ -18,28 +18,37 @@ fn main() {
     CameraProjection::Perspective,
   );
 
-  let bill = Texture::load("resources/billboard.png");
-  let bill_position_static = Vector3::new(0.0, 1.0, 0.0);
-  let bill_position_rotating = Vector3::new(1.0, 1.0, 1.0);
+  let billboard_texture = Texture::load("resources/billboard.png");
 
-  let source = Rectangle::new(0.0, 0.0, bill.width() as f32, bill.height() as f32);
+  let billboard_static =
+    Billboard::new(billboard_texture.clone(), Vector3::new(0.0, 1.0, 0.0), 2.0);
+  let mut billboard_rotating =
+    Billboard::new(billboard_texture.clone(), Vector3::new(1.0, 1.0, 1.0), 1.0);
 
-  let bill_up = Vector3::new(0.0, 1.0, 0.0);
+  billboard_rotating.set_source(Rectangle::new(
+    0.0,
+    0.0,
+    billboard_texture.width() as f32,
+    billboard_texture.height() as f32,
+  ));
 
-  let size = Vector2::new(source.width / source.height, 1.0);
+  billboard_rotating.set_up(Vector3::new(0.0, 1.0, 0.0));
 
-  let origin = size * 0.5;
+  billboard_rotating.set_size(Vector2::new(
+    billboard_rotating.source().width / billboard_rotating.source().height,
+    1.0,
+  ));
 
-  let mut rotation = 0.0;
+  billboard_rotating.set_origin(billboard_rotating.size() * 0.5);
 
   window.set_target_fps(60);
 
   while !window.should_close() {
     camera.update(CameraMode::Orbital);
 
-    rotation += 0.4;
-    let distance_static = camera.position.distance(bill_position_static);
-    let distance_rotating = camera.position.distance(bill_position_rotating);
+    billboard_rotating.set_rotation(billboard_rotating.rotation() + 0.4);
+    let distance_static = camera.position.distance(billboard_static.position());
+    let distance_rotating = camera.position.distance(billboard_rotating.position());
 
     window.draw(|| {
       window.clear_background(RAYWHITE);
@@ -48,29 +57,15 @@ fn main() {
         Grid::new(10, 1.0).draw();
 
         if distance_static > distance_rotating {
-          camera.draw_billboard(bill.clone(), bill_position_static, 2.0, WHITE);
-          camera.draw_billboard_pro(
-            bill.clone(),
-            source,
-            bill_position_rotating,
-            bill_up,
-            size,
-            origin,
-            rotation,
-            WHITE,
-          );
+          billboard_static.draw(&camera, WHITE);
+          billboard_rotating.draw(&camera, WHITE);
+          // camera.draw_billboard(bill.clone(), bill_position_static, WHITE);
+          // camera.draw_billboard_pro(bill.clone(), source, bill_position_rotating, bill_up, size, origin, rotation, WHITE);
         } else {
-          camera.draw_billboard_pro(
-            bill.clone(),
-            source,
-            bill_position_rotating,
-            bill_up,
-            size,
-            origin,
-            rotation,
-            WHITE,
-          );
-          camera.draw_billboard(bill.clone(), bill_position_static, 2.0, WHITE);
+          // camera.draw_billboard_pro(bill.clone(), source, bill_position_rotating, bill_up, size, origin, rotation, WHITE);
+          // camera.draw_billboard(bill.clone(), bill_position_static, 2.0, WHITE);
+          billboard_rotating.draw(&camera, WHITE);
+          billboard_static.draw(&camera, WHITE);
         }
       });
 
