@@ -143,7 +143,7 @@ unsafe extern "C" {
   );
 
   // Mesh management functions
-  // pub fn UploadMesh(mesh: *mut Mesh, dynamic: bool);
+  pub fn UploadMesh(mesh: *mut super::Mesh, dynamic: bool);
   // pub fn UpdateMeshBuffer(mesh: Mesh, index: i32, data: *const c_void, data_size: i32, offset: i32);
   // pub fn UnloadMesh(mesh: Mesh);
   // pub fn DrawMesh(mesh: Mesh, material: Material, transform: Matrix);
