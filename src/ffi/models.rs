@@ -161,7 +161,7 @@ unsafe extern "C" {
   );
   pub fn GetMeshBoundingBox(mesh: super::Mesh) -> crate::bounding_box::BoundingBox;
   pub fn GenMeshTangents(mesh: *mut super::Mesh);
-  // pub fn ExportMesh(mesh: Mesh, file_name: *const i8) -> bool;
+  pub fn ExportMesh(mesh: super::Mesh, file_name: *const std::ffi::c_char) -> bool;
   // pub fn ExportMeshAsCode(mesh: Mesh, file_name: *const i8) -> bool;
 
   // Mesh generation functions

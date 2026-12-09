@@ -52,6 +52,13 @@ impl Mesh {
   pub fn gen_tangents(&mut self) {
     unsafe { crate::ffi::GenMeshTangents(&mut self.raw) };
   }
+
+  /// Export mesh data to file, returns true on success
+  pub fn export(&self, file_name: &str) -> bool {
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::ExportMesh(self.raw, file_name.as_ptr()) };
+  }
 }
 
 impl Drop for Mesh {
