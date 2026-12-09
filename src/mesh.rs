@@ -26,6 +26,22 @@ impl Mesh {
   pub fn draw(&self, material: crate::ffi::Material, transform: crate::matrix::Matrix) {
     unsafe { crate::ffi::DrawMesh(self.raw, material, transform) };
   }
+
+  /// Draw multiple mesh instances with material and different transforms
+  pub fn draw_instanced(
+    &self,
+    material: crate::ffi::Material,
+    transforms: [crate::matrix::Matrix],
+  ) {
+    unsafe {
+      crate::ffi::DrawMeshInstanced(
+        self.raw,
+        material,
+        transforms.as_ptr(),
+        transforms.len() as i32,
+      )
+    };
+  }
 }
 
 impl Drop for Mesh {
