@@ -151,7 +151,7 @@ unsafe extern "C" {
     data_size: std::ffi::c_int,
     offset: std::ffi::c_int,
   );
-  // pub fn UnloadMesh(mesh: Mesh);
+  pub fn UnloadMesh(mesh: super::Mesh);
   // pub fn DrawMesh(mesh: Mesh, material: Material, transform: Matrix);
   // pub fn DrawMeshInstanced(mesh: Mesh, material: Material, transforms: *const Matrix, instances: i32);
   // pub fn GetMeshBoundingBox(mesh: Mesh) -> BoundingBox;

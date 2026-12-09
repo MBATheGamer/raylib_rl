@@ -19,6 +19,12 @@ impl Mesh {
 
   /// Update mesh vertex data in GPU for a specific buffer index
   pub fn update_buffer<T>(&self, index: i32, data: *const T, data_size: i32, offset: i32) {
-    unsafe { crate::ffi::UpdateMeshBuffer(self.raw, index, data.cast(), data_size, offset) }
+    unsafe { crate::ffi::UpdateMeshBuffer(self.raw, index, data.cast(), data_size, offset) };
+  }
+}
+
+impl Drop for Mesh {
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadMesh(self.raw) };
   }
 }
