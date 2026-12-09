@@ -42,6 +42,11 @@ impl Mesh {
       )
     };
   }
+
+  /// Compute mesh bounding box limits
+  pub fn bounding_box(&self) -> crate::bounding_box::BoundingBox {
+    return unsafe { crate::ffi::GetMeshBoundingBox(self.raw) };
+  }
 }
 
 impl Drop for Mesh {
