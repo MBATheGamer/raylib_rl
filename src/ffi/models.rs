@@ -152,7 +152,7 @@ unsafe extern "C" {
     offset: std::ffi::c_int,
   );
   pub fn UnloadMesh(mesh: super::Mesh);
-  // pub fn DrawMesh(mesh: Mesh, material: Material, transform: Matrix);
+  pub fn DrawMesh(mesh: super::Mesh, material: super::Material, transform: crate::matrix::Matrix);
   // pub fn DrawMeshInstanced(mesh: Mesh, material: Material, transforms: *const Matrix, instances: i32);
   // pub fn GetMeshBoundingBox(mesh: Mesh) -> BoundingBox;
   // pub fn GenMeshTangents(mesh: *mut Mesh);

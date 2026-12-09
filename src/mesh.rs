@@ -21,6 +21,11 @@ impl Mesh {
   pub fn update_buffer<T>(&self, index: i32, data: *const T, data_size: i32, offset: i32) {
     unsafe { crate::ffi::UpdateMeshBuffer(self.raw, index, data.cast(), data_size, offset) };
   }
+
+  /// Draw a 3d mesh with material and transform
+  pub fn draw(&self, material: crate::ffi::Material, transform: crate::matrix::Matrix) {
+    unsafe { crate::ffi::DrawMesh(self.raw, material, transform) };
+  }
 }
 
 impl Drop for Mesh {
