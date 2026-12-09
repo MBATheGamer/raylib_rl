@@ -31,7 +31,7 @@ impl Mesh {
   pub fn draw_instanced(
     &self,
     material: crate::ffi::Material,
-    transforms: [crate::matrix::Matrix],
+    transforms: &[crate::matrix::Matrix],
   ) {
     unsafe {
       crate::ffi::DrawMeshInstanced(
@@ -46,6 +46,11 @@ impl Mesh {
   /// Compute mesh bounding box limits
   pub fn bounding_box(&self) -> crate::bounding_box::BoundingBox {
     return unsafe { crate::ffi::GetMeshBoundingBox(self.raw) };
+  }
+
+  /// Compute mesh tangents
+  pub fn gen_tangents(&mut self) {
+    unsafe { crate::ffi::GenMeshTangents(&mut self.raw) };
   }
 }
 
