@@ -16,4 +16,9 @@ impl Mesh {
   pub fn upload(&mut self, dynamic: bool) {
     unsafe { crate::ffi::UploadMesh(&mut self.raw, dynamic) };
   }
+
+  /// Update mesh vertex data in GPU for a specific buffer index
+  pub fn update_buffer<T>(&self, index: i32, data: *const T, data_size: i32, offset: i32) {
+    unsafe { crate::ffi::UpdateMeshBuffer(self.raw, index, data.cast(), data_size, offset) }
+  }
 }
