@@ -38,6 +38,7 @@ mod image;
 mod line;
 mod line_3d;
 mod material_map;
+mod mesh;
 mod model;
 mod model_animations;
 mod mouse;

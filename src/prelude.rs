@@ -26,6 +26,7 @@ pub use crate::grid::Grid;
 pub use crate::image::Image;
 pub use crate::line::Line;
 pub use crate::line_3d::Line3D;
+pub use crate::mesh::Mesh;
 pub use crate::model::Model;
 pub use crate::model_animations::ModelAnimations;
 pub use crate::mouse::Mouse;
