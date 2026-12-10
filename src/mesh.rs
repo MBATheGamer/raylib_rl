@@ -26,6 +26,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate sphere mesh (standard sphere)
+  pub fn gen_sphere(radius: f32, rings: i32, slices: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshSphere(radius, rings, slices) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };

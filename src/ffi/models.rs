@@ -177,7 +177,11 @@ unsafe extern "C" {
     height: std::ffi::c_float,
     length: std::ffi::c_float,
   ) -> super::Mesh;
-  // pub fn GenMeshSphere(radius: f32, rings: i32, slices: i32) -> Mesh;
+  pub fn GenMeshSphere(
+    radius: std::ffi::c_float,
+    rings: std::ffi::c_int,
+    slices: std::ffi::c_int,
+  ) -> super::Mesh;
   // pub fn GenMeshHemiSphere(radius: f32, rings: i32, slices: i32) -> Mesh;
   // pub fn GenMeshCylinder(radius: f32, height: f32, slices: i32) -> Mesh;
   // pub fn GenMeshCone(radius: f32, height: f32, slices: i32) -> Mesh;
