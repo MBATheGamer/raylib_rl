@@ -19,6 +19,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate cuboid mesh
+  pub fn gen_cube(width: f32, height: f32, length: f32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshCube(width, height, length) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
