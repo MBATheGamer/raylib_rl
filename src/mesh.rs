@@ -61,6 +61,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate trefoil knot mesh
+  pub fn gen_knot(radius: f32, size: f32, rad_seg: i32, sides: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshKnot(radius, size, rad_seg, sides) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };

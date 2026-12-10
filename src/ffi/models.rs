@@ -203,7 +203,12 @@ unsafe extern "C" {
     rad_seg: std::ffi::c_int,
     sides: std::ffi::c_int,
   ) -> super::Mesh;
-  // pub fn GenMeshKnot(radius: f32, size: f32, rad_seg: i32, sides: i32) -> Mesh;
+  pub fn GenMeshKnot(
+    radius: std::ffi::c_float,
+    size: std::ffi::c_float,
+    rad_seg: std::ffi::c_int,
+    sides: std::ffi::c_int,
+  ) -> super::Mesh;
   // pub fn GenMeshHeightmap(heightmap: Image, size: Vector3) -> Mesh;
   // pub fn GenMeshCubicmap(cubicmap: Image, cube_size: Vector3) -> Mesh;
 
