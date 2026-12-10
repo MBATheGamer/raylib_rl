@@ -54,6 +54,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate torus mesh
+  pub fn gen_torus(radius: f32, size: f32, rad_seg: i32, sides: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshTorus(radius, size, rad_seg, sides) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
