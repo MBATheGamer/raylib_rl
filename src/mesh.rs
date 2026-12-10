@@ -40,6 +40,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  // Generate cylinder mesh
+  pub fn gen_cylinder(radius: f32, height: f32, slices: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshCylinder(radius, height, slices) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
