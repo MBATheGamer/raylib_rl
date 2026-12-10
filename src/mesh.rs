@@ -33,6 +33,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate half-sphere mesh (no bottom cap)
+  pub fn gen_hemi_sphere(radius: f32, rings: i32, slices: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshHemiSphere(radius, rings, slices) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
