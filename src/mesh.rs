@@ -47,6 +47,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate cone/pyramid mesh
+  pub fn gen_cone(radius: f32, height: f32, slices: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshCone(radius, height, slices) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };

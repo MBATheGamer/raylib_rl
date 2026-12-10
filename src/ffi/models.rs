@@ -192,7 +192,11 @@ unsafe extern "C" {
     height: std::ffi::c_float,
     slices: std::ffi::c_int,
   ) -> super::Mesh;
-  // pub fn GenMeshCone(radius: f32, height: f32, slices: i32) -> Mesh;
+  pub fn GenMeshCone(
+    radius: std::ffi::c_float,
+    height: std::ffi::c_float,
+    slices: std::ffi::c_int,
+  ) -> super::Mesh;
   // pub fn GenMeshTorus(radius: f32, size: f32, rad_seg: i32, sides: i32) -> Mesh;
   // pub fn GenMeshKnot(radius: f32, size: f32, rad_seg: i32, sides: i32) -> Mesh;
   // pub fn GenMeshHeightmap(heightmap: Image, size: Vector3) -> Mesh;
