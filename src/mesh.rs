@@ -12,6 +12,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate plane mesh (with subdivisions)
+  pub fn gen_plane(width: f32, length: f32, res_x: i32, res_z: i32) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshPlane(width, length, res_x, res_z) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };

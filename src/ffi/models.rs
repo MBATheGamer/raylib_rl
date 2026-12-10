@@ -166,7 +166,12 @@ unsafe extern "C" {
 
   // Mesh generation functions
   pub fn GenMeshPoly(sides: std::ffi::c_int, radius: std::ffi::c_float) -> super::Mesh;
-  // pub fn GenMeshPlane(width: f32, length: f32, res_x: i32, res_z: i32) -> Mesh;
+  pub fn GenMeshPlane(
+    width: std::ffi::c_float,
+    length: std::ffi::c_float,
+    res_x: std::ffi::c_int,
+    res_z: std::ffi::c_int,
+  ) -> super::Mesh;
   // pub fn GenMeshCube(width: f32, height: f32, length: f32) -> Mesh;
   // pub fn GenMeshSphere(radius: f32, rings: i32, slices: i32) -> Mesh;
   // pub fn GenMeshHemiSphere(radius: f32, rings: i32, slices: i32) -> Mesh;
