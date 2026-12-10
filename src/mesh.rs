@@ -5,6 +5,13 @@ pub struct Mesh {
 }
 
 impl Mesh {
+  /// Generate polygonal mesh
+  pub fn gen_poly(sides: std::ffi::c_int, radius: std::ffi::c_float) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshPoly(sides, radius) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
