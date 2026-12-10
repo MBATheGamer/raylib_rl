@@ -209,7 +209,7 @@ unsafe extern "C" {
     rad_seg: std::ffi::c_int,
     sides: std::ffi::c_int,
   ) -> super::Mesh;
-  // pub fn GenMeshHeightmap(heightmap: Image, size: Vector3) -> Mesh;
+  pub fn GenMeshHeightmap(heightmap: super::Image, size: crate::vector3::Vector3) -> super::Mesh;
   // pub fn GenMeshCubicmap(cubicmap: Image, cube_size: Vector3) -> Mesh;
 
   // Material loading/unloading functions

@@ -68,6 +68,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate heightmap mesh from image data
+  pub fn gen_heightmap(heightmap: crate::image::Image, size: crate::vector3::Vector3) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshHeightmap(heightmap.raw, size) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
