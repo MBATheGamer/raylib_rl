@@ -75,6 +75,13 @@ impl Mesh {
     return Mesh { raw };
   }
 
+  /// Generate cubes-based map mesh from image data
+  pub fn gen_cubicmap(cubicmap: crate::image::Image, cube_size: crate::vector3::Vector3) -> Mesh {
+    let raw = unsafe { crate::ffi::GenMeshCubicmap(cubicmap.raw, cube_size) };
+
+    return Mesh { raw };
+  }
+
   /// Get model from generated mesh (default material)
   pub fn to_model(&self) -> crate::model::Model {
     let raw = unsafe { crate::ffi::LoadModelFromMesh(self.raw) };
