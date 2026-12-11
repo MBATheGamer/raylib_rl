@@ -43,6 +43,11 @@ impl Model {
     return unsafe { &mut *self.materials.add(index) };
   }
 
+  /// Check if model is valid (loaded in GPU, VAO/VBOs)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsModelValid(*self) };
+  }
+
   /// Update model animation pose (vertex buffers and bone matrices)
   pub fn update_animation(&self, anim: super::ModelAnimation, frame: f32) {
     unsafe { crate::ffi::UpdateModelAnimation(*self, anim, frame) };

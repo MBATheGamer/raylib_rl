@@ -111,7 +111,7 @@ unsafe extern "C" {
   // Model management functions
   pub fn LoadModel(file_name: *const std::ffi::c_char) -> super::Model;
   pub fn LoadModelFromMesh(mesh: super::Mesh) -> super::Model;
-  // pub fn IsModelValid(model: Model) -> bool;
+  pub fn IsModelValid(model: super::Model) -> bool;
   pub fn UnloadModel(model: super::Model);
   // pub fn GetModelBoundingBox(model: Model) -> BoundingBox;
 
