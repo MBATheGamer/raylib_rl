@@ -80,6 +80,16 @@ impl Model {
     unsafe { crate::ffi::DrawModel(*self, position, scale, tint) };
   }
 
+  /// Draw a model wires (with texture if set)
+  pub fn draw_wires(
+    &self,
+    position: crate::vector3::Vector3,
+    scale: f32,
+    tint: crate::color::Color,
+  ) {
+    unsafe { crate::ffi::DrawModelWires(*self, position, scale, tint) };
+  }
+
   /// Draw a model with custom transform
   pub fn draw_ex(
     &self,

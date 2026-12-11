@@ -130,7 +130,12 @@ unsafe extern "C" {
     scale: crate::vector3::Vector3,
     tint: crate::color::Color,
   );
-  // pub fn DrawModelWires(model: Model, position: Vector3, scale: f32, tint: Color);
+  pub fn DrawModelWires(
+    model: super::Model,
+    position: crate::vector3::Vector3,
+    scale: std::ffi::c_float,
+    tint: crate::color::Color,
+  );
   // pub fn DrawModelWiresEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
   // pub fn DrawBoundingBox(bounding_box: BoundingBox, color: Color);
   pub fn DrawBillboardPro(
