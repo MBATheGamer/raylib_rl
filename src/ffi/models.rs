@@ -116,9 +116,12 @@ unsafe extern "C" {
   pub fn GetModelBoundingBox(model: super::Model) -> crate::bounding_box::BoundingBox;
 
   // Model drawing functions
-  //// pub fn DrawModelPoints(model: Model, position: Vector3, scale: f32, tint: Color);
-  //// pub fn DrawModelPointsEx(model: Model, position: Vector3, rotation_axis: Vector3, rotation_angle: f32, scale: Vector3, tint: Color);
-  // pub fn DrawModel(model: Model, position: Vector3, scale: f32, tint: Color);
+  pub fn DrawModel(
+    model: super::Model,
+    position: crate::vector3::Vector3,
+    scale: std::ffi::c_float,
+    tint: crate::color::Color,
+  );
   pub fn DrawModelEx(
     model: super::Model,
     position: crate::vector3::Vector3,

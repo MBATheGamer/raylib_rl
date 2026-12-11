@@ -75,6 +75,11 @@ impl Model {
     return unsafe { crate::ffi::IsModelAnimationValid(*self, anim) };
   }
 
+  /// Draw a model (with texture if set)
+  pub fn draw(&self, position: crate::vector3::Vector3, scale: f32, tint: crate::color::Color) {
+    unsafe { crate::ffi::DrawModel(*self, position, scale, tint) };
+  }
+
   /// Draw a model with custom transform
   pub fn draw_ex(
     &self,
