@@ -48,6 +48,11 @@ impl Model {
     return unsafe { crate::ffi::IsModelValid(*self) };
   }
 
+  /// Compute model bounding box limits (considers all meshes)
+  pub fn bounding_box(&self) -> crate::bounding_box::BoundingBox {
+    return unsafe { crate::ffi::GetModelBoundingBox(*self) };
+  }
+
   /// Update model animation pose (vertex buffers and bone matrices)
   pub fn update_animation(&self, anim: super::ModelAnimation, frame: f32) {
     unsafe { crate::ffi::UpdateModelAnimation(*self, anim, frame) };

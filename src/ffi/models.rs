@@ -113,7 +113,7 @@ unsafe extern "C" {
   pub fn LoadModelFromMesh(mesh: super::Mesh) -> super::Model;
   pub fn IsModelValid(model: super::Model) -> bool;
   pub fn UnloadModel(model: super::Model);
-  // pub fn GetModelBoundingBox(model: Model) -> BoundingBox;
+  pub fn GetModelBoundingBox(model: super::Model) -> crate::bounding_box::BoundingBox;
 
   // Model drawing functions
   //// pub fn DrawModelPoints(model: Model, position: Vector3, scale: f32, tint: Color);
