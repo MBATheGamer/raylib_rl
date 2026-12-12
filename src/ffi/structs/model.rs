@@ -90,6 +90,20 @@ impl Model {
     unsafe { crate::ffi::DrawModelWires(*self, position, scale, tint) };
   }
 
+  /// Draw a model wires with custom transform
+  pub fn draw_wires_ex(
+    &self,
+    position: crate::vector3::Vector3,
+    rotation_axis: crate::vector3::Vector3,
+    rotation_angle: f32,
+    scale: crate::vector3::Vector3,
+    tint: crate::color::Color,
+  ) {
+    unsafe {
+      crate::ffi::DrawModelWiresEx(*self, position, rotation_axis, rotation_angle, scale, tint)
+    };
+  }
+
   /// Draw a model with custom transform
   pub fn draw_ex(
     &self,
