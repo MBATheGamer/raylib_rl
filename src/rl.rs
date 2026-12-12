@@ -2,257 +2,248 @@ pub struct Rl;
 
 impl Rl {
   // Functions Declaration - Matrix operations
-  // Choose the current matrix to be transformed
+  /// Choose the current matrix to be transformed
   pub fn matrix_mode(mode: crate::matrix_mode::MatrixMode) {
-    unsafe { crate::ffi::rlMatrixMode(mode) }
+    unsafe { crate::ffi::rlMatrixMode(mode) };
   }
 
-  // pub fn matrix<Fn: FnOnce()>(fun: Fn) {
-  //   unsafe { crate::ffi::rlPushMatrix() };
-  //   fun();
-  //   unsafe { crate::ffi::rlPopMatrix() };
-  // }
-
-  // Push the current matrix to stack
+  /// Push the current matrix to stack
   pub fn push_matrix() {
-    unsafe { crate::ffi::rlPushMatrix() }
+    unsafe { crate::ffi::rlPushMatrix() };
   }
 
-  // Pop latest inserted matrix from stack
+  /// Pop latest inserted matrix from stack
   pub fn pop_matrix() {
-    unsafe { crate::ffi::rlPopMatrix() }
+    unsafe { crate::ffi::rlPopMatrix() };
   }
 
-  // Reset current matrix to identity matrix
+  /// Reset current matrix to identity matrix
   pub fn load_identity() {
-    unsafe { crate::ffi::rlLoadIdentity() }
+    unsafe { crate::ffi::rlLoadIdentity() };
   }
 
-  // Multiply the current matrix by a translation matrix
+  /// Multiply the current matrix by a translation matrix
   pub fn translate(x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlTranslatef(x, y, z) };
   }
 
-  // Multiply the current matrix by a rotation matrix
+  /// Multiply the current matrix by a rotation matrix
   pub fn rotate(angle: f32, x: f32, y: f32, z: f32) {
     unsafe { crate::ffi::rlRotatef(angle, x, y, z) };
   }
 
-  // Multiply the current matrix by a scaling matrix
+  /// Multiply the current matrix by a scaling matrix
   pub fn scale(x: f32, y: f32, z: f32) {
-    unsafe { crate::ffi::rlScalef(x, y, z) }
+    unsafe { crate::ffi::rlScalef(x, y, z) };
   }
 
-  // Multiply the current matrix by another matrix
+  /// Multiply the current matrix by another matrix
   pub fn multiply_matrix(matrix: &[f32]) {
-    unsafe { crate::ffi::rlMultMatrixf(matrix.as_ptr()) }
+    unsafe { crate::ffi::rlMultMatrixf(matrix.as_ptr()) };
   }
 
   pub fn frustum(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64) {
-    unsafe { crate::ffi::rlFrustum(left, right, bottom, top, znear, zfar) }
+    unsafe { crate::ffi::rlFrustum(left, right, bottom, top, znear, zfar) };
   }
 
   pub fn ortho(left: f64, right: f64, bottom: f64, top: f64, znear: f64, zfar: f64) {
-    unsafe { crate::ffi::rlOrtho(left, right, bottom, top, znear, zfar) }
+    unsafe { crate::ffi::rlOrtho(left, right, bottom, top, znear, zfar) };
   }
 
-  // Set the viewport area
+  /// Set the viewport area
   pub fn viewport(x: i32, y: i32, width: i32, height: i32) {
-    unsafe { crate::ffi::rlViewport(x, y, width, height) }
+    unsafe { crate::ffi::rlViewport(x, y, width, height) };
   }
 
-  // Set clip planes distances
+  /// Set clip planes distances
   pub fn set_clip_planes(near_plane: f64, far_plane: f64) {
-    unsafe { crate::ffi::rlSetClipPlanes(near_plane, far_plane) }
+    unsafe { crate::ffi::rlSetClipPlanes(near_plane, far_plane) };
   }
 
-  // Get cull plane distance near
+  /// Get cull plane distance near
   pub fn get_cull_distance_near() -> f64 {
-    unsafe { crate::ffi::rlGetCullDistanceNear() }
+    return unsafe { crate::ffi::rlGetCullDistanceNear() };
   }
 
-  // Get cull plane distance far
+  /// Get cull plane distance far
   pub fn get_cull_distance_far() -> f64 {
-    unsafe { crate::ffi::rlGetCullDistanceFar() }
+    return unsafe { crate::ffi::rlGetCullDistanceFar() };
   }
 
   // Functions Declaration - Vertex level operations
-  // Initialize drawing mode (how to organize vertex)
+  /// Initialize drawing mode (how to organize vertex)
   pub fn begin(mode: crate::draw_mode::DrawMode) {
-    unsafe { crate::ffi::rlBegin(mode) }
+    unsafe { crate::ffi::rlBegin(mode) };
   }
 
-  // Finish vertex providing
+  /// Finish vertex providing
   pub fn end() {
-    unsafe { crate::ffi::rlEnd() }
+    unsafe { crate::ffi::rlEnd() };
   }
 
-  // Define one vertex (position) - 2 int
+  /// Define one vertex (position) - 2 int
   pub fn vertex2i(x: i32, y: i32) {
-    unsafe { crate::ffi::rlVertex2i(x, y) }
+    unsafe { crate::ffi::rlVertex2i(x, y) };
   }
 
-  // Define one vertex (position) - 2 float
+  /// Define one vertex (position) - 2 float
   pub fn vertex2f(x: f32, y: f32) {
-    unsafe { crate::ffi::rlVertex2f(x, y) }
+    unsafe { crate::ffi::rlVertex2f(x, y) };
   }
 
-  // Define one vertex (position) - 3 float
+  /// Define one vertex (position) - 3 float
   pub fn vertex3(x: f32, y: f32, z: f32) {
-    unsafe { crate::ffi::rlVertex3f(x, y, z) }
+    unsafe { crate::ffi::rlVertex3f(x, y, z) };
   }
 
-  // Define one vertex (texture coordinate) - 2 float
+  /// Define one vertex (texture coordinate) - 2 float
   pub fn tex_coord2(x: f32, y: f32) {
-    unsafe { crate::ffi::rlTexCoord2f(x, y) }
+    unsafe { crate::ffi::rlTexCoord2f(x, y) };
   }
 
-  // Define one vertex (normal) - 3 float
+  /// Define one vertex (normal) - 3 float
   pub fn normal3(x: f32, y: f32, z: f32) {
-    unsafe { crate::ffi::rlNormal3f(x, y, z) }
+    unsafe { crate::ffi::rlNormal3f(x, y, z) };
   }
 
-  // Define one vertex (color) - 4 byte
+  /// Define one vertex (color) - 4 byte
   pub fn color4ub(red: u8, green: u8, blue: u8, alpha: u8) {
-    unsafe { crate::ffi::rlColor4ub(red, green, blue, alpha) }
+    unsafe { crate::ffi::rlColor4ub(red, green, blue, alpha) };
   }
 
-  // Define one vertex (color) - 3 float
+  /// Define one vertex (color) - 3 float
   pub fn color3(x: f32, y: f32, z: f32) {
-    unsafe { crate::ffi::rlColor3f(x, y, z) }
+    unsafe { crate::ffi::rlColor3f(x, y, z) };
   }
 
-  // Define one vertex (color) - 4 float
+  /// Define one vertex (color) - 4 float
   pub fn color4(x: f32, y: f32, z: f32, w: f32) {
-    unsafe { crate::ffi::rlColor4f(x, y, z, w) }
+    unsafe { crate::ffi::rlColor4f(x, y, z, w) };
   }
 
   // Functions Declaration - OpenGL style functions (common to 1.1, 3.3+, ES2)
   // NOTE: This functions are used to completely abstract raylib code from OpenGL layer, some of them are direct wrappers over OpenGL calls, some others are custom
 
   // Vertex buffers state
-  // Enable vertex array (VAO, if supported)
+  /// Enable vertex array (VAO, if supported)
   pub fn enable_vertex_array(vao_id: u32) -> bool {
-    unsafe { crate::ffi::rlEnableVertexArray(vao_id) }
+    return unsafe { crate::ffi::rlEnableVertexArray(vao_id) };
   }
 
-  // Disable vertex array (VAO, if supported)
+  /// Disable vertex array (VAO, if supported)
   pub fn disable_vertex_array() {
-    unsafe { crate::ffi::rlDisableVertexArray() }
+    unsafe { crate::ffi::rlDisableVertexArray() };
   }
 
-  // Enable vertex buffer (VBO)
+  /// Enable vertex buffer (VBO)
   pub fn enable_vertex_buffer(id: u32) {
-    unsafe { crate::ffi::rlEnableVertexBuffer(id) }
+    unsafe { crate::ffi::rlEnableVertexBuffer(id) };
   }
 
-  // Disable vertex buffer (VBO)
+  /// Disable vertex buffer (VBO)
   pub fn disable_vertex_buffer() {
-    unsafe { crate::ffi::rlDisableVertexBuffer() }
+    unsafe { crate::ffi::rlDisableVertexBuffer() };
   }
 
-  // Enable vertex buffer element (VBO element)
+  /// Enable vertex buffer element (VBO element)
   pub fn enable_vertex_buffer_element(id: u32) {
-    unsafe { crate::ffi::rlEnableVertexBufferElement(id) }
+    unsafe { crate::ffi::rlEnableVertexBufferElement(id) };
   }
 
-  // Disable vertex buffer element (VBO element)
+  /// Disable vertex buffer element (VBO element)
   pub fn disable_vertex_buffer_element() {
-    unsafe { crate::ffi::rlDisableVertexBufferElement() }
+    unsafe { crate::ffi::rlDisableVertexBufferElement() };
   }
 
-  // Enable vertex attribute index
+  /// Enable vertex attribute index
   pub fn enable_vertex_attribute(index: u32) {
-    unsafe { crate::ffi::rlEnableVertexAttribute(index) }
+    unsafe { crate::ffi::rlEnableVertexAttribute(index) };
   }
 
-  // Disable vertex attribute index
+  /// Disable vertex attribute index
   pub fn disable_vertex_attribute(index: u32) {
-    unsafe { crate::ffi::rlDisableVertexAttribute(index) }
+    unsafe { crate::ffi::rlDisableVertexAttribute(index) };
   }
 
   /// Enable attribute state pointer
-  ///
-  /// # Safety
-  /// TODO
   pub unsafe fn enable_state_pointer(vertex_attrib_type: i32, buffer: *mut std::ffi::c_void) {
-    crate::ffi::rlEnableStatePointer(vertex_attrib_type, buffer)
+    crate::ffi::rlEnableStatePointer(vertex_attrib_type, buffer);
   }
 
-  // Disable attribute state pointer
+  /// Disable attribute state pointer
   pub fn disable_state_pointer(vertex_attrib_type: i32) {
-    unsafe { crate::ffi::rlDisableStatePointer(vertex_attrib_type) }
+    unsafe { crate::ffi::rlDisableStatePointer(vertex_attrib_type) };
   }
 
   // Textures state
-  // Select and active a texture slot
+  /// Select and active a texture slot
   pub fn active_texture_slot(slot: i32) {
-    unsafe { crate::ffi::rlActiveTextureSlot(slot) }
+    unsafe { crate::ffi::rlActiveTextureSlot(slot) };
   }
 
-  // Enable texture
+  /// Enable texture
   pub fn enable_texture(id: u32) {
-    unsafe { crate::ffi::rlEnableTexture(id) }
+    unsafe { crate::ffi::rlEnableTexture(id) };
   }
 
-  // Disable texture
+  /// Disable texture
   pub fn disable_texture() {
-    unsafe { crate::ffi::rlDisableTexture() }
+    unsafe { crate::ffi::rlDisableTexture() };
   }
 
-  // Enable texture cubemap
+  /// Enable texture cubemap
   pub fn enable_texture_cubemap(id: u32) {
-    unsafe { crate::ffi::rlEnableTextureCubemap(id) }
+    unsafe { crate::ffi::rlEnableTextureCubemap(id) };
   }
 
-  // Disable texture cubemap
+  /// Disable texture cubemap
   pub fn disable_texture_cubemap() {
-    unsafe { crate::ffi::rlDisableTextureCubemap() }
+    unsafe { crate::ffi::rlDisableTextureCubemap() };
   }
 
-  // Set texture parameters (filter, wrap)
+  /// Set texture parameters (filter, wrap)
   pub fn texture_parameters(id: u32, param: i32, value: i32) {
-    unsafe { crate::ffi::rlTextureParameters(id, param, value) }
+    unsafe { crate::ffi::rlTextureParameters(id, param, value) };
   }
 
-  // Set cubemap parameters (filter, wrap)
+  /// Set cubemap parameters (filter, wrap)
   pub fn cubemap_parameters(id: u32, param: i32, value: i32) {
-    unsafe { crate::ffi::rlCubemapParameters(id, param, value) }
+    unsafe { crate::ffi::rlCubemapParameters(id, param, value) };
   }
 
   // Shader state
-  // Enable shader program
+  /// Enable shader program
   pub fn enable_shader(id: u32) {
-    unsafe { crate::ffi::rlEnableShader(id) }
+    unsafe { crate::ffi::rlEnableShader(id) };
   }
 
-  // Disable shader program
+  /// Disable shader program
   pub fn disable_shader() {
-    unsafe { crate::ffi::rlDisableShader() }
+    unsafe { crate::ffi::rlDisableShader() };
   }
 
   // Framebuffer state
-  // Enable render texture (fbo)
+  /// Enable render texture (fbo)
   pub fn enable_framebuffer(id: u32) {
-    unsafe { crate::ffi::rlEnableFramebuffer(id) }
+    unsafe { crate::ffi::rlEnableFramebuffer(id) };
   }
 
-  // Disable render texture (fbo), return to default framebuffer
+  /// Disable render texture (fbo), return to default framebuffer
   pub fn disable_framebuffer() {
-    unsafe { crate::ffi::rlDisableFramebuffer() }
+    unsafe { crate::ffi::rlDisableFramebuffer() };
   }
 
-  // Get the currently active render texture (fbo), 0 for default framebuffer
+  /// Get the currently active render texture (fbo), 0 for default framebuffer
   pub fn get_active_framebuffer() -> u32 {
-    unsafe { crate::ffi::rlGetActiveFramebuffer() }
+    return unsafe { crate::ffi::rlGetActiveFramebuffer() };
   }
 
-  // Activate multiple draw color buffers
+  /// Activate multiple draw color buffers
   pub fn active_draw_buffers(count: i32) {
-    unsafe { crate::ffi::rlActiveDrawBuffers(count) }
+    unsafe { crate::ffi::rlActiveDrawBuffers(count) };
   }
 
-  // Blit active framebuffer to main framebuffer
+  /// Blit active framebuffer to main framebuffer
   pub fn blit_framebuffer(
     src: crate::rectangle::Rectangle,
     dst: crate::rectangle::Rectangle,
@@ -270,171 +261,171 @@ impl Rl {
         dst.height as i32,
         buffer_mask,
       )
-    }
+    };
   }
 
-  // Bind framebuffer (FBO)
+  /// Bind framebuffer (FBO)
   pub fn bind_framebuffer(target: u32, framebuffer: u32) {
-    unsafe { crate::ffi::rlBindFramebuffer(target, framebuffer) }
+    unsafe { crate::ffi::rlBindFramebuffer(target, framebuffer) };
   }
 
   // General render state
-  // Enable color blending
+  /// Enable color blending
   pub fn enable_color_blend() {
-    unsafe { crate::ffi::rlEnableColorBlend() }
+    unsafe { crate::ffi::rlEnableColorBlend() };
   }
 
-  // Disable color blending
+  /// Disable color blending
   pub fn disable_color_blend() {
-    unsafe { crate::ffi::rlDisableColorBlend() }
+    unsafe { crate::ffi::rlDisableColorBlend() };
   }
 
-  // Enable depth test
+  /// Enable depth test
   pub fn enable_depth_test() {
-    unsafe { crate::ffi::rlEnableDepthTest() }
+    unsafe { crate::ffi::rlEnableDepthTest() };
   }
 
-  // Disable depth test
+  /// Disable depth test
   pub fn disable_depth_test() {
-    unsafe { crate::ffi::rlDisableDepthTest() }
+    unsafe { crate::ffi::rlDisableDepthTest() };
   }
 
-  // Enable depth write
+  /// Enable depth write
   pub fn enable_depth_mask() {
-    unsafe { crate::ffi::rlEnableDepthMask() }
+    unsafe { crate::ffi::rlEnableDepthMask() };
   }
 
-  // Disable depth write
+  /// Disable depth write
   pub fn disable_depth_mask() {
-    unsafe { crate::ffi::rlDisableDepthMask() }
+    unsafe { crate::ffi::rlDisableDepthMask() };
   }
 
-  // Enable backface culling
+  /// Enable backface culling
   pub fn enable_backface_culling() {
-    unsafe { crate::ffi::rlEnableBackfaceCulling() }
+    unsafe { crate::ffi::rlEnableBackfaceCulling() };
   }
 
-  // Disable backface culling
+  /// Disable backface culling
   pub fn disable_backface_culling() {
-    unsafe { crate::ffi::rlDisableBackfaceCulling() }
+    unsafe { crate::ffi::rlDisableBackfaceCulling() };
   }
 
-  // Color mask control
+  /// Color mask control
   pub fn color_mask(red: bool, green: bool, blue: bool, alpha: bool) {
-    unsafe { crate::ffi::rlColorMask(red, green, blue, alpha) }
+    unsafe { crate::ffi::rlColorMask(red, green, blue, alpha) };
   }
 
-  // Set face culling mode
+  /// Set face culling mode
   pub fn set_cull_face(mode: crate::cull_mode::CullMode) {
-    unsafe { crate::ffi::rlSetCullFace(mode) }
+    unsafe { crate::ffi::rlSetCullFace(mode) };
   }
 
-  // Enable scissor test
+  /// Enable scissor test
   pub fn enable_scissor_test() {
-    unsafe { crate::ffi::rlEnableScissorTest() }
+    unsafe { crate::ffi::rlEnableScissorTest() };
   }
 
-  // Disable scissor test
+  /// Disable scissor test
   pub fn disable_scissor_test() {
-    unsafe { crate::ffi::rlDisableScissorTest() }
+    unsafe { crate::ffi::rlDisableScissorTest() };
   }
 
-  // Scissor test
+  /// Scissor test
   pub fn scissor(x: i32, y: i32, width: i32, height: i32) {
-    unsafe { crate::ffi::rlScissor(x, y, width, height) }
+    unsafe { crate::ffi::rlScissor(x, y, width, height) };
   }
 
-  // Enable point mode
+  /// Enable point mode
   pub fn enable_point_mode() {
-    unsafe { crate::ffi::rlEnablePointMode() }
+    unsafe { crate::ffi::rlEnablePointMode() };
   }
 
-  // Disable point mode
+  /// Disable point mode
   pub fn disable_point_mode() {
-    unsafe { crate::ffi::rlDisablePointMode() }
+    unsafe { crate::ffi::rlDisablePointMode() };
   }
 
-  // Set the point drawing size
+  /// Set the point drawing size
   pub fn set_point_size(size: f32) {
-    unsafe { crate::ffi::rlSetPointSize(size) }
+    unsafe { crate::ffi::rlSetPointSize(size) };
   }
 
-  // Get the point drawing size
+  /// Get the point drawing size
   pub fn get_point_size() -> f32 {
-    unsafe { crate::ffi::rlGetPointSize() }
+    return unsafe { crate::ffi::rlGetPointSize() };
   }
 
-  // Enable wire mode
+  /// Enable wire mode
   pub fn enable_wire_mode() {
-    unsafe { crate::ffi::rlEnableWireMode() }
+    unsafe { crate::ffi::rlEnableWireMode() };
   }
 
-  // Disable wire mode
+  /// Disable wire mode
   pub fn disable_wire_mode() {
-    unsafe { crate::ffi::rlDisableWireMode() }
+    unsafe { crate::ffi::rlDisableWireMode() };
   }
 
-  // Set the line drawing width
+  /// Set the line drawing width
   pub fn set_line_width(width: f32) {
-    unsafe { crate::ffi::rlSetLineWidth(width) }
+    unsafe { crate::ffi::rlSetLineWidth(width) };
   }
 
-  // Get the line drawing width
+  /// Get the line drawing width
   pub fn get_line_width() -> f32 {
-    unsafe { crate::ffi::rlGetLineWidth() }
+    return unsafe { crate::ffi::rlGetLineWidth() };
   }
 
-  // Enable line aliasing
+  /// Enable line aliasing
   pub fn enable_smooth_lines() {
-    unsafe { crate::ffi::rlEnableSmoothLines() }
+    unsafe { crate::ffi::rlEnableSmoothLines() };
   }
 
-  // Disable line aliasing
+  /// Disable line aliasing
   pub fn disable_smooth_lines() {
-    unsafe { crate::ffi::rlDisableSmoothLines() }
+    unsafe { crate::ffi::rlDisableSmoothLines() };
   }
 
-  // Enable stereo rendering
+  /// Enable stereo rendering
   pub fn enable_stereo_render() {
-    unsafe { crate::ffi::rlEnableStereoRender() }
+    unsafe { crate::ffi::rlEnableStereoRender() };
   }
 
-  // Disable stereo rendering
+  /// Disable stereo rendering
   pub fn disable_stereo_render() {
-    unsafe { crate::ffi::rlDisableStereoRender() }
+    unsafe { crate::ffi::rlDisableStereoRender() };
   }
 
-  // Check if stereo render is enabled
+  /// Check if stereo render is enabled
   pub fn is_stereo_render_enabled() -> bool {
-    unsafe { crate::ffi::rlIsStereoRenderEnabled() }
+    return unsafe { crate::ffi::rlIsStereoRenderEnabled() };
   }
 
-  // Clear color buffer with color
+  /// Clear color buffer with color
   pub fn clear_color(red: u8, green: u8, blue: u8, alpha: u8) {
-    unsafe { crate::ffi::rlClearColor(red, green, blue, alpha) }
+    unsafe { crate::ffi::rlClearColor(red, green, blue, alpha) };
   }
 
-  // Clear used screen buffers (color and depth)
+  /// Clear used screen buffers (color and depth)
   pub fn clear_screen_buffers() {
-    unsafe { crate::ffi::rlClearScreenBuffers() }
+    unsafe { crate::ffi::rlClearScreenBuffers() };
   }
 
-  // Check and log OpenGL error codes
+  /// Check and log OpenGL error codes
   pub fn check_errors() {
-    unsafe { crate::ffi::rlCheckErrors() }
+    unsafe { crate::ffi::rlCheckErrors() };
   }
 
-  // Set blending mode
+  /// Set blending mode
   pub fn set_blend_mode(mode: crate::blend_mode::BlendMode) {
-    unsafe { crate::ffi::rlSetBlendMode(mode) }
+    unsafe { crate::ffi::rlSetBlendMode(mode) };
   }
 
-  // Set blending mode factor and equation (using OpenGL factors)
+  /// Set blending mode factor and equation (using OpenGL factors)
   pub fn set_blend_factors(gl_src_factor: i32, gl_dst_factor: i32, gl_equation: i32) {
-    unsafe { crate::ffi::rlSetBlendFactors(gl_src_factor, gl_dst_factor, gl_equation) }
+    unsafe { crate::ffi::rlSetBlendFactors(gl_src_factor, gl_dst_factor, gl_equation) };
   }
 
-  // Set blending mode factors and equations separately (using OpenGL factors)
+  /// Set blending mode factors and equations separately (using OpenGL factors)
   pub fn set_blend_factors_separate(
     gl_src_rgb: i32,
     gl_dst_rgb: i32,
@@ -452,190 +443,154 @@ impl Rl {
         gl_eq_rgb,
         gl_eq_alpha,
       )
-    }
+    };
   }
 
   // Functions Declaration - rlgl functionality
 
   // rlgl initialization functions
 
-  // Initialize rlgl (buffers, shaders, textures, states)
+  /// Initialize rlgl (buffers, shaders, textures, states)
   pub fn init(width: i32, height: i32) {
-    unsafe { crate::ffi::rlglInit(width, height) }
+    unsafe { crate::ffi::rlglInit(width, height) };
   }
 
-  // De-initialize rlgl (buffers, shaders, textures)
+  /// De-initialize rlgl (buffers, shaders, textures)
   pub fn close() {
-    unsafe { crate::ffi::rlglClose() }
+    unsafe { crate::ffi::rlglClose() };
   }
 
   /// Load OpenGL extensions (loader function required)
-  ///
-  /// # Safety
-  /// TODO
   pub unsafe fn load_extensions(loader: *mut std::ffi::c_void) {
-    crate::ffi::rlLoadExtensions(loader)
+    crate::ffi::rlLoadExtensions(loader);
   }
 
   /// Get OpenGL procedure address
-  ///
-  /// # Safety
-  /// TODO
   pub unsafe fn get_proc_address(proc_name: &str) -> *mut std::ffi::c_void {
     let proc_name = std::ffi::CString::new(proc_name).expect("[ERROR] Expecting a valid C string");
 
-    crate::ffi::rlGetProcAddress(proc_name.as_ptr())
+    return crate::ffi::rlGetProcAddress(proc_name.as_ptr());
   }
 
-  // Get current OpenGL version
+  /// Get current OpenGL version
   pub fn get_version() -> i32 {
-    unsafe { crate::ffi::rlGetVersion() }
+    return unsafe { crate::ffi::rlGetVersion() };
   }
 
-  // Set current framebuffer width
+  /// Set current framebuffer width
   pub fn set_framebuffer_width(width: i32) {
-    unsafe { crate::ffi::rlSetFramebufferWidth(width) }
+    unsafe { crate::ffi::rlSetFramebufferWidth(width) };
   }
 
-  // Get default framebuffer width
+  /// Get default framebuffer width
   pub fn get_framebuffer_width() -> i32 {
-    unsafe { crate::ffi::rlGetFramebufferWidth() }
+    return unsafe { crate::ffi::rlGetFramebufferWidth() };
   }
 
-  // Set current framebuffer height
+  /// Set current framebuffer height
   pub fn set_framebuffer_height(height: i32) {
-    unsafe { crate::ffi::rlSetFramebufferHeight(height) }
+    unsafe { crate::ffi::rlSetFramebufferHeight(height) };
   }
 
-  // Get default framebuffer height
+  /// Get default framebuffer height
   pub fn get_framebuffer_height() -> i32 {
-    unsafe { crate::ffi::rlGetFramebufferHeight() }
+    return unsafe { crate::ffi::rlGetFramebufferHeight() };
   }
 
-  // Get default texture id
+  /// Get default texture id
   pub fn get_texture_id_default() -> u32 {
-    unsafe { crate::ffi::rlGetTextureIdDefault() }
+    return unsafe { crate::ffi::rlGetTextureIdDefault() };
   }
 
-  // Get default shader id
+  /// Get default shader id
   pub fn get_shader_id_default() -> u32 {
-    unsafe { crate::ffi::rlGetShaderIdDefault() }
+    return unsafe { crate::ffi::rlGetShaderIdDefault() };
   }
 
-  // Get default shader locations
+  /// Get default shader locations
   pub fn get_shader_locs_default() -> *mut i32 {
-    unsafe { crate::ffi::rlGetShaderLocsDefault() }
+    return unsafe { crate::ffi::rlGetShaderLocsDefault() };
   }
 
   // Render batch management
   // NOTE: rlgl provides a default render batch to behave like OpenGL 1.1 immediate mode but this render batch API is exposed in case of custom batches are required
 
-  // Load a render batch system
+  /// Load a render batch system
   pub fn load_render_batch(
     num_buffers: i32,
     buffer_elements: i32,
   ) -> crate::render_batch::RenderBatch {
-    unsafe { crate::ffi::rlLoadRenderBatch(num_buffers, buffer_elements) }
+    return unsafe { crate::ffi::rlLoadRenderBatch(num_buffers, buffer_elements) };
   }
 
-  // Unload render batch system
+  /// Unload render batch system
   pub fn unload_render_batch(batch: crate::render_batch::RenderBatch) {
-    unsafe { crate::ffi::rlUnloadRenderBatch(batch) }
+    unsafe { crate::ffi::rlUnloadRenderBatch(batch) };
   }
 
-  // Draw render batch data (Update->Draw->Reset)
+  /// Draw render batch data (Update->Draw->Reset)
   pub fn draw_render_batch(batch: &mut crate::render_batch::RenderBatch) {
-    unsafe { crate::ffi::rlDrawRenderBatch(batch) }
+    unsafe { crate::ffi::rlDrawRenderBatch(batch) };
   }
 
-  // Set the active render batch for rlgl (NULL for default internal)
+  /// Set the active render batch for rlgl (NULL for default internal)
   pub fn set_render_batch_active(batch: &mut crate::render_batch::RenderBatch) {
-    unsafe { crate::ffi::rlSetRenderBatchActive(batch) }
+    unsafe { crate::ffi::rlSetRenderBatchActive(batch) };
   }
 
-  // Update and draw internal render batch
+  /// Update and draw internal render batch
   pub fn draw_render_batch_active() {
-    unsafe { crate::ffi::rlDrawRenderBatchActive() }
+    unsafe { crate::ffi::rlDrawRenderBatchActive() };
   }
 
-  // Check internal buffer overflow for a given number of vertex
+  /// Check internal buffer overflow for a given number of vertex
   pub fn check_render_batch_limit(v_count: i32) -> bool {
-    unsafe { crate::ffi::rlCheckRenderBatchLimit(v_count) }
+    return unsafe { crate::ffi::rlCheckRenderBatchLimit(v_count) };
   }
 
-  // Set current texture for render batch and check buffers limits
+  /// Set current texture for render batch and check buffers limits
   pub fn set_texture(id: u32) {
-    unsafe { crate::ffi::rlSetTexture(id) }
+    unsafe { crate::ffi::rlSetTexture(id) };
   }
 
   // Vertex buffers management
 
-  // Load vertex array (vao) if supported
+  /// Load vertex array (vao) if supported
   pub fn load_vertex_array() -> u32 {
-    unsafe { crate::ffi::rlLoadVertexArray() }
+    return unsafe { crate::ffi::rlLoadVertexArray() };
   }
 
   /// Load a vertex buffer object
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn load_vertex_buffer(
-    buffer: *const std::ffi::c_void,
-    size: i32,
-    dynamic: bool,
-  ) -> u32 {
-    crate::ffi::rlLoadVertexBuffer(buffer, size, dynamic)
+  pub fn load_vertex_buffer<T>(buffer: *const T, size: i32, dynamic: bool) -> u32 {
+    return unsafe { crate::ffi::rlLoadVertexBuffer(buffer.cast(), size, dynamic) };
   }
 
   /// Load vertex buffer elements object
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn load_vertex_buffer_element(
-    buffer: *const std::ffi::c_void,
-    size: i32,
-    dynamic: bool,
-  ) -> u32 {
-    crate::ffi::rlLoadVertexBufferElement(buffer, size, dynamic)
+  pub fn load_vertex_buffer_element<T>(buffer: *const T, size: i32, dynamic: bool) -> u32 {
+    return unsafe { crate::ffi::rlLoadVertexBufferElement(buffer.cast(), size, dynamic) };
   }
 
   /// Update vertex buffer object data on GPU buffer
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn update_vertex_buffer(
-    buffer_id: u32,
-    data: *const std::ffi::c_void,
-    data_size: i32,
-    offset: i32,
-  ) {
-    crate::ffi::rlUpdateVertexBuffer(buffer_id, data, data_size, offset)
+  pub fn update_vertex_buffer<T>(buffer_id: u32, data: *const T, data_size: i32, offset: i32) {
+    unsafe { crate::ffi::rlUpdateVertexBuffer(buffer_id, data.cast(), data_size, offset) };
   }
 
   /// Update vertex buffer elements data on GPU buffer
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn update_vertex_buffer_elements(
-    id: u32,
-    data: *const std::ffi::c_void,
-    data_size: i32,
-    offset: i32,
-  ) {
-    crate::ffi::rlUpdateVertexBufferElements(id, data, data_size, offset)
+  pub fn update_vertex_buffer_elements<T>(id: u32, data: *const T, data_size: i32, offset: i32) {
+    unsafe { crate::ffi::rlUpdateVertexBufferElements(id, data.cast(), data_size, offset) };
   }
 
-  // Unload vertex array (vao)
+  /// Unload vertex array (vao)
   pub fn unload_vertex_array(vao_id: u32) {
-    unsafe { crate::ffi::rlUnloadVertexArray(vao_id) }
+    unsafe { crate::ffi::rlUnloadVertexArray(vao_id) };
   }
 
-  // Unload vertex buffer object
+  /// Unload vertex buffer object
   pub fn unload_vertex_buffer(vbo_id: u32) {
-    unsafe { crate::ffi::rlUnloadVertexBuffer(vbo_id) }
+    unsafe { crate::ffi::rlUnloadVertexBuffer(vbo_id) };
   }
 
-  // Set vertex attribute data configuration
+  /// Set vertex attribute data configuration
   pub fn set_vertex_attribute(
     index: u32,
     comp_size: i32,
@@ -644,356 +599,292 @@ impl Rl {
     stride: i32,
     offset: i32,
   ) {
-    unsafe { crate::ffi::rlSetVertexAttribute(index, comp_size, typ, normalized, stride, offset) }
+    unsafe { crate::ffi::rlSetVertexAttribute(index, comp_size, typ, normalized, stride, offset) };
   }
 
-  // Set vertex attribute data divisor
+  /// Set vertex attribute data divisor
   pub fn set_vertex_attribute_divisor(index: u32, divisor: i32) {
-    unsafe { crate::ffi::rlSetVertexAttributeDivisor(index, divisor) }
+    unsafe { crate::ffi::rlSetVertexAttributeDivisor(index, divisor) };
   }
 
   /// Set vertex attribute default value, when attribute to provided
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn set_vertex_attribute_default(
+  pub fn set_vertex_attribute_default<T>(
     loc_index: i32,
-    value: *const std::ffi::c_void,
+    value: *const T,
     attrib_type: i32,
     count: i32,
   ) {
-    crate::ffi::rlSetVertexAttributeDefault(loc_index, value, attrib_type, count)
+    unsafe { crate::ffi::rlSetVertexAttributeDefault(loc_index, value.cast(), attrib_type, count) };
   }
 
-  // Draw vertex array (currently active vao)
+  /// Draw vertex array (currently active vao)
   pub fn draw_vertex_array(offset: i32, count: i32) {
-    unsafe { crate::ffi::rlDrawVertexArray(offset, count) }
+    unsafe { crate::ffi::rlDrawVertexArray(offset, count) };
   }
 
   /// Draw vertex array elements
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn draw_vertex_array_elements(
-    offset: i32,
-    count: i32,
-    buffer: *const std::ffi::c_void,
-  ) {
-    crate::ffi::rlDrawVertexArrayElements(offset, count, buffer)
+  pub fn draw_vertex_array_elements<T>(offset: i32, count: i32, buffer: *const T) {
+    unsafe { crate::ffi::rlDrawVertexArrayElements(offset, count, buffer.cast()) };
   }
 
-  // Draw vertex array (currently active vao) with instancing
+  /// Draw vertex array (currently active vao) with instancing
   pub fn draw_vertex_array_instanced(offset: i32, count: i32, instances: i32) {
-    unsafe { crate::ffi::rlDrawVertexArrayInstanced(offset, count, instances) }
+    unsafe { crate::ffi::rlDrawVertexArrayInstanced(offset, count, instances) };
   }
 
   /// Draw vertex array elements with instancing
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn draw_vertex_array_elements_instanced(
+  pub fn draw_vertex_array_elements_instanced<T>(
     offset: i32,
     count: i32,
-    buffer: *const std::ffi::c_void,
+    buffer: *const T,
     instances: i32,
   ) {
-    crate::ffi::rlDrawVertexArrayElementsInstanced(offset, count, buffer, instances)
+    unsafe {
+      crate::ffi::rlDrawVertexArrayElementsInstanced(offset, count, buffer.cast(), instances)
+    };
   }
 
   // Textures management
 
   /// Load texture data
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn load_texture(
-    data: *const std::ffi::c_void,
+  pub fn load_texture<T>(
+    data: *const T,
     width: i32,
     height: i32,
     format: i32,
     mipmap_count: i32,
   ) -> u32 {
-    crate::ffi::rlLoadTexture(data, width, height, format, mipmap_count)
+    return unsafe { crate::ffi::rlLoadTexture(data.cast(), width, height, format, mipmap_count) };
   }
 
   // Load depth texture/renderbuffer (to be attached to fbo)
   pub fn load_texture_depth(width: i32, height: i32, use_render_buffer: bool) -> u32 {
-    unsafe { crate::ffi::rlLoadTextureDepth(width, height, use_render_buffer) }
+    return unsafe { crate::ffi::rlLoadTextureDepth(width, height, use_render_buffer) };
   }
 
   /// Load texture cubemap data
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn load_texture_cubemap(
-    data: *const std::ffi::c_void,
-    size: i32,
-    format: i32,
-    mipmap_count: i32,
-  ) -> u32 {
-    crate::ffi::rlLoadTextureCubemap(data, size, format, mipmap_count)
+  pub fn load_texture_cubemap<T>(data: *const T, size: i32, format: i32, mipmap_count: i32) -> u32 {
+    return unsafe { crate::ffi::rlLoadTextureCubemap(data.cast(), size, format, mipmap_count) };
   }
 
   /// Update texture with new data on GPU
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn update_texture(
+  pub fn update_texture<T>(
     id: u32,
     offset_x: i32,
     offset_y: i32,
     width: i32,
     height: i32,
     format: i32,
-    data: *const std::ffi::c_void,
+    data: *const T,
   ) {
-    crate::ffi::rlUpdateTexture(id, offset_x, offset_y, width, height, format, data)
+    unsafe {
+      crate::ffi::rlUpdateTexture(id, offset_x, offset_y, width, height, format, data.cast())
+    };
   }
 
   /// Get OpenGL internal formats
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn get_gl_texture_formats(
+  pub fn get_gl_texture_formats(
     format: i32,
     gl_internal_format: &mut u32,
     gl_format: &mut u32,
     gl_type: &mut u32,
   ) {
-    crate::ffi::rlGetGlTextureFormats(format, gl_internal_format, gl_format, gl_type)
+    unsafe { crate::ffi::rlGetGlTextureFormats(format, gl_internal_format, gl_format, gl_type) };
   }
 
-  // Get name string for pixel format
+  /// Get name string for pixel format
   pub fn get_pixel_format_name(format: crate::pixel_format::PixelFormat) -> &'static str {
-    unsafe {
-      let ptr = crate::ffi::rlGetPixelFormatName(format);
+    let ptr = unsafe { crate::ffi::rlGetPixelFormatName(format) };
 
+    return unsafe {
       std::ffi::CStr::from_ptr(ptr)
         .to_str()
         .expect("[ERROR] Expecting a valid string")
-    }
+    };
   }
 
-  // Unload texture from GPU memory
+  /// Unload texture from GPU memory
   pub fn unload_texture(id: u32) {
-    unsafe { crate::ffi::rlUnloadTexture(id) }
+    unsafe { crate::ffi::rlUnloadTexture(id) };
   }
 
-  // Generate mipmap data for selected texture
+  /// Generate mipmap data for selected texture
   pub fn gen_texture_mipmaps(id: u32, width: i32, height: i32, format: i32, mipmaps: &mut [i32]) {
-    unsafe { crate::ffi::rlGenTextureMipmaps(id, width, height, format, mipmaps.as_mut_ptr()) }
+    unsafe { crate::ffi::rlGenTextureMipmaps(id, width, height, format, mipmaps.as_mut_ptr()) };
   }
 
-  // Read texture pixel data
+  /// Read texture pixel data
   pub fn read_texture_pixels(
     id: u32,
     width: i32,
     height: i32,
     format: i32,
   ) -> *mut std::ffi::c_void {
-    unsafe { crate::ffi::rlReadTexturePixels(id, width, height, format) }
+    return unsafe { crate::ffi::rlReadTexturePixels(id, width, height, format) };
   }
 
-  // Read screen pixel data (color buffer)
+  /// Read screen pixel data (color buffer)
   pub fn read_screen_pixels(width: i32, height: i32) -> Vec<u8> {
-    unsafe {
-      let ptr = crate::ffi::rlReadScreenPixels(width, height);
-      let length = (width * height) as usize;
+    let ptr = unsafe { crate::ffi::rlReadScreenPixels(width, height) };
+    let length = (width * height) as usize;
 
-      Vec::from_raw_parts(ptr, length, length)
-    }
+    return unsafe { Vec::from_raw_parts(ptr, length, length) };
   }
 
   // Buffer management
 
-  // Bind image texture
+  /// Bind image texture
   pub fn bind_image_texture(id: u32, index: u32, format: i32, readonly: bool) {
-    unsafe { crate::ffi::rlBindImageTexture(id, index, format, readonly) }
+    unsafe { crate::ffi::rlBindImageTexture(id, index, format, readonly) };
   }
 
   // Framebuffer management (fbo)
 
-  // Load an empty framebuffer
+  /// Load an empty framebuffer
   pub fn load_framebuffer() -> u32 {
-    unsafe { crate::ffi::rlLoadFramebuffer() }
+    return unsafe { crate::ffi::rlLoadFramebuffer() };
   }
 
-  // Attach texture/renderbuffer to a framebuffer
+  /// Attach texture/renderbuffer to a framebuffer
   pub fn framebuffer_attach(id: u32, tex_id: u32, attach_type: i32, tex_type: i32, mip_level: i32) {
-    unsafe { crate::ffi::rlFramebufferAttach(id, tex_id, attach_type, tex_type, mip_level) }
+    unsafe { crate::ffi::rlFramebufferAttach(id, tex_id, attach_type, tex_type, mip_level) };
   }
 
-  // Verify framebuffer is complete
+  /// Verify framebuffer is complete
   pub fn framebuffer_complete(id: u32) -> bool {
-    unsafe { crate::ffi::rlFramebufferComplete(id) }
+    return unsafe { crate::ffi::rlFramebufferComplete(id) };
   }
 
-  // Delete framebuffer from GPU
+  /// Delete framebuffer from GPU
   pub fn unload_framebuffer(id: u32) {
-    unsafe { crate::ffi::rlUnloadFramebuffer(id) }
+    unsafe { crate::ffi::rlUnloadFramebuffer(id) };
   }
 
   // WARNING: Copy and resize framebuffer functionality only defined for software backend
 
   /// Copy framebuffer pixel data to internal buffer
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn copy_framebuffer(
-    x: i32,
-    y: i32,
-    width: i32,
-    height: i32,
-    format: i32,
-    pixels: *mut std::ffi::c_void,
-  ) {
-    crate::ffi::rlCopyFramebuffer(x, y, width, height, format, pixels)
+  pub fn copy_framebuffer<T>(x: i32, y: i32, width: i32, height: i32, format: i32, pixels: *mut T) {
+    unsafe { crate::ffi::rlCopyFramebuffer(x, y, width, height, format, pixels.cast()) };
   }
 
-  // Resize internal framebuffer
+  /// Resize internal framebuffer
   pub fn resize_framebuffer(width: i32, height: i32) {
-    unsafe { crate::ffi::rlResizeFramebuffer(width, height) }
+    unsafe { crate::ffi::rlResizeFramebuffer(width, height) };
   }
 
   // Shaders management
 
-  // Load (compile) shader and return shader id
+  /// Load (compile) shader and return shader id
   pub fn load_shader(code: &str, typ: crate::gl_shader::GlShader) -> u32 {
     let code = std::ffi::CString::new(code).expect("[ERROR] Expecting a valid string");
 
-    unsafe { crate::ffi::rlLoadShader(code.as_ptr(), typ) }
+    return unsafe { crate::ffi::rlLoadShader(code.as_ptr(), typ) };
   }
 
-  // Load shader from code strings
+  /// Load shader from code strings
   pub fn load_shader_program(vs_code: &str, fs_code: &str) -> u32 {
     let vs_code = std::ffi::CString::new(vs_code).expect("[ERROR] Expecting a valid string");
     let fs_code = std::ffi::CString::new(fs_code).expect("[ERROR] Expecting a valid string");
 
-    unsafe { crate::ffi::rlLoadShaderProgram(vs_code.as_ptr(), fs_code.as_ptr()) }
+    return unsafe { crate::ffi::rlLoadShaderProgram(vs_code.as_ptr(), fs_code.as_ptr()) };
   }
 
-  // Load shader program, using already loaded shader ids
+  /// Load shader program, using already loaded shader ids
   pub fn load_shader_program_ex(vs_id: u32, fs_id: u32) -> u32 {
-    unsafe { crate::ffi::rlLoadShaderProgramEx(vs_id, fs_id) }
+    return unsafe { crate::ffi::rlLoadShaderProgramEx(vs_id, fs_id) };
   }
 
-  // Load compute shader program
+  /// Load compute shader program
   pub fn load_shader_program_compute(cs_id: u32) -> u32 {
-    unsafe { crate::ffi::rlLoadShaderProgramCompute(cs_id) }
+    return unsafe { crate::ffi::rlLoadShaderProgramCompute(cs_id) };
   }
 
-  // Unload shader, loaded with Rl::load_shader()
+  /// Unload shader, loaded with Rl::load_shader()
   pub fn unload_shader(id: u32) {
-    unsafe { crate::ffi::rlUnloadShader(id) }
+    unsafe { crate::ffi::rlUnloadShader(id) };
   }
 
-  // Unload shader program
+  /// Unload shader program
   pub fn unload_shader_program(id: u32) {
-    unsafe { crate::ffi::rlUnloadShaderProgram(id) }
+    unsafe { crate::ffi::rlUnloadShaderProgram(id) };
   }
 
-  // Get shader location uniform, requires shader program id
+  /// Get shader location uniform, requires shader program id
   pub fn get_location_uniform(id: u32, uniform_name: &str) -> i32 {
     let uniform_name =
       std::ffi::CString::new(uniform_name).expect("[ERROR] Expecting a valid string");
 
-    unsafe { crate::ffi::rlGetLocationUniform(id, uniform_name.as_ptr()) }
+    return unsafe { crate::ffi::rlGetLocationUniform(id, uniform_name.as_ptr()) };
   }
 
-  // Get shader location attribute, requires shader program id
+  /// Get shader location attribute, requires shader program id
   pub fn get_location_attrib(id: u32, attrib_name: &str) -> i32 {
     let attrib_name =
       std::ffi::CString::new(attrib_name).expect("[ERROR] Expecting a valid string");
 
-    unsafe { crate::ffi::rlGetLocationAttrib(id, attrib_name.as_ptr()) }
+    return unsafe { crate::ffi::rlGetLocationAttrib(id, attrib_name.as_ptr()) };
   }
 
   /// Set shader value uniform
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn set_uniform(
-    loc_index: i32,
-    value: *const std::ffi::c_void,
-    uniform_type: i32,
-    count: i32,
-  ) {
-    crate::ffi::rlSetUniform(loc_index, value, uniform_type, count)
+  pub fn set_uniform<T>(loc_index: i32, value: *const T, uniform_type: i32, count: i32) {
+    unsafe { crate::ffi::rlSetUniform(loc_index, value.cast(), uniform_type, count) };
   }
 
-  // Set shader value matrix
+  /// Set shader value matrix
   pub fn set_uniform_matrix(loc_index: i32, mat: crate::matrix::Matrix) {
-    unsafe { crate::ffi::rlSetUniformMatrix(loc_index, mat) }
+    unsafe { crate::ffi::rlSetUniformMatrix(loc_index, mat) };
   }
 
-  // Set shader value matrices
+  /// Set shader value matrices
   pub fn set_uniform_matrices(loc_index: i32, mat: &[crate::matrix::Matrix]) {
-    unsafe { crate::ffi::rlSetUniformMatrices(loc_index, mat.as_ptr(), mat.len() as i32) }
+    unsafe { crate::ffi::rlSetUniformMatrices(loc_index, mat.as_ptr(), mat.len() as i32) };
   }
 
-  // Set shader value sampler
+  /// Set shader value sampler
   pub fn set_uniform_sampler(loc_index: i32, texture_id: u32) {
-    unsafe { crate::ffi::rlSetUniformSampler(loc_index, texture_id) }
+    unsafe { crate::ffi::rlSetUniformSampler(loc_index, texture_id) };
   }
 
-  // Set shader currently active (id and locations)
+  /// Set shader currently active (id and locations)
   pub fn set_shader(id: u32, locs: &[i32]) {
-    unsafe { crate::ffi::rlSetShader(id, locs.as_ptr()) }
+    unsafe { crate::ffi::rlSetShader(id, locs.as_ptr()) };
   }
 
   // Compute shader management
 
-  // Dispatch compute shader (equivalent to *draw* for graphics pipeline)
+  /// Dispatch compute shader (equivalent to *draw* for graphics pipeline)
   pub fn compute_shader_dispatch(group_x: u32, group_y: u32, group_z: u32) {
-    unsafe { crate::ffi::rlComputeShaderDispatch(group_x, group_y, group_z) }
+    unsafe { crate::ffi::rlComputeShaderDispatch(group_x, group_y, group_z) };
   }
 
   // Shader buffer storage object management (ssbo)
 
   /// Load shader storage buffer object (SSBO)
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn load_shader_buffer(
-    size: u32,
-    data: *const std::ffi::c_void,
-    usage_hint: i32,
-  ) -> u32 {
-    crate::ffi::rlLoadShaderBuffer(size, data, usage_hint)
+  pub fn load_shader_buffer<T>(size: u32, data: *const T, usage_hint: i32) -> u32 {
+    return unsafe { crate::ffi::rlLoadShaderBuffer(size, data.cast(), usage_hint) };
   }
 
-  // Unload shader storage buffer object (SSBO)
+  /// Unload shader storage buffer object (SSBO)
   pub fn unload_shader_buffer(ssbo_id: u32) {
-    unsafe { crate::ffi::rlUnloadShaderBuffer(ssbo_id) }
+    unsafe { crate::ffi::rlUnloadShaderBuffer(ssbo_id) };
   }
 
   /// Update SSBO buffer data
-  ///
-  /// # Safety
-  /// TODO
-  pub unsafe fn update_shader_buffer(
-    id: u32,
-    data: *const std::ffi::c_void,
-    data_size: u32,
-    offset: u32,
-  ) {
-    crate::ffi::rlUpdateShaderBuffer(id, data, data_size, offset)
+  pub fn update_shader_buffer<T>(id: u32, data: *const T, data_size: u32, offset: u32) {
+    unsafe { crate::ffi::rlUpdateShaderBuffer(id, data.cast(), data_size, offset) };
   }
 
-  // Bind SSBO buffer
+  /// Bind SSBO buffer
   pub fn bind_shader_buffer(id: u32, index: u32) {
-    unsafe { crate::ffi::rlBindShaderBuffer(id, index) }
+    unsafe { crate::ffi::rlBindShaderBuffer(id, index) };
   }
 
   /// Read SSBO buffer data (GPU->CPU)
-  ///
-  /// # Safety
-  /// TODO
   pub unsafe fn read_shader_buffer(id: u32, dest: *mut std::ffi::c_void, count: u32, offset: u32) {
-    crate::ffi::rlReadShaderBuffer(id, dest, count, offset)
+    crate::ffi::rlReadShaderBuffer(id, dest, count, offset);
   }
 
-  // Copy SSBO data between buffers
+  /// Copy SSBO data between buffers
   pub fn copy_shader_buffer(
     dest_id: u32,
     src_id: u32,
@@ -1001,58 +892,58 @@ impl Rl {
     src_offset: u32,
     count: u32,
   ) {
-    unsafe { crate::ffi::rlCopyShaderBuffer(dest_id, src_id, dest_offset, src_offset, count) }
+    unsafe { crate::ffi::rlCopyShaderBuffer(dest_id, src_id, dest_offset, src_offset, count) };
   }
 
-  // Get SSBO buffer size
+  /// Get SSBO buffer size
   pub fn get_shader_buffer_size(id: u32) -> u32 {
-    unsafe { crate::ffi::rlGetShaderBufferSize(id) }
+    return unsafe { crate::ffi::rlGetShaderBufferSize(id) };
   }
 
   // Matrix state management
 
-  // Get internal modelview matrix
+  /// Get internal modelview matrix
   pub fn get_matrix_modelview() -> crate::matrix::Matrix {
-    unsafe { crate::ffi::rlGetMatrixModelview() }
+    return unsafe { crate::ffi::rlGetMatrixModelview() };
   }
 
-  // Get internal projection matrix
+  /// Get internal projection matrix
   pub fn get_matrix_projection() -> crate::matrix::Matrix {
-    unsafe { crate::ffi::rlGetMatrixProjection() }
+    return unsafe { crate::ffi::rlGetMatrixProjection() };
   }
 
-  // Get internal accumulated transform matrix
+  /// Get internal accumulated transform matrix
   pub fn get_matrix_transform() -> crate::matrix::Matrix {
-    unsafe { crate::ffi::rlGetMatrixTransform() }
+    return unsafe { crate::ffi::rlGetMatrixTransform() };
   }
 
-  // Get internal projection matrix for stereo render (selected eye)
+  /// Get internal projection matrix for stereo render (selected eye)
   pub fn get_matrix_projection_stereo(eye: i32) -> crate::matrix::Matrix {
-    unsafe { crate::ffi::rlGetMatrixProjectionStereo(eye) }
+    return unsafe { crate::ffi::rlGetMatrixProjectionStereo(eye) };
   }
 
-  // Get internal view offset matrix for stereo render (selected eye)
+  /// Get internal view offset matrix for stereo render (selected eye)
   pub fn get_matrix_view_offset_stereo(eye: i32) -> crate::matrix::Matrix {
-    unsafe { crate::ffi::rlGetMatrixViewOffsetStereo(eye) }
+    return unsafe { crate::ffi::rlGetMatrixViewOffsetStereo(eye) };
   }
 
-  // Set a custom projection matrix (replaces internal projection matrix)
+  /// Set a custom projection matrix (replaces internal projection matrix)
   pub fn set_matrix_projection(proj: crate::matrix::Matrix) {
-    unsafe { crate::ffi::rlSetMatrixProjection(proj) }
+    unsafe { crate::ffi::rlSetMatrixProjection(proj) };
   }
 
-  // Set a custom modelview matrix (replaces internal modelview matrix)
+  /// Set a custom modelview matrix (replaces internal modelview matrix)
   pub fn set_matrix_modelview(view: crate::matrix::Matrix) {
-    unsafe { crate::ffi::rlSetMatrixModelview(view) }
+    unsafe { crate::ffi::rlSetMatrixModelview(view) };
   }
 
-  // Set eyes projection matrices for stereo rendering
+  /// Set eyes projection matrices for stereo rendering
   pub fn set_matrix_projection_stereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix) {
-    unsafe { crate::ffi::rlSetMatrixProjectionStereo(right, left) }
+    unsafe { crate::ffi::rlSetMatrixProjectionStereo(right, left) };
   }
 
-  // Set eyes view offsets matrices for stereo rendering
+  /// Set eyes view offsets matrices for stereo rendering
   pub fn set_matrix_view_offset_stereo(right: crate::matrix::Matrix, left: crate::matrix::Matrix) {
-    unsafe { crate::ffi::rlSetMatrixViewOffsetStereo(right, left) }
+    unsafe { crate::ffi::rlSetMatrixViewOffsetStereo(right, left) };
   }
 }
