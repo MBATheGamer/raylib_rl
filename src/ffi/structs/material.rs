@@ -23,6 +23,11 @@ impl Material {
     return unsafe { Vec::from_raw_parts(ptr, material_count as usize, material_count as usize) };
   }
 
+  /// Check if material is valid (shader assigned, map textures loaded in GPU)
+  pub fn is_valid(&self) -> bool {
+    return unsafe { crate::ffi::IsMaterialValid(material) };
+  }
+
   /// Set texture for a material map type (MaterialMapIndex::Albedo, MaterialMapIndex::Metalness...)
   pub fn set_texture(
     &mut self,

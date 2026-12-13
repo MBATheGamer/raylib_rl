@@ -237,7 +237,7 @@ unsafe extern "C" {
     material_count: *mut std::ffi::c_int,
   ) -> *mut super::Material;
   pub fn LoadMaterialDefault() -> super::Material;
-  // pub fn IsMaterialValid(material: Material) -> bool;
+  pub fn IsMaterialValid(material: super::Material) -> bool;
   pub fn UnloadMaterial(material: super::Material);
   pub fn SetMaterialTexture(
     material: *mut super::Material,
