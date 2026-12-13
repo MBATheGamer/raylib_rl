@@ -29,6 +29,13 @@ impl Material {
     map_type: crate::prelude::MaterialMapIndex,
     texture: &crate::prelude::Texture,
   ) {
-    unsafe { crate::ffi::SetMaterialTexture(self, map_type, texture.raw) }
+    unsafe { crate::ffi::SetMaterialTexture(self, map_type, texture.raw) };
+  }
+}
+
+impl Default for Material {
+  /// Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)
+  fn default() -> Material {
+    return unsafe { crate::ffi::LoadMaterialDefault() };
   }
 }

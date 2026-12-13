@@ -236,7 +236,7 @@ unsafe extern "C" {
     file_name: *const std::ffi::c_char,
     material_count: *mut std::ffi::c_int,
   ) -> *mut super::Material;
-  // pub fn LoadMaterialDefault() -> Material;
+  pub fn LoadMaterialDefault() -> super::Material;
   // pub fn IsMaterialValid(material: Material) -> bool;
   // pub fn UnloadMaterial(material: Material);
   pub fn SetMaterialTexture(
