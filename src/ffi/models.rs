@@ -232,7 +232,10 @@ unsafe extern "C" {
     -> super::Mesh;
 
   // Material loading/unloading functions
-  // pub fn LoadMaterials(file_name: *const i8, material_count: *mut i32) -> *mut Material;
+  pub fn LoadMaterials(
+    file_name: *const std::ffi::c_char,
+    material_count: *mut std::ffi::c_int,
+  ) -> *mut super::Material;
   // pub fn LoadMaterialDefault() -> Material;
   // pub fn IsMaterialValid(material: Material) -> bool;
   // pub fn UnloadMaterial(material: Material);
