@@ -39,3 +39,10 @@ impl Default for Material {
     return unsafe { crate::ffi::LoadMaterialDefault() };
   }
 }
+
+impl Drop for Material {
+  /// Unload material from GPU memory (VRAM)
+  fn drop(&mut self) {
+    unsafe { crate::ffi::UnloadMaterial(*self) };
+  }
+}

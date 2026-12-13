@@ -238,7 +238,7 @@ unsafe extern "C" {
   ) -> *mut super::Material;
   pub fn LoadMaterialDefault() -> super::Material;
   // pub fn IsMaterialValid(material: Material) -> bool;
-  // pub fn UnloadMaterial(material: Material);
+  pub fn UnloadMaterial(material: super::Material);
   pub fn SetMaterialTexture(
     material: *mut super::Material,
     map_type: crate::material_map_index::MaterialMapIndex,
