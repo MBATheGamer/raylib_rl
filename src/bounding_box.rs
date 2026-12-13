@@ -1,19 +1,17 @@
-use crate::vector3::Vector3;
-
 #[repr(C)]
 // BoundingBox
 #[derive(Clone, Copy)]
 pub struct BoundingBox {
   /// Minimum vertex box-corner
-  pub(crate) min: Vector3,
+  pub(crate) min: crate::vector3::Vector3,
 
   /// Maximum vertex box-corner
-  pub(crate) max: Vector3,
+  pub(crate) max: crate::vector3::Vector3,
 }
 
 impl BoundingBox {
   /// BoundingBox constructor
-  pub fn new(min: Vector3, max: Vector3) -> BoundingBox {
+  pub fn new(min: crate::vector3::Vector3, max: crate::vector3::Vector3) -> BoundingBox {
     return BoundingBox { min, max };
   }
 
@@ -47,5 +45,10 @@ impl BoundingBox {
     }
 
     return false;
+  }
+
+  /// Draw bounding box (wires)
+  pub fn draw(&self, color: crate::color::Color) {
+    unsafe { crate::ffi::DrawBoundingBox(*self, color) };
   }
 }

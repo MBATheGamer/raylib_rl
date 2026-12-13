@@ -144,7 +144,10 @@ unsafe extern "C" {
     scale: crate::vector3::Vector3,
     tint: crate::color::Color,
   );
-  // pub fn DrawBoundingBox(bounding_box: BoundingBox, color: Color);
+  pub fn DrawBoundingBox(
+    bounding_box: crate::bounding_box::BoundingBox,
+    color: crate::color::Color,
+  );
   pub fn DrawBillboardPro(
     camera: crate::camera_3d::Camera3D,
     texture: super::Texture,
