@@ -70,6 +70,11 @@ impl Model {
     unsafe { crate::ffi::UpdateModelAnimationEx(*self, anim_a, frame_a, anim_b, frame_b, blend) };
   }
 
+  /// Set material for a mesh
+  pub fn set_mesh_material(&mut self, mesh_id: i32, material_id: i32) {
+    unsafe { crate::ffi::SetModelMeshMaterial(self, mesh_id, material_id) };
+  }
+
   /// Check model animation skeleton match
   pub fn is_animation_valid(&self, anim: super::ModelAnimation) -> bool {
     return unsafe { crate::ffi::IsModelAnimationValid(*self, anim) };

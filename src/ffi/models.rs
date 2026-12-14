@@ -244,7 +244,11 @@ unsafe extern "C" {
     map_type: crate::material_map_index::MaterialMapIndex,
     texture: super::Texture,
   );
-  // pub fn SetModelMeshMaterial(model: *mut Model, mesh_id: i32, material_id: i32);
+  pub fn SetModelMeshMaterial(
+    model: *mut super::Model,
+    mesh_id: std::ffi::c_int,
+    material_id: std::ffi::c_int,
+  );
 
   // Model animations loading/unloading functions
   pub fn LoadModelAnimations(

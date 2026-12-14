@@ -1,4 +1,5 @@
 #[derive(Clone)]
+/// Material struct
 pub struct Material {
   pub(crate) raw: crate::ffi::Material,
 }
