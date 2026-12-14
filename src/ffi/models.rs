@@ -247,8 +247,6 @@ unsafe extern "C" {
   // pub fn SetModelMeshMaterial(model: *mut Model, mesh_id: i32, material_id: i32);
 
   // Model animations loading/unloading functions
-  //// pub fn UpdateModelAnimationBones(model: Model, anim: ModelAnimation, frame: i32);
-  // pub fn UnloadModelAnimation(anim: crate::model_animation::ModelAnimation);
   pub fn LoadModelAnimations(
     file_name: *const std::ffi::c_char,
     anim_count: *mut std::ffi::c_int,
