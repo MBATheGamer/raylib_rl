@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// Shader attribute data types
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum ShaderAttributeDataType {
   /// Shader attribute type: float
   Float = 0,
