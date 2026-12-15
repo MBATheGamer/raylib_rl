@@ -3,22 +3,22 @@
 /// Vector4, 4 components
 pub struct Vector4 {
   /// Vector x component
-  pub x: f32,
+  pub x: std::ffi::c_float,
 
   /// Vector y component
-  pub y: f32,
+  pub y: std::ffi::c_float,
 
   /// Vector z component
-  pub z: f32,
+  pub z: std::ffi::c_float,
 
   /// Vector w component
-  pub w: f32,
+  pub w: std::ffi::c_float,
 }
 
 impl Vector4 {
   /// Vector4 constructor
   pub const fn new(x: f32, y: f32, z: f32, w: f32) -> Vector4 {
-    Vector4 { x, y, z, w }
+    return Vector4 { x, y, z, w };
   }
 
   /// Vector with components value 0.0
