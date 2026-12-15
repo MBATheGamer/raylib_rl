@@ -1,6 +1,6 @@
 #[repr(C)]
-/// Model, meshes, materials and animation data
 #[derive(Clone, Copy)]
+/// Model, meshes, materials and animation data
 pub struct Model {
   /// Local transform matrix
   pub(crate) transform: crate::matrix::Matrix,
