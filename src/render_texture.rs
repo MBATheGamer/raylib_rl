@@ -1,4 +1,5 @@
-#[derive(Default)]
+#[derive(Clone, Default)]
+/// RenderTexture, fbo for texture rendering
 pub struct RenderTexture {
   pub(crate) raw: crate::ffi::RenderTexture,
 }
