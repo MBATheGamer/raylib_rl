@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// Camera system modes
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum CameraMode {
   /// Camera custom, controlled by user (UpdateCamera() does nothing)
   Custom = 0,
