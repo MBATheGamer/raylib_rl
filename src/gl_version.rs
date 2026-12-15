@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// OpenGL version
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum GlVersion {
   /// Software rendering
   OpenglSoftware = 0,
