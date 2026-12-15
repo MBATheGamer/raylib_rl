@@ -1,5 +1,5 @@
 #[derive(Clone)]
-/// Material struct
+/// Material, includes shader and maps
 pub struct Material {
   pub(crate) raw: crate::ffi::Material,
 }
