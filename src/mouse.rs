@@ -1,5 +1,4 @@
-use crate::{mouse_cursor::MouseCursor, vector2::Vector2};
-
+/// Mouse-related functions container
 pub struct Mouse;
 
 impl Mouse {
@@ -14,12 +13,12 @@ impl Mouse {
   }
 
   /// Get mouse position XY
-  pub fn position() -> Vector2 {
+  pub fn position() -> crate::vector2::Vector2 {
     return unsafe { crate::ffi::GetMousePosition() };
   }
 
   /// Get mouse delta between frames
-  pub fn delta() -> Vector2 {
+  pub fn delta() -> crate::vector2::Vector2 {
     return unsafe { crate::ffi::GetMouseDelta() };
   }
 
@@ -49,7 +48,7 @@ impl Mouse {
   }
 
   /// Set mouse cursor
-  pub fn set_cursor(cursor: MouseCursor) {
+  pub fn set_cursor(cursor: crate::mouse_cursor::MouseCursor) {
     unsafe { crate::ffi::SetMouseCursor(cursor) };
   }
 }
