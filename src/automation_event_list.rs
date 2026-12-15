@@ -1,4 +1,5 @@
 #[derive(Clone)]
+/// Automation event list
 pub struct AutomationEventList {
   pub(crate) raw: crate::ffi::AutomationEventList,
 }
