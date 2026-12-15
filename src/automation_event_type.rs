@@ -1,6 +1,6 @@
 #[repr(u32)]
-#[derive(Clone, Copy)]
 /// Automation events type
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum AutomationEventType {
   EventNone = 0,
 
