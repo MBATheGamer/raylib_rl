@@ -1,18 +1,18 @@
 #[repr(C)]
-#[derive(Clone, Copy, Default)]
 /// Rectangle, 4 components
+#[derive(Clone, Copy, Default)]
 pub struct Rectangle {
   /// Rectangle top-left corner position x
-  pub x: f32,
+  pub x: std::ffi::c_float,
 
   /// Rectangle top-left corner position y
-  pub y: f32,
+  pub y: std::ffi::c_float,
 
   /// Rectangle width
-  pub width: f32,
+  pub width: std::ffi::c_float,
 
   /// Rectangle height
-  pub height: f32,
+  pub height: std::ffi::c_float,
 }
 
 impl Rectangle {
