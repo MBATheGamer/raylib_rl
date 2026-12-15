@@ -1,5 +1,5 @@
-use std::ops::Index;
-
+#[derive(Clone)]
+/// Random sequence container
 pub struct Random {
   sequence: *mut i32,
 }
@@ -30,7 +30,7 @@ impl Drop for Random {
   }
 }
 
-impl Index<usize> for Random {
+impl std::ops::Index<usize> for Random {
   type Output = i32;
 
   fn index(&self, index: usize) -> &i32 {
