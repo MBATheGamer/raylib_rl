@@ -3,10 +3,10 @@
 /// Vector2, 2 components
 pub struct Vector2 {
   /// Vector x component
-  pub x: f32,
+  pub x: std::ffi::c_float,
 
   /// Vector y component
-  pub y: f32,
+  pub y: std::ffi::c_float,
 }
 
 impl Vector2 {
