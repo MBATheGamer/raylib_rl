@@ -3,13 +3,13 @@
 #[derive(Clone, Copy)]
 pub struct AutomationEvent {
   /// Event frame
-  pub(crate) frame: u32,
+  pub(crate) frame: std::ffi::c_uint,
 
   /// Event type (AutomationEventType)
   pub(crate) event_type: crate::prelude::AutomationEventType,
 
   /// Event parameters (if required)
-  pub(crate) params: [i32; 4],
+  pub(crate) params: [std::ffi::c_int; 4],
 }
 
 impl AutomationEvent {
