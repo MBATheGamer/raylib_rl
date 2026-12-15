@@ -1,5 +1,5 @@
 #[derive(Clone)]
-/// Mesh struct
+/// Mesh, vertex data and vao/vbo
 pub struct Mesh {
   pub(crate) raw: crate::ffi::Mesh,
 }
