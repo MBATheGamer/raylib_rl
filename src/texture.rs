@@ -1,9 +1,5 @@
-use std::{
-  ffi::CString,
-  ops::{Deref, DerefMut},
-};
-
 #[derive(Clone, Default)]
+/// Texture, tex data stored in GPU memory (VRAM)
 pub struct Texture {
   pub(crate) raw: crate::ffi::Texture,
 }
@@ -11,7 +7,7 @@ pub struct Texture {
 impl Texture {
   /// Load texture from file into GPU memory (VRAM)
   pub fn load(file_name: &str) -> Texture {
-    let file_name = CString::new(file_name).expect("[ERROR]: Expecting a valid path");
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR]: Expecting a valid path");
 
     let raw = unsafe { crate::ffi::LoadTexture(file_name.as_ptr()) };
 
@@ -26,7 +22,7 @@ impl Drop for Texture {
   }
 }
 
-impl Deref for Texture {
+impl std::ops::Deref for Texture {
   type Target = crate::ffi::Texture;
 
   fn deref(&self) -> &crate::ffi::Texture {
@@ -34,7 +30,7 @@ impl Deref for Texture {
   }
 }
 
-impl DerefMut for Texture {
+impl std::ops::DerefMut for Texture {
   fn deref_mut(&mut self) -> &mut crate::ffi::Texture {
     return &mut self.raw;
   }
