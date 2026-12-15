@@ -1,5 +1,5 @@
-/// Music struct
 #[derive(Clone)]
+/// Music, audio stream, anything longer than ~10 seconds should be streamed
 pub struct Music {
   pub(crate) raw: crate::ffi::Music,
 }
