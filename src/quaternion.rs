@@ -1,18 +1,18 @@
 #[repr(C)]
-#[derive(Clone, Copy, PartialEq)]
 /// Quaternion, 4 components
+#[derive(Clone, Copy, PartialEq)]
 pub struct Quaternion {
   /// Quaternion x component
-  pub x: f32,
+  pub x: std::ffi::c_float,
 
   /// Quaternion y component
-  pub y: f32,
+  pub y: std::ffi::c_float,
 
   /// Quaternion z component
-  pub z: f32,
+  pub z: std::ffi::c_float,
 
   /// Quaternion w component
-  pub w: f32,
+  pub w: std::ffi::c_float,
 }
 
 impl Quaternion {
