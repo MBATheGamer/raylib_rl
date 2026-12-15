@@ -1,4 +1,4 @@
-#[repr(C)]
+#[repr(i32)]
 /// Primitive assembly draw modes
 pub enum DrawMode {
   /// GL_LINES
