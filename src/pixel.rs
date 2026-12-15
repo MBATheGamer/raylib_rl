@@ -1,3 +1,4 @@
+/// Pixel struct
 #[derive(Clone, Copy)]
 pub struct Pixel {
   position: crate::vector2::Vector2,
