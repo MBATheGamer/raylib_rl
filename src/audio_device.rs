@@ -1,3 +1,4 @@
+/// AudioDevice-related functions container
 pub struct AudioDevice;
 
 impl AudioDevice {
