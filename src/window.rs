@@ -1,4 +1,4 @@
-/// Window-related struct
+/// Window-related functions container
 pub struct Window;
 
 impl Window {
