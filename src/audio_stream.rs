@@ -1,5 +1,5 @@
-use std::ops::{Deref, DerefMut};
-
+#[derive(Clone)]
+/// AudioStream, custom audio stream
 pub struct AudioStream {
   pub(crate) raw: crate::ffi::AudioStream,
 }
@@ -25,7 +25,7 @@ impl Drop for AudioStream {
   }
 }
 
-impl Deref for AudioStream {
+impl std::ops::Deref for AudioStream {
   type Target = crate::ffi::AudioStream;
 
   fn deref(&self) -> &crate::ffi::AudioStream {
@@ -33,7 +33,7 @@ impl Deref for AudioStream {
   }
 }
 
-impl DerefMut for AudioStream {
+impl std::ops::DerefMut for AudioStream {
   fn deref_mut(&mut self) -> &mut crate::ffi::AudioStream {
     return &mut self.raw;
   }
