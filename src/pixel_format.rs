@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// Pixel formats
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// NOTE: Support depends on OpenGL version and platform
 pub enum PixelFormat {
   Invalid = 0,
