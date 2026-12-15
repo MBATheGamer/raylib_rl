@@ -1,4 +1,5 @@
 #[derive(Clone)]
+/// Spline struct
 pub struct Spline {
   spline_type: crate::spline_type::SplineType,
   points: Vec<crate::vector2::Vector2>,
