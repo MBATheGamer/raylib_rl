@@ -9,10 +9,10 @@ pub struct Camera2D {
   pub target: crate::prelude::Vector2,
 
   /// Camera rotation in degrees (pivots around target)
-  pub rotation: f32,
+  pub rotation: std::ffi::c_float,
 
   /// Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale
-  pub zoom: f32,
+  pub zoom: std::ffi::c_float,
 }
 
 impl Camera2D {
