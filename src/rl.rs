@@ -1,3 +1,4 @@
+/// rlgl-related functions container
 pub struct Rl;
 
 impl Rl {
