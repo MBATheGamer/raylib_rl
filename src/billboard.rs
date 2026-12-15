@@ -1,4 +1,5 @@
 #[derive(Clone)]
+/// Billboard struct
 pub struct Billboard {
   texture: crate::texture::Texture,
   source: crate::rectangle::Rectangle,
