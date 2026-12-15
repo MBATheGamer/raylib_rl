@@ -1,3 +1,5 @@
+#[derive(Clone, Copy)]
+/// Scissor struct
 pub struct Scissor {
   x: i32,
   y: i32,
