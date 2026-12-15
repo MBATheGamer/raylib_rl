@@ -1,5 +1,6 @@
 #[repr(i32)]
 /// Matrix modes (equivalent to OpenGL)
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum MatrixMode {
   /// GL_MODELVIEW
   Modelview = 0x1700,
