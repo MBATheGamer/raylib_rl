@@ -1,5 +1,5 @@
 #[repr(C)]
-// BoundingBox
+/// BoundingBox
 #[derive(Clone, Copy)]
 pub struct BoundingBox {
   /// Minimum vertex box-corner
