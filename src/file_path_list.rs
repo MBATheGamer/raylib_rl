@@ -1,4 +1,5 @@
 #[derive(Clone)]
+/// File path list
 pub struct FilePathList {
   pub(crate) raw: crate::ffi::FilePathList,
 }
