@@ -1,4 +1,4 @@
-/// Vector3 struct
+/// Point3D struct
 #[derive(Clone, Copy)]
 pub struct Point3D {
   pub(crate) position: crate::vector3::Vector3,
