@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// Cubemap layouts
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum CubemapLayout {
   /// Automatically detect layout type
   AutoDetect = 0,
