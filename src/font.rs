@@ -1,4 +1,5 @@
 #[derive(Clone)]
+/// Font, font texture and GlyphInfo array data
 pub struct Font {
   pub(crate) raw: crate::ffi::Font,
 }
