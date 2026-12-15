@@ -1,5 +1,5 @@
 #[derive(Clone)]
-/// Image struct
+/// Image, pixel data stored in CPU memory (RAM)
 pub struct Image {
   pub(crate) raw: crate::ffi::Image,
 }
