@@ -1,8 +1,6 @@
-use std::ops::BitOr;
-
 #[repr(u32)]
-#[derive(Clone, Copy)]
 /// System/Window config flags
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// NOTE: Every bit registers one state (use it with bit masks)
 /// By default all flags are set to 0
 pub enum ConfigFlags {
@@ -55,7 +53,7 @@ pub enum ConfigFlags {
   InterlacedHint = 0x00010000,
 }
 
-impl BitOr for ConfigFlags {
+impl std::ops::BitOr for ConfigFlags {
   type Output = u32;
 
   fn bitor(self, rhs: ConfigFlags) -> u32 {
@@ -63,7 +61,7 @@ impl BitOr for ConfigFlags {
   }
 }
 
-impl BitOr<u32> for ConfigFlags {
+impl std::ops::BitOr<u32> for ConfigFlags {
   type Output = u32;
 
   fn bitor(self, rhs: u32) -> u32 {
