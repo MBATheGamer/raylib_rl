@@ -1,6 +1,6 @@
 #[repr(i32)]
 /// Shader location index
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 /// NOTE: Some locations are tried to be set automatically on shader loading, but only if default attributes/uniforms names are found
 pub enum ShaderLocationIndex {
   /// Shader location: vertex attribute: position
