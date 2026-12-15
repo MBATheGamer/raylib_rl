@@ -1,3 +1,5 @@
+#[derive(Clone)]
+/// Wave, audio wave data
 pub struct Wave {
   pub(crate) raw: crate::ffi::Wave,
 }
