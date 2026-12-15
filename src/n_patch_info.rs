@@ -6,16 +6,16 @@ pub struct NPatchInfo {
   pub(crate) source: crate::rectangle::Rectangle,
 
   /// Left border offset
-  pub(crate) left: i32,
+  pub(crate) left: std::ffi::c_int,
 
   /// Top border offset
-  pub(crate) top: i32,
+  pub(crate) top: std::ffi::c_int,
 
   /// Right border offset
-  pub(crate) right: i32,
+  pub(crate) right: std::ffi::c_int,
 
   /// Bottom border offset
-  pub(crate) bottom: i32,
+  pub(crate) bottom: std::ffi::c_int,
 
   /// Layout of the n-patch: 3x3, 1x3 or 3x1
   pub(crate) layout: crate::n_patch_layout::NPatchLayout,
