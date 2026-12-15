@@ -9,22 +9,22 @@ pub struct VrStereoConfig {
   pub(crate) view_offset: [crate::prelude::Matrix; 2],
 
   /// VR left lens center
-  pub(crate) left_lens_center: [f32; 2],
+  pub(crate) left_lens_center: [std::ffi::c_float; 2],
 
   /// VR right lens center
-  pub(crate) right_lens_center: [f32; 2],
+  pub(crate) right_lens_center: [std::ffi::c_float; 2],
 
   /// VR left screen center
-  pub(crate) left_screen_center: [f32; 2],
+  pub(crate) left_screen_center: [std::ffi::c_float; 2],
 
   /// VR right screen center
-  pub(crate) right_screen_center: [f32; 2],
+  pub(crate) right_screen_center: [std::ffi::c_float; 2],
 
   /// VR distortion scale
-  pub(crate) scale: [f32; 2],
+  pub(crate) scale: [std::ffi::c_float; 2],
 
   /// VR distortion scale in
-  pub(crate) scale_in: [f32; 2],
+  pub(crate) scale_in: [std::ffi::c_float; 2],
 }
 
 impl VrStereoConfig {
@@ -98,66 +98,82 @@ impl VrStereoConfig {
     return config;
   }
 
+  /// Get VR projection matrices (per eye)
   pub fn projection(&self) -> &[crate::prelude::Matrix; 2] {
     return &self.projection;
   }
 
+  /// Get VR projection matrices (per eye) as mutable reference
   pub fn projection_mut(&mut self) -> &mut [crate::prelude::Matrix; 2] {
     return &mut self.projection;
   }
 
+  /// Get VR view offset matrices (per eye)
   pub fn view_offset(&self) -> &[crate::prelude::Matrix; 2] {
     return &self.view_offset;
   }
 
+  /// Get VR view offset matrices (per eye) as mutable reference
   pub fn view_offset_mut(&mut self) -> &mut [crate::prelude::Matrix; 2] {
     return &mut self.view_offset;
   }
 
+  /// Get VR left lens center
   pub fn left_lens_center(&self) -> &[f32; 2] {
     return &self.left_lens_center;
   }
 
+  /// Get VR left lens center as mutable reference
   pub fn left_lens_center_mut(&mut self) -> &mut [f32; 2] {
     return &mut self.left_lens_center;
   }
 
+  /// Get VR right lens center
   pub fn right_lens_center(&self) -> &[f32; 2] {
     return &self.right_lens_center;
   }
 
+  /// Get VR right lens center as mutable reference
   pub fn right_lens_center_mut(&mut self) -> &mut [f32; 2] {
     return &mut self.right_lens_center;
   }
 
+  /// Get VR left screen center
   pub fn left_screen_center(&self) -> &[f32; 2] {
     return &self.left_screen_center;
   }
 
+  /// Get VR left screen center as mutable reference
   pub fn left_screen_center_mut(&mut self) -> &mut [f32; 2] {
     return &mut self.left_screen_center;
   }
 
+  /// Get VR right screen center
   pub fn right_screen_center(&self) -> &[f32; 2] {
     return &self.right_screen_center;
   }
 
+  /// Get VR right screen center as mutable reference
   pub fn right_screen_center_mut(&mut self) -> &mut [f32; 2] {
     return &mut self.right_screen_center;
   }
 
+  /// Get VR distortion scale
   pub fn scale(&self) -> &[f32; 2] {
     return &self.scale;
   }
 
+  /// Get VR distortion scale as mutable reference
   pub fn scale_mut(&mut self) -> &mut [f32; 2] {
     return &mut self.scale;
   }
 
+  /// Get VR distortion scale in
   pub fn scale_in(&self) -> &[f32; 2] {
     return &self.scale_in;
   }
 
+  /// Get VR distortion scale in as mutable reference
   pub fn scale_in_mut(&mut self) -> &mut [f32; 2] {
     return &mut self.scale_in;
   }
