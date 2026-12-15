@@ -3,16 +3,16 @@
 /// Color, 4 components, R8G8B8A8 (32bit)
 pub struct Color {
   /// Color red value
-  pub red: u8,
+  pub red: std::ffi::c_uchar,
 
   /// Color green value
-  pub green: u8,
+  pub green: std::ffi::c_uchar,
 
   /// Color blue value
-  pub blue: u8,
+  pub blue: std::ffi::c_uchar,
 
   /// Color alpha value
-  pub alpha: u8,
+  pub alpha: std::ffi::c_uchar,
 }
 
 impl Color {
