@@ -16,10 +16,12 @@ impl Triangle {
     };
   }
 
+  /// Add point to triangle
   pub fn push(&mut self, point: crate::vector2::Vector2) {
     self.points.push(point);
   }
 
+  /// Remove last point triangle
   pub fn pop(&mut self) -> Option<crate::vector2::Vector2> {
     if self.points.len() > 3 {
       return self.points.pop();
