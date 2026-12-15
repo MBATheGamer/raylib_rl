@@ -1,5 +1,3 @@
-use crate::vector3::Vector3;
-
 #[derive(Clone, Copy)]
 /// RayCollision, ray hit information
 pub struct RayCollision {
@@ -10,10 +8,10 @@ pub struct RayCollision {
   pub distance: f32,
 
   /// Point of the nearest hit
-  pub point: Vector3,
+  pub point: crate::vector3::Vector3,
 
   /// Surface normal of hit
-  pub normal: Vector3,
+  pub normal: crate::vector3::Vector3,
 }
 
 impl Default for RayCollision {
@@ -21,8 +19,8 @@ impl Default for RayCollision {
     RayCollision {
       hit: false,
       distance: 0.0,
-      point: Vector3::zero(),
-      normal: Vector3::zero(),
+      point: crate::vector3::Vector3::zero(),
+      normal: crate::vector3::Vector3::zero(),
     }
   }
 }
