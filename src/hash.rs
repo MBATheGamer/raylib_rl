@@ -1,4 +1,5 @@
 /// Hash functionality
+#[derive(Clone, Copy, PartialEq, PartialOrd)]
 pub enum Hash {
   /// CRC32 hash
   CRC32,
