@@ -3,7 +3,7 @@
 /// Matrix, 4x4 components, column major, OpenGL style, right-handed
 pub struct Matrix {
   /// Matrix rows (4 x 4 components)
-  pub(crate) rows: [[f32; 4]; 4],
+  pub(crate) rows: [[std::ffi::c_float; 4]; 4],
 }
 
 impl Matrix {
