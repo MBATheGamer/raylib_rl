@@ -3,13 +3,13 @@
 /// Vector3, 3 components
 pub struct Vector3 {
   /// Vector x component
-  pub x: f32,
+  pub x: std::ffi::c_float,
 
   /// Vector y component
-  pub y: f32,
+  pub y: std::ffi::c_float,
 
   /// Vector z component
-  pub z: f32,
+  pub z: std::ffi::c_float,
 }
 
 impl Vector3 {
