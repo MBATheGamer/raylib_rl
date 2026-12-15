@@ -1,3 +1,5 @@
+#[derive(Clone)]
+/// Text struct
 pub struct Text {
   content: std::ffi::CString,
   pub font_size: i32,
