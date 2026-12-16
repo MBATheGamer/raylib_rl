@@ -81,8 +81,7 @@ fn main() {
       camera.target.y = (text_height - SCREEN_HEIGHT + text_top) as f32;
     }
 
-    scroll_bar.y = Utils::lerp(
-      text_top as f32,
+    scroll_bar.y = (text_top as f32).lerp(
       SCREEN_HEIGHT as f32 - scroll_bar.height,
       (camera.target.y - text_top as f32) / (text_height - SCREEN_HEIGHT) as f32,
     );

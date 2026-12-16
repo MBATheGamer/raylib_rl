@@ -81,7 +81,7 @@ fn main() {
             Line::new(start_pos, stars_screen_pos[i]).draw(RAYWHITE);
           }
         } else {
-          let radius = Utils::lerp(stars[i].z, 1.0, 5.0);
+          let radius = stars[i].z.lerp(1.0, 5.0);
 
           Circle::new(stars_screen_pos[i], radius).draw(RAYWHITE);
         }

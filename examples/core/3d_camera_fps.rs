@@ -115,8 +115,7 @@ fn main() {
     );
 
     let delta = window.frame_time();
-    state.head_lerp = Utils::lerp(
-      state.head_lerp,
+    state.head_lerp = state.head_lerp.lerp(
       if crouching {
         CROUCH_HEIGHT
       } else {
@@ -132,15 +131,15 @@ fn main() {
 
     if state.player.is_grounded && (forward != 0.0 || sideway != 0.0) {
       state.head_timer += delta * 3.0;
-      state.walk_lerp = Utils::lerp(state.walk_lerp, 1.0, 10.0 * delta);
-      camera.fovy = Utils::lerp(camera.fovy, 55.0, 5.0 * delta);
+      state.walk_lerp = state.walk_lerp.lerp(1.0, 10.0 * delta);
+      camera.fovy = camera.fovy.lerp(55.0, 5.0 * delta);
     } else {
-      state.walk_lerp = Utils::lerp(state.walk_lerp, 0.0, 10.0 * delta);
-      camera.fovy = Utils::lerp(camera.fovy, 60.0, 5.0 * delta);
+      state.walk_lerp = state.walk_lerp.lerp(0.0, 10.0 * delta);
+      camera.fovy = camera.fovy.lerp(60.0, 5.0 * delta);
     }
 
-    state.lean.x = Utils::lerp(state.lean.x, sideway * 0.02, 10.0 * delta);
-    state.lean.y = Utils::lerp(state.lean.y, forward * 0.015, 10.0 * delta);
+    state.lean.x = state.lean.x.lerp(sideway * 0.02, 10.0 * delta);
+    state.lean.y = state.lean.y.lerp(forward * 0.015, 10.0 * delta);
 
     state.update_camera_fps(&mut camera);
 

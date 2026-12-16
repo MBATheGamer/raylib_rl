@@ -106,7 +106,7 @@ fn generate_random_color_rect_sequence(
   let start_x = (screen_width - rect_seq_width) * 0.5;
 
   for i in 0..rect_count as usize {
-    let rect_height = Utils::remap(seq[i] as f32, 0.0, rect_count - 1.0, 0.0, screen_height);
+    let rect_height = (seq[i] as f32).remap(0.0, rect_count - 1.0, 0.0, screen_height);
 
     rectangles.push(ColorRect {
       color: generate_random_color(),
