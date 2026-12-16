@@ -1,6 +1,7 @@
 pub use crate::rl::Rl;
 
 pub use crate::file_extension::FileExtension;
+pub use crate::lerp::Lerp;
 
 pub use crate::audio_device::AudioDevice;
 pub use crate::audio_stream::AudioStream;
@@ -53,7 +54,6 @@ pub use crate::texture::Texture;
 pub use crate::touch::Touch;
 pub use crate::triangle::Triangle;
 pub use crate::triangle_3d::Triangle3D;
-pub use crate::utils::Utils;
 pub use crate::vr_device_info::VrDeviceInfo;
 pub use crate::vr_stereo_config::VrStereoConfig;
 pub use crate::wave::Wave;

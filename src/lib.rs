@@ -10,6 +10,7 @@ mod ffi;
 mod rl;
 
 mod file_extension;
+mod lerp;
 
 mod audio_device;
 mod audio_stream;
@@ -66,7 +67,6 @@ mod texture;
 mod touch;
 mod triangle;
 mod triangle_3d;
-mod utils;
 mod vertex_buffer;
 mod vr_device_info;
 mod vr_stereo_config;
