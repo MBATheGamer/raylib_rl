@@ -2,6 +2,7 @@ pub use crate::rl::Rl;
 
 pub use crate::file_extension::FileExtension;
 pub use crate::lerp::Lerp;
+pub use crate::remap::Remap;
 
 pub use crate::audio_device::AudioDevice;
 pub use crate::audio_stream::AudioStream;
