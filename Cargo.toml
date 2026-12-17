@@ -440,5 +440,9 @@ path = "examples/models/loading_iqm.rs"
 name = "models_02_billboard_rendering"
 path = "examples/models/billboard_rendering.rs"
 
+[[example]]
+name = "models_03_box_collisions"
+path = "examples/models/box_collisions.rs"
+
 [profile.release]
 strip = true
