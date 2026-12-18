@@ -26,4 +26,9 @@ impl Material {
   ) {
     unsafe { crate::ffi::SetMaterialTexture(self, map_type, texture.raw) };
   }
+
+  /// Get material map by index
+  pub fn map(&self, index: usize) -> &crate::material_map::MaterialMap {
+    return unsafe { &*self.maps.add(index) };
+  }
 }
