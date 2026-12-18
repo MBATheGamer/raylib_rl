@@ -444,5 +444,9 @@ path = "examples/models/billboard_rendering.rs"
 name = "models_03_box_collisions"
 path = "examples/models/box_collisions.rs"
 
+[[example]]
+name = "models_04_cubicmap_rendering"
+path = "examples/models/cubicmap_rendering.rs"
+
 [profile.release]
 strip = true
