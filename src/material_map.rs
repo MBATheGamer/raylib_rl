@@ -11,3 +11,10 @@ pub struct MaterialMap {
   /// Material map value
   pub(crate) value: std::ffi::c_float,
 }
+
+impl MaterialMap {
+  /// Set texture of material map
+  pub fn set_texture(&mut self, texture: &crate::texture::Texture) {
+    self.texture = texture.raw;
+  }
+}
