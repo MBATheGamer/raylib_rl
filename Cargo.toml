@@ -448,5 +448,9 @@ path = "examples/models/box_collisions.rs"
 name = "models_04_cubicmap_rendering"
 path = "examples/models/cubicmap_rendering.rs"
 
+[[example]]
+name = "models_05_first_person_maze"
+path = "examples/models/first_person_maze.rs"
+
 [profile.release]
 strip = true
