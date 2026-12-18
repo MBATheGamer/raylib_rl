@@ -31,4 +31,9 @@ impl Material {
   pub fn map(&self, index: usize) -> &crate::material_map::MaterialMap {
     return unsafe { &*self.maps.add(index) };
   }
+
+  /// Get material map by index
+  pub fn map_mut(&mut self, index: usize) -> &mut crate::material_map::MaterialMap {
+    return unsafe { &mut *self.maps.add(index) };
+  }
 }
