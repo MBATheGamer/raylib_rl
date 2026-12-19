@@ -452,5 +452,9 @@ path = "examples/models/cubicmap_rendering.rs"
 name = "models_05_first_person_maze"
 path = "examples/models/first_person_maze.rs"
 
+[[example]]
+name = "models_06_geometric_shapes"
+path = "examples/models/geometric_shapes.rs"
+
 [profile.release]
 strip = true
