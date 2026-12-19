@@ -55,3 +55,60 @@ pub struct Mesh {
   /// OpenGL Vertex Buffer Objects id (default vertex data)
   pub(crate) vbo_id: *mut std::ffi::c_uint,
 }
+
+impl Mesh {
+  /// Get model from generated mesh (default material)
+  pub fn to_model(&self) -> crate::model::Model {
+    let raw = unsafe { crate::ffi::LoadModelFromMesh(*self) };
+
+    return crate::model::Model { raw };
+  }
+
+  /// Upload mesh vertex data in GPU and provide VAO/VBO ids
+  pub fn upload(&mut self, dynamic: bool) {
+    unsafe { crate::ffi::UploadMesh(&mut *self, dynamic) };
+  }
+
+  /// Update mesh vertex data in GPU for a specific buffer index
+  pub fn update_buffer<T>(&self, index: i32, data: *const T, data_size: i32, offset: i32) {
+    unsafe { crate::ffi::UpdateMeshBuffer(*self, index, data.cast(), data_size, offset) };
+  }
+
+  /// Draw a 3d mesh with material and transform
+  pub fn draw(&self, material: crate::ffi::Material, transform: crate::matrix::Matrix) {
+    unsafe { crate::ffi::DrawMesh(*self, material, transform) };
+  }
+
+  /// Draw multiple mesh instances with material and different transforms
+  pub fn draw_instanced(
+    &self,
+    material: crate::ffi::Material,
+    transforms: &[crate::matrix::Matrix],
+  ) {
+    unsafe {
+      crate::ffi::DrawMeshInstanced(
+        *self,
+        material,
+        transforms.as_ptr(),
+        transforms.len() as i32,
+      )
+    };
+  }
+
+  /// Compute mesh bounding box limits
+  pub fn bounding_box(&self) -> crate::bounding_box::BoundingBox {
+    return unsafe { crate::ffi::GetMeshBoundingBox(*self) };
+  }
+
+  /// Compute mesh tangents
+  pub fn gen_tangents(&mut self) {
+    unsafe { crate::ffi::GenMeshTangents(&mut *self) };
+  }
+
+  /// Export mesh data to file, returns true on success
+  pub fn export(&self, file_name: &str) -> bool {
+    let file_name = std::ffi::CString::new(file_name).expect("[ERROR] Expecting a valid string");
+
+    return unsafe { crate::ffi::ExportMesh(*self, file_name.as_ptr()) };
+  }
+}
