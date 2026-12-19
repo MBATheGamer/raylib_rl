@@ -456,5 +456,9 @@ path = "examples/models/first_person_maze.rs"
 name = "models_06_geometric_shapes"
 path = "examples/models/geometric_shapes.rs"
 
+[[example]]
+name = "models_07_mesh_generation"
+path = "examples/models/mesh_generation.rs"
+
 [profile.release]
 strip = true
