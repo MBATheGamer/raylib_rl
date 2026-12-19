@@ -12,9 +12,9 @@ impl Cylinder {
   /// Cylinder constructor
   pub const fn new(
     position: crate::vector3::Vector3,
-    height: f32,
     top_radius: f32,
     bottom_radius: f32,
+    height: f32,
     sides: i32,
   ) -> Cylinder {
     return Cylinder {
