@@ -33,6 +33,11 @@ pub struct Model {
 }
 
 impl Model {
+  /// Get number of meshes
+  pub fn mesh_count(&self) -> usize {
+    return self.mesh_count as usize;
+  }
+
   /// Get mesh by index
   pub fn mesh(&self, index: usize) -> &super::Mesh {
     return unsafe { &*self.meshes.add(index) };
