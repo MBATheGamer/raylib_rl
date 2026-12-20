@@ -38,6 +38,11 @@ impl Model {
     return unsafe { &*self.meshes.add(index) };
   }
 
+  /// Get mesh by index as mutable
+  pub fn mesh_mut(&mut self, index: usize) -> &mut super::Mesh {
+    return unsafe { &mut *self.meshes.add(index) };
+  }
+
   /// Get material by index
   pub fn material(&self, index: usize) -> &super::Material {
     return unsafe { &*self.materials.add(index) };
