@@ -21,7 +21,7 @@ fn main() {
   let mut model = Model::load("resources/models/iqm/guy.iqm");
   let texture = Texture::load("resources/models/iqm/guytex.png");
   model
-    .mut_material(0)
+    .material_mut(0)
     .set_texture(MaterialMapIndex::Albedo, &texture);
   let position = Vector3::zero();
 
