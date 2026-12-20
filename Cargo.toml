@@ -460,5 +460,9 @@ path = "examples/models/geometric_shapes.rs"
 name = "models_07_mesh_generation"
 path = "examples/models/mesh_generation.rs"
 
+[[example]]
+name = "models_08_mesh_picking"
+path = "examples/models/mesh_picking.rs"
+
 [profile.release]
 strip = true
