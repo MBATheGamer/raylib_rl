@@ -33,6 +33,11 @@ pub struct Model {
 }
 
 impl Model {
+  /// Get local transform matrix
+  pub fn transform(&self) -> crate::matrix::Matrix {
+    return self.transform;
+  }
+
   /// Get number of meshes
   pub fn mesh_count(&self) -> usize {
     return self.mesh_count as usize;
