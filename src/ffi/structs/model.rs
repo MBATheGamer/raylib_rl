@@ -33,6 +33,11 @@ pub struct Model {
 }
 
 impl Model {
+  /// Get mesh by index
+  pub fn mesh(&self, index: usize) -> &super::Mesh {
+    return unsafe { &*self.meshes.add(index) };
+  }
+
   /// Get material by index
   pub fn material(&self, index: usize) -> &super::Material {
     return unsafe { &*self.materials.add(index) };
