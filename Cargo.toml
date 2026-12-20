@@ -464,5 +464,9 @@ path = "examples/models/mesh_generation.rs"
 name = "models_08_mesh_picking"
 path = "examples/models/mesh_picking.rs"
 
+[[example]]
+name = "models_09_loading"
+path = "examples/models/loading.rs"
+
 [profile.release]
 strip = true
