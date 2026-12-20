@@ -20,6 +20,11 @@ impl BoundingBox {
     return self.min;
   }
 
+  /// Get maximum vertex box-corner
+  pub fn max(&self) -> crate::vector3::Vector3 {
+    return self.max;
+  }
+
   /// Check collision between two bounding boxes
   pub fn intersects_with_box(self, box2: BoundingBox) -> bool {
     if self.max.x >= box2.min.x && self.min.x <= box2.max.x {
