@@ -15,6 +15,11 @@ impl BoundingBox {
     return BoundingBox { min, max };
   }
 
+  /// Get minimum vertex box-corner
+  pub fn min(&self) -> crate::vector3::Vector3 {
+    return self.min;
+  }
+
   /// Check collision between two bounding boxes
   pub fn intersects_with_box(self, box2: BoundingBox) -> bool {
     if self.max.x >= box2.min.x && self.min.x <= box2.max.x {
