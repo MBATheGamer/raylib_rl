@@ -11,3 +11,10 @@ pub struct Transform {
   /// Scale
   pub(crate) scale: crate::vector3::Vector3,
 }
+
+impl Transform {
+  /// Get translation
+  pub fn translation(&self) -> crate::vector3::Vector3 {
+    return self.translation;
+  }
+}
