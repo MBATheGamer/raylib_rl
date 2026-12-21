@@ -18,4 +18,9 @@ impl BoneInfo {
         .expect("[ERROR] Expecting a valid path")
     };
   }
+
+  /// Get bone parent
+  pub fn parent(&self) -> i32 {
+    return self.parent;
+  }
 }
