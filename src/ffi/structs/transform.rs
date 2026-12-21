@@ -22,4 +22,9 @@ impl Transform {
   pub fn rotation(&self) -> crate::quaternion::Quaternion {
     return self.rotation;
   }
+
+  /// Get scale
+  pub fn scale(&self) -> crate::vector3::Vector3 {
+    return self.scale;
+  }
 }
