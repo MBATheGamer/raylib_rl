@@ -17,4 +17,9 @@ impl Transform {
   pub fn translation(&self) -> crate::vector3::Vector3 {
     return self.translation;
   }
+
+  /// Get rotation
+  pub fn rotation(&self) -> crate::quaternion::Quaternion {
+    return self.rotation;
+  }
 }
