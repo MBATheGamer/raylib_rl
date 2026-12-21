@@ -17,4 +17,9 @@ impl ModelSkeleton {
   pub fn bone_count(&self) -> usize {
     return self.bone_count as usize;
   }
+
+  /// Get bone information
+  pub fn bone(&self, index: usize) -> &super::BoneInfo {
+    return unsafe { &*self.bones.add(index) };
+  }
 }
