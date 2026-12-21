@@ -9,9 +9,7 @@ mod ffi;
 
 mod rl;
 
-mod file_extension;
-mod lerp;
-mod remap;
+mod extensions;
 
 mod audio_device;
 mod audio_stream;

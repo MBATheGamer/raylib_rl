@@ -1,8 +1,6 @@
 pub use crate::rl::Rl;
 
-pub use crate::file_extension::FileExtension;
-pub use crate::lerp::Lerp;
-pub use crate::remap::Remap;
+pub use crate::extensions::*;
 
 pub use crate::audio_device::AudioDevice;
 pub use crate::audio_stream::AudioStream;
@@ -59,6 +57,9 @@ pub use crate::vr_device_info::VrDeviceInfo;
 pub use crate::vr_stereo_config::VrStereoConfig;
 pub use crate::wave::Wave;
 pub use crate::window::Window;
+
+pub use crate::ffi::ModelAnimPose;
+pub use crate::ffi::ModelSkeleton;
 
 pub use crate::matrix::Matrix;
 pub use crate::vector2::Vector2;
