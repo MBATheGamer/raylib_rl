@@ -16,15 +16,22 @@ pub struct ModelAnimation {
 }
 
 impl ModelAnimation {
-  pub fn frame_count(&self) -> i32 {
-    return self.keyframe_count;
-  }
-
+  /// Get animation name
   pub fn name(&self) -> &str {
     return unsafe {
       std::ffi::CStr::from_ptr(self.name.as_ptr())
         .to_str()
         .expect("[ERROR] Expecting a valid path")
     };
+  }
+
+  /// Get number of animation key frames
+  pub fn frame_count(&self) -> i32 {
+    return self.keyframe_count;
+  }
+
+  /// Get keyframe pose by index
+  pub fn keyframe_pose(&self, index: usize) -> &super::ModelAnimPose {
+    return unsafe { &*self.keyframe_poses.add(index) };
   }
 }
