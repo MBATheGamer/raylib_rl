@@ -63,6 +63,11 @@ impl Model {
     return unsafe { &mut *self.materials.add(index) };
   }
 
+  /// Get skeleton
+  pub fn skeleton(&self) -> super::ModelSkeleton {
+    return self.skeleton;
+  }
+
   /// Check if model is valid (loaded in GPU, VAO/VBOs)
   pub fn is_valid(&self) -> bool {
     return unsafe { crate::ffi::IsModelValid(*self) };
