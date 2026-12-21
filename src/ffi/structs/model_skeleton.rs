@@ -11,3 +11,10 @@ pub struct ModelSkeleton {
   /// Bones base transformation (Transform[])
   pub(crate) bind_pose: super::ModelAnimPose,
 }
+
+impl ModelSkeleton {
+  /// Get number of bones
+  pub fn bone_count(&self) -> usize {
+    return self.bone_count as usize;
+  }
+}
