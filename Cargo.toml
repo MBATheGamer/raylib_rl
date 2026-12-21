@@ -480,5 +480,9 @@ path = "examples/models/loading_m3d.rs"
 name = "models_13_orthographic_projection"
 path = "examples/models/orthographic_projection.rs"
 
+[[example]]
+name = "models_16_yaw_pitch_roll"
+path = "examples/models/yaw_pitch_roll.rs"
+
 [profile.release]
 strip = true
