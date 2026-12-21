@@ -12,7 +12,7 @@ pub struct ModelAnimation {
   pub(crate) keyframe_count: std::ffi::c_int,
 
   /// Animation sequence keyframe poses [keyframe][pose]
-  pub(crate) keyframe_poses: *mut *mut crate::ffi::Transform,
+  pub(crate) keyframe_poses: *mut super::ModelAnimPose,
 }
 
 impl ModelAnimation {

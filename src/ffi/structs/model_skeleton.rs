@@ -9,5 +9,5 @@ pub struct ModelSkeleton {
   pub(crate) bones: *mut super::BoneInfo,
 
   /// Bones base transformation (Transform[])
-  pub(crate) bind_pose: *mut super::Transform,
+  pub(crate) bind_pose: super::ModelAnimPose,
 }

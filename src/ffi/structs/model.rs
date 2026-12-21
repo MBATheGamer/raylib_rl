@@ -26,7 +26,7 @@ pub struct Model {
 
   // Runtime animation data (CPU/GPU skinning)
   /// Current animation pose (Transform[])
-  pub(crate) current_pose: *mut super::Transform,
+  pub(crate) current_pose: super::ModelAnimPose,
 
   /// Bones animated transformation matrices
   pub(crate) bone_matrices: *mut crate::matrix::Matrix,
