@@ -22,4 +22,9 @@ impl ModelSkeleton {
   pub fn bone(&self, index: usize) -> &super::BoneInfo {
     return unsafe { &*self.bones.add(index) };
   }
+
+  /// Get bones base transformation
+  pub fn bind_pose(&self) -> super::ModelAnimPose {
+    return self.bind_pose;
+  }
 }
