@@ -38,6 +38,11 @@ impl Model {
     return self.transform;
   }
 
+  /// Set local transform matrix
+  pub fn set_transform(&mut self, transform: crate::matrix::Matrix) {
+    self.transform = transform;
+  }
+
   /// Get number of meshes
   pub fn mesh_count(&self) -> usize {
     return self.mesh_count as usize;
