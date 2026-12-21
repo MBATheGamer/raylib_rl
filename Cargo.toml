@@ -476,5 +476,9 @@ path = "examples/models/loading_gltf.rs"
 name = "models_12_loading_m3d"
 path = "examples/models/loading_m3d.rs"
 
+[[example]]
+name = "models_13_orthographic_projection"
+path = "examples/models/orthographic_projection.rs"
+
 [profile.release]
 strip = true
