@@ -492,5 +492,9 @@ path = "examples/models/waving_cubes.rs"
 name = "models_18_heightmap_rendering"
 path = "examples/models/heightmap_rendering.rs"
 
+[[example]]
+name = "models_21_animation_gpu_skinning"
+path = "examples/models/animation_gpu_skinning.rs"
+
 [profile.release]
 strip = true
