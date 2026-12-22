@@ -27,6 +27,11 @@ impl Material {
     unsafe { crate::ffi::SetMaterialTexture(self, map_type, texture.raw) };
   }
 
+  /// Set material shader
+  pub fn set_shader(&mut self, shader: crate::shader::Shader) {
+    self.shader = shader.raw;
+  }
+
   /// Get material map by index
   pub fn map(&self, index: usize) -> &crate::material_map::MaterialMap {
     return unsafe { &*self.maps.add(index) };
