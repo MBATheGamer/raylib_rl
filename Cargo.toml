@@ -484,5 +484,9 @@ path = "examples/models/orthographic_projection.rs"
 name = "models_16_yaw_pitch_roll"
 path = "examples/models/yaw_pitch_roll.rs"
 
+[[example]]
+name = "models_17_waving_cubes"
+path = "examples/models/waving_cubes.rs"
+
 [profile.release]
 strip = true
