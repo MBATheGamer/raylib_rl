@@ -488,5 +488,9 @@ path = "examples/models/yaw_pitch_roll.rs"
 name = "models_17_waving_cubes"
 path = "examples/models/waving_cubes.rs"
 
+[[example]]
+name = "models_18_heightmap_rendering"
+path = "examples/models/heightmap_rendering.rs"
+
 [profile.release]
 strip = true
