@@ -500,5 +500,9 @@ path = "examples/models/animation_gpu_skinning.rs"
 name = "models_22_bone_socket"
 path = "examples/models/bone_socket.rs"
 
+[[example]]
+name = "models_23_tesseract_view"
+path = "examples/models/tesseract_view.rs"
+
 [profile.release]
 strip = true
