@@ -62,6 +62,7 @@ pub use crate::ffi::ModelAnimPose;
 pub use crate::ffi::ModelSkeleton;
 
 pub use crate::matrix::Matrix;
+pub use crate::quaternion::Quaternion;
 pub use crate::vector2::Vector2;
 pub use crate::vector3::Vector3;
 pub use crate::vector4::Vector4;

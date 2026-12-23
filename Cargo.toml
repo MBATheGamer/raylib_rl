@@ -496,5 +496,9 @@ path = "examples/models/heightmap_rendering.rs"
 name = "models_21_animation_gpu_skinning"
 path = "examples/models/animation_gpu_skinning.rs"
 
+[[example]]
+name = "models_22_bone_socket"
+path = "examples/models/bone_socket.rs"
+
 [profile.release]
 strip = true
