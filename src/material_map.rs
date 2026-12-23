@@ -17,4 +17,9 @@ impl MaterialMap {
   pub fn set_texture(&mut self, texture: &crate::texture::Texture) {
     self.texture = texture.raw;
   }
+
+  /// Set material map color
+  pub fn set_color(&mut self, color: crate::color::Color) {
+    self.color = color;
+  }
 }
