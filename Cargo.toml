@@ -504,5 +504,9 @@ path = "examples/models/bone_socket.rs"
 name = "models_23_tesseract_view"
 path = "examples/models/tesseract_view.rs"
 
+[[example]]
+name = "models_24_basic_voxel"
+path = "examples/models/basic_voxel.rs"
+
 [profile.release]
 strip = true
