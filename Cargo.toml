@@ -512,5 +512,9 @@ path = "examples/models/basic_voxel.rs"
 name = "models_25_rotating_cube"
 path = "examples/models/rotating_cube.rs"
 
+[[example]]
+name = "models_27_directional_billboard"
+path = "examples/models/directional_billboard.rs"
+
 [profile.release]
 strip = true
