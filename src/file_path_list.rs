@@ -1,10 +1,10 @@
-#[derive(Clone)]
 /// File path list
 pub struct FilePathList {
   pub(crate) raw: crate::ffi::FilePathList,
 }
 
 impl Drop for FilePathList {
+  /// Unload dropped filepaths
   fn drop(&mut self) {
     unsafe { crate::ffi::UnloadDroppedFiles(self.raw) }
   }
