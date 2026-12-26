@@ -36,28 +36,18 @@ impl Wave {
   }
 
   pub fn data<T>(&self) -> Vec<T> {
-    return unsafe {
-      Vec::from_raw_parts(
-        self.data as *mut T,
-        (self.frame_count * self.channels) as usize,
-        (self.frame_count * self.channels) as usize,
-      )
-    };
+    if self.data.is_null() {
+      return vec![];
+    }
+
+    let len = (self.frame_count * self.channels) as usize;
+
+    return unsafe { Vec::from_raw_parts(self.data as *mut T, len, len) };
   }
 
   /// Check if wave data is valid (data loaded and parameters)
   pub fn is_valid(&self) -> bool {
     return unsafe { crate::ffi::IsWaveValid(*self) };
-  }
-
-  /// Load sound from wave data
-  pub fn to_sound(self) -> crate::sound::Sound {
-    let raw = unsafe { crate::ffi::LoadSoundFromWave(self) };
-
-    return crate::sound::Sound {
-      raw,
-      is_alias: false,
-    };
   }
 
   /// Export wave data to file, returns true on success
@@ -76,18 +66,5 @@ impl Wave {
   /// Convert wave data to desired format
   pub fn format(&mut self, sample_rate: i32, sample_size: i32, channels: i32) {
     unsafe { crate::ffi::WaveFormat(self, sample_rate, sample_size, channels) };
-  }
-
-  /// Load samples data from wave as a 32bit float data array
-  pub fn to_samples(self) -> Vec<f32> {
-    let ptr = unsafe { crate::ffi::LoadWaveSamples(self) };
-
-    return unsafe {
-      Vec::from_raw_parts(
-        ptr,
-        (self.frame_count * self.channels) as usize,
-        (self.frame_count * self.channels) as usize,
-      )
-    };
   }
 }

@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Wave, audio wave data
 pub struct Wave {
   pub(crate) raw: crate::ffi::Wave,
@@ -36,6 +35,32 @@ impl Wave {
     let raw = unsafe { crate::ffi::WaveCopy(self.raw) };
 
     return Wave { raw };
+  }
+
+  /// Load sound from wave data
+  pub fn to_sound(&self) -> crate::sound::Sound {
+    let raw = unsafe { crate::ffi::LoadSoundFromWave(self.raw) };
+
+    return crate::sound::Sound {
+      raw,
+      is_alias: false,
+    };
+  }
+
+  /// Load samples data from wave as a 32bit float data array
+  pub fn to_samples(&self) -> Vec<f32> {
+    let ptr = unsafe { crate::ffi::LoadWaveSamples(self.raw) };
+
+    if ptr.is_null() {
+      return vec![];
+    }
+
+    let len = (self.frame_count * self.channels) as usize;
+    let samples = unsafe { Vec::from_raw_parts(ptr, len, len) };
+
+    unsafe { crate::ffi::UnloadWaveSamples(ptr) };
+
+    return samples;
   }
 }
 
