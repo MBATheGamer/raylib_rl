@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Model, meshes, materials and animation data
 pub struct Model {
   pub(crate) raw: crate::ffi::Model,
