@@ -22,27 +22,17 @@ fn main() {
   let perlin_noise = Image::gen_perlin_noise(SCREEN_WIDTH, SCREEN_HEIGHT, 50, 50, 4.0);
   let cellular = Image::gen_cellular(SCREEN_WIDTH, SCREEN_HEIGHT, 32);
 
-  let mut textures = vec![Texture::default(); NUM_TEXTURES];
-
-  textures[0] = vertical_gradient.to_texture();
-  textures[1] = horizontal_gradient.to_texture();
-  textures[2] = diagonal_gradient.to_texture();
-  textures[3] = radial_gradient.to_texture();
-  textures[4] = square_gradient.to_texture();
-  textures[5] = checked.to_texture();
-  textures[6] = white_noise.to_texture();
-  textures[7] = perlin_noise.to_texture();
-  textures[8] = cellular.to_texture();
-
-  // UnloadImage(vertical_gradient);
-  // UnloadImage(horizontal_gradient);
-  // UnloadImage(diagonal_gradient);
-  // UnloadImage(radial_gradient);
-  // UnloadImage(square_gradient);
-  // UnloadImage(checked);
-  // UnloadImage(white_noise);
-  // UnloadImage(perlin_noise);
-  // UnloadImage(cellular);
+  let textures = [
+    vertical_gradient.to_texture(),
+    horizontal_gradient.to_texture(),
+    diagonal_gradient.to_texture(),
+    radial_gradient.to_texture(),
+    square_gradient.to_texture(),
+    checked.to_texture(),
+    white_noise.to_texture(),
+    perlin_noise.to_texture(),
+    cellular.to_texture(),
+  ];
 
   let mut current_texture = 0;
 

@@ -22,7 +22,7 @@ fn main() {
 
   let skillbot_texture = Texture::load("resources/skillbot.png");
 
-  let mut skillbot = Billboard::new(skillbot_texture, Vector3::zero(), 1.0);
+  let mut skillbot = Billboard::new(&skillbot_texture, Vector3::zero(), 1.0);
   skillbot.set_up(Vector3::new(0.0, 1.0, 0.0));
   skillbot.set_origin(Vector2::new(0.5, 0.0));
   skillbot.set_size(Vector2::one());

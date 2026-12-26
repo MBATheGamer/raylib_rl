@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Image, pixel data stored in CPU memory (RAM)
 pub struct Image {
   pub(crate) raw: crate::ffi::Image,
@@ -422,13 +421,16 @@ impl Image {
   pub fn to_colors(&self) -> Vec<crate::color::Color> {
     let ptr = unsafe { crate::ffi::LoadImageColors(self.raw) };
 
-    return unsafe {
-      Vec::from_raw_parts(
-        ptr,
-        (self.raw.width * self.raw.height) as usize,
-        (self.raw.width * self.raw.height) as usize,
-      )
-    };
+    if ptr.is_null() {
+      return vec![];
+    }
+
+    let len = (self.raw.width * self.raw.height) as usize;
+    let colors = unsafe { Vec::from_raw_parts(ptr, len, len) };
+
+    unsafe { crate::ffi::UnloadImageColors(ptr) };
+
+    return colors;
   }
 
   /// Load colors palette from image as a Color array (RGBA - 32bit)
@@ -437,7 +439,15 @@ impl Image {
 
     let ptr = unsafe { crate::ffi::LoadImagePalette(self.raw, max_palette_size, &mut color_count) };
 
-    return unsafe { Vec::from_raw_parts(ptr, color_count as usize, color_count as usize) };
+    if ptr.is_null() || color_count < 1 {
+      return vec![];
+    }
+
+    let palette = unsafe { Vec::from_raw_parts(ptr, color_count as usize, color_count as usize) };
+
+    unsafe { crate::ffi::UnloadImagePalette(ptr) };
+
+    return palette;
   }
 
   /// Get image alpha border rectangle
@@ -547,6 +557,12 @@ impl Image {
         tint,
       )
     };
+  }
+}
+
+impl Clone for Image {
+  fn clone(&self) -> Image {
+    return self.copy();
   }
 }
 

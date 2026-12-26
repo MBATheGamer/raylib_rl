@@ -1,7 +1,5 @@
 use raylib_rl::prelude::*;
 
-const NUM_TEXTURES: usize = 3;
-
 fn main() {
   const SCREEN_WIDTH: i32 = 800;
   const SCREEN_HEIGHT: i32 = 450;
@@ -20,11 +18,11 @@ fn main() {
   image90.rotate(90);
   image_neg90.rotate(-90);
 
-  let mut textures: Vec<Texture> = vec![Texture::default(); NUM_TEXTURES];
-
-  textures[0] = image45.to_texture();
-  textures[1] = image90.to_texture();
-  textures[2] = image_neg90.to_texture();
+  let textures = [
+    image45.to_texture(),
+    image90.to_texture(),
+    image_neg90.to_texture(),
+  ];
 
   let mut current_texture = 0;
 
@@ -32,7 +30,7 @@ fn main() {
 
   while !window.should_close() {
     if MouseButton::Left.is_pressed() || KeyboardKey::Right.is_pressed() {
-      current_texture = (current_texture + 1) % NUM_TEXTURES;
+      current_texture = (current_texture + 1) % textures.len();
     }
 
     window.draw(|| {

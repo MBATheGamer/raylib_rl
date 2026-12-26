@@ -169,6 +169,8 @@ unsafe extern "C" {
     max_palette_size: std::ffi::c_int,
     color_count: *mut std::ffi::c_int,
   ) -> *mut crate::color::Color;
+  pub fn UnloadImageColors(colors: *mut crate::color::Color);
+  pub fn UnloadImagePalette(colors: *mut crate::color::Color);
   pub fn GetImageAlphaBorder(
     image: super::Image,
     threshold: std::ffi::c_float,

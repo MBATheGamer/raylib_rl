@@ -20,10 +20,8 @@ fn main() {
 
   let billboard_texture = Texture::load("resources/billboard.png");
 
-  let billboard_static =
-    Billboard::new(billboard_texture.clone(), Vector3::new(0.0, 1.0, 0.0), 2.0);
-  let mut billboard_rotating =
-    Billboard::new(billboard_texture.clone(), Vector3::new(1.0, 1.0, 1.0), 1.0);
+  let billboard_static = Billboard::new(&billboard_texture, Vector3::new(0.0, 1.0, 0.0), 2.0);
+  let mut billboard_rotating = Billboard::new(&billboard_texture, Vector3::new(1.0, 1.0, 1.0), 1.0);
 
   billboard_rotating.set_source(Rectangle::new(
     0.0,
