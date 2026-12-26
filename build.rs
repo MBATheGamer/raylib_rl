@@ -46,8 +46,12 @@ fn macos_target(lib_name: &str, backend: (Backend, u8)) {
     println!("cargo:rustc-link-search=SDL{}", get_sdl(backend.1));
   }
 
-  println!("cargo:rustc-link-lib=framework=IOKit");
   println!("cargo:rustc-link-lib=framework=Cocoa");
+  println!("cargo:rustc-link-lib=framework=IOKit");
+  println!("cargo:rustc-link-lib=framework=CoreVideo");
+  println!("cargo:rustc-link-lib=framework=CoreAudio");
+  println!("cargo:rustc-link-lib=framework=AudioToolbox");
+  println!("cargo:rustc-link-lib=framework=OpenGL");
 }
 
 fn windows_gnu_target(lib_name: &str, backend: (Backend, u8)) {
@@ -126,7 +130,7 @@ fn main() {
     "i686-unknown-linux-gnu" => linux_target("raylib_x86", platform, backend),
 
     // x64 architecture
-    "x86_64-apple-darwin" => macos_target("raylib_mac", backend),
+    "x86_64-apple-darwin" => macos_target("raylib_macos", backend),
     "x86_64-pc-windows-gnu" => windows_gnu_target("raylib_w32", backend),
     "x86_64-pc-windows-msvc" => windows_msvc_target("raylib_w64", backend),
     "x86_64-unknown-linux-gnu" => linux_target("raylib_x64", platform, backend),
