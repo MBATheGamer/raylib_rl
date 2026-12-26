@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Shader struct
 pub struct Shader {
   pub(crate) raw: crate::ffi::Shader,
