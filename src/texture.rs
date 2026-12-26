@@ -1,4 +1,4 @@
-#[derive(Clone, Default)]
+#[derive(Default)]
 /// Texture, tex data stored in GPU memory (VRAM)
 pub struct Texture {
   pub(crate) raw: crate::ffi::Texture,
