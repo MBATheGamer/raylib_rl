@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// ModelAnimations, container of full animation sequences
 pub struct ModelAnimations {
   ptr: *mut crate::ffi::ModelAnimation,
