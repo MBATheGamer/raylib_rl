@@ -142,8 +142,8 @@ unsafe extern "C" {
   pub fn LoadFileData(
     file_name: *const std::ffi::c_char,
     data_size: *mut std::ffi::c_int,
-  ) -> *const std::ffi::c_uchar;
-  // pub fn UnloadFileData(data: *const u8);
+  ) -> *mut std::ffi::c_uchar;
+  pub fn UnloadFileData(data: *mut u8);
   pub fn SaveFileData(
     file_name: *const std::ffi::c_char,
     data: *const std::ffi::c_void,

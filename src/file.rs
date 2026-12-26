@@ -9,7 +9,16 @@ impl File {
     let mut data_size = 0;
     let ptr = unsafe { crate::ffi::LoadFileData(file_name.as_ptr(), &mut data_size) };
 
-    return unsafe { Vec::from_raw_parts(ptr as *mut u8, data_size as usize, data_size as usize) };
+    if ptr.is_null() {
+      return vec![];
+    }
+
+    let data_size = data_size as usize;
+    let data = unsafe { Vec::from_raw_parts(ptr as *mut u8, data_size, data_size) };
+
+    unsafe { crate::ffi::UnloadFileData(ptr) };
+
+    return data;
   }
 
   /// Save data to file from byte array (write), returns true on success
