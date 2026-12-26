@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// AudioStream, custom audio stream
 pub struct AudioStream {
   pub(crate) raw: crate::ffi::AudioStream,

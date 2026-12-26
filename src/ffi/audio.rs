@@ -51,7 +51,7 @@ unsafe extern "C" {
     channels: std::ffi::c_int,
   );
   pub fn LoadWaveSamples(wave: super::Wave) -> *mut std::ffi::c_float;
-  // pub fn UnloadWaveSamples(samples: *mut f32);
+  pub fn UnloadWaveSamples(samples: *mut std::ffi::c_float);
 
   // Music management functions
   pub fn LoadMusicStream(file_name: *const std::ffi::c_char) -> super::Music;
