@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Billboard struct
 pub struct Billboard {
   texture: crate::texture::Texture,
@@ -13,7 +12,7 @@ pub struct Billboard {
 impl Billboard {
   /// Billboard constructor
   pub fn new(
-    texture: crate::texture::Texture,
+    texture: &crate::texture::Texture,
     position: crate::vector3::Vector3,
     scale: f32,
   ) -> Billboard {
@@ -25,7 +24,7 @@ impl Billboard {
     let size = crate::vector2::Vector2::new(scale * (source.width / source.height).abs(), scale);
 
     return Billboard {
-      texture,
+      texture: crate::texture::Texture { raw: texture.raw },
       source,
       position,
       up,
@@ -36,8 +35,8 @@ impl Billboard {
   }
 
   /// Get billboard texture value
-  pub fn texture(&self) -> crate::texture::Texture {
-    return self.texture.clone();
+  pub fn texture(&self) -> &crate::texture::Texture {
+    return &self.texture;
   }
 
   /// Get billboard source value
