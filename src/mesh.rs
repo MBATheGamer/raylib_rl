@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Mesh, vertex data and vao/vbo
 pub struct Mesh {
   pub(crate) raw: crate::ffi::Mesh,
@@ -6,7 +5,7 @@ pub struct Mesh {
 
 impl Mesh {
   /// Generate polygonal mesh
-  pub fn gen_poly(sides: std::ffi::c_int, radius: std::ffi::c_float) -> Mesh {
+  pub fn gen_poly(sides: i32, radius: f32) -> Mesh {
     let raw = unsafe { crate::ffi::GenMeshPoly(sides, radius) };
 
     return Mesh { raw };
@@ -69,17 +68,25 @@ impl Mesh {
   }
 
   /// Generate heightmap mesh from image data
-  pub fn gen_heightmap(heightmap: crate::image::Image, size: crate::vector3::Vector3) -> Mesh {
+  pub fn gen_heightmap(heightmap: &crate::image::Image, size: crate::vector3::Vector3) -> Mesh {
     let raw = unsafe { crate::ffi::GenMeshHeightmap(heightmap.raw, size) };
 
     return Mesh { raw };
   }
 
   /// Generate cubes-based map mesh from image data
-  pub fn gen_cubicmap(cubicmap: crate::image::Image, cube_size: crate::vector3::Vector3) -> Mesh {
+  pub fn gen_cubicmap(cubicmap: &crate::image::Image, cube_size: crate::vector3::Vector3) -> Mesh {
     let raw = unsafe { crate::ffi::GenMeshCubicmap(cubicmap.raw, cube_size) };
 
     return Mesh { raw };
+  }
+
+  /// Get model from generated mesh (default material)
+  pub fn into_model(self) -> crate::model::Model {
+    let mesh = std::mem::ManuallyDrop::new(self);
+    let raw = unsafe { crate::ffi::LoadModelFromMesh(mesh.raw) };
+
+    return crate::model::Model { raw };
   }
 }
 

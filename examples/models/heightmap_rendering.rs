@@ -21,8 +21,8 @@ fn main() {
   let image = Image::load("resources/heightmap.png");
   let texture = image.to_texture();
 
-  let mesh = Mesh::gen_heightmap(image, Vector3::new(16.0, 8.0, 16.0));
-  let mut model = mesh.to_model();
+  let mesh = Mesh::gen_heightmap(&image, Vector3::new(16.0, 8.0, 16.0));
+  let mut model = mesh.into_model();
 
   model
     .material_mut(0)

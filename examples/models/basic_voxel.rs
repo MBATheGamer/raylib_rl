@@ -23,7 +23,7 @@ fn main() {
   );
 
   let cube_mesh = Mesh::gen_cube(1.0, 1.0, 1.0);
-  let mut cube_model = cube_mesh.to_model();
+  let mut cube_model = cube_mesh.into_model();
   cube_model
     .material_mut(0)
     .map_mut(MaterialMapIndex::Albedo as usize)

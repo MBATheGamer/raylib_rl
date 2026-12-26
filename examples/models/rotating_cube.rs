@@ -18,7 +18,7 @@ fn main() {
     CameraProjection::Perspective,
   );
 
-  let mut model = Mesh::gen_cube(1.0, 1.0, 1.0).to_model();
+  let mut model = Mesh::gen_cube(1.0, 1.0, 1.0).into_model();
   let img = Image::load("resources/cubicmap_atlas.png");
   let crop = img.from_image(Rectangle::new(
     0.0,

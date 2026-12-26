@@ -21,8 +21,8 @@ fn main() {
   let image = Image::load("resources/cubicmap.png");
   let cubicmap = image.to_texture();
 
-  let mesh = Mesh::gen_cubicmap(image, Vector3::new(1.0, 1.0, 1.0));
-  let mut model = mesh.to_model();
+  let mesh = Mesh::gen_cubicmap(&image, Vector3::new(1.0, 1.0, 1.0));
+  let mut model = mesh.into_model();
 
   let texture = Texture::load("resources/cubicmap_atlas.png");
   model

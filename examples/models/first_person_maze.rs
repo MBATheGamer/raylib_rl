@@ -20,8 +20,8 @@ fn main() {
 
   let im_map = Image::load("resources/cubicmap.png");
   let cubicmap = im_map.to_texture();
-  let mesh = Mesh::gen_cubicmap(im_map.clone(), Vector3::one());
-  let mut model = mesh.to_model();
+  let mesh = Mesh::gen_cubicmap(&im_map, Vector3::one());
+  let mut model = mesh.into_model();
 
   let texture = Texture::load("resources/cubicmap_atlas.png");
   model

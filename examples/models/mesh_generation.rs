@@ -18,14 +18,14 @@ fn main() {
   // UnloadImage(checked);
 
   let mut models = [
-    Mesh::gen_plane(2.0, 2.0, 4, 3).to_model(),
-    Mesh::gen_cube(2.0, 1.0, 2.0).to_model(),
-    Mesh::gen_sphere(2.0, 32, 32).to_model(),
-    Mesh::gen_hemi_sphere(2.0, 16, 16).to_model(),
-    Mesh::gen_cylinder(1.0, 2.0, 16).to_model(),
-    Mesh::gen_torus(0.25, 4.0, 16, 32).to_model(),
-    Mesh::gen_knot(1.0, 2.0, 16, 128).to_model(),
-    Mesh::gen_poly(5, 2.0).to_model(),
+    Mesh::gen_plane(2.0, 2.0, 4, 3).into_model(),
+    Mesh::gen_cube(2.0, 1.0, 2.0).into_model(),
+    Mesh::gen_sphere(2.0, 32, 32).into_model(),
+    Mesh::gen_hemi_sphere(2.0, 16, 16).into_model(),
+    Mesh::gen_cylinder(1.0, 2.0, 16).into_model(),
+    Mesh::gen_torus(0.25, 4.0, 16, 32).into_model(),
+    Mesh::gen_knot(1.0, 2.0, 16, 128).into_model(),
+    Mesh::gen_poly(5, 2.0).into_model(),
   ];
 
   models.iter_mut().for_each(|model| {
