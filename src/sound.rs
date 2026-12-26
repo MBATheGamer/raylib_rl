@@ -1,5 +1,4 @@
 /// Sound struct
-#[derive(Clone)]
 pub struct Sound {
   pub(crate) raw: crate::ffi::Sound,
   pub(crate) is_alias: bool,
