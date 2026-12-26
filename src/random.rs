@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Random sequence container
 pub struct Random {
   sequence: *mut i32,
