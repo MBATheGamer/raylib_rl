@@ -1,4 +1,3 @@
-#[derive(Clone)]
 /// Font, font texture and GlyphInfo array data
 pub struct Font {
   pub(crate) raw: crate::ffi::Font,
@@ -104,7 +103,7 @@ impl Font {
       codepoints.as_ptr()
     };
 
-    unsafe {
+    return unsafe {
       crate::ffi::LoadFontData(
         file_data.as_ptr(),
         file_data.len() as i32,
@@ -114,7 +113,7 @@ impl Font {
         font_type,
         glyph_count,
       )
-    }
+    };
   }
 }
 
